@@ -1,0 +1,9 @@
+{
+  "pid": 69694,
+  "birth": "Sun Oct 18 14:46:52 2026",
+  "marker": "/Users/cam/Documents/Codex/2026-10-18/task-2/probe-arm64-m1a",
+  "supervisor_pid": 69685,
+  "deadline_unix": 1792361285.239171,
+  "deadline_monotonic": 2753364.591095104,
+  "rss_limit_kib": 4194304
+}

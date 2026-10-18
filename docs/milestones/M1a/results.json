@@ -1,0 +1,156 @@
+{
+  "scope": "Single approved trusted OpenBSD ARM64/HVF functional fixture",
+  "entry_commit": "cca5c88d27b739cc2563d120356cf09135e0c7c7",
+  "standards_pin": "331e2c22027b3da414b7abfa9d2f4ef08925b883",
+  "original_deadline_utc": "2026-10-18T22:08:05.239171Z",
+  "started_guest_utc": "2026-10-18T20:47:45.312526+00:00",
+  "finished_guest_utc": "2026-10-18T21:04:12.445065+00:00",
+  "cleaned_up_utc": "2026-10-18T21:04:37.052842+00:00",
+  "all_product_gates": "not-run",
+  "optional_http3": "not-run, default-disabled, nonblocking",
+  "beta": false,
+  "beta_pledged": false,
+  "current_security_qualified": false,
+  "untrusted_worker_qualified": false,
+  "performance_qualified": false,
+  "reported_pass_markers": 20,
+  "qualified_all_cases_pass_claim": false,
+  "markers": [
+    "PROBE_PATCH_EXIT=0",
+    "PROBE_TEST_EXIT=1",
+    "PROBE_RESUME_EXIT=1",
+    "PROBE_PASS http11_route",
+    "PROBE_PASS http2_route_alpn_origin",
+    "PROBE_PASS wrong_trust_rejected",
+    "PROBE_PASS wrong_identity_rejected",
+    "PROBE_PASS unknown_route_denied",
+    "PROBE_PASS unhealthy_origin_fails_closed",
+    "PROBE_PASS health_recovery",
+    "PROBE_PASS verified_upstream_tls_identity",
+    "PROBE_PASS wrong_upstream_identity_rejected",
+    "PROBE_PASS wrong_upstream_trust_rejected",
+    "PROBE_PASS stream_survives_reload",
+    "PROBE_PASS rotated_persistent_cert_reload",
+    "PROBE_PASS invalid_candidate_preserves_service",
+    "PROBE_PASS known_good_rollback",
+    "PROBE_PASS missing_client_cert_rejected",
+    "PROBE_PASS valid_client_mtls",
+    "PROBE_PASS wrong_client_mtls_rejected",
+    "PROBE_FUNCTIONAL_CASES_COMPLETE",
+    "PROBE_RESUME_OWNED_EXIT=0",
+    "PROBE_PASS cert_serial_persisted_guest_reboot",
+    "PROBE_PASS fresh_h2_after_guest_reboot",
+    "PROBE_PASS explicit_h2_stream_reload",
+    "PROBE_TARGETED_COMPLETE"
+  ],
+  "cases": [
+    {
+      "case": "http11_route",
+      "status": "inconclusive",
+      "limit": "Original AND-list assertion could fail without stopping before unconditional pass marker; no separately retained protocol/body values."
+    },
+    {
+      "case": "http2_route_alpn_origin",
+      "status": "corroborated-by-strict-targeted-followup",
+      "limit": "Original AND-list marker alone is insufficient; fresh_h2_after_guest_reboot independently checks version 2 and origin body."
+    },
+    {
+      "case": "wrong_trust_rejected",
+      "status": "observed-request-rejection",
+      "limit": "Any nonzero curl status met this oracle; exact TLS error classification not retained."
+    },
+    {
+      "case": "wrong_identity_rejected",
+      "status": "observed-request-rejection",
+      "limit": "Any nonzero curl status met this oracle; exact TLS error classification not retained."
+    },
+    {
+      "case": "unknown_route_denied",
+      "status": "observed-pass",
+      "limit": "Partial command-driven engine fixture only; no full product gate acceptance."
+    },
+    {
+      "case": "unhealthy_origin_fails_closed",
+      "status": "observed-pass",
+      "limit": "Partial command-driven engine fixture only; no full product gate acceptance."
+    },
+    {
+      "case": "health_recovery",
+      "status": "observed-pass",
+      "limit": "Partial command-driven engine fixture only; no full product gate acceptance."
+    },
+    {
+      "case": "verified_upstream_tls_identity",
+      "status": "observed-pass",
+      "limit": "Partial command-driven engine fixture only; no full product gate acceptance."
+    },
+    {
+      "case": "wrong_upstream_identity_rejected",
+      "status": "observed-pass",
+      "limit": "Partial command-driven engine fixture only; no full product gate acceptance."
+    },
+    {
+      "case": "wrong_upstream_trust_rejected",
+      "status": "observed-pass",
+      "limit": "Partial command-driven engine fixture only; no full product gate acceptance."
+    },
+    {
+      "case": "stream_survives_reload",
+      "status": "observed-bytes-completed",
+      "limit": "Original stream did not retain actual HTTP version; explicit_h2_stream_reload independently checks version 2, h2 header, byte count and curl status."
+    },
+    {
+      "case": "rotated_persistent_cert_reload",
+      "status": "observed-pass",
+      "limit": "Partial command-driven engine fixture only; no full product gate acceptance."
+    },
+    {
+      "case": "invalid_candidate_preserves_service",
+      "status": "observed-pass",
+      "limit": "Partial command-driven engine fixture only; no full product gate acceptance."
+    },
+    {
+      "case": "known_good_rollback",
+      "status": "observed-pass",
+      "limit": "Partial command-driven engine fixture only; no full product gate acceptance."
+    },
+    {
+      "case": "missing_client_cert_rejected",
+      "status": "observed-request-rejection",
+      "limit": "Any nonzero curl status met this oracle; exact TLS error classification not retained."
+    },
+    {
+      "case": "valid_client_mtls",
+      "status": "observed-pass",
+      "limit": "Partial command-driven engine fixture only; no full product gate acceptance."
+    },
+    {
+      "case": "wrong_client_mtls_rejected",
+      "status": "observed-request-rejection",
+      "limit": "Any nonzero curl status met this oracle; exact TLS error classification not retained."
+    },
+    {
+      "case": "cert_serial_persisted_guest_reboot",
+      "status": "observed-file-serial-persisted",
+      "limit": "Certificate file serial checked after reboot; peer serial was not separately reread then."
+    },
+    {
+      "case": "fresh_h2_after_guest_reboot",
+      "status": "observed-pass",
+      "limit": "Partial command-driven engine fixture only; no full product gate acceptance."
+    },
+    {
+      "case": "explicit_h2_stream_reload",
+      "status": "observed-pass",
+      "limit": "Partial command-driven engine fixture only; no full product gate acceptance."
+    }
+  ],
+  "preserved_failed_exits": [
+    "launch-attempt1 exit 1 before guest boot",
+    "PROBE_TEST_EXIT=1 public fixture permission failure",
+    "PROBE_RESUME_EXIT=1 absent foreground PID file"
+  ],
+  "cleanup_complete": true,
+  "new_run_authorized": false,
+  "review": "Implementation-author evidence review, no independent human review asserted"
+}

@@ -66,7 +66,7 @@
     },
     {
       "owner": "Cam (@gonz0w)",
-      "reason": "Foundation adopts documentation, trust and console direction only. No runtime implementation, qualified worker, publisher, Codevium lifecycle work or native/VM execution is authorized.",
+      "reason": "Foundation adopts documentation, trust and console direction only. The one owner-approved M1a trusted ARM64/HVF functional fixture completed and was removed; its execution approval is exhausted. No product implementation, qualified worker, publisher or Codevium lifecycle work is claimed or authorized.",
       "review_by": "2026-11-18"
     }
   ]

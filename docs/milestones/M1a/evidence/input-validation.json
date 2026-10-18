@@ -1,0 +1,552 @@
+{
+  "started_at": "2026-10-18T20:38:05.238981+00:00",
+  "deadline_unix": 1792361285.239171,
+  "approved_variant": "OpenBSD 7.9 arm64, HVF only, trusted functional",
+  "downloads": [
+    {
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/7.9/arm64/install79.iso",
+      "file": "inputs/install79.iso",
+      "bytes": 613474304,
+      "sha256": "49786ab82868b6e508a0117c0c1567694a2f6b46caf8972c726868617b8c22fb"
+    },
+    {
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/syspatch/7.9/arm64/SHA256.sig",
+      "file": "inputs/payload/syspatch/7.9/arm64/SHA256.sig",
+      "bytes": 3617,
+      "sha256": "81e18751f4b468a7964a9f2c3dbef73aea72f4d1826b70400f89dc73a5812487"
+    },
+    {
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/syspatch/7.9/arm64/syspatch79-001_xserver.tgz",
+      "file": "inputs/payload/syspatch/7.9/arm64/syspatch79-001_xserver.tgz",
+      "bytes": 4631418,
+      "sha256": "f8d76961e83ec2a8877efd548f8d70a6f742df80a8fd48b3b541160f5eca1372"
+    },
+    {
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/syspatch/7.9/arm64/syspatch79-002_smtpd.tgz",
+      "file": "inputs/payload/syspatch/7.9/arm64/syspatch79-002_smtpd.tgz",
+      "bytes": 306631,
+      "sha256": "ca00d152d2e77fd2d2698c1765000c36c9dd26e24e55477114a92ab2b1d5a7b1"
+    },
+    {
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/syspatch/7.9/arm64/syspatch79-003_vmd.tgz",
+      "file": "inputs/payload/syspatch/7.9/arm64/syspatch79-003_vmd.tgz",
+      "bytes": 92157,
+      "sha256": "63ff5f6ae18842825dd846611e672dc42aa33b953272663447c1a8fe83fd7552"
+    },
+    {
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/syspatch/7.9/arm64/syspatch79-004_elf.tgz",
+      "file": "inputs/payload/syspatch/7.9/arm64/syspatch79-004_elf.tgz",
+      "bytes": 161914,
+      "sha256": "41368e926318c242d4c70770e3d9a09dde05188d2914a457fa940e97887ffdd7"
+    },
+    {
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/syspatch/7.9/arm64/syspatch79-005_sysv.tgz",
+      "file": "inputs/payload/syspatch/7.9/arm64/syspatch79-005_sysv.tgz",
+      "bytes": 361977,
+      "sha256": "e87d243ee9f5621373aab7135057ed13b7a22254bf7f5f7f807b352f2a1ba874"
+    },
+    {
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/syspatch/7.9/arm64/syspatch79-006_nfs.tgz",
+      "file": "inputs/payload/syspatch/7.9/arm64/syspatch79-006_nfs.tgz",
+      "bytes": 640395,
+      "sha256": "1ae0f11c3d62ce6dc86aaf2436c12b33be9906fa7267694df6179af56c33d366"
+    },
+    {
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/syspatch/7.9/arm64/syspatch79-007_ipsec.tgz",
+      "file": "inputs/payload/syspatch/7.9/arm64/syspatch79-007_ipsec.tgz",
+      "bytes": 178242,
+      "sha256": "4ccbea33009104eb56b1a959d88d27a74c8695c39511c22f83f2a1371284e963"
+    },
+    {
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/syspatch/7.9/arm64/syspatch79-008_npppd.tgz",
+      "file": "inputs/payload/syspatch/7.9/arm64/syspatch79-008_npppd.tgz",
+      "bytes": 130727,
+      "sha256": "84e579228b973f200c7889fbb01d9f9d086847bfb450f8ad0ce31e02bd2e33c5"
+    },
+    {
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/syspatch/7.9/arm64/syspatch79-009_iked.tgz",
+      "file": "inputs/payload/syspatch/7.9/arm64/syspatch79-009_iked.tgz",
+      "bytes": 230089,
+      "sha256": "212dc48f71ce9776a5352d01abc9c6d73f09dcb018c6ca88223b789b40ecbf07"
+    },
+    {
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/syspatch/7.9/arm64/syspatch79-010_ifioctl.tgz",
+      "file": "inputs/payload/syspatch/7.9/arm64/syspatch79-010_ifioctl.tgz",
+      "bytes": 167269,
+      "sha256": "6a1b6de2fcb807303f0473d46b4e0de3872c4b278476f331ccf45e5bd1121bd9"
+    },
+    {
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/syspatch/7.9/arm64/syspatch79-011_nipledge.tgz",
+      "file": "inputs/payload/syspatch/7.9/arm64/syspatch79-011_nipledge.tgz",
+      "bytes": 87597,
+      "sha256": "e712c8c601aaeae9aa2bfe8e2988e4bdc114710dc4c1b3a6354f6139164a4905"
+    },
+    {
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/syspatch/7.9/arm64/syspatch79-012_kernproc.tgz",
+      "file": "inputs/payload/syspatch/7.9/arm64/syspatch79-012_kernproc.tgz",
+      "bytes": 16980,
+      "sha256": "63eb5d09d0c321d0acab2df2ca8b40aeb72b3d39a6a15b1849c3c6ffce64a936"
+    },
+    {
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/syspatch/7.9/arm64/syspatch79-013_ttyioctl.tgz",
+      "file": "inputs/payload/syspatch/7.9/arm64/syspatch79-013_ttyioctl.tgz",
+      "bytes": 113351,
+      "sha256": "ec06d7fb4fbc23df7b0f613263e8e26fd5f26bafd0c03cf672550ec2fb361da5"
+    },
+    {
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/syspatch/7.9/arm64/syspatch79-014_expat.tgz",
+      "file": "inputs/payload/syspatch/7.9/arm64/syspatch79-014_expat.tgz",
+      "bytes": 733867,
+      "sha256": "5610d0b2aef1597defcc01296a1b59b50434b809cd2828b2c95d67ae1be809eb"
+    },
+    {
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/syspatch/7.9/arm64/syspatch79-015_smtpd.tgz",
+      "file": "inputs/payload/syspatch/7.9/arm64/syspatch79-015_smtpd.tgz",
+      "bytes": 307337,
+      "sha256": "ed90bf7d319747d5b7ae6654d960fa130991f9aa416f3e8b3ec3206a835dbb7c"
+    },
+    {
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/syspatch/7.9/arm64/syspatch79-016_nfs.tgz",
+      "file": "inputs/payload/syspatch/7.9/arm64/syspatch79-016_nfs.tgz",
+      "bytes": 85110,
+      "sha256": "313e3cc3fca01eb621ec1022a3ce55f93670ce6d6ac62a06f8ff64604bd58dbc"
+    },
+    {
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/syspatch/7.9/arm64/syspatch79-017_wscons.tgz",
+      "file": "inputs/payload/syspatch/7.9/arm64/syspatch79-017_wscons.tgz",
+      "bytes": 90501,
+      "sha256": "9437f4aab4964c3d888db0286bc8b0f159c2c02c157bac218515a865dc6fa4a8"
+    },
+    {
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/syspatch/7.9/arm64/syspatch79-018_shmat.tgz",
+      "file": "inputs/payload/syspatch/7.9/arm64/syspatch79-018_shmat.tgz",
+      "bytes": 49329,
+      "sha256": "176fc97220c551c9c29d241f855eeda2ca99fe84e9ae1d9ed54116ee5815ef50"
+    },
+    {
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/syspatch/7.9/arm64/syspatch79-019_expat.tgz",
+      "file": "inputs/payload/syspatch/7.9/arm64/syspatch79-019_expat.tgz",
+      "bytes": 706637,
+      "sha256": "9f32eda8a7c6c4144b4606b6e9ce2352593bb12339cd0121e897945df91301cd"
+    },
+    {
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/syspatch/7.9/arm64/syspatch79-020_xserver.tgz",
+      "file": "inputs/payload/syspatch/7.9/arm64/syspatch79-020_xserver.tgz",
+      "bytes": 4904021,
+      "sha256": "dc4f40b2e5eba849ce331ea7f102d82a035934722f4afdfbe29a29290de6b6b6"
+    },
+    {
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/syspatch/7.9/arm64/syspatch79-021_ldapd.tgz",
+      "file": "inputs/payload/syspatch/7.9/arm64/syspatch79-021_ldapd.tgz",
+      "bytes": 81612,
+      "sha256": "351931d02faf1792f84fe6ae5759f1385290a730722bbdd5f14e6954e956c12d"
+    },
+    {
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/syspatch/7.9/arm64/syspatch79-022_nsd.tgz",
+      "file": "inputs/payload/syspatch/7.9/arm64/syspatch79-022_nsd.tgz",
+      "bytes": 1469154,
+      "sha256": "806d43bbe5e5f3fb81d52e6b707731fe294a2ec7d86033e464791a5200b344c5"
+    },
+    {
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/syspatch/7.9/arm64/syspatch79-023_unbound.tgz",
+      "file": "inputs/payload/syspatch/7.9/arm64/syspatch79-023_unbound.tgz",
+      "bytes": 3597961,
+      "sha256": "80675a7c3a4274c812a78edd086de7c5fed1de5a8b91b2401fd9e85166154f80"
+    },
+    {
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/syspatch/7.9/arm64/syspatch79-024_libressl.tgz",
+      "file": "inputs/payload/syspatch/7.9/arm64/syspatch79-024_libressl.tgz",
+      "bytes": 17205493,
+      "sha256": "8338c1a00f2c1d76327bb66f86447653d186fdd1a3bb3ac2f88aa206fe5f2c2c"
+    },
+    {
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/syspatch/7.9/arm64/syspatch79-025_procargs.tgz",
+      "file": "inputs/payload/syspatch/7.9/arm64/syspatch79-025_procargs.tgz",
+      "bytes": 195091,
+      "sha256": "5d1cbd713599c385d5dec66ac0ac34141533c94e378a1b70fd78b9934f86b5a6"
+    },
+    {
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/syspatch/7.9/arm64/syspatch79-026_sysvipc.tgz",
+      "file": "inputs/payload/syspatch/7.9/arm64/syspatch79-026_sysvipc.tgz",
+      "bytes": 252768,
+      "sha256": "ef5d95a446804708e71d2e10e2268893e19ad018ff6201adf49ba4c599eefe62"
+    },
+    {
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/syspatch/7.9/arm64/syspatch79-027_iked.tgz",
+      "file": "inputs/payload/syspatch/7.9/arm64/syspatch79-027_iked.tgz",
+      "bytes": 232400,
+      "sha256": "8d486762675f4c0b2ad6e90e3d4bf4b94f754cf8f16cc04b6822be3298a4b34e"
+    },
+    {
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/syspatch/7.9/arm64/syspatch79-028_wgbind.tgz",
+      "file": "inputs/payload/syspatch/7.9/arm64/syspatch79-028_wgbind.tgz",
+      "bytes": 145224,
+      "sha256": "edb72f570e93fac233b8498c74c708990153fbb3ab85c9a4de461bf3d61a52d0"
+    },
+    {
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/syspatch/7.9/arm64/syspatch79-029_sysvsem.tgz",
+      "file": "inputs/payload/syspatch/7.9/arm64/syspatch79-029_sysvsem.tgz",
+      "bytes": 59060,
+      "sha256": "e0d978b5b5d289fe687629ce508e02cf156716389d4dcfa616faa7e3421b7ea8"
+    },
+    {
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/syspatch/7.9/arm64/syspatch79-030_uidrange.tgz",
+      "file": "inputs/payload/syspatch/7.9/arm64/syspatch79-030_uidrange.tgz",
+      "bytes": 10771633,
+      "sha256": "00bad7af1b3de51eb80a7b65b26147023fb35352375c5bf109bea7a40b14bec9"
+    },
+    {
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/syspatch/7.9/arm64/syspatch79-031_isakmpd.tgz",
+      "file": "inputs/payload/syspatch/7.9/arm64/syspatch79-031_isakmpd.tgz",
+      "bytes": 205682,
+      "sha256": "3658ea9177d732470c546ca862f97a3fb9b6148cd71bced3e464958c0f123d03"
+    },
+    {
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/syspatch/7.9/arm64/syspatch79-032_xserver.tgz",
+      "file": "inputs/payload/syspatch/7.9/arm64/syspatch79-032_xserver.tgz",
+      "bytes": 4744050,
+      "sha256": "f6b8c1989ea6a93704b07ee9647dedc93a6f679c466a713ffac97bdcd298fae4"
+    },
+    {
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/syspatch/7.9/arm64/syspatch79-033_expat.tgz",
+      "file": "inputs/payload/syspatch/7.9/arm64/syspatch79-033_expat.tgz",
+      "bytes": 713818,
+      "sha256": "b2787871f547f861054f4147392da82d6a83af480bc6ba5ef88201174f9b726c"
+    },
+    {
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/syspatch/7.9/arm64/syspatch79-034_wsdisplay.tgz",
+      "file": "inputs/payload/syspatch/7.9/arm64/syspatch79-034_wsdisplay.tgz",
+      "bytes": 136385,
+      "sha256": "3b3d736f6b5f0a7f4d5b4a9f2beac80b537219ed74572330255f5822ce05cebe"
+    },
+    {
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/7.9/packages/aarch64/haproxy-3.2.15.tgz",
+      "file": "inputs/payload/packages/haproxy-3.2.15.tgz",
+      "bytes": 2615849,
+      "sha256": "ff47a4bed0ff23801fddce8b54a358da9b615bee6e6d12ecf8a968b162b454de",
+      "previous_signature_blocks_and_payload_hashes_verified": true
+    },
+    {
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/7.9/packages/aarch64/pcre2-10.44.tgz",
+      "file": "inputs/payload/packages/pcre2-10.44.tgz",
+      "bytes": 1310950,
+      "sha256": "bfede14f9d4528dbec53802321ef337617976dc39abda5de81637b76e4b93282",
+      "previous_signature_blocks_and_payload_hashes_verified": true
+    },
+    {
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/7.9/packages/aarch64/bzip2-1.0.8p0.tgz",
+      "file": "inputs/payload/packages/bzip2-1.0.8p0.tgz",
+      "bytes": 214898,
+      "sha256": "dc173cfe3e254711f140d53d316eea32544ebdb176d1f8366a89f20f5e0735e5",
+      "previous_signature_blocks_and_payload_hashes_verified": true
+    },
+    {
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/7.9/packages/aarch64/curl-8.19.0.tgz",
+      "file": "inputs/payload/packages/curl-8.19.0.tgz",
+      "bytes": 4674148,
+      "sha256": "9c3c81bcc58e3ce0aaf0ef741120056c6611efe4dd01c9553764bef264302a9a",
+      "previous_signature_blocks_and_payload_hashes_verified": true
+    },
+    {
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/7.9/packages/aarch64/ngtcp2-1.22.1.tgz",
+      "file": "inputs/payload/packages/ngtcp2-1.22.1.tgz",
+      "bytes": 991707,
+      "sha256": "972d70ed75597852ac58cc344a5e78548d710d7009e12d2c352e9be1ecdea340",
+      "previous_signature_blocks_and_payload_hashes_verified": true
+    },
+    {
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/7.9/packages/aarch64/nghttp2-1.68.1.tgz",
+      "file": "inputs/payload/packages/nghttp2-1.68.1.tgz",
+      "bytes": 519464,
+      "sha256": "71585168cd0e45a3744bf0db39c1ab7f3e907fba1f74315df13a5f3c3c25b874",
+      "previous_signature_blocks_and_payload_hashes_verified": true
+    },
+    {
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/7.9/packages/aarch64/nghttp3-1.15.0.tgz",
+      "file": "inputs/payload/packages/nghttp3-1.15.0.tgz",
+      "bytes": 434528,
+      "sha256": "bbfc74d06d1e25aba122509ff74d13b63ec8a3fcfc1db73cc794a47f12a09763",
+      "previous_signature_blocks_and_payload_hashes_verified": true
+    }
+  ],
+  "vm_started": false,
+  "base_manifest_signature": {
+    "signature_valid_with_referenced_public_key": true,
+    "signature_tamper_rejected": true,
+    "public_key_record_sha256": "f9981a5eabe383bf408109819e4d40f5c748eeab0cba517e57c562659706a174",
+    "signed_message_sha256": "aeaba5084da8b72c540f3b46cbcaf82bfa7b3ac4057392893c24d1e6e1b7ab84",
+    "openssl_exit_code": 0
+  },
+  "patch_manifest_signature": {
+    "signature_valid_with_referenced_public_key": true,
+    "signature_tamper_rejected": true,
+    "public_key_record_sha256": "4504dd69112ee9e0c65271096e7d9453154c7c594f51ec83004c97277191c78e",
+    "signed_message_sha256": "cd7fa6c01fcd0f1ba9c8acaeaba46e7831c93eb1d2c53067eb6606308c5fbc2f",
+    "openssl_exit_code": 0
+  },
+  "edk2-aarch64-code.fd": {
+    "source": "/opt/homebrew/Cellar/qemu/11.1.1/share/qemu/edk2-aarch64-code.fd",
+    "bytes": 67108864,
+    "sha256": "47765fe344818cbc464b1c14ae658fb4b854f5c2ceffa982411731eb4865594d"
+  },
+  "edk2-arm-vars.fd": {
+    "source": "/opt/homebrew/Cellar/qemu/11.1.1/share/qemu/edk2-arm-vars.fd",
+    "bytes": 67108864,
+    "sha256": "b3b855c5a80310168051164986855692d1bdb06e67619856177965cd87c6774f"
+  },
+  "qemu": {
+    "path": "/opt/homebrew/Cellar/qemu/11.1.1/bin/qemu-system-aarch64",
+    "sha256": "45d74da57beb9be259ca3d6996e5c70d4ab14326ea59c3db3e80308859d91a3e",
+    "version": "QEMU emulator version 11.1.1"
+  },
+  "packages": [
+    {
+      "name": "haproxy-3.2.15",
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/7.9/packages/aarch64/haproxy-3.2.15.tgz",
+      "bytes": 2615849,
+      "sha256": "ff47a4bed0ff23801fddce8b54a358da9b615bee6e6d12ecf8a968b162b454de",
+      "signature_crosscheck": {
+        "signature_valid_with_referenced_public_key": true,
+        "signature_tamper_rejected": true,
+        "public_key_record_sha256": "dea646a85d57873e538ec6156a079d6ecac5fac1cec51788de58878935035fe2",
+        "signed_message_sha256": "3c80294974caf3195bb760e6ed4de9e5a3ce1bccdac1f62e3e533c2afb185dfc",
+        "openssl_exit_code": 0
+      },
+      "compressed_blocks_match": true,
+      "packing_list_files_match": 33,
+      "metadata": [
+        "@name haproxy-3.2.15",
+        "@arch aarch64,arm64",
+        "@depend devel/pcre2:pcre2-*:pcre2-10.44",
+        "@wantlib c.103.0",
+        "@wantlib crypto.57.2",
+        "@wantlib pcre2-8.0.7",
+        "@wantlib pcre2-posix.1.0",
+        "@wantlib pthread.28.1",
+        "@wantlib ssl.60.2",
+        "@wantlib z.7.2"
+      ],
+      "elf_needed": {
+        "sbin/haproxy": [
+          "libc.so.103.0",
+          "libcrypto.so.57.2",
+          "libpcre2-8.so.0.7",
+          "libpcre2-posix.so.1.0",
+          "libpthread.so.28.1",
+          "libssl.so.60.2",
+          "libz.so.7.2"
+        ]
+      }
+    },
+    {
+      "name": "pcre2-10.44",
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/7.9/packages/aarch64/pcre2-10.44.tgz",
+      "bytes": 1310950,
+      "sha256": "bfede14f9d4528dbec53802321ef337617976dc39abda5de81637b76e4b93282",
+      "signature_crosscheck": {
+        "signature_valid_with_referenced_public_key": true,
+        "signature_tamper_rejected": true,
+        "public_key_record_sha256": "dea646a85d57873e538ec6156a079d6ecac5fac1cec51788de58878935035fe2",
+        "signed_message_sha256": "d55d2b99b144c00fe320b05c462c4681fd1abecad219f12a52538bd7ead3dab0",
+        "openssl_exit_code": 0
+      },
+      "compressed_blocks_match": true,
+      "packing_list_files_match": 125,
+      "metadata": [
+        "@name pcre2-10.44",
+        "@arch aarch64,arm64",
+        "@depend archivers/bzip2:bzip2-*:bzip2-1.0.8p0",
+        "@wantlib bz2.10.4",
+        "@wantlib c.103.0",
+        "@wantlib curses.16.0",
+        "@wantlib readline.6.0",
+        "@wantlib z.7.2"
+      ],
+      "elf_needed": {
+        "bin/pcre2grep": [
+          "libbz2.so.10.4",
+          "libc.so.103.0",
+          "libpcre2-8.so.0.7",
+          "libz.so.7.2"
+        ],
+        "bin/pcre2test": [
+          "libc.so.103.0",
+          "libcurses.so.16.0",
+          "libpcre2-16.so.0.6",
+          "libpcre2-32.so.0.6",
+          "libpcre2-8.so.0.7",
+          "libpcre2-posix.so.1.0",
+          "libreadline.so.6.0"
+        ],
+        "lib/libpcre2-16.so.0.6": [],
+        "lib/libpcre2-32.so.0.6": [],
+        "lib/libpcre2-8.so.0.7": [],
+        "lib/libpcre2-posix.so.1.0": [
+          "libpcre2-8.so.0.7"
+        ]
+      }
+    },
+    {
+      "name": "bzip2-1.0.8p0",
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/7.9/packages/aarch64/bzip2-1.0.8p0.tgz",
+      "bytes": 214898,
+      "sha256": "dc173cfe3e254711f140d53d316eea32544ebdb176d1f8366a89f20f5e0735e5",
+      "signature_crosscheck": {
+        "signature_valid_with_referenced_public_key": true,
+        "signature_tamper_rejected": true,
+        "public_key_record_sha256": "dea646a85d57873e538ec6156a079d6ecac5fac1cec51788de58878935035fe2",
+        "signed_message_sha256": "c69ffe0e172aa3fe75320b36d01f684e9ad2d85289186187f457e0da3e1d1cda",
+        "openssl_exit_code": 0
+      },
+      "compressed_blocks_match": true,
+      "packing_list_files_match": 14,
+      "metadata": [
+        "@name bzip2-1.0.8p0",
+        "@arch aarch64,arm64",
+        "@wantlib c.103.0"
+      ],
+      "elf_needed": {
+        "bin/bzip2": [
+          "libbz2.so.10.4",
+          "libc.so.103.0"
+        ],
+        "bin/bzip2recover": [
+          "libc.so.103.0"
+        ],
+        "lib/libbz2.so.10.4": []
+      }
+    },
+    {
+      "name": "curl-8.19.0",
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/7.9/packages/aarch64/curl-8.19.0.tgz",
+      "bytes": 4674148,
+      "sha256": "9c3c81bcc58e3ce0aaf0ef741120056c6611efe4dd01c9553764bef264302a9a",
+      "signature_crosscheck": {
+        "signature_valid_with_referenced_public_key": true,
+        "signature_tamper_rejected": true,
+        "public_key_record_sha256": "dea646a85d57873e538ec6156a079d6ecac5fac1cec51788de58878935035fe2",
+        "signed_message_sha256": "f6c24ad40d79a5bdf4c70a1c3d6c87b1f2167e819e5713217193b72481c33462",
+        "openssl_exit_code": 0
+      },
+      "compressed_blocks_match": true,
+      "packing_list_files_match": 547,
+      "metadata": [
+        "@name curl-8.19.0",
+        "@arch aarch64,arm64",
+        "@depend net/ngtcp2:ngtcp2-*:ngtcp2-1.22.1",
+        "@depend www/nghttp2:nghttp2-*:nghttp2-1.68.1",
+        "@depend www/nghttp3:nghttp3-*:nghttp3-1.15.0",
+        "@wantlib c.103.0",
+        "@wantlib crypto.57.2",
+        "@wantlib nghttp2.0.24",
+        "@wantlib nghttp3.3.4",
+        "@wantlib ngtcp2.5.4",
+        "@wantlib ngtcp2_crypto_libressl.0.1",
+        "@wantlib pthread.28.1",
+        "@wantlib ssl.60.2",
+        "@wantlib z.7.2"
+      ],
+      "elf_needed": {
+        "bin/curl": [
+          "libc.so.103.0",
+          "libcrypto.so.57.2",
+          "libcurl.so.26.34",
+          "libnghttp2.so.0.24",
+          "libnghttp3.so.3.4",
+          "libngtcp2.so.5.4",
+          "libngtcp2_crypto_libressl.so.0.1",
+          "libpthread.so.28.1",
+          "libssl.so.60.2",
+          "libz.so.7.2"
+        ],
+        "lib/libcurl.so.26.34": [
+          "libcrypto.so.57.2",
+          "libnghttp2.so.0.24",
+          "libnghttp3.so.3.4",
+          "libngtcp2.so.5.4",
+          "libngtcp2_crypto_libressl.so.0.1",
+          "libpthread.so.28.1",
+          "libssl.so.60.2",
+          "libz.so.7.2"
+        ]
+      }
+    },
+    {
+      "name": "ngtcp2-1.22.1",
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/7.9/packages/aarch64/ngtcp2-1.22.1.tgz",
+      "bytes": 991707,
+      "sha256": "972d70ed75597852ac58cc344a5e78548d710d7009e12d2c352e9be1ecdea340",
+      "signature_crosscheck": {
+        "signature_valid_with_referenced_public_key": true,
+        "signature_tamper_rejected": true,
+        "public_key_record_sha256": "dea646a85d57873e538ec6156a079d6ecac5fac1cec51788de58878935035fe2",
+        "signed_message_sha256": "3fc04dc1338c3b572c7f0597a79f54ecacde00bcb25bdf5b831817b9a78cb50e",
+        "openssl_exit_code": 0
+      },
+      "compressed_blocks_match": true,
+      "packing_list_files_match": 14,
+      "metadata": [
+        "@name ngtcp2-1.22.1",
+        "@arch aarch64,arm64",
+        "@wantlib crypto.57.2",
+        "@wantlib ssl.60.2"
+      ],
+      "elf_needed": {
+        "lib/libngtcp2.so.5.4": [],
+        "lib/libngtcp2_crypto_libressl.so.0.1": [
+          "libcrypto.so.57.2",
+          "libngtcp2.so.5.4",
+          "libssl.so.60.2"
+        ]
+      }
+    },
+    {
+      "name": "nghttp2-1.68.1",
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/7.9/packages/aarch64/nghttp2-1.68.1.tgz",
+      "bytes": 519464,
+      "sha256": "71585168cd0e45a3744bf0db39c1ab7f3e907fba1f74315df13a5f3c3c25b874",
+      "signature_crosscheck": {
+        "signature_valid_with_referenced_public_key": true,
+        "signature_tamper_rejected": true,
+        "public_key_record_sha256": "dea646a85d57873e538ec6156a079d6ecac5fac1cec51788de58878935035fe2",
+        "signed_message_sha256": "19d1ffd303b3866b23b64359697ec661f3b8954646a1c845217eca5f1915d604",
+        "openssl_exit_code": 0
+      },
+      "compressed_blocks_match": true,
+      "packing_list_files_match": 8,
+      "metadata": [
+        "@name nghttp2-1.68.1",
+        "@arch aarch64,arm64"
+      ],
+      "elf_needed": {
+        "lib/libnghttp2.so.0.24": []
+      }
+    },
+    {
+      "name": "nghttp3-1.15.0",
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/7.9/packages/aarch64/nghttp3-1.15.0.tgz",
+      "bytes": 434528,
+      "sha256": "bbfc74d06d1e25aba122509ff74d13b63ec8a3fcfc1db73cc794a47f12a09763",
+      "signature_crosscheck": {
+        "signature_valid_with_referenced_public_key": true,
+        "signature_tamper_rejected": true,
+        "public_key_record_sha256": "dea646a85d57873e538ec6156a079d6ecac5fac1cec51788de58878935035fe2",
+        "signed_message_sha256": "de501d46add8665df644ff5591c9fa28e3ddf84a68d5188c6d538decf6026155",
+        "openssl_exit_code": 0
+      },
+      "compressed_blocks_match": true,
+      "packing_list_files_match": 8,
+      "metadata": [
+        "@name nghttp3-1.15.0",
+        "@arch aarch64,arm64"
+      ],
+      "elf_needed": {
+        "lib/libnghttp3.so.3.4": []
+      }
+    }
+  ],
+  "input_bytes_before_payload_iso": 812268553,
+  "input_validation_complete": true,
+  "input_bytes_with_payload_iso": 876982005,
+  "payload_iso_sha256": "a6d45f8741eab61ceb80a71d3ac0a6d2043834da69c996673fe0ea0c7d5d8892"
+}

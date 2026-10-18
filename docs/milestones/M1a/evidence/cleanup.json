@@ -1,0 +1,64 @@
+{
+  "observed_at_unix": 1792357477.052842,
+  "completed_before_original_deadline": true,
+  "observer": "fresh host process; no independent human review asserted",
+  "owned_pid_supervisor_guardian_and_process_group_absent": true,
+  "unrelated_qemu_pid_command_rows_still_present": [
+    [
+      "25341",
+      "25341",
+      "qemu-system-x86_64"
+    ],
+    [
+      "44720",
+      "44720",
+      "qemu-system-aarch64"
+    ],
+    [
+      "44722",
+      "44722",
+      "qemu-system-aarch64"
+    ],
+    [
+      "55197",
+      "55197",
+      "qemu-system-x86_64"
+    ],
+    [
+      "88355",
+      "88355",
+      "qemu-system-x86_64"
+    ]
+  ],
+  "unrelated_identity_limit": "Initial snapshot retained PID/command, not birth times; no stronger birth-identity claim.",
+  "open_fixture_handles_before": {
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": ""
+  },
+  "open_fixture_handles_after": {
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": ""
+  },
+  "removed_only_owned_disposable_directories": [
+    {
+      "path": "/Users/cam/Documents/Codex/2026-10-18/task-2/probe-arm64-m1a/inputs",
+      "file_count": 56,
+      "logical_bytes": 876982005
+    },
+    {
+      "path": "/Users/cam/Documents/Codex/2026-10-18/task-2/probe-arm64-m1a/run",
+      "file_count": 3,
+      "logical_bytes": 8589934863
+    }
+  ],
+  "removed_paths_observed_absent": true,
+  "guest_keys": "Unlinked with owned guest disk; no secure-erasure claim.",
+  "hypervisor_registration": "None created: direct QEMU command only.",
+  "host_mounts": "None created for the guest.",
+  "manual_admission": "Closed after observed teardown; no shared scheduler lease existed.",
+  "console_sha256": "4689a9f64cac915972211cfae74e6330e6113b5224bc8ce2424d82100dd1dbc5",
+  "console_private_material_scan_passed": true,
+  "capacity_quarantined": false
+}

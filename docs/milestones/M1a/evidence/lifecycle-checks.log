@@ -1,0 +1,11 @@
+{
+  "lifecycle_checks": [
+    {
+      "case": "wrong owner refused; exact owned child terminated; unrelated child preserved",
+      "passed": true
+    }
+  ],
+  "no_vm_started": true
+}
+{"case": "deadline", "passed": true, "bounded_cleanup_observed": true}
+{"case": "rss_abort_threshold", "passed": true, "bounded_cleanup_observed": true}

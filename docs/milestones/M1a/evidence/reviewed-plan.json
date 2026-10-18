@@ -1,0 +1,23 @@
+{
+  "source_base": "f51dc3ec52d1405a62251dc88df6c8402eecc8dc",
+  "approved_variant": "ARM64 HVF only",
+  "code_sha256": {
+    "probe_prepare.py": "fcd7f1c52dbc03a81c84403dab1b4b976531f92fb0314297b2f792d75a4925fa",
+    "probe_guardian.py": "c761eafaa88bf8a8a21a1ae1f62ce1c12d6daa091d5688e02a64c38799173cae",
+    "probe_supervise.py": "e05a62c7ad056c5ea3d5593f57b4f7508d3e908694fe40ba596c29689d25a4ce",
+    "probe_lifecycle_checks.py": "33ea7b293751f01dfeee96ffb862bae7156fc553cf46248d5f949e5e4ffc4c0f",
+    "probe_guest.sh": "69880cc464adc7b5664a5fb97ada9deef40822f598c756b90fb1b981ef9c231b"
+  },
+  "input_manifest_sha256": "ef09cd2efe5cd054a7da0d6e8b92b37f2ccb8178269984465bc46bef4ad57c67",
+  "capacity_admission_sha256": "f3d068861961ef4bd65dba68872f0e9abf4f3c4b11cbba99d7e603de015edd0a",
+  "limits": {
+    "deadline_unix": 1792361285.239171,
+    "vcpu": 1,
+    "guest_ram_mib": 1024,
+    "disk_bytes": 8589934592,
+    "input_bytes_cap": 1073741824,
+    "evidence_bytes_cap": 67108864,
+    "rss_abort_mib": 4096
+  },
+  "review": "Implementation-author review; lifecycle ownership/deadline/RSS checks passed. No independent human review or hostile-worker qualification asserted."
+}

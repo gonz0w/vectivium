@@ -1,0 +1,2 @@
+# Preserve byte-exact serial captures, including carriage returns and terminal spacing.
+docs/milestones/M1a/evidence/console*.log -text -diff

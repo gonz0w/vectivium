@@ -8,7 +8,9 @@ and unchanged not-run product status. `make standards-check` also reads immutabl
 Git blobs from `~/DEV/Suite-Standards` to check adopted file hashes without fetch,
 checkout changes or executing that repository's scripts. Review `git diff --check`
 and the full diff. These are document checks, not product/native/security tests.
-No install, listener, VM, certificate generation or native experiment is authorized.
+The one explicitly approved [M1a fixture](docs/milestones/M1a/RESULTS.md)
+completed and was removed. Its narrowly scoped approval is exhausted; ordinary
+work authorizes no new install, listener, VM, key or native experiment.
 
 ## Later milestone design
 

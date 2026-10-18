@@ -22,6 +22,7 @@ Initial 0-RTT remains disabled in any future HTTP/3 lane.
 - [Console direction](docs/CONSOLE.md), [standards adoption](docs/STANDARDS.md)
 - [Authorization and future requests](docs/AUTHORITY.md), [license status](LICENSE)
 - [Foundation evidence](docs/evidence/foundation-2026-10-18.md)
+- [Completed bounded M1a fixture and limits](docs/milestones/M1a/RESULTS.md)
 
 Run `make verify` using the existing Python 3 interpreter for offline documentation
 consistency only. It starts no listener, VM, daemon or external connection. There

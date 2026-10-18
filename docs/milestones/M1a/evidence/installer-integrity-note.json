@@ -1,0 +1,7 @@
+{
+  "outer_iso_sha256": "49786ab82868b6e508a0117c0c1567694a2f6b46caf8972c726868617b8c22fb",
+  "outer_iso_signature_manifest_verified": true,
+  "inner_cd_sets_signature_present": false,
+  "installer_continue_answer": "yes",
+  "basis": "The entire immutable official ISO was checked against its authenticated external signed checksum before launch. This binds all included set bytes; no network set source exists. Native package and syspatch verification remain required."
+}

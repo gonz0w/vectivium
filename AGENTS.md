@@ -37,4 +37,7 @@ branch/security rules or install CI services.
 Write detailed EDD and behavioral TDD at milestone entry, after its prerequisites
 are known. Do not prewrite every milestone design. Use documented bounded checks
 and reversible local changes. Follow TESTING.md before executing candidate code;
-this foundation authorizes offline document checks only, no native/VM experiments.
+ordinary foundation work authorizes offline document checks only. The one
+explicitly approved M1a ARM64 fixture is now completed and removed; see
+[results](docs/milestones/M1a/RESULTS.md). That approval is exhausted and grants
+no further VM run, restart, listener or installation.

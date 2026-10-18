@@ -1,0 +1,7 @@
+{
+  "guardian_pid": 70622,
+  "max_rss_kib": 1902352,
+  "hard_memory_isolation": false,
+  "reason": "owned_process_exited",
+  "observed_process_absent": true
+}

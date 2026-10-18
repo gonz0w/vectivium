@@ -1,0 +1,28 @@
+{
+  "observed_at": 1792356313.109845,
+  "kind": "manual trusted foreground functional admission",
+  "job": "vectivium-arm64-m1a",
+  "new_job_count": 1,
+  "new_vcpu": 1,
+  "guest_memory_mib": 1024,
+  "host_rss_abort_mib": 4096,
+  "hard_memory_isolation": false,
+  "host_cpu_count": 18,
+  "load_averages": [
+    3.0263671875,
+    3.708984375,
+    4.30224609375
+  ],
+  "free_inactive_speculative_bytes": 74219372544,
+  "free_disk_bytes": 642902708224,
+  "existing_qemu_resource_rows": [
+    "25341 qemu-system-x86_   1.4 3469424",
+    "44720 qemu-system-aarc   0.0 3755280",
+    "44722 qemu-system-aarc   0.8 2517632",
+    "55197 qemu-system-x86_   2.9 4308416",
+    "88355 qemu-system-x86_   0.5 5523952"
+  ],
+  "existing_qemu_cpu_percent_sum": 5.6,
+  "admitted": true,
+  "scope": "One owned approved fixture; preserves all existing processes. No configured shared suite ledger was found; this snapshot is not a global scheduler lease or worker qualification."
+}

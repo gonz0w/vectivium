@@ -1,0 +1,10 @@
+{
+  "classification": "Fixture public HTTPD test files were root-only due to inherited umask 077; native HAProxy health log showed HTTP 403.",
+  "initial_test_exit": 1,
+  "product_defect_inferred": false,
+  "repair": "chmod only public test directory 0755 and public index/health/stream files 0644; TLS private keys remain 0600; resume frozen case tail with existing owned PIDs",
+  "new_fixture_or_package_install": false,
+  "new_keys": false,
+  "deadline_extended": false,
+  "recorded_at": 1792357092.70115
+}

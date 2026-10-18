@@ -1,0 +1,10 @@
+{
+  "specified_before_execution_at": 1792357208.756813,
+  "reason": "Original cases completed but exact stream HTTP version and persistence across OS reboot were not separately observed.",
+  "expected": [
+    "After same-guest reboot, known-good public certificate serial remains the saved serial.",
+    "Fresh HTTPD/HAProxy processes load persisted config/key and explicit curl http2 returns version 2 with correct witnessed body.",
+    "An explicit version-2 65536-byte transfer completes across one soft reload; retained response header reports h2."
+  ],
+  "effects": "Same guest and original deadline, same allowed loopback ports and existing synthetic keys, no new package/dependency/key or VM."
+}

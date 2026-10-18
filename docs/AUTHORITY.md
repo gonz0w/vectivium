@@ -72,3 +72,5 @@ VM/disk/staging/keys with small redacted results retained. The exact effects and
 limits are in [M1a EDD](milestones/M1a/EDD.md) and [TDD](milestones/M1a/TDD.md).
 This is one trusted functional fixture, not general native/VM permission,
 untrusted-worker qualification, deployment or current-version security acceptance.
+The [completed result](milestones/M1a/RESULTS.md) records normal guest exit and
+verified owned cleanup on 2026-10-18. This one-run approval is exhausted.

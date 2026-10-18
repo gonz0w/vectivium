@@ -1,0 +1,11 @@
+{
+  "classification": "QEMU rejected unsupported ARM boot-device-list flag before guest boot",
+  "original_exit": 1,
+  "old_process_absent": true,
+  "raw_disk_allocated_blocks": 0,
+  "firmware_vars_unchanged": true,
+  "correction": "remove -boot once=d,order=c; allow installed UEFI to choose devices",
+  "new_fixture_created": false,
+  "deadline_extended": false,
+  "supervisor_sha256": "3562dcbad6fd14558ec1238792902ca870a11d51f40cc966fa94464a24f1b553"
+}
