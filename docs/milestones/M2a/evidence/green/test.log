@@ -1,0 +1,3 @@
+ok  	github.com/gonz0w/vectivium/cmd/vectivium	0.108s
+ok  	github.com/gonz0w/vectivium/internal/plan	0.113s
+ok  	github.com/gonz0w/vectivium/tests/oracles	3.316s

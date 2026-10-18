@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "listener": {
+    "address": "127.0.0.1:8443",
+    "certificate": "/var/vectivium/certificates/example.pem"
+  },
+  "routes": [
+    {"host": "proxy.test", "pool": "origin", "inspection": "none"}
+  ],
+  "pools": [
+    {
+      "name": "origin",
+      "servers": ["127.0.0.1:8444"],
+      "tls": {"server_name": "origin.test", "ca_file": "/etc/ssl/example-ca.pem"}
+    }
+  ]
+}

@@ -1,2 +1,4 @@
 # Preserve byte-exact serial captures, including carriage returns and terminal spacing.
 docs/milestones/M1a/evidence/console*.log -text -diff
+# Retain original trailing spaces in this captured red-test diagnostic only.
+docs/milestones/M2a/evidence/red-runtime-fix/test.log whitespace=-blank-at-eol

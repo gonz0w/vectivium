@@ -1,0 +1,5 @@
+--- FAIL: FuzzCompile (0.00s)
+    truncate /Users/cam/Documents/Codex/2026-10-18/task-2/portable-m2a/green/run/tmp/fuzz-1315706727: file too large
+FAIL
+exit status 1
+FAIL	github.com/gonz0w/vectivium/internal/plan	0.116s

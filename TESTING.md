@@ -49,3 +49,16 @@ Record tested base/head/tree, standards/verifier/plan/input hashes, OS/arch/pack
 closure, results, time bounds and cleanup receipts. Changed source/base/verifier/
 policy/environment invalidates dependent deep evidence. Require reviewed current
 gates before beta; no skipped result is converted into success.
+
+## Approved M2a source-only regressions
+
+Use installed Go 1.27.0, `GOTOOLCHAIN=local`, `GOPROXY=off`, `GOSUMDB=off`,
+`GOENV=off`, `GOWORK=off` and `CGO_ENABLED=0`. Inside the reviewed portable boundary,
+run `go test -count=1 -timeout=60s ./...`, `go vet ./...`, and the bounded parser
+fuzz command `go test -run=^$ -fuzz=FuzzCompile -fuzztime=3s -parallel=1 ./internal/plan`.
+Format with gofmt. Tests use in-memory model/CLI streams and a fake curl driving
+the real shell assertion library. No listener, VM, TLS key or native package runs.
+The fixture entry under tests/native is future source, not a test to execute here.
+The entry [EDD](docs/milestones/M2a/EDD.md) and [TDD](docs/milestones/M2a/TDD.md)
+bound these checks. Go 1.27.0 is a development pin, not a shipping security claim.
+Race/native/toolchain-security qualification and full product gates remain pending.

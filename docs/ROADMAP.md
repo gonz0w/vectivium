@@ -4,6 +4,7 @@
 | --- | --- | --- | --- |
 | M0 Foundation | Local requirements, boundaries, source pins and gates | Approved local direction | Consistency checks and signed/DCO foundation receipt; no product claim |
 | M1 Exact-package feasibility | One release/architecture, official dependency closure, required h1.1/h2 routing/streaming, TLS/cert/health/reload/recovery experiments | Target and fixture authorization; write M1 EDD/TDD | G01 plus secure/simple HAProxy baseline decision and measured budgets; remaining required results recorded; no HTTP/3 prerequisite |
+| M2a Offline preview preparation | Strict model check and deterministic candidate rendering, corrected future fixture oracles | Explicit source-only continuation plus partial M1a observations; no M1 waiver | Reviewed portable source/regressions only; G01–G12 remain unrun |
 | M2 Control and persistence | Canonical model, Go management/helper, generation journal and base ACME lifecycle | M1 passes; write M2 EDD/TDD and threat/recovery design | G02, G04–G07 against implementation |
 | M3 Console and attachments | BSD Classic operator workflows, WAF/DNS/perimeter contracts, independent installation | M2 contracts stable; write M3 EDD/TDD | G08–G10 and protocol regression G03 |
 | M4 Homelab beta | Bounded native soak, upgrade/restore/remove and operational docs | G01–G11 evidence reviewed, lab separately authorized | G12 owner acceptance; beta explicitly not pledged |

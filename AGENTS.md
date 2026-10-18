@@ -41,3 +41,9 @@ ordinary foundation work authorizes offline document checks only. The one
 explicitly approved M1a ARM64 fixture is now completed and removed; see
 [results](docs/milestones/M1a/RESULTS.md). That approval is exhausted and grants
 no further VM run, restart, listener or installation.
+
+The subsequent [M2a source-only continuation](docs/AUTHORITY.md) authorizes the
+offline Go compiler, corrected future fixture source, meaningful bounded portable
+regressions and independent agent review in this private project. Preserve the
+historical M1a evidence. Native/VM approval remains exhausted; no apply/helper,
+deployment, public release or full M1/M2 acceptance is implied.

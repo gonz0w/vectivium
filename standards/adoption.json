@@ -66,7 +66,7 @@
     },
     {
       "owner": "Cam (@gonz0w)",
-      "reason": "Foundation adopts documentation, trust and console direction only. The one owner-approved M1a trusted ARM64/HVF functional fixture completed and was removed; its execution approval is exhausted. No product implementation, qualified worker, publisher or Codevium lifecycle work is claimed or authorized.",
+      "reason": "The M1a trusted native functional probe completed and was removed; VM approval is exhausted. Explicit M2a source-only continuation permits offline Go preview, future oracle source and bounded portable tests with independent agent review. No running product/helper, general qualified worker, publisher automation or Codevium lifecycle work is claimed.",
       "review_by": "2026-11-18"
     }
   ]

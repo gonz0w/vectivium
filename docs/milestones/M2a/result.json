@@ -1,0 +1,20 @@
+{
+  "source_base": "4d282c5b90fc523755c8876669a160a0fb8337e1",
+  "branch": "feat/offline-plan",
+  "scope": "M2a source-only offline model compiler and corrected future native fixture oracles",
+  "final_portable_receipt_sha256": "a15aa343658284c596f5381ef02e64fd8f57498dfa0fb935db65d2153ba92195",
+  "review_type": "Independent agent source/evidence review; not independent human/native acceptance",
+  "review_source_hashes_match": true,
+  "tests": "3 package suites pass",
+  "vet": "pass",
+  "gofmt": "pass",
+  "final_fuzz_executions": 39497,
+  "final_fuzz_total_seconds_approx": 61,
+  "no_new_vm_or_real_tls_or_listener": true,
+  "portable_owned_cleanup_complete": true,
+  "full_M1_M2_passed": false,
+  "product_gates": "G01-G12 not-run",
+  "http3": "O01 not-run, disabled/nonblocking",
+  "beta_pledged": false,
+  "minimal_future_native_request": "One fresh approved offline ARM64/HVF fixture; 1 CPU/1GiB guest RAM/8GiB disk/60min/1GiB input staging; exact input/toolchain/capacity packet must precede dispatch."
+}

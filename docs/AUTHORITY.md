@@ -74,3 +74,24 @@ This is one trusted functional fixture, not general native/VM permission,
 untrusted-worker qualification, deployment or current-version security acceptance.
 The [completed result](milestones/M1a/RESULTS.md) records normal guest exit and
 verified owned cleanup on 2026-10-18. This one-run approval is exhausted.
+
+## Source-only product continuation — 2026-10-18
+
+After the bounded probe, the owner directed source-only work: correct the HTTP/1.1
+assertion, retain exact negative-TLS classifications, add meaningful portable
+regressions and independent review, and advance a small management/control-plane
+slice wherever M1a evidence suffices. This authorizes the M2a offline Go preview,
+future fixture source, scoped portable tests and signed source/evidence work in
+the existing private Vectivium project. It supersedes foundation-only source/test
+restrictions for this slice; full M1/M2 acceptance is not waived. Independent
+agent review is authorized and labeled separately from independent human review.
+
+No new VM run, live product listener, host trust/credential/key change, service,
+firewall change, deployment, public release or additional runtime dependency is
+authorized. Portable execution uses the reviewed temporary restricted boundary;
+it does not change system sandbox settings or qualify a general suite worker.
+
+The M2a source branch is local-only. Earlier private publication approval covered
+foundation/probe evidence; publishing the new source payload needs explicit
+approval. Automatic approval review rejected the attempted source-branch push
+before that command executed. Do not retry publication without that approval.
