@@ -61,12 +61,12 @@
   "exceptions": [
     {
       "owner": "Cam (@gonz0w)",
-      "reason": "Private new foundation only: gonz0w/vectivium creation/payload is authorized, but no public release, original-material license grant or remote issues/PRs. Product gates remain pending; upstream notices retained.",
+      "reason": "Private new foundation only: gonz0w/vectivium creation/payload is authorized, but no public release, original-material license grant or remote issues/PRs. Product gates remain pending; upstream notices retained. Subsequent explicit CLI publication and own-repository PR/eligible-merge approval supersede the earlier payload/PR restriction for accepted work; see docs/AUTHORITY.md. Public release/licensing remain pending.",
       "review_by": "2026-11-18"
     },
     {
       "owner": "Cam (@gonz0w)",
-      "reason": "Foundation adopts documentation, trust and console direction only. The one owner-approved M1a trusted ARM64/HVF functional fixture completed and was removed; its execution approval is exhausted. No product implementation, qualified worker, publisher or Codevium lifecycle work is claimed or authorized.",
+      "reason": "The M1a trusted native functional probe completed and was removed; VM approval is exhausted. Explicit M2a source-only continuation permits offline Go preview, future oracle source and bounded portable tests with independent agent review. No running product/helper, general qualified worker, publisher automation or Codevium lifecycle work is claimed. The later exact M2a-N1-v3 fixture also stopped and was removed; its one-run approval is exhausted. Historical coordinator is not qualified or reusable.",
       "review_by": "2026-11-18"
     }
   ]

@@ -1,0 +1,175 @@
+{
+  "mode": "review-fix",
+  "started_at": "2026-10-18T21:25:40.383018+00:00",
+  "go_sha256": "71c4991041d8e44975c882e4f72005719c958013d3340dc665a3808b72ddf702",
+  "profile_sha256": "10b76de202d57fb981c0d2c589ce42a194285d9d5606a70a7d163f0e429490ae",
+  "environment": {
+    "PATH": "/opt/homebrew/Cellar/go/1.27.0/libexec/bin:/usr/bin:/bin",
+    "HOME": "/Users/cam/Documents/Codex/2026-10-18/task-2/portable-m2a/review-fix/run/home",
+    "TMPDIR": "/Users/cam/Documents/Codex/2026-10-18/task-2/portable-m2a/review-fix/run/tmp",
+    "GOCACHE": "/Users/cam/Documents/Codex/2026-10-18/task-2/portable-m2a/review-fix/run/cache",
+    "GOPATH": "/Users/cam/Documents/Codex/2026-10-18/task-2/portable-m2a/review-fix/run/gopath",
+    "GOROOT": "/opt/homebrew/Cellar/go/1.27.0/libexec",
+    "GOTOOLCHAIN": "local",
+    "GOPROXY": "off",
+    "GOSUMDB": "off",
+    "GOENV": "off",
+    "GOWORK": "off",
+    "CGO_ENABLED": "0",
+    "GOMAXPROCS": "2",
+    "LC_ALL": "C",
+    "LANG": "C"
+  },
+  "operations": [
+    {
+      "label": "boundary",
+      "argv": [
+        "/opt/homebrew/Cellar/go/1.27.0/libexec/bin/go",
+        "run",
+        "/Users/cam/Documents/Codex/2026-10-18/task-2/portable-m2a/review-fix/run/source/boundary_canary.go"
+      ],
+      "pid": 97683,
+      "birth": "Sun Oct 18 15:25:40 2026",
+      "state": "reaped-and-group-absent",
+      "per_file_limit": 67108864,
+      "cleanup": {
+        "pgid": 97683,
+        "observed_absent": true
+      },
+      "exit_code": 0,
+      "log_sha256": "597a5b1f699abc2e482827d828e4e8fda030a44823da077605d77f50993f79bf",
+      "final_cleanup": {
+        "pgid": 97683,
+        "observed_absent": true
+      }
+    },
+    {
+      "label": "test",
+      "argv": [
+        "/opt/homebrew/Cellar/go/1.27.0/libexec/bin/go",
+        "test",
+        "-count=1",
+        "-timeout=60s",
+        "./..."
+      ],
+      "pid": 97829,
+      "birth": "Sun Oct 18 15:25:44 2026",
+      "state": "reaped-and-group-absent",
+      "per_file_limit": 67108864,
+      "cleanup": {
+        "pgid": 97829,
+        "observed_absent": true
+      },
+      "exit_code": 0,
+      "log_sha256": "6954d2a16eadc41d7cf2f0243ee9ca63a44f9057a292a622149f2e0cd48d1b67",
+      "final_cleanup": {
+        "pgid": 97829,
+        "observed_absent": true
+      }
+    },
+    {
+      "label": "vet",
+      "argv": [
+        "/opt/homebrew/Cellar/go/1.27.0/libexec/bin/go",
+        "vet",
+        "./..."
+      ],
+      "pid": 99528,
+      "birth": "Sun Oct 18 15:25:53 2026",
+      "state": "reaped-and-group-absent",
+      "per_file_limit": 67108864,
+      "cleanup": {
+        "pgid": 99528,
+        "observed_absent": true
+      },
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "final_cleanup": {
+        "pgid": 99528,
+        "observed_absent": true
+      }
+    },
+    {
+      "label": "fuzz",
+      "argv": [
+        "/opt/homebrew/Cellar/go/1.27.0/libexec/bin/go",
+        "test",
+        "-run=^$",
+        "-fuzz=FuzzCompile",
+        "-fuzztime=3s",
+        "-parallel=1",
+        "./internal/plan"
+      ],
+      "pid": 99653,
+      "birth": "Sun Oct 18 15:25:54 2026",
+      "state": "reaped-and-group-absent",
+      "per_file_limit": 134217728,
+      "cleanup": {
+        "pgid": 99653,
+        "observed_absent": true
+      },
+      "exit_code": 0,
+      "log_sha256": "d35aa33718645bb2c8d586cfc044165b1479961de6c9f5d532592ded4817ad44",
+      "final_cleanup": {
+        "pgid": 99653,
+        "observed_absent": true
+      }
+    },
+    {
+      "label": "format",
+      "argv": [
+        "/opt/homebrew/Cellar/go/1.27.0/libexec/bin/gofmt",
+        "-l",
+        "cmd",
+        "internal",
+        "tests"
+      ],
+      "pid": 99965,
+      "birth": "Sun Oct 18 15:26:08 2026",
+      "state": "reaped-and-group-absent",
+      "per_file_limit": 67108864,
+      "cleanup": {
+        "pgid": 99965,
+        "observed_absent": true
+      },
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "final_cleanup": {
+        "pgid": 99965,
+        "observed_absent": true
+      }
+    }
+  ],
+  "limits": {
+    "wall_seconds": 300,
+    "gomaxprocs": 2,
+    "source_write": false,
+    "network": false,
+    "aggregate_output_abort_bytes": 1073741824,
+    "per_file_bytes": 67108864,
+    "per_process_cpu_seconds": 120,
+    "per_process_fds": 256,
+    "hard_memory_isolation": false
+  },
+  "scope": "Explicit source-only portable tests; no general hostile-worker or native qualification",
+  "source_files": {
+    "go.mod": "ae74fea4208befb4af7becde5ed9583d2b20de71e0b0bca801d2fdfb506fdb04",
+    "examples/model.json": "427b1458135a8b5960a0bf13dd275bcfee74d0eaeefa4dc00e11681171a4bff7",
+    "docs/milestones/M2a/EDD.md": "11a4a2611bc473f49fe3822d138c2a0ddbcadec104770ae9e6d1384fbaad19ed",
+    "docs/milestones/M2a/TDD.md": "c31280a48050e54e6bd5498e1c17e38b19e5701b1410825167e6c6222f3acf97",
+    "internal/plan/plan.go": "8c4c3540ed4216b5714d56f05c307595f347ea137752cdd4ab589f4f7d4e9c2b",
+    "internal/plan/plan_test.go": "fdf9c80e28fc2be33e84e3979b16e35f9a07c6153d12b1057eb6e8d2ae15233a",
+    "internal/plan/testdata/basic.cfg": "e29749b9bbc81a6cda06e63d5ed1ead3574d450b4f8d17dbaca09f03a4ceca2e",
+    "tests/oracles/oracles_test.go": "817a254c47a337b1d3d65f3e0b531b8e3e699f10f25dda3726ef3593be67cf21",
+    "tests/native/protocol_tls_cases.sh": "9e26a6ccea7e07962bc1ecb7028bd3a22e6dae0e58e2e9b71bfb05715cec8880",
+    "tests/native/probe_oracles.sh": "9090fa664d3478e469dcc21c7a84b13e8ab3bb396b0dc983dc3fd36e2293864d",
+    "tests/native/README.md": "74c208a6e91c37535ec3a9a21238ec269cda77e4ddf13e533060bfe0434d01b4",
+    "cmd/vectivium/main.go": "3515826f4f90d8249451a264848d05974fb325d8341bb6535683a46a7c6cffef",
+    "cmd/vectivium/main_test.go": "eb1f1d47f51deab5f4e0a00f71fa59c2e0b19567626a2068edba62bef13f9c4d"
+  },
+  "deadline_utc": "2026-10-18T21:30:40.391015+00:00",
+  "finished_at": "2026-10-18T21:26:09.923233+00:00",
+  "expected_checks_passed": true,
+  "owned_groups_remaining": [],
+  "owned_temp_removed": true
+}

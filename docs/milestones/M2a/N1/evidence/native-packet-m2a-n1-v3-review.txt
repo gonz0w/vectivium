@@ -1,0 +1,69 @@
+Independent agent static review: Vectivium M2a-N1-v3 executor proposal
+
+Result: no remaining blocking static finding identified for presenting this exact
+bounded native preparation-and-one-run proposal for human approval. This review
+does not grant approval or establish dynamic/native/security acceptance.
+
+Reviewed executable/runbook SHA-256 identities:
+executor/host.py
+3ff2e7e1ce62313dad792cc1f5b2111e24ea7210f0d54138f7422372565d385f
+executor/verify_inputs.py
+a33a26be9c6448645f5d71f6efc9780809bc6fb1f23017ede2bce325a046fffb
+executor/guest.sh
+1f19e60bcc7aa918b60b43dc663c12a85d8629163b58a5fbe491e20f8079bbd8
+executor/README.md
+5ace8fa4625a2d5071d50835aad83abce5fd0830a29b287272bbed207943ab59
+
+Product source remains cac8e0ba250f62bcfc34d873489a5d8d8f63e374. The local
+product HEAD and clean worktree were observed during this review. The pinned
+Python executable's actual byte hash matches inputs.json. Earlier v2 review
+verified immutable product/reference blobs, cached package identities and public
+verification inputs; v3 adds the explicit executor and does not expand product
+source, package set, network effects or resource budget.
+
+Scope reviewed: explicit approval/source/tool/hash checks; fixed one-job and
+one-guest lifecycle; initial clock and cleanup reserve; capacity observations;
+credential-free offline cross-build; exact HTTPS acquisition with proxy/redirect
+refusal; signature/checksum verification; synthetic guest bootstrap and native
+key/patch/package readback; pristine CLI/config/protocol assertions; separately
+instrumented baseline/mTLS controls; serial custody and strict completion checks;
+ownership-scoped stop, cancellation, teardown and final-observer requirements.
+
+The identified defects were corrected: missing expected patch/package inventories,
+QEMU exit zero being insufficient evidence, incomplete serial draining/extraction,
+cleanup handle checks including their own lock, insufficient origin-log witnesses,
+resource cancellation racing host acquisition/deletion, preparation work preceding
+the clock, benign process-exit races, optimized Python disabling assertions,
+rejected/colliding invocations cleaning another job, frozen-packet bytecode writes,
+interrupted fixed-name state writes, and cleanup-lock lifetime across exceptions.
+
+The current design durably cancels work and quiesces the exact coordinator before
+guardian deletion. Each tool is gated behind an owner record and separate watcher.
+Fresh state updates use exclusive temporary files, fsync and atomic replacement;
+cleanup serialization releases its lock on exceptions. Guest success requires
+strict assertions and host custody requires the successful script/status markers
+plus expected artifact inventory, not merely VM exit. Pristine generated config
+is distinguished from fixture-only ALPN/mTLS transforms. Origin nonces and the
+later sentinel support only the explicitly bounded origin-log observation, not
+whole-product WAF/bypass acceptance.
+
+Python AST parsing and shell -n parsing passed. No candidate/helper/archive was
+executed, imported, built or dynamically tested by this review. No download,
+network request, key creation, listener, VM launch, installation or repository
+mutation was performed. This report is written outside the packet so its hash
+can be added without a circular packet hash dependency.
+
+Pending gates remain mandatory after explicit approval: final frozen-manifest
+binding; fresh source/tool/input verification; refusal canary and cross-build/ELF
+checks; reacquired signature/media validation and native key comparisons; complete
+payload size/hash accounting; capacity admission; actual OpenBSD bootstrap,
+package compatibility, protocol/TLS/error behavior and scoped teardown. Failure,
+unknown ownership or unexpected diagnostics stop the attempt without source/
+expectation changes, retries, another guest or deadline extension. The independent
+post-return observer receipt must verify all recorded process/group/handle absence
+before complete cleanup is claimed.
+
+This is independent agent source review, not independent human review, a tested
+worker-isolation guarantee, hard host-memory confinement or current security/
+release qualification. G01-G12 remain pending; O01 remains disabled/nonblocking;
+beta remains not pledged. Source publication remains a separate pending decision.

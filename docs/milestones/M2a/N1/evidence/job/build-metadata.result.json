@@ -1,0 +1,48 @@
+{
+  "exit_code": 0,
+  "owner": {
+    "pid": 13677,
+    "birth": "Sun Oct 18 16:08:06 2026",
+    "supervisor_pid": 13077,
+    "supervisor_birth": "Sun Oct 18 16:07:52 2026",
+    "argv": [
+      "/usr/bin/sandbox-exec",
+      "-f",
+      "/Users/cam/Documents/Codex/2026-10-18/task-2/probe-arm64-m2a-n1-v3/work/build.sb",
+      "/opt/homebrew/Cellar/go/1.27.0/libexec/bin/go",
+      "version",
+      "-m",
+      "/Users/cam/Documents/Codex/2026-10-18/task-2/probe-arm64-m2a-n1-v3/work/build/output/vectivium"
+    ],
+    "environment": {
+      "PATH": "/opt/homebrew/Cellar/go/1.27.0/libexec/bin:/usr/bin:/bin",
+      "HOME": "/Users/cam/Documents/Codex/2026-10-18/task-2/probe-arm64-m2a-n1-v3/work/build/home",
+      "TMPDIR": "/Users/cam/Documents/Codex/2026-10-18/task-2/probe-arm64-m2a-n1-v3/work/build/tmp",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "OPENSSL_CONF": "/dev/null",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "GOROOT": "/opt/homebrew/Cellar/go/1.27.0/libexec",
+      "GOTOOLCHAIN": "local",
+      "GOPROXY": "off",
+      "GOSUMDB": "off",
+      "GOENV": "off",
+      "GOWORK": "off",
+      "CGO_ENABLED": "0",
+      "GOMAXPROCS": "1",
+      "GOCACHE": "/Users/cam/Documents/Codex/2026-10-18/task-2/probe-arm64-m2a-n1-v3/work/build/cache",
+      "GOPATH": "/Users/cam/Documents/Codex/2026-10-18/task-2/probe-arm64-m2a-n1-v3/work/build/gopath",
+      "GOOS": "openbsd",
+      "GOARCH": "arm64"
+    },
+    "cwd": "/Users/cam/Documents/Codex/2026-10-18/task-2/probe-arm64-m2a-n1-v3/work/build/source",
+    "marker": "/Users/cam/Documents/Codex/2026-10-18/task-2/probe-arm64-m2a-n1-v3",
+    "stop_unix": 1792363972.678366,
+    "stop_monotonic": 2756051.97852075,
+    "guardian_pid": 13680,
+    "guardian_birth": "Sun Oct 18 16:08:06 2026"
+  },
+  "group_absent": true,
+  "guardian_reaped": true,
+  "log_sha256": "76a3fe912e7f0d96a26e6e975dd19e3a829bf5a0a9c86c74760bc2259083e5a9"
+}

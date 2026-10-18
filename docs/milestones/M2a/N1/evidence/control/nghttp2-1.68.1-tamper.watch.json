@@ -1,0 +1,7 @@
+{
+  "pid": 14166,
+  "owner_pid": 14163,
+  "max_rss_kib": 29376,
+  "reason": "worker-exit",
+  "group_absent": true
+}

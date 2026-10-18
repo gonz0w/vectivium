@@ -1,0 +1,60 @@
+--- FAIL: TestCLI (0.00s)
+    --- FAIL: TestCLI/check (0.00s)
+        main_test.go:23: exit 2 want 0, stderr=
+    --- FAIL: TestCLI/render (0.00s)
+        main_test.go:23: exit 2 want 0, stderr=
+    --- FAIL: TestCLI/invalid_check (0.00s)
+        main_test.go:23: exit 2 want 1, stderr=
+    --- FAIL: TestCLI/invalid_render (0.00s)
+        main_test.go:23: exit 2 want 1, stderr=
+FAIL
+FAIL	github.com/gonz0w/vectivium/cmd/vectivium	0.097s
+--- FAIL: TestCompileGolden (0.00s)
+    plan_test.go:15: not implemented
+--- FAIL: TestIndependentCountBoundaries (0.00s)
+    --- FAIL: TestIndependentCountBoundaries/{64_1_1_true} (0.00s)
+        plan_test.go:73: pass=true err=not implemented
+    --- FAIL: TestIndependentCountBoundaries/{32_32_1_true} (0.00s)
+        plan_test.go:73: pass=true err=not implemented
+    --- FAIL: TestIndependentCountBoundaries/{1_1_16_true} (0.00s)
+        plan_test.go:73: pass=true err=not implemented
+--- FAIL: TestMultiplePoolsAndUnusedPool (0.00s)
+    plan_test.go:79: not implemented
+--- FAIL: TestOrderingAliasesAndBounds (0.00s)
+    plan_test.go:103: not implemented
+FAIL
+FAIL	github.com/gonz0w/vectivium/internal/plan	0.102s
+--- FAIL: TestPositiveOracleDoesNotDependOnErrexit (0.06s)
+    --- FAIL: TestPositiveOracleDoesNotDependOnErrexit/valid (0.01s)
+        oracles_test.go:58: ok=false output=
+    oracles_test.go:62: h1 failed: 
+--- FAIL: TestExactNegativeClassificationAndEvidence (0.08s)
+    --- FAIL: TestExactNegativeClassificationAndEvidence/trust (0.01s)
+        oracles_test.go:84: 
+    --- FAIL: TestExactNegativeClassificationAndEvidence/name (0.01s)
+        oracles_test.go:84: 
+    --- FAIL: TestExactNegativeClassificationAndEvidence/wrong_class (0.01s)
+        oracles_test.go:84: 
+    --- FAIL: TestExactNegativeClassificationAndEvidence/success (0.01s)
+        oracles_test.go:84: 
+    --- FAIL: TestExactNegativeClassificationAndEvidence/connect (0.01s)
+        oracles_test.go:84: 
+    --- FAIL: TestExactNegativeClassificationAndEvidence/timeout (0.01s)
+        oracles_test.go:84: 
+    --- FAIL: TestExactNegativeClassificationAndEvidence/generic_handshake (0.01s)
+        oracles_test.go:84: 
+    --- FAIL: TestExactNegativeClassificationAndEvidence/generic_receive (0.01s)
+        oracles_test.go:84: 
+    --- FAIL: TestExactNegativeClassificationAndEvidence/missing_client (0.01s)
+        oracles_test.go:84: 
+    --- FAIL: TestExactNegativeClassificationAndEvidence/bad_client (0.01s)
+        oracles_test.go:84: 
+    --- FAIL: TestExactNegativeClassificationAndEvidence/body_despite_error (0.01s)
+        oracles_test.go:84: 
+    --- FAIL: TestExactNegativeClassificationAndEvidence/malformed_metrics (0.01s)
+        oracles_test.go:84: 
+    --- FAIL: TestExactNegativeClassificationAndEvidence/empty_stderr (0.01s)
+        oracles_test.go:84: 
+FAIL
+FAIL	github.com/gonz0w/vectivium/tests/oracles	0.230s
+FAIL

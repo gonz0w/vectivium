@@ -1,6 +1,8 @@
 # Architecture direction
 
-Proposed only; no runtime is implemented. [ADR-0001](adr/0001-provisional-haproxy.md)
+The offline Go preview compiler in `internal/plan` and `cmd/vectivium` is
+implemented as [M2a preparatory work](milestones/M2a/EDD.md). The service/helper,
+storage and integration architecture below remains proposed. [ADR-0001](adr/0001-provisional-haproxy.md)
 and [feasibility](FEASIBILITY.md) constrain the engine and package decision.
 
 ```mermaid
@@ -35,7 +37,8 @@ optional experiments cannot broaden resource/network effects without review.
   Official OpenBSD package and rc integration must be qualified unchanged first.
 - Go management: planned `cmd/` and `internal/` layout, canonical desired model,
   console, immutable generation rendering, validation results and audit metadata.
-  Do not create empty runtime binaries or dependency declarations before M1 design.
+  The M2a preview has an explicit entry design and a stdlib-only Go module;
+  it does not start management services or claim full M2 entry.
 - Privileged helper: local authenticated/authorized typed requests only. Constrain
   operations, paths, generations, sizes, owners/modes and deadlines. No arbitrary
   command, file, signal, Runtime API string or shell execution surface. Audit

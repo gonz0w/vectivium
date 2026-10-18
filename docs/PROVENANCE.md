@@ -20,3 +20,10 @@ architecture, channel, origin URL, checksums, build/patch flags, license files,
 security advisory date/result and distribution obligations. At release review the
 actual payload, not just package labels. A separate Go management process does
 not erase HAProxy's own distribution obligations. Do not relicense copied code.
+
+
+M2a adds original stdlib-only Go model/CLI code and shell fixture oracles with
+portable fake-client regressions. No third-party module, runtime package, binary
+or source archive is added. Short curl diagnostic classes are referenced to the
+official 8.19.0 backend in tests/native/README.md; no upstream implementation is
+copied. Existing original-material license status and upstream notices remain.

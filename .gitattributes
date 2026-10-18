@@ -1,2 +1,10 @@
 # Preserve byte-exact serial captures, including carriage returns and terminal spacing.
 docs/milestones/M1a/evidence/console*.log -text -diff
+# Retain original trailing spaces in this captured red-test diagnostic only.
+docs/milestones/M2a/evidence/red-runtime-fix/test.log whitespace=-blank-at-eol
+
+# Preserve the failed N1 serial capture byte-for-byte; inspection uses its receipt hash.
+docs/milestones/M2a/N1/evidence/job/qemu.log -text -diff
+# Preserve captured Go metadata tabs and hdiutil's terminal blank line.
+docs/milestones/M2a/N1/evidence/job/build-metadata.log whitespace=-blank-at-eol
+docs/milestones/M2a/N1/evidence/job/payload-media.log whitespace=-blank-at-eof

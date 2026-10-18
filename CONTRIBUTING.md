@@ -1,7 +1,8 @@
 # Contributing
 
 Cam (@gonz0w) owns product direction and acceptance. Current work is a private
-foundation, with no public release. See [authority](docs/AUTHORITY.md) before any external action.
+offline compiler preview, with no public release. The owner delegated coherent
+own-suite PRs, review and eligible merges without per-PR confirmation. See [authority](docs/AUTHORITY.md) before any external action.
 
 Start with a bounded requirement or gate ID and a collision audit. After remote
 authorization, reuse an owning issue rather than duplicate trackers. Git stores
@@ -20,7 +21,7 @@ requires a separate dependency decision consistent with that ports constraint.
 Run applicable [checks](TESTING.md), inspect the complete diff, and use a signed
 Conventional Commit with a genuine author DCO trailer (`git commit -S -s`). Reuse
 only the already authorized signing identity. A failure to sign is a blocker to
-the signed commit, not permission to reconfigure security. Future PR merges must
+the signed commit, not permission to reconfigure security. PR merges must
 recheck current source/base/tree, review and all applicable gates, preserve exact
 canonical author/signoff and signature, and inspect the canonical readback. No
 automatic merge is enabled. No publication is part of contribution permission.

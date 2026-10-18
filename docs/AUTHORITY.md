@@ -74,3 +74,51 @@ This is one trusted functional fixture, not general native/VM permission,
 untrusted-worker qualification, deployment or current-version security acceptance.
 The [completed result](milestones/M1a/RESULTS.md) records normal guest exit and
 verified owned cleanup on 2026-10-18. This one-run approval is exhausted.
+
+## Source-only product continuation — 2026-10-18
+
+After the bounded probe, the owner directed source-only work: correct the HTTP/1.1
+assertion, retain exact negative-TLS classifications, add meaningful portable
+regressions and independent review, and advance a small management/control-plane
+slice wherever M1a evidence suffices. This authorizes the M2a offline Go preview,
+future fixture source, scoped portable tests and signed source/evidence work in
+the existing private Vectivium project. It supersedes foundation-only source/test
+restrictions for this slice; full M1/M2 acceptance is not waived. Independent
+agent review is authorized and labeled separately from independent human review.
+
+No new VM run, live product listener, host trust/credential/key change, service,
+firewall change, deployment, public release or additional runtime dependency is
+authorized. Portable execution uses the reviewed temporary restricted boundary;
+it does not change system sandbox settings or qualify a general suite worker.
+
+The M2a source branch is local-only. Earlier private publication approval covered
+foundation/probe evidence; publishing the new source payload needs explicit
+approval. Automatic approval review rejected the attempted source-branch push
+before that command executed. Do not retry publication without that approval.
+
+## Exact CLI publication, one v3 fixture and PR ownership — 2026-10-18
+
+The owner approved both pending requests with “aproved, and tell me the status
+of each project in the suite.” The preceding request disclosed publication of
+the reviewed CLI commit and one offline ARM64/HVF VM, 1 CPU/1 GiB/8 GiB,
+60 minutes including preparation/cleanup with the final 15 reserved, 1 GiB
+input/build/staging, seven exact official packages and 36 pinned missing download
+objects, synthetic guest-only TLS/TCP loopback, no guest network/forwarding/share/
+UDP/H3/host configuration change and no retry/fallback/extension. The exact v3
+approval envelope is 61aa26756f6854ad2525e693d9edb426dc236d49b1a2e6922cb59e4eedb37cdf.
+
+The unchanged signed/DCO CLI commit cac8e0ba250f62bcfc34d873489a5d8d8f63e374
+was published to private gonz0w/vectivium:feat/offline-plan, with exact remote
+head/tree and valid GitHub signature readback. This supersedes the earlier
+publication-pending restriction for that payload without rewriting its historical
+rejection or source commit. The v3 attempt stopped before native product cases;
+[results and teardown](milestones/M2a/N1/RESULTS.md) preserve failures. That one-run
+authority is exhausted, not general VM or effect permission.
+
+The owner subsequently stated: “approved all PR. I dont want to approve PR's,
+that is your job. you are here to move everything forward.” This authorizes
+coherent own-suite PR creation/update, review and eligible merges in accepted
+scope without individual confirmation. It does not waive applicable checks,
+independent review, native/product gates, signatures/DCO, canonical verification
+or protections, and grants no deployment, credential/security change, public
+release or third-party repository/contact authority. Only Vectivium is owned here.

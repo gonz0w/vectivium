@@ -1,0 +1,16 @@
+Independent agent review completed. No unresolved blocking finding remains within the offline M2a preview scope.
+
+Reviewed source SHA-256:
+
+- `internal/plan/plan.go`: `8c4c3540ed4216b5714d56f05c307595f347ea137752cdd4ab589f4f7d4e9c2b`
+- `cmd/vectivium/main.go`: `3515826f4f90d8249451a264848d05974fb325d8341bb6535683a46a7c6cffef`
+- `tests/native/probe_oracles.sh`: `79ac5c69eed3d49c32e212fbd368e8de242ab611e9b35e58a7d132fb7d832bac`
+- Final receipt: `a15aa343658284c596f5381ef02e64fd8f57498dfa0fb935db65d2153ba92195`
+
+The implementation addresses my findings: case-insensitive JSON policy aliases, Unicode DNS folding, missing evidence files masquerading as empty files, overly broad trust-error classification, insufficient boundary tests, and incomplete portable-run cleanup. Corrected HTTP assertions explicitly fail independently of shell `set -e`; negatives retain exact diagnostics and require matching positive controls.
+
+I verified that all final receipt source hashes match the reviewed candidate and all retained log hashes match their receipt entries. Refusal canaries, three package test suites, vet, formatting and bounded fuzzing passed. Fuzzing recorded 39,497 executions and completed in approximately 61 seconds. The final run finished at 21:28:26 UTC before its 21:32:00 deadline; receipts record all owned process groups absent, and I confirmed the temporary run directory is absent.
+
+The preview remains appropriately limited to strict model checking and deterministic candidate output. Certificate references are lexical; it performs no admission, privileged operation, storage transaction or apply. Full M1/M2 acceptance, native HAProxy syntax/delivery, actual TLS diagnostics, backend h2/gRPC, helper authorization, ACME and recovery remain unresolved. G01–G12 must remain unrun.
+
+This is independent agent source/evidence review, not independent human review, native acceptance, security certification or authorization for another VM run.

@@ -1,0 +1,30 @@
+Approve one new trusted functional OpenBSD 7.9 ARM64/HVF fixture on the Mac for
+Vectivium source commit cac8e0ba250f62bcfc34d873489a5d8d8f63e374, exactly bound by
+native-packet-m2a-n1-v3-approval.json, including its reviewed executor sources.
+Allow the pinned installed tools to perform boundary canaries and cross-compile
+that source without executing the target binary on the Mac; reuse the seven
+listed official package archives; reacquire only the 36 exact missing official
+installer/patch/manifest objects by host HTTPS; verify and stage read-only media.
+
+Use one VM, 1 CPU, 1 GiB guest RAM, one 8 GiB disk, at most 60 minutes INCLUDING
+all verification/preparation and cleanup, at most 1 GiB simultaneous input/build/
+download/staging bytes. Stop new work at 45 minutes and reserve the final 15 for
+cleanup. Use the fixed fresh job path and one absolute deadline. No NIC, host
+forwarding, shared filesystem, UDP or external guest networking. Allow only
+synthetic guest TLS keys and TCP guest-loopback HTTPD/HAProxy processes.
+The 4 GiB QEMU RSS abort watchdog does not provide hard host-memory isolation.
+
+Run the frozen bootstrap and validate pristine CLI-generated configuration with
+strict h1/h2 delivery and bounded origin-log observations; then run the separately
+disclosed instrumented wrong-CA/SAN and mTLS controls. Require exact materialized
+input/binary hashes, signature checks and fresh foreground capacity admission
+before launch. Retain exact artifacts and failed/inconclusive observations.
+
+Stop on ambiguity, failure or budget overrun. No second guest, reset, fallback,
+source/expectation edits or deadline extension. Verify owned process/handle
+absence and remove only this job's disk, inputs/build/staging, firmware variables
+and guest keys; retain at most 64 MiB redacted evidence, serial at most 8 MiB,
+and require the fresh final host cleanup observation. No host software,
+credentials, trust, firewall or service changes; no deployment, publication,
+other-suite work, additional package, current security qualification or pledge
+claim. Product gates remain pending and HTTP/3 stays disabled/nonblocking.

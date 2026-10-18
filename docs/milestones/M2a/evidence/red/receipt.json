@@ -1,0 +1,75 @@
+{
+  "mode": "red",
+  "started_at": "2026-10-18T21:19:06.843583+00:00",
+  "go_sha256": "71c4991041d8e44975c882e4f72005719c958013d3340dc665a3808b72ddf702",
+  "profile_sha256": "e4ba4e169ad916dc464f50af68006faa53bd586c8780e2f5ee839973fd62e99a",
+  "environment": {
+    "PATH": "/opt/homebrew/Cellar/go/1.27.0/libexec/bin:/usr/bin:/bin",
+    "HOME": "/Users/cam/Documents/Codex/2026-10-18/task-2/portable-m2a/red/run/home",
+    "TMPDIR": "/Users/cam/Documents/Codex/2026-10-18/task-2/portable-m2a/red/run/tmp",
+    "GOCACHE": "/Users/cam/Documents/Codex/2026-10-18/task-2/portable-m2a/red/run/cache",
+    "GOPATH": "/Users/cam/Documents/Codex/2026-10-18/task-2/portable-m2a/red/run/gopath",
+    "GOROOT": "/opt/homebrew/Cellar/go/1.27.0/libexec",
+    "GOTOOLCHAIN": "local",
+    "GOPROXY": "off",
+    "GOSUMDB": "off",
+    "GOENV": "off",
+    "GOWORK": "off",
+    "CGO_ENABLED": "0",
+    "GOMAXPROCS": "2",
+    "LC_ALL": "C",
+    "LANG": "C"
+  },
+  "operations": [
+    {
+      "label": "boundary",
+      "argv": [
+        "/opt/homebrew/Cellar/go/1.27.0/libexec/bin/go",
+        "run",
+        "/Users/cam/Documents/Codex/2026-10-18/task-2/portable-m2a/red/run/source/boundary_canary.go"
+      ],
+      "pid": 93956,
+      "birth": "Sun Oct 18 15:19:06 2026",
+      "state": "reaped-and-group-absent",
+      "cleanup": {
+        "pgid": 93956,
+        "observed_absent": true
+      },
+      "exit_code": -6,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "final_cleanup": {
+        "pgid": 93956,
+        "observed_absent": true
+      }
+    }
+  ],
+  "limits": {
+    "wall_seconds": 300,
+    "gomaxprocs": 2,
+    "source_write": false,
+    "network": false,
+    "aggregate_output_abort_bytes": 1073741824,
+    "per_file_bytes": 67108864,
+    "per_process_cpu_seconds": 120,
+    "per_process_fds": 256,
+    "hard_memory_isolation": false
+  },
+  "scope": "Explicit source-only portable tests; no general hostile-worker or native qualification",
+  "source_files": {
+    "go.mod": "ae74fea4208befb4af7becde5ed9583d2b20de71e0b0bca801d2fdfb506fdb04",
+    "docs/milestones/M2a/EDD.md": "11a4a2611bc473f49fe3822d138c2a0ddbcadec104770ae9e6d1384fbaad19ed",
+    "docs/milestones/M2a/TDD.md": "c31280a48050e54e6bd5498e1c17e38b19e5701b1410825167e6c6222f3acf97",
+    "internal/plan/plan.go": "5df90bfc17c82dc4d27c44caa5a8ac36720cc24176fa6b9600283072a24d2997",
+    "internal/plan/plan_test.go": "df1485e83b05f0b021b38509db9a9671788e8af3c693b5c768c9b04aebc49b66",
+    "internal/plan/testdata/basic.cfg": "e29749b9bbc81a6cda06e63d5ed1ead3574d450b4f8d17dbaca09f03a4ceca2e",
+    "tests/oracles/oracles_test.go": "73166be0b8d8df1fc8cd90423922e879cddb809736c9a773fa59d4406b100471",
+    "tests/native/probe_oracles.sh": "83f5d5e237055d5da4e20d3a25e7cc7037804423bf641e671c14609af7783e3a",
+    "cmd/vectivium/main.go": "be538812104841b863820d42ea1c258f2678dc6704bfbcef98c336564fec658a",
+    "cmd/vectivium/main_test.go": "f50813202b8300ad7e26516b13264cc5a8686afaad5145f9dae5e35c98242080"
+  },
+  "deadline_utc": "2026-10-18T21:24:06.853346+00:00",
+  "finished_at": "2026-10-18T21:19:07.657759+00:00",
+  "expected_checks_passed": false,
+  "owned_groups_remaining": [],
+  "owned_temp_removed": true
+}

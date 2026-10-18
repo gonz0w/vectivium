@@ -1,0 +1,111 @@
+{
+  "commit": "cac8e0ba250f62bcfc34d873489a5d8d8f63e374",
+  "tree": "a00cff3e9d10b0988233906887e60a369192cb6c",
+  "files": [
+    {
+      "path": "source/go.mod",
+      "git_path": "go.mod",
+      "commit": "cac8e0ba250f62bcfc34d873489a5d8d8f63e374",
+      "git_blob": "7f918905129e0df0c05868d44df436219c76459a",
+      "bytes": 46,
+      "sha256": "ae74fea4208befb4af7becde5ed9583d2b20de71e0b0bca801d2fdfb506fdb04"
+    },
+    {
+      "path": "source/cmd/vectivium/main.go",
+      "git_path": "cmd/vectivium/main.go",
+      "commit": "cac8e0ba250f62bcfc34d873489a5d8d8f63e374",
+      "git_blob": "4d4ce63aa08e371f3cd8268d4697125cc8b32103",
+      "bytes": 710,
+      "sha256": "3515826f4f90d8249451a264848d05974fb325d8341bb6535683a46a7c6cffef"
+    },
+    {
+      "path": "source/internal/plan/plan.go",
+      "git_path": "internal/plan/plan.go",
+      "commit": "cac8e0ba250f62bcfc34d873489a5d8d8f63e374",
+      "git_blob": "1c35803fb83c2d37da5763f601ad2cd2ec38ac22",
+      "bytes": 7677,
+      "sha256": "8c4c3540ed4216b5714d56f05c307595f347ea137752cdd4ab589f4f7d4e9c2b"
+    },
+    {
+      "path": "source/tests/native/probe_oracles.sh",
+      "git_path": "tests/native/probe_oracles.sh",
+      "commit": "cac8e0ba250f62bcfc34d873489a5d8d8f63e374",
+      "git_blob": "58bf19e272d70dbdeaebfa3e5bb7a628c40bf40c",
+      "bytes": 5419,
+      "sha256": "79ac5c69eed3d49c32e212fbd368e8de242ab611e9b35e58a7d132fb7d832bac"
+    },
+    {
+      "path": "source/tests/native/protocol_tls_cases.sh",
+      "git_path": "tests/native/protocol_tls_cases.sh",
+      "commit": "cac8e0ba250f62bcfc34d873489a5d8d8f63e374",
+      "git_blob": "87d0360206dc2e9ba5d4434843be3e94f1226934",
+      "bytes": 1930,
+      "sha256": "9e26a6ccea7e07962bc1ecb7028bd3a22e6dae0e58e2e9b71bfb05715cec8880"
+    },
+    {
+      "path": "source/tests/native/README.md",
+      "git_path": "tests/native/README.md",
+      "commit": "cac8e0ba250f62bcfc34d873489a5d8d8f63e374",
+      "git_blob": "654b87af640ffd66c874642797ce261792e78cd5",
+      "bytes": 2233,
+      "sha256": "74c208a6e91c37535ec3a9a21238ec269cda77e4ddf13e533060bfe0434d01b4"
+    },
+    {
+      "path": "source/internal/plan/testdata/basic.cfg",
+      "git_path": "internal/plan/testdata/basic.cfg",
+      "commit": "cac8e0ba250f62bcfc34d873489a5d8d8f63e374",
+      "git_blob": "60be4aa1fe0ad7e6f5f275b369d93182f25f36b0",
+      "bytes": 708,
+      "sha256": "e29749b9bbc81a6cda06e63d5ed1ead3574d450b4f8d17dbaca09f03a4ceca2e"
+    },
+    {
+      "path": "references/independent-review.txt",
+      "git_path": "docs/milestones/M2a/evidence/independent-review.txt",
+      "commit": "cac8e0ba250f62bcfc34d873489a5d8d8f63e374",
+      "git_blob": "690d6ed60c311c55c5fd0aa2c9f12468b9cbae35",
+      "bytes": 1962,
+      "sha256": "0f4a416ee2bc99bd5499a03b90e3b11c4655d05135d776d17ecdd3ce053dc549"
+    },
+    {
+      "path": "references/receipt.json",
+      "git_path": "docs/milestones/M2a/evidence/final/receipt.json",
+      "commit": "cac8e0ba250f62bcfc34d873489a5d8d8f63e374",
+      "git_blob": "4669ac86a86eae3e42bd7ff4d0b595337dea18cb",
+      "bytes": 6007,
+      "sha256": "a15aa343658284c596f5381ef02e64fd8f57498dfa0fb935db65d2153ba92195"
+    },
+    {
+      "path": "references/input-validation.json",
+      "git_path": "docs/milestones/M1a/evidence/input-validation.json",
+      "commit": "cac8e0ba250f62bcfc34d873489a5d8d8f63e374",
+      "git_blob": "162062dd6ceec5beac79f13a2b56ae98f1b2425c",
+      "bytes": 23300,
+      "sha256": "ef09cd2efe5cd054a7da0d6e8b92b37f2ccb8178269984465bc46bef4ad57c67"
+    },
+    {
+      "path": "references/cleanup.json",
+      "git_path": "docs/milestones/M1a/evidence/cleanup.json",
+      "commit": "cac8e0ba250f62bcfc34d873489a5d8d8f63e374",
+      "git_blob": "7f2b4ac0f85a282dc93b3705e885717a11fd2b4c",
+      "bytes": 1809,
+      "sha256": "6f56b4a45694e87b1de1c624be69645a95733e8390425b3fb15e7384b3d6410a"
+    },
+    {
+      "path": "references/lifecycle/probe_guardian.py",
+      "git_path": "docs/milestones/M1a/host-source/probe_guardian.py",
+      "commit": "cac8e0ba250f62bcfc34d873489a5d8d8f63e374",
+      "git_blob": "c36f002f5999a4a6efbfeb76a3c4abd065e2ef7e",
+      "bytes": 2369,
+      "sha256": "c761eafaa88bf8a8a21a1ae1f62ce1c12d6daa091d5688e02a64c38799173cae"
+    },
+    {
+      "path": "references/lifecycle/probe_supervise.py",
+      "git_path": "docs/milestones/M1a/host-source/executed-corrections/probe_supervise.py",
+      "commit": "cac8e0ba250f62bcfc34d873489a5d8d8f63e374",
+      "git_blob": "ca6508f86ab0c844e1e313a53f8877d92995cb90",
+      "bytes": 6789,
+      "sha256": "3562dcbad6fd14558ec1238792902ca870a11d51f40cc966fa94464a24f1b553"
+    }
+  ],
+  "product_source_changed": false
+}

@@ -1,0 +1,39 @@
+{
+  "observed_at": 1792361334.314382,
+  "cpus": 18,
+  "load": [
+    4.82763671875,
+    4.71728515625,
+    4.74560546875
+  ],
+  "available_bytes": 72925364224,
+  "disk_free": 640383553536,
+  "unrelated_vms": [
+    {
+      "pid": 25341,
+      "birth": "Fri Oct 16 07:03:06 2026",
+      "comm": "qemu-system-x86_64"
+    },
+    {
+      "pid": 44720,
+      "birth": "Tue Oct 13 08:28:32 2026",
+      "comm": "qemu-system-aarch64"
+    },
+    {
+      "pid": 44722,
+      "birth": "Tue Oct 13 08:28:32 2026",
+      "comm": "qemu-system-aarch64"
+    },
+    {
+      "pid": 55197,
+      "birth": "Fri Oct 16 07:13:53 2026",
+      "comm": "qemu-system-x86_64"
+    },
+    {
+      "pid": 88355,
+      "birth": "Fri Oct 16 18:56:40 2026",
+      "comm": "qemu-system-x86_64"
+    }
+  ],
+  "kind": "manual trusted foreground admission; no shared scheduler lease or worker qualification"
+}

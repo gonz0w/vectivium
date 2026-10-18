@@ -1,0 +1,9 @@
+{
+  "source_commit": "cac8e0ba250f62bcfc34d873489a5d8d8f63e374",
+  "toolchain_sha256": "71c4991041d8e44975c882e4f72005719c958013d3340dc665a3808b72ddf702",
+  "binary_sha256": "eddc3c183ccbb98edb949168ea582d2eb985f1bd3a2276fe1cafdc9a2aea2be6",
+  "bytes": 4198469,
+  "ELF_machine": 183,
+  "OSABI": 12,
+  "host_product_execution": false
+}

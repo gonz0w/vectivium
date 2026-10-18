@@ -1,0 +1,7 @@
+{
+  "pid": 13722,
+  "owner_pid": 13719,
+  "max_rss_kib": 29520,
+  "reason": "ownership-changed",
+  "group_absent": true
+}

@@ -1,0 +1,546 @@
+{
+  "observed_at": "2026-10-18T22:15:46.322609+00:00",
+  "kind": "fresh post-return host observation, separate process; not independent human attestation",
+  "processes": [
+    {
+      "pid": 14212,
+      "birth": "Sun Oct 18 16:08:41 2026",
+      "roles": [
+        "worker"
+      ],
+      "original_process_absent": true,
+      "pid_currently_present": false,
+      "group_members": []
+    },
+    {
+      "pid": 13077,
+      "birth": "Sun Oct 18 16:07:52 2026",
+      "roles": [
+        "coordinator"
+      ],
+      "original_process_absent": true,
+      "pid_currently_present": false,
+      "group_members": []
+    },
+    {
+      "pid": 14215,
+      "birth": "Sun Oct 18 16:08:41 2026",
+      "roles": [
+        "guardian"
+      ],
+      "original_process_absent": true,
+      "pid_currently_present": false,
+      "group_members": []
+    },
+    {
+      "pid": 13101,
+      "birth": "Sun Oct 18 16:07:52 2026",
+      "roles": [
+        "worker"
+      ],
+      "original_process_absent": true,
+      "pid_currently_present": false,
+      "group_members": []
+    },
+    {
+      "pid": 13105,
+      "birth": "Sun Oct 18 16:07:53 2026",
+      "roles": [
+        "guardian"
+      ],
+      "original_process_absent": true,
+      "pid_currently_present": false,
+      "group_members": []
+    },
+    {
+      "pid": 13316,
+      "birth": "Sun Oct 18 16:07:58 2026",
+      "roles": [
+        "worker"
+      ],
+      "original_process_absent": true,
+      "pid_currently_present": false,
+      "group_members": []
+    },
+    {
+      "pid": 13319,
+      "birth": "Sun Oct 18 16:07:58 2026",
+      "roles": [
+        "guardian"
+      ],
+      "original_process_absent": true,
+      "pid_currently_present": false,
+      "group_members": []
+    },
+    {
+      "pid": 14245,
+      "birth": "Sun Oct 18 16:08:42 2026",
+      "roles": [
+        "worker"
+      ],
+      "original_process_absent": true,
+      "pid_currently_present": false,
+      "group_members": []
+    },
+    {
+      "pid": 14248,
+      "birth": "Sun Oct 18 16:08:42 2026",
+      "roles": [
+        "guardian"
+      ],
+      "original_process_absent": true,
+      "pid_currently_present": false,
+      "group_members": []
+    },
+    {
+      "pid": 13695,
+      "birth": "Sun Oct 18 16:08:06 2026",
+      "roles": [
+        "worker"
+      ],
+      "original_process_absent": true,
+      "pid_currently_present": false,
+      "group_members": []
+    },
+    {
+      "pid": 13698,
+      "birth": "Sun Oct 18 16:08:06 2026",
+      "roles": [
+        "guardian"
+      ],
+      "original_process_absent": true,
+      "pid_currently_present": false,
+      "group_members": []
+    },
+    {
+      "pid": 14116,
+      "birth": "Sun Oct 18 16:08:38 2026",
+      "roles": [
+        "worker"
+      ],
+      "original_process_absent": true,
+      "pid_currently_present": false,
+      "group_members": []
+    },
+    {
+      "pid": 14119,
+      "birth": "Sun Oct 18 16:08:38 2026",
+      "roles": [
+        "guardian"
+      ],
+      "original_process_absent": true,
+      "pid_currently_present": false,
+      "group_members": []
+    },
+    {
+      "pid": 14036,
+      "birth": "Sun Oct 18 16:08:35 2026",
+      "roles": [
+        "worker"
+      ],
+      "original_process_absent": true,
+      "pid_currently_present": false,
+      "group_members": []
+    },
+    {
+      "pid": 14040,
+      "birth": "Sun Oct 18 16:08:35 2026",
+      "roles": [
+        "guardian"
+      ],
+      "original_process_absent": true,
+      "pid_currently_present": false,
+      "group_members": []
+    },
+    {
+      "pid": 14133,
+      "birth": "Sun Oct 18 16:08:38 2026",
+      "roles": [
+        "worker"
+      ],
+      "original_process_absent": true,
+      "pid_currently_present": false,
+      "group_members": []
+    },
+    {
+      "pid": 14136,
+      "birth": "Sun Oct 18 16:08:38 2026",
+      "roles": [
+        "guardian"
+      ],
+      "original_process_absent": true,
+      "pid_currently_present": false,
+      "group_members": []
+    },
+    {
+      "pid": 13719,
+      "birth": "Sun Oct 18 16:08:07 2026",
+      "roles": [
+        "worker"
+      ],
+      "original_process_absent": true,
+      "pid_currently_present": false,
+      "group_members": []
+    },
+    {
+      "pid": 13722,
+      "birth": "Sun Oct 18 16:08:07 2026",
+      "roles": [
+        "guardian"
+      ],
+      "original_process_absent": true,
+      "pid_currently_present": false,
+      "group_members": []
+    },
+    {
+      "pid": 14072,
+      "birth": "Sun Oct 18 16:08:36 2026",
+      "roles": [
+        "worker"
+      ],
+      "original_process_absent": true,
+      "pid_currently_present": false,
+      "group_members": []
+    },
+    {
+      "pid": 14075,
+      "birth": "Sun Oct 18 16:08:36 2026",
+      "roles": [
+        "guardian"
+      ],
+      "original_process_absent": true,
+      "pid_currently_present": false,
+      "group_members": []
+    },
+    {
+      "pid": 14055,
+      "birth": "Sun Oct 18 16:08:36 2026",
+      "roles": [
+        "worker"
+      ],
+      "original_process_absent": true,
+      "pid_currently_present": false,
+      "group_members": []
+    },
+    {
+      "pid": 14058,
+      "birth": "Sun Oct 18 16:08:36 2026",
+      "roles": [
+        "guardian"
+      ],
+      "original_process_absent": true,
+      "pid_currently_present": false,
+      "group_members": []
+    },
+    {
+      "pid": 14012,
+      "birth": "Sun Oct 18 16:08:35 2026",
+      "roles": [
+        "worker"
+      ],
+      "original_process_absent": true,
+      "pid_currently_present": false,
+      "group_members": []
+    },
+    {
+      "pid": 14015,
+      "birth": "Sun Oct 18 16:08:35 2026",
+      "roles": [
+        "guardian"
+      ],
+      "original_process_absent": true,
+      "pid_currently_present": false,
+      "group_members": []
+    },
+    {
+      "pid": 14147,
+      "birth": "Sun Oct 18 16:08:39 2026",
+      "roles": [
+        "worker"
+      ],
+      "original_process_absent": true,
+      "pid_currently_present": false,
+      "group_members": []
+    },
+    {
+      "pid": 14150,
+      "birth": "Sun Oct 18 16:08:39 2026",
+      "roles": [
+        "guardian"
+      ],
+      "original_process_absent": true,
+      "pid_currently_present": false,
+      "group_members": []
+    },
+    {
+      "pid": 14102,
+      "birth": "Sun Oct 18 16:08:37 2026",
+      "roles": [
+        "worker"
+      ],
+      "original_process_absent": true,
+      "pid_currently_present": false,
+      "group_members": []
+    },
+    {
+      "pid": 14105,
+      "birth": "Sun Oct 18 16:08:37 2026",
+      "roles": [
+        "guardian"
+      ],
+      "original_process_absent": true,
+      "pid_currently_present": false,
+      "group_members": []
+    },
+    {
+      "pid": 14260,
+      "birth": "Sun Oct 18 16:08:42 2026",
+      "roles": [
+        "worker"
+      ],
+      "original_process_absent": true,
+      "pid_currently_present": false,
+      "group_members": []
+    },
+    {
+      "pid": 14263,
+      "birth": "Sun Oct 18 16:08:42 2026",
+      "roles": [
+        "guardian"
+      ],
+      "original_process_absent": true,
+      "pid_currently_present": false,
+      "group_members": []
+    },
+    {
+      "pid": 14196,
+      "birth": "Sun Oct 18 16:08:40 2026",
+      "roles": [
+        "worker"
+      ],
+      "original_process_absent": true,
+      "pid_currently_present": false,
+      "group_members": []
+    },
+    {
+      "pid": 14199,
+      "birth": "Sun Oct 18 16:08:40 2026",
+      "roles": [
+        "guardian"
+      ],
+      "original_process_absent": true,
+      "pid_currently_present": false,
+      "group_members": []
+    },
+    {
+      "pid": 14163,
+      "birth": "Sun Oct 18 16:08:39 2026",
+      "roles": [
+        "worker"
+      ],
+      "original_process_absent": true,
+      "pid_currently_present": false,
+      "group_members": []
+    },
+    {
+      "pid": 14166,
+      "birth": "Sun Oct 18 16:08:39 2026",
+      "roles": [
+        "guardian"
+      ],
+      "original_process_absent": true,
+      "pid_currently_present": false,
+      "group_members": []
+    },
+    {
+      "pid": 13677,
+      "birth": "Sun Oct 18 16:08:06 2026",
+      "roles": [
+        "worker"
+      ],
+      "original_process_absent": true,
+      "pid_currently_present": false,
+      "group_members": []
+    },
+    {
+      "pid": 13680,
+      "birth": "Sun Oct 18 16:08:06 2026",
+      "roles": [
+        "guardian"
+      ],
+      "original_process_absent": true,
+      "pid_currently_present": false,
+      "group_members": []
+    },
+    {
+      "pid": 14362,
+      "birth": "Sun Oct 18 16:08:54 2026",
+      "roles": [
+        "worker"
+      ],
+      "original_process_absent": true,
+      "pid_currently_present": false,
+      "group_members": []
+    },
+    {
+      "pid": 14339,
+      "birth": "Sun Oct 18 16:08:53 2026",
+      "roles": [
+        "coordinator"
+      ],
+      "original_process_absent": true,
+      "pid_currently_present": false,
+      "group_members": []
+    },
+    {
+      "pid": 14365,
+      "birth": "Sun Oct 18 16:08:54 2026",
+      "roles": [
+        "guardian"
+      ],
+      "original_process_absent": true,
+      "pid_currently_present": false,
+      "group_members": []
+    },
+    {
+      "pid": 14088,
+      "birth": "Sun Oct 18 16:08:37 2026",
+      "roles": [
+        "worker"
+      ],
+      "original_process_absent": true,
+      "pid_currently_present": false,
+      "group_members": []
+    },
+    {
+      "pid": 14091,
+      "birth": "Sun Oct 18 16:08:37 2026",
+      "roles": [
+        "guardian"
+      ],
+      "original_process_absent": true,
+      "pid_currently_present": false,
+      "group_members": []
+    },
+    {
+      "pid": 14228,
+      "birth": "Sun Oct 18 16:08:41 2026",
+      "roles": [
+        "worker"
+      ],
+      "original_process_absent": true,
+      "pid_currently_present": false,
+      "group_members": []
+    },
+    {
+      "pid": 14231,
+      "birth": "Sun Oct 18 16:08:41 2026",
+      "roles": [
+        "guardian"
+      ],
+      "original_process_absent": true,
+      "pid_currently_present": false,
+      "group_members": []
+    },
+    {
+      "pid": 14179,
+      "birth": "Sun Oct 18 16:08:40 2026",
+      "roles": [
+        "worker"
+      ],
+      "original_process_absent": true,
+      "pid_currently_present": false,
+      "group_members": []
+    },
+    {
+      "pid": 14182,
+      "birth": "Sun Oct 18 16:08:40 2026",
+      "roles": [
+        "guardian"
+      ],
+      "original_process_absent": true,
+      "pid_currently_present": false,
+      "group_members": []
+    },
+    {
+      "pid": 14274,
+      "birth": "Sun Oct 18 16:08:43 2026",
+      "roles": [
+        "worker"
+      ],
+      "original_process_absent": true,
+      "pid_currently_present": false,
+      "group_members": []
+    },
+    {
+      "pid": 14277,
+      "birth": "Sun Oct 18 16:08:43 2026",
+      "roles": [
+        "guardian"
+      ],
+      "original_process_absent": true,
+      "pid_currently_present": false,
+      "group_members": []
+    },
+    {
+      "pid": 13089,
+      "birth": "Sun Oct 18 16:07:52 2026",
+      "roles": [
+        "job_guardian"
+      ],
+      "original_process_absent": true,
+      "pid_currently_present": false,
+      "group_members": []
+    }
+  ],
+  "all_owned_original_processes_and_groups_absent": true,
+  "lsof_job_returncode": 1,
+  "job_open_handles": false,
+  "removed_paths_absent": {
+    "inputs": true,
+    "work": true,
+    "run": true
+  },
+  "unrelated_vms": [
+    {
+      "pid": 25341,
+      "birth": "Fri Oct 16 07:03:06 2026",
+      "comm": "qemu-system-x86_64",
+      "same_birth_and_command": true
+    },
+    {
+      "pid": 44720,
+      "birth": "Tue Oct 13 08:28:32 2026",
+      "comm": "qemu-system-aarch64",
+      "same_birth_and_command": true
+    },
+    {
+      "pid": 44722,
+      "birth": "Tue Oct 13 08:28:32 2026",
+      "comm": "qemu-system-aarch64",
+      "same_birth_and_command": true
+    },
+    {
+      "pid": 55197,
+      "birth": "Fri Oct 16 07:13:53 2026",
+      "comm": "qemu-system-x86_64",
+      "same_birth_and_command": true
+    },
+    {
+      "pid": 88355,
+      "birth": "Fri Oct 16 18:56:40 2026",
+      "comm": "qemu-system-x86_64",
+      "same_birth_and_command": true
+    }
+  ],
+  "evidence_bytes_before_receipt": 87382,
+  "serial_bytes": 33326,
+  "retained_serial_secret_scan": "no private-key marker or synthetic password",
+  "started_utc": "2026-10-18T22:07:52.678366+00:00",
+  "guardian_cleanup_utc": "2026-10-18T22:13:45.455836+00:00",
+  "original_cleanup_deadline_utc": "2026-10-18T23:07:52.678366+00:00",
+  "deadline_met": true,
+  "packet_files_unchanged": true,
+  "native_result": "not-run: bootstrap printf missing; stopped with no repair/retry; strict custody correctly incomplete",
+  "cleanup_caveat": "Coordinator transiently quarantined exiting QEMU ownership; independent job guardian completed after coordinator loss; historical quarantine remains preserved."
+}

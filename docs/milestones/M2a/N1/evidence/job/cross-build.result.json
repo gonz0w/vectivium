@@ -1,0 +1,53 @@
+{
+  "exit_code": 0,
+  "owner": {
+    "pid": 13316,
+    "birth": "Sun Oct 18 16:07:58 2026",
+    "supervisor_pid": 13077,
+    "supervisor_birth": "Sun Oct 18 16:07:52 2026",
+    "argv": [
+      "/usr/bin/sandbox-exec",
+      "-f",
+      "/Users/cam/Documents/Codex/2026-10-18/task-2/probe-arm64-m2a-n1-v3/work/build.sb",
+      "/opt/homebrew/Cellar/go/1.27.0/libexec/bin/go",
+      "build",
+      "-p=1",
+      "-trimpath",
+      "-buildvcs=false",
+      "-ldflags=-buildid=",
+      "-o",
+      "/Users/cam/Documents/Codex/2026-10-18/task-2/probe-arm64-m2a-n1-v3/work/build/output/vectivium",
+      "./cmd/vectivium"
+    ],
+    "environment": {
+      "PATH": "/opt/homebrew/Cellar/go/1.27.0/libexec/bin:/usr/bin:/bin",
+      "HOME": "/Users/cam/Documents/Codex/2026-10-18/task-2/probe-arm64-m2a-n1-v3/work/build/home",
+      "TMPDIR": "/Users/cam/Documents/Codex/2026-10-18/task-2/probe-arm64-m2a-n1-v3/work/build/tmp",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "OPENSSL_CONF": "/dev/null",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "GOROOT": "/opt/homebrew/Cellar/go/1.27.0/libexec",
+      "GOTOOLCHAIN": "local",
+      "GOPROXY": "off",
+      "GOSUMDB": "off",
+      "GOENV": "off",
+      "GOWORK": "off",
+      "CGO_ENABLED": "0",
+      "GOMAXPROCS": "1",
+      "GOCACHE": "/Users/cam/Documents/Codex/2026-10-18/task-2/probe-arm64-m2a-n1-v3/work/build/cache",
+      "GOPATH": "/Users/cam/Documents/Codex/2026-10-18/task-2/probe-arm64-m2a-n1-v3/work/build/gopath",
+      "GOOS": "openbsd",
+      "GOARCH": "arm64"
+    },
+    "cwd": "/Users/cam/Documents/Codex/2026-10-18/task-2/probe-arm64-m2a-n1-v3/work/build/source",
+    "marker": "/Users/cam/Documents/Codex/2026-10-18/task-2/probe-arm64-m2a-n1-v3",
+    "stop_unix": 1792363972.678366,
+    "stop_monotonic": 2756051.97852075,
+    "guardian_pid": 13319,
+    "guardian_birth": "Sun Oct 18 16:07:58 2026"
+  },
+  "group_absent": true,
+  "guardian_reaped": true,
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

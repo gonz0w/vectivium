@@ -1,0 +1,4 @@
+{
+  "error": "Changed process ownership; refusing signal and quarantining",
+  "cleanup_confirmed": false
+}
