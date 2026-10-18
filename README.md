@@ -1,4 +1,4 @@
-# ReverseProxy
+# Vectivium
 
 Local foundation for the eighth independent BSD suite product: an OpenBSD
 reverse proxy and TLS termination appliance, provisionally using HAProxy.
@@ -26,7 +26,10 @@ consistency only. It starts no listener, VM, daemon or external connection. Ther
 is no installation or service command yet. Do not use this repository to handle
 traffic or certificates.
 
-The local owning repository is `~/DEV/ReverseProxy`. No Git remote is configured.
-Proposed future destination: `gonz0w/reverseproxy`, subject to explicit name,
-payload and visibility approval. Open-source release is intended only after
-homelab validation and a separate licensing/publication decision.
+The local owning repository is `~/DEV/Vectivium`. The approved private source
+destination is https://github.com/gonz0w/vectivium. See the
+[identity decision](docs/adr/0002-vectivium-identity.md) and
+[first feasibility proposal](docs/feasibility/2026-10-18-static-proposal.md).
+Open-source release is intended only after homelab validation and a separate
+licensing/publication decision. Private foundation publication does not approve
+runtime effects or public release.

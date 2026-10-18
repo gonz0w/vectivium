@@ -1,6 +1,6 @@
 # Security status
 
-This is an unpublished planning foundation, with no security or runtime assurance.
+This is a private planning foundation, with no security or runtime assurance.
 The planned beta is not pledged. There is no approved public disclosure address
 or external reporting workflow. Record findings locally for the owner; do not
 send messages or create third-party issues.

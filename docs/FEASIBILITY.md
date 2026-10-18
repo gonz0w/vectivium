@@ -7,14 +7,16 @@ selection. [Sources](SOURCES.md) distinguish recipe facts from package claims.
 
 1. **Target tuple absent.** Select one supported OpenBSD release plus architecture
    from the intended homelab and its matching official package/ports channel.
-   No tuple, binary checksum, package closure or build readback exists yet.
+   The [read-only follow-up](feasibility/2026-10-18-static-proposal.md) now recommends
+   7.9 amd64 and records official package checksums, declared/ELF closure and static
+   build strings. It is a proposal, not an accepted target or native readback.
 2. **Recipe/version drift.** The provided 3.2.23 recipe is pinned historically at
    `6561d015d65b17972e5c00e581b8813f0c431374`. Read-only pickup found current recipe
    3.4.7 at `2d508744d1d6a2867856f4f5bb3263b38ce5e4f8`, with an added socat runtime
    dependency. Neither proves what the selected stable release packages. Do not
    assume 3.2 docs describe 3.4 behavior or mix -current ports/packages with release.
-3. **QUIC qualification absent.** The 3.2 INSTALL explicitly labels frontend QUIC
-   experimental. Need actual exact-package UDP/h3, rejection/fallback and long
+3. **QUIC qualification absent.** Both examined 3.2.0 and exact 3.2.25 INSTALL
+   label frontend QUIC experimental. Need exact-package UDP/h3, rejection/fallback and long
    connection/reload evidence with base LibreSSL on the chosen architecture.
 4. **Persistent ACME/apply integration unresolved.** Need base-tool compatibility,
    challenge ownership, restore/rotation and journaled partial-failure proof. No

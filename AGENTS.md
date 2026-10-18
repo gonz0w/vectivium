@@ -4,7 +4,7 @@ Read README, docs/AUTHORITY.md, docs/ROADMAP.md, TESTING.md and the pinned
 standards adoption before changing this repository. Inspect path/symlinks, Git
 status/worktrees, applicable instructions, active tasks/processes and existing
 issues/PRs before claiming work. Preserve concurrent work; do not stop fixtures.
-This task owns only ReverseProxy. Other suite repositories and Codevium lifecycle
+This task owns only Vectivium. Other suite repositories and Codevium lifecycle
 work belong to a separate owner. Do not spawn agents without explicit authorization.
 
 Use one bounded outcome per branch/PR, signed Conventional Commits and author
@@ -20,13 +20,17 @@ only for a recorded material HAProxy feasibility blocker. No silent engine swap.
 The beta is not pledged. Pledge patches belong after beta in a separate reusable
 patchset repository under gonz0w, only when its name/payload is authorized.
 
-No new software, credentials, keys, VM starts, live listeners, firewall/service
-changes, deployment, publication, visibility or license changes are authorized by
-this foundation. No contact with external people/groups; no issue/PR/patch in
-others' repositories. Published technical standards may be read independently.
-New remote creation needs explicit destination and exact payload approval.
-Keep all Git remotes absent until that approval. Never infer permission from the
-broader suite workflow. Do not change branch/security rules or install CI services.
+The owner authorized the Vectivium identity, owned local-folder rename and private
+foundation repository at gonz0w/vectivium on 2026-10-18. Preserve the original signed
+foundation history. No new software, credentials, keys, VM starts, live listeners,
+firewall/service changes, deployment, public release, visibility or license changes
+are authorized by private foundation publication. No contact with external
+people/groups; no issue/PR/patch in others' repositories. Published technical
+standards may be read independently.
+Only the exact gonz0w/vectivium private foundation destination is authorized;
+other new remotes or payload/effect expansion require approval. Never infer
+additional permission from the broader suite workflow. Do not change
+branch/security rules or install CI services.
 
 Write detailed EDD and behavioral TDD at milestone entry, after its prerequisites
 are known. Do not prewrite every milestone design. Use documented bounded checks

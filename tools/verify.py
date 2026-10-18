@@ -16,6 +16,8 @@ def require(condition, message):
     if not condition:
         raise SystemExit(message)
 
+require((root / 'README.md').read_text().startswith('# Vectivium\n'), 'wrong current product identity')
+
 json_files = sorted(root.rglob('*.json'))
 for path in json_files:
     json.loads(path.read_text())

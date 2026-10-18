@@ -2,7 +2,7 @@
 
 No HAProxy binary/source, OpenBSD component, upstream patch, external Go module,
 HTMX asset or private key is distributed by this foundation. Original docs and
-the offline checker were authored for this local task. There is no public license
+the offline checker were authored for this task and remain a private foundation. There is no public license
 grant for original material yet; see [LICENSE](../LICENSE). Intended open-source
 release needs an owner license/publication decision after homelab validation.
 

@@ -25,3 +25,12 @@ The v3.2.0 tag resolves through annotated tag object
 `e134140d282c006417945d78e7964cc8fa14586a`. Hashes describe actual retrieved bytes,
 not a cryptographic endorsement of upstream. No absence-of-pledge claim is made
 from a partial source review. A full exact-source/port-patch audit remains required.
+
+## Version-specific follow-up
+
+The [static package proposal](feasibility/2026-10-18-static-proposal.md) records
+recipe commit dates, exact OpenBSD 7.9-stable HAProxy 3.2.25/package/TLS closure,
+archive/file hashes and its bundled documentation. The 3.2.0 observations above
+remain historical; notably DNS-01 was added by 3.2.25, while external persistence
+and experimental frontend QUIC remain documented. No cross-version functionality
+or native pass is inferred. Original immutable source records are preserved.

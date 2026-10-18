@@ -61,7 +61,7 @@
   "exceptions": [
     {
       "owner": "Cam (@gonz0w)",
-      "reason": "Local-only new project: no remote issue/PR or public license grant until explicit approval; product gates pending. Original license decision deferred, upstream notices retained.",
+      "reason": "Private new foundation only: gonz0w/vectivium creation/payload is authorized, but no public release, original-material license grant or remote issues/PRs. Product gates remain pending; upstream notices retained.",
       "review_by": "2026-11-18"
     },
     {

@@ -1,7 +1,7 @@
 # Contributing
 
-Cam (@gonz0w) owns product direction and acceptance. Current work is local and
-unpublished. See [authority](docs/AUTHORITY.md) before any external action.
+Cam (@gonz0w) owns product direction and acceptance. Current work is a private
+foundation, with no public release. See [authority](docs/AUTHORITY.md) before any external action.
 
 Start with a bounded requirement or gate ID and a collision audit. After remote
 authorization, reuse an owning issue rather than duplicate trackers. Git stores

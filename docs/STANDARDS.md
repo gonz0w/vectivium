@@ -13,8 +13,9 @@ separate repositories, signed Conventional Commits/DCO, requirement/design/test
 traceability, exact evidence identities, least-privilege qualified worker boundary,
 capacity coordination, no false beta claims and BSD Classic/no-JS direction.
 Read the pin's README and implementation plan; they describe suite work owned by
-another task, not permission for ReverseProxy to execute that work. Generic suite
-issue/merge authority cannot override this task's local-only limit.
+another task, not permission for Vectivium to execute that work. Generic suite
+issue/merge authority cannot expand this task beyond its approved private
+foundation destination/payload and read-only feasibility research.
 
 Only the token JSON and its complete upstream license are copied. Other adopted
 files are referenced and hashed, not copied or executed. `make standards-check`
@@ -22,7 +23,7 @@ reads those exact Git blobs offline. `make verify` validates the local token has
 and document structure. Neither fetches a branch or proves implementation/runtime
 conformance. Hashes are advisory drift detection, not independent attestation.
 
-Recorded exceptions defer remote trackers, original-material license choice and
+Recorded exceptions defer remote trackers, public release, original-material license choice and
 all worker/runtime adoption to their authorized gates. Review by the manifest date
 or earlier at M1 entry. Pin updates are small reviewed changes on natural work
 boundaries, with fresh hashes and impacted evidence invalidated. Do not update the

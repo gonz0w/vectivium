@@ -21,7 +21,7 @@ OpenBSD with LibreSSL/QUIC, but describes frontend QUIC as experimental. This
 supports investigation; it does not establish a selected stable package or native
 HTTP/3 operation. The 3.2 protocol boundary does not include upstream HTTP/3.
 
-The v3.2 ACME implementation is experimental, HTTP-01 limited and depends on
+The v3.2.0 ACME reference is experimental, HTTP-01 limited and depends on
 external dumping of generated certificate/key material for persistence. Base
 acme-client is therefore the preferred lifecycle candidate, subject to exact
 target/recovery tests. Runtime API operations are selected controls, not a complete
@@ -38,3 +38,13 @@ official-port alternative, dependency/license consequences and proposed scope to
 the owner before changing engines. Convenience alone is not a blocker, and beta
 will not ship both engines. Post-beta pledge patching belongs to a separately
 authorized reusable repository under the user's GitHub.
+
+## Exact-version follow-up — 2026-10-18
+
+The static proposal recommends OpenBSD 7.9 amd64 with its official stable
+HAProxy 3.2.25 package, pending target/fixture approval. Its own bundled manual
+adds DNS-01 support through an external DNS-provider tool and still requires
+external certificate persistence; the HTTP-01-only limitation above applies to
+the original v3.2.0 reference, not all 3.2 maintenance versions. Use the
+[exact-version proposal and evidence](../feasibility/2026-10-18-static-proposal.md)
+for the next experiment. No 3.4 behavior or qualification is imported.

@@ -1,30 +1,48 @@
 # Authorization and exact future requests
 
-## Current authorized scope
+## Original foundation scope — historical
 
-The 2026-10-18 delegation approves creation of the eighth suite project's local
-foundation at `~/DEV/ReverseProxy`. Owner direction: “ok, continue with your plan.
+The 2026-10-18 delegation approved the eighth suite project's local foundation at
+`~/DEV/ReverseProxy`. Original owner direction: “ok, continue with your plan.
 HA proxy seems right. if intenral openbsd tools do work, follow that track.”
-This owns only ReverseProxy; another suite task owns other repositories and
-Codevium lifecycle work. Local read-only research, small reversible documentation
-changes and a signed/DCO commit using the existing authorized identity are covered.
+The original signed foundation commit remains unchanged in history. Its
+[observation record](evidence/foundation-2026-10-18.md) retains the original path
+and then-pending remote scope; it is historical evidence, not current authority.
 
-There is no approval for new credentials/keys, software installation, listeners,
-VM starts, firewall/service changes, deployments, public release, visibility
-changes or relicensing. No contact with external people/groups and no issues,
-PRs or patches in others' repositories. Published OpenBSD porting/testing guidance
-may be followed independently; do not contact a maintainer as part of doing so.
+## Vectivium identity and private foundation approval — 2026-10-18
+
+The owner then instructed: “lets come up with a good name for it besides
+reverseproxy, look at all the other names. and find something inline then update
+accordingly and create the repo”. Name choice was delegated. Vectivium was
+selected for traffic direction and the suite's -vium naming pattern. The exact
+approved destination is **gonz0w/vectivium, private**, and the local path is
+`~/DEV/Vectivium`. Rename only this owned clean new repository, preserve history
+with a signed/DCO rename commit, and publish the reviewed foundation payload.
+No gonz0w/reverseproxy placeholder repository is to be created.
+
+Payload: README/conventions, PRD/architecture/ADRs/roadmap/gates, source/license/
+standards records, advisory tokens, static package feasibility records and the
+offline document checker. No secrets, package/source archives, runtime service,
+installer, credential, new protection rule, issue, PR, Action, Page or release.
+Check exact directory/repository absence and verify private visibility/canonical
+commit after publication. A conflicting destination must not be overwritten.
+
+This work owns only Vectivium. Other suite repositories and Codevium lifecycle
+belong to another task. No new software, credentials/keys, VM starts, listeners,
+firewall/service changes, deployments, public release, visibility change or
+relicensing is authorized. No external people/group contact and no issues/PRs/
+patches in others' repositories. Published OpenBSD guidance may be read without
+following its submission/contact steps.
 
 ## Prepared requests — not granted or executed
 
 | Request | Exact proposed scope and decision needed |
 | --- | --- |
-| Remote | Approve new `gonz0w/reverseproxy`, private initially, empty remote creation followed by only the reviewed local foundation commit/tree reported in the completion receipt; no issues, Actions, Pages, releases, secrets, protections or deployments. Payload consists of the tracked foundation README/conventions, PRD/architecture/ADR/roadmap/gates, source/license/standards records, tokens and offline documentation checker. If the destination exists at action time, re-audit rather than overwrite. |
-| M1 environment | Choose one exact supported OpenBSD release and architecture from the homelab, package channel/mirror and isolated disposable target. Review a concrete M1 EDD/TDD with fixture ID, resources, ports, network/CA reachability, commands and cleanup before approving any install, VM or listener. No fixture name, target or package closure is yet known, so this row grants no execution authority. |
-| Native effects | Approve the enumerated matching official package installation and owned service/listener/certificate-test operations on that target only, after exact-package metadata and resource bounds are reviewed. Separate any PF/perimeter/DNS/WAF coordination from proxy configuration. No host-wide effects inferred. |
-| Pledge patchset | After beta, review an exact reusable patchset repository name/payload under gonz0w. No name is selected or repository created now. Keep upstream file licenses/style and reproducible port patches; no upstream contact/submission. |
-| Open-source release | After homelab validation, approve the original-material license, exact immutable payload, public name/visibility and release action. Preserve all upstream notices/obligations; no existing material is relicensed implicitly. |
+| First native fixture | Approve the [bounded M1a proposal](feasibility/2026-10-18-static-proposal.md), nominate an exact isolated amd64 host/backend and its resource/network/teardown policy. The Mac is arm64; do not silently substitute AMD64 TCG or claim ARM64 coverage. |
+| Native effects | Separately approve only the seven enumerated official 7.9 packages, guest-only temporary test keys, loopback listeners/capture and bounded owned processes in that fixture. No host trust/perimeter/DNS/WAF/service changes or public CA account. |
+| Pledge patchset | After beta, approve an exact reusable patchset repository name/payload under gonz0w. No patchset repo is created now; preserve affected upstream licenses/style and reproducible port patches. |
+| Open-source release | After homelab validation, approve the original-material license, exact immutable payload, public visibility and release action. Preserve upstream obligations; private publication grants no relicensing permission. |
 
-Remote availability was checked read-only: `gonz0w/reverseproxy` returned HTTP 404
-to the existing authenticated account at pickup. This is an observation, not a
-name reservation or permission to create. No remote is configured locally.
+The prior `gonz0w/reverseproxy` HTTP 404 remains an observation only; it is no
+longer the proposed destination. The current rename/publication receipt records
+Vectivium collision checks, signed identities, private visibility and readback.

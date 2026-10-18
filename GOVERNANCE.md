@@ -1,7 +1,8 @@
 # Governance and ownership
 
-Cam (@gonz0w) is CTO/CPO and the decision owner. ReverseProxy is the working
-project name, not an approved public brand. This repository owns product proxy
+Cam (@gonz0w) is CTO/CPO and the decision owner. Vectivium is the selected
+suite-aligned project identity; its private foundation publication is authorized.
+No trademark clearance or public release is implied. This repository owns product proxy
 routes, TLS policy, backend pools, optional auth attachment and console state.
 It does not own the suite scheduler, Codevium lifecycle, perimeter PF policy,
 WAF inspection rules or DNS zone authority.
