@@ -1,0 +1,77 @@
+{
+  "source": "authenticated 7.9/arm64 RAMDISK /dev/MAKEDEV",
+  "script_bytes": 7519,
+  "script_sha256": "218c6d373c6a5f6e3e913425ed8b0d5b236d9be7399dc154308741b0ccdcf0aa",
+  "scope": "only cd1 argument branch, no local/all/redodisks branch",
+  "reachable_functions": [
+    "R",
+    "unt",
+    "dodisk2",
+    "M",
+    "mkl"
+  ],
+  "external_commands": [
+    "/sbin/sysctl -n kern.maxpartitions",
+    "/bin/rm -f four cd1 nodes",
+    "/sbin/mknod -m numeric-mode name type major minor",
+    "/bin/chgrp operator four cd1 nodes",
+    "/bin/sh emitted commands"
+  ],
+  "builtins": [
+    "[",
+    "echo",
+    "set",
+    "let",
+    "return",
+    ":"
+  ],
+  "shell_features": "arrays, command/arithmetic/parameter substitution, functions, loops and case in actual working installer MAKEDEV; SMALL ksh source pin + pointer tables",
+  "nodes": [
+    {
+      "name": "cd1a",
+      "type": "b",
+      "major": 6,
+      "minor": 64
+    },
+    {
+      "name": "rcd1a",
+      "type": "c",
+      "major": 15,
+      "minor": 64
+    },
+    {
+      "name": "cd1c",
+      "type": "b",
+      "major": 6,
+      "minor": 66
+    },
+    {
+      "name": "rcd1c",
+      "type": "c",
+      "major": 15,
+      "minor": 66
+    }
+  ],
+  "driver_preflight_commands": [
+    "cd",
+    "/bin/sh /dev/MAKEDEV cd1",
+    "ls -ln /dev/cd1c",
+    "set",
+    "test",
+    "mkdir /probe",
+    "mount_cd9660 -o ro /dev/cd1c /probe",
+    "print",
+    "reboot"
+  ],
+  "bootloader_commands": [
+    "ls sd1a:/etc",
+    "boot sd1a:/bsd"
+  ],
+  "installed_phase_entry": [
+    "mkdir -p /mnt/probe",
+    "mount_cd9660 -o ro /dev/cd1c /mnt/probe",
+    "/bin/ksh /mnt/probe/guest.sh patch|all"
+  ],
+  "verification": "Actual command paths/builtins present; option source refs in ramdisk-option-audit and installed-command-audit; stat and mount read-only spelling pinned; unknown device/phase stops",
+  "pending": "Device creation/mount behavior in a fresh native guest is unobserved; this source audit is not execution approval."
+}

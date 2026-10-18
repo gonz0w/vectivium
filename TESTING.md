@@ -71,3 +71,15 @@ error before native product cases. Its approval is exhausted; no repair/retry or
 additional guest is implied by standing PR authority. Historical coordinator source
 has a known exiting-process cleanup defect and must not be reused as a launcher.
 Product/native gates remain pending.
+
+## N2 source-only bootstrap/custody regressions
+
+The owner authorized the bounded correction after the preserved N1 failure.
+[EDD](docs/milestones/M2a/N2/EDD.md), [TDD](docs/milestones/M2a/N2/TDD.md),
+[assumption audit](docs/milestones/M2a/N2/ASSUMPTIONS.md) and
+[results](docs/milestones/M2a/N2/RESULTS.md) bind the exact reviewed offline
+Mac sandbox/replay envelope. All 36 final tests passed; source/image/option audit
+is distinct from native acceptance. The retained one-off envelope has explicit
+workspace paths; it is not a general CI worker or permission to execute a native
+fixture. No new guest is approved. Do not invoke tools/native_fixture/host.py
+outside a separately approved exact packet.

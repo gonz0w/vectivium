@@ -1,0 +1,11 @@
+{
+  "kernel_sha256": "ca9da7ec817f5a51dd75dd72a107022bc00290a42e968e205fb37765c1b0c55a",
+  "symbols": {
+    "rd_root_image": 18446743523962129080,
+    "rd_root_size": 18446743523974711992
+  },
+  "offset": 4655800,
+  "bytes": 12582912,
+  "filesystem_sha256": "4a79ac235370c714a1c1be17bb3dca23adbf1a8c01fcf319581217c68f5d22de",
+  "method": "ELF symbols and unique file-backed PT_LOAD mapping; data only"
+}

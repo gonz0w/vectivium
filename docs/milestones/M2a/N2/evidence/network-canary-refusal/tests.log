@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/Users/cam/Documents/Codex/2026-10-18/task-2/n2-offline/red/run/worker.py", line 17, in <module>
+    else:raise RuntimeError('Socket refusal canary failed')
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Socket refusal canary failed

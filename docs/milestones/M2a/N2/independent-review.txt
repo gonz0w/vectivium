@@ -1,0 +1,57 @@
+Independent agent review: N2 source-only bootstrap/lifecycle remediation
+
+Disposition: no unresolved blocking code/design finding in the reviewed corrected source. Acceptable for source-only integration with its offline evidence. This is not native dispatch approval, native/product acceptance, independent human acceptance or worker qualification. Canonical source commit/tree, a newly frozen exact packet and fresh approval remain mandatory before prepare/run/finish or any build/download/VM/guest effects. Historical N1 records and prior reviews remain historical.
+
+Method/scope: independent static source/design review, bounded read/hash checks, primary-source text reads and inspection of retained author-run offline evidence. I did not execute candidate modules, guest code, packages, archives, native/product binaries, builds or VMs, and did not mutate Git. I authored the separately requested installed/RAMDISK command-option audit records and this new review; product/candidate implementation remains the author's work.
+
+Reviewed behavior and resolved findings:
+1. Authenticated bsd.rd is read as ELF/FFS data. I reviewed the bounded extraction/inode-directory/builtin-pointer reproducers and image custody. Actual inventory and stripped instbin pointer tables distinguish executable commands/builtins from incidental strings. printf/cmp/wc/sort/ps are absent in RAMDISK; corrected required tools/builtins are present. The dated source pin interprets layout/options and is explicitly not asserted to be the exact release build checkout.
+2. The authenticated MAKEDEV cd1 branch reaches R/unt/dodisk2/M/mkl and available sysctl/rm/mknod/chgrp/sh. It produces block cd1c6/66 and raw character rcd1c15/66. MAKEDEV bytes match the inventory hash. I independently decoded actual /etc/group FFS bytes and matched the file hash: operator:*:5:root exists. Exact primary manuals/C support ls-ln numeric long layout/major-minor fields, repeated mknod-m specifications, rm-f, sysctl-n and named chgrp. The new ramdisk-option-audit closes the prior misleading option-citation gap; makedev-audit now cites both applicable ledgers.
+3. The finite serial driver admits one exact response per expected prompt, without operator passthrough, alternate disks or repair commands. Disk/sets/kernel/firmware checks and context-bound media/bootstrap receipts gate transitions. The original actual-trace completion bug is fixed at installer step21; recorded23-frame N1 replay retains answer echoes and is tested split at widths1/7/31. The single removed unanswered repeated installer prompt is explicitly disclosed rather than attributed to driver behavior. Incremental split CSI handling and failure-log retention address stream framing risks.
+4. Exact controller preflight is tested via private path/mock translation for missing ls, wrong block type/major/minor, MAKEDEV and mount failures. RAMDISK logic stages cat-written files, compares independent SHA256 values, replaces sequentially, reads final bytes back and emits a complete context/hash receipt; reboot is separately admitted afterward. No cross-file atomicity claim. Missing tools, empty redirection, write/move/readback failure, wrong shell/root/media/context, readonly target and reused staging cannot emit success. Exact reviewed-script SHA admission replaces the prior permissive shell recognizer, which missed absolute/conditional/quoted/variable commands.
+5. Owning Popen polling/reaping precedes mutable argv checks. Matching birth/PGID plus zombie state means exited/pending-reap, never clean group absence. Surviving descendants still drain. Changed live identity and unknown ps observations refuse signals. Meaningful replay covers original zombie failure, leader exit with descendants, watcher-only zombies, TERM/KILL progression, concurrent disappearance, reuse, wrong handle and survivors.
+6. Independent finalizers preserve primary errors and still attempt stop/reap/guardian/close/group/hash/receipt steps after failure. Final code also checks guardian group absence. Recovery persists cancellation, quiesces the exact coordinator, then observes groups/handles before deletion; state/lock/handle/identity ambiguity quarantines. Tests exercise real coordinator functions with OS/process effects replaced, including guardian recovery ordering, cancellation fsync failure, state/lock failure and open handles.
+7. The stale manual-v3 README is replaced by N2 source-only authority, finite behavior, exact pending materialization limits and separate phase tiers. Installed guest/oracle command options and exact cached signed HAProxy/curl manual/directive evidence have finite provenance records. This supports syntax/availability, not newly observed native behavior.
+
+Offline boundary/evidence: reviewed deny-default Mac sandbox, pinned installed Python/Python.app, narrowly enumerated shell/text/mock executables, frozen read-only source, private HOME/TMP and minimal environment; source/credential read and write refusals plus denied localhost-connect canary. Socket creation is not falsely used as proof of denied connection. CPU90s/process, fd64, file8MiB, monitored aggregate64MiB/log8MiB, work240s within claimed300s and bounded owned-group cleanup are explicit. Worker test exit is propagated; unavailable initial birth cannot later authorize an unbound leader. This is a finite trusted mock boundary, not hard memory isolation or hostile-worker qualification.
+
+Red2 retained evidence reports33tests with5failures/15errors against the historical host and explicit unimplemented lifecycle API; those stubs are disclosed, not presented as historical APIs. Final retained evidence reports36tests OK, exit0, no failure, cleanup_confirmed and run_path_absent true. I checked every final receipt source_files digest against current candidate: all match. I inspected evidence rather than rerunning tests. Earlier boundary/runtime/network refusals are retained separately and are not test passes.
+
+Remaining scope limits: no corrected native attempt occurred. Fresh device creation/mount/boot sequence, native package ABI/key comparisons, engine config validation, TLS diagnostics and delivery, certificate/reload/drain/recover behavior, QUIC/H3 and product acceptance gates remain pending. A future packet must pin canonical source/tools/media/packages/expected artifacts, preserve one guest1CPU/1GiB/8GiB and60minute/1GiB staging limits, and require the independent final observer. Stop ends the attempt; no repair/retry/reset or extension. Beta is not pledged. No new implementation/source expansion is requested by this review.
+
+Reviewed executor SHA256 bindings:
+README.md 3944b209362f5eec5d6f5f9289307cf85281e4ffb3fe24d21a19a0b7106738f1
+guest.sh 842ed29d20432d8541119bf523d681066013b559f456b6f3f47a413ee68c41b3
+guest_lifecycle.sh 64baad6b864e46156408c9d4e6ead07df97b7dc1ca4041309486677a75a35b5f
+host.py cabe28514ccf44b81da6056256d6bf1ea0a2241537b65f0e8f67d04151019101
+lifecycle.py 51d1ee9bcbf8a94e53dfe97a0aa51f199ffdfa44b7471fd0a199f9f344a6e993
+phase_audit.py 12585655f77fde5a5247efdb797031a1ac80bc11df3518f36f8fa46098286186
+ramdisk.sh a38395fa7a474a243ad67e689dc9d80938db701ea8666de885df848a627714ef
+serial_driver.py ae93fd61965a9327d16ec38e582dac5a06097b9464813e46b97ec2b81f966c42
+verify_inputs.py a33a26be9c6448645f5d71f6efc9780809bc6fb1f23017ede2bce325a046fffb
+
+Candidate snapshot: sorted relative-path→SHA256 map, compact JSON SHA256 7bb8d6aefc7a1374815eca79f2290f984ca02ec8feeb9b1cc91450d0f4ad5f25; files=62
+
+Evidence/audit SHA256 bindings:
+run_n2_offline.py 633cd7d45c85222b29636a0cd03c9770963986a3d0b4798fca583b1adea1c526
+n2-offline/red2/receipt.json 9d1e6a818b2976aaa1eda9eddd26e6e1000d3e5b03a205e07b61a8ed1d8f8ff8
+n2-offline/red2/tests.log acc48169569b711a708db67c70c80633d25fd6c0a1c36cd016be7e67703945f8
+n2-offline/final/receipt.json 56f827fc1d9fd2afb2864c65907db3b77bd7861d675148ec9b6079413b5cad06
+n2-offline/final/tests.log a3229fd2ee2690ff6be7fe1e813d2ac4e3801f05a1b98b9723a021af1e8cf5fd
+ramdisk-audit/installed-command-audit.json 8ab21b22d9ae2579e4a5f8c4d43649daa9ae47b1ab8f9a4588ac6a2491f5f5a4
+ramdisk-audit/ramdisk-option-audit.json 03282b28c879ae5f3650fcb2c30e5ae7a69a468d7f9f4a45c6c895bfba34422b
+ramdisk-audit/ramdisk-option-source-cache.json f434f27b946d56ec54612f85a59149b06872e3ba3daf92fb337e87a0bb261650
+
+Final profile SHA256 c12b388c4daaad59c4a829e01bc091347bdc284e9134cb2f6fed587eb32f1e43
+
+Individual test-source SHA256 bindings:
+tests/native_fixture/recorded-installer.json 13b42b5b0143dc6a44dabe6e59c1d39a7976f8f110269c8f640cb6bc399b9ff6
+tests/native_fixture/test_guest_lifecycle.py caac3c061632b266a83e2ed91455a4a761336dd53fe2a8c71383a4775853f4c2
+tests/native_fixture/test_host.py bf1cb2e9106ebf91736f1d028198104a6e7938695e3bb3cdf68df113b713b969
+tests/native_fixture/test_lifecycle.py 40db6f93424acc7ad6508817d21df597f69cd37b98f21df3a473a80caf4ce396
+tests/native_fixture/test_phase.py 0eb258346c7544123f17f905166ce8d661de46fa7341c2f38820d4227dea5bd7
+tests/native_fixture/test_preflight.py f543ae21c4839f0dc97e174ba683557d63bf3ce58603963a8d0f161481c02aa6
+tests/native_fixture/test_ramdisk.py 51ad326f693ea06ba050098bcc3f3a77bb024e7cea33e56c6b16236455563906
+tests/native_fixture/test_serial.py a9d23c56882acd05abb32b0842cc524dc06ff3e80e99daa279c7905932561601
+
+ASSUMPTIONS.md and RESULTS.md reviewed: phase/evidence tiers and remaining native gates are accurately distinguished; no new native success or approval is claimed.

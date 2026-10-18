@@ -1,0 +1,9 @@
+{
+  "purpose": "explicit source-only read-only installer inventory audit; no boot/mount/install/execution",
+  "url": "https://cdn.openbsd.org/pub/OpenBSD/7.9/arm64/bsd.rd",
+  "bytes": 18732300,
+  "sha256": "ca9da7ec817f5a51dd75dd72a107022bc00290a42e968e205fb37765c1b0c55a",
+  "base_signature": "verified with exact retained public reference and pinned existing OpenSSL",
+  "key_trust": "prior native installed-key comparison; no new offline trust anchor",
+  "audit_file_head_hex": "7f454c46020101000000000000000000"
+}

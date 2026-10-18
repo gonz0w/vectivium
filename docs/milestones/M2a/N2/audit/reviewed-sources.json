@@ -1,0 +1,50 @@
+{
+  "scope": "Finite source audit binding; source changes invalidate dependent command/replay review",
+  "files": [
+    {
+      "path": "tools/native_fixture/README.md",
+      "bytes": 4604,
+      "sha256": "3944b209362f5eec5d6f5f9289307cf85281e4ffb3fe24d21a19a0b7106738f1"
+    },
+    {
+      "path": "tools/native_fixture/guest.sh",
+      "bytes": 11490,
+      "sha256": "842ed29d20432d8541119bf523d681066013b559f456b6f3f47a413ee68c41b3"
+    },
+    {
+      "path": "tools/native_fixture/guest_lifecycle.sh",
+      "bytes": 1710,
+      "sha256": "64baad6b864e46156408c9d4e6ead07df97b7dc1ca4041309486677a75a35b5f"
+    },
+    {
+      "path": "tools/native_fixture/host.py",
+      "bytes": 40233,
+      "sha256": "cabe28514ccf44b81da6056256d6bf1ea0a2241537b65f0e8f67d04151019101"
+    },
+    {
+      "path": "tools/native_fixture/lifecycle.py",
+      "bytes": 3489,
+      "sha256": "51d1ee9bcbf8a94e53dfe97a0aa51f199ffdfa44b7471fd0a199f9f344a6e993"
+    },
+    {
+      "path": "tools/native_fixture/phase_audit.py",
+      "bytes": 1375,
+      "sha256": "12585655f77fde5a5247efdb797031a1ac80bc11df3518f36f8fa46098286186"
+    },
+    {
+      "path": "tools/native_fixture/ramdisk.sh",
+      "bytes": 2155,
+      "sha256": "a38395fa7a474a243ad67e689dc9d80938db701ea8666de885df848a627714ef"
+    },
+    {
+      "path": "tools/native_fixture/serial_driver.py",
+      "bytes": 7689,
+      "sha256": "ae93fd61965a9327d16ec38e582dac5a06097b9464813e46b97ec2b81f966c42"
+    },
+    {
+      "path": "tools/native_fixture/verify_inputs.py",
+      "bytes": 2511,
+      "sha256": "a33a26be9c6448645f5d71f6efc9780809bc6fb1f23017ede2bce325a046fffb"
+    }
+  ]
+}
