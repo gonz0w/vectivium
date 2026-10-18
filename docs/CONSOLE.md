@@ -19,6 +19,9 @@ generation, per-component apply status, drain progress, recovery and exact failu
 
 Metrics expose selected engine counters with scope, units, freshness, coverage,
 gaps and exact-value tables. An unavailable counter is unknown rather than zero.
-Protocol labels distinguish observed h3/UDP, h2 frontend and h2/h1 backend. Do not
+Protocol labels distinguish required h1.1/h2 frontend and h2/h1 backend. Show
+optional HTTP/3 as disabled/unqualified by default; do not mark baseline health
+degraded merely because it is unavailable. Only show observed h3/UDP after an
+explicit qualified opt-in. Do not
 use an enabled toggle or green badge as proof of protocol negotiation or WAF
 inspection. Keyboard, assistive technology and no-JS task evidence are G08 gates.

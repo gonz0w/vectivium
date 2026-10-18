@@ -8,7 +8,9 @@ console. Independent installation must remain possible without other suite produ
 **Status: documentation foundation only. No proxy, console, installer or beta is
 implemented or qualified. The planned beta is not pledged.** No upstream HAProxy
 `pledge(2)` calls have been verified by this work. Source research is not runtime
-evidence. HTTP/2 and frontend HTTP/3 are priorities; initial 0-RTT is disabled.
+evidence. HTTP/1.1 and HTTP/2 are the required baseline. HTTP/3 is an optional
+bonus, disabled by default until separately qualified, and never a beta blocker.
+Initial 0-RTT remains disabled in any future HTTP/3 lane.
 
 ## Read and work
 

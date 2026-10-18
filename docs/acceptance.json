@@ -6,8 +6,7 @@
     {
       "id": "G01",
       "requirements": [
-        "RP-01",
-        "RP-04"
+        "RP-01"
       ],
       "status": "not-run",
       "evidence": []
@@ -24,8 +23,7 @@
     {
       "id": "G03",
       "requirements": [
-        "RP-03",
-        "RP-04"
+        "RP-03"
       ],
       "status": "not-run",
       "evidence": []
@@ -105,6 +103,23 @@
       ],
       "status": "not-run",
       "evidence": []
+    }
+  ],
+  "required_protocols": [
+    "HTTP/1.1",
+    "HTTP/2"
+  ],
+  "http3_default": "disabled",
+  "optional_gates": [
+    {
+      "id": "O01",
+      "requirements": [
+        "RP-04"
+      ],
+      "status": "not-run",
+      "evidence": [],
+      "default_enabled": false,
+      "beta_blocker": false
     }
   ]
 }

@@ -227,5 +227,9 @@
       "url": "https://cdn.openbsd.org/pub/OpenBSD/7.9/packages-stable/amd64/haproxy-3.2.25.tgz",
       "sha256": "c7ed9b1b2203d972363742d3e20c70fd8615b0e45842dcc3a6639ba953691519"
     }
-  ]
+  ],
+  "signature_followup": {
+    "record": "signature-crosscheck.json",
+    "scope": "Original false fields describe the initial snapshot; later OpenSSL static signature/block/file cross-check passed against official reference key, without installing native tooling or changing trust stores."
+  }
 }

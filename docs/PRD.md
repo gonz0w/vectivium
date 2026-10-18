@@ -4,15 +4,17 @@
 
 Give an OpenBSD homelab operator one independent product to define incoming web
 routes, terminate TLS, manage verified backend pools and diagnose delivery safely.
-Prioritize HTTP/2 and frontend HTTP/3. Requirements below are planned, not claims
-of delivered behavior. The [gate matrix](ACCEPTANCE.md) is the acceptance authority.
+Prioritize a secure, easy-to-operate HTTP/1.1 and HTTP/2 product. HTTP/3 may lag
+adoption and is an optional bonus, disabled by default until separately qualified;
+it never blocks beta. Requirements below are planned, not claims of delivered
+behavior. The [gate matrix](ACCEPTANCE.md) is the acceptance authority.
 
-| ID | Required outcome | Gates |
+| ID | Outcome and requirement level | Gates |
 | --- | --- | --- |
 | RP-01 | Independently install/manage/remove on one pinned OpenBSD release and architecture with official ports-only extra runtime closure | G01, G09 |
 | RP-02 | One HAProxy beta engine; route by explicit hostname/path to healthy backend pools with strict default-deny unknown hosts | G02, G05 |
-| RP-03 | HTTP/2 client and upstream sides, gRPC including long streams, and WebSocket compatibility; no silent protocol substitution | G02, G03 |
-| RP-04 | Real frontend HTTP/3 over UDP QUIC, with initial 0-RTT disabled; upstream HTTP/3 is outside the 3.2 baseline | G01, G03 |
+| RP-03 | Required HTTP/1.1 and HTTP/2 client/upstream behavior, gRPC including long streams, and WebSocket compatibility; no silent protocol substitution | G02, G03 |
+| RP-04 | Optional frontend HTTP/3 bonus only; disabled by default until real UDP QUIC qualification, with 0-RTT disabled. Never a beta blocker; upstream HTTP/3 remains outside scope | O01 (optional) |
 | RP-05 | TLS identity/trust verification, explicit upstream SNI and mTLS policy, recoverable persistent certificates and account state | G04, G06 |
 | RP-06 | Validate/stage/apply/recover generations, bounded reload/drain and rollback with truthful observed state | G05, G06, G09 |
 | RP-07 | Unprivileged Go management and narrowly authorized helper with no arbitrary shell/config/runtime API passthrough | G07 |
@@ -30,8 +32,9 @@ management plane as an interpretation of optional product auth.
 
 Arxwall owns perimeter and PF policy. WAF owns inspection and its rules. DNS owns
 names/records; the proxy validates associations but does not become zone authority.
-HAProxy may send public h3 traffic onward as h2/h1 into the required WAF path, but
-no direct-to-origin escape is allowed. Exact WAF topology is an integration gate.
+The required baseline sends h1/h2 traffic through the declared inspection path.
+If optional h3 is later qualified/enabled, its traffic must use that same required
+WAF path; no direct-to-origin escape is allowed. Exact WAF topology is an integration gate.
 Use base PF only under the owning policy contract, not competing writes.
 
 No second beta engine, general VPN, DNS server, WAF engine, generic firewall
@@ -42,7 +45,9 @@ planned. It would need a measured requirement and separate ADR.
 ## Success and limits
 
 Beta acceptance needs G01–G11 evidence on the selected native target, followed by
-G12's bounded homelab soak, recovery rehearsal and owner acceptance. Resource/latency/availability
+G12's bounded homelab soak, recovery rehearsal and owner acceptance. O01 is excluded
+from beta acceptance: a missing or failed HTTP/3 experiment leaves it disabled and
+does not prevent the required product from shipping. Resource/latency/availability
 budgets must be set from the feasibility target at milestone entry, before tests;
 do not invent throughput promises now or move ceilings to conceal failures.
 Detailed milestone EDDs/TDDs are intentionally deferred to their entry gates.

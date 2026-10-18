@@ -5,7 +5,7 @@ and [feasibility](FEASIBILITY.md) constrain the engine and package decision.
 
 ```mermaid
 flowchart LR
-    client[Clients TCP h2 or UDP h3] --> edge[Arxwall perimeter PF]
+    client[Clients TCP HTTP1.1 and HTTP2] --> edge[Arxwall perimeter PF]
     edge --> proxy[HAProxy TLS and routes]
     proxy --> waf[Required WAF inspection path]
     waf --> origin[Backend pools]
@@ -22,6 +22,12 @@ can never be silently bypassed. Network reachability and origin access controls
 must enforce the chosen path. Other valid WAF topologies need an integration ADR
 and G10 evidence. DNS supplies names externally. PF changes belong to Arxwall or
 an independently managed perimeter, never implicit proxy apply side effects.
+
+HTTP/3 is optional and disabled by default: no baseline UDP bind, h3 Alt-Svc
+advertisement or early data. It is not a beta prerequisite. A separate O01 feature
+design must qualify the exact package and required inspection/recovery path before
+explicit opt-in. Existing QUIC build capability does not enable the feature, and
+optional experiments cannot broaden resource/network effects without review.
 
 ## Process and ownership model
 

@@ -1,0 +1,153 @@
+{
+  "checked_at": "2026-10-18T20:19:58.045724+00:00",
+  "method": "Existing OpenSSL Ed25519 verification; Python stdlib framing/block/file hashes per official signify format",
+  "openssl_version": "OpenSSL 3.6.3 9 Jun 2026 (Library: OpenSSL 3.6.3 9 Jun 2026)",
+  "package_signatures": [
+    {
+      "signature_valid_with_referenced_public_key": true,
+      "signature_tamper_rejected": true,
+      "public_key_record_sha256": "dea646a85d57873e538ec6156a079d6ecac5fac1cec51788de58878935035fe2",
+      "signed_message_sha256": "86ae7a659a2162d8807c3fc6801bf0a39e5496940d4650ed01a7bc8431afe7c3",
+      "openssl_exit_code": 0,
+      "package": "haproxy-3.2.25",
+      "archive_sha256": "3b2aa53dd9bcd1857ecdaf8b7418dd8e6de8bd90fdcac47558dc48a472314650",
+      "signed_date": "2026-10-08T09:58:40Z",
+      "all_compressed_blocks_match": true,
+      "compressed_block_count": 41,
+      "block_tamper_rejected": true,
+      "packing_list_file_hashes_match": true,
+      "verified_regular_payload_files": 33
+    },
+    {
+      "signature_valid_with_referenced_public_key": true,
+      "signature_tamper_rejected": true,
+      "public_key_record_sha256": "dea646a85d57873e538ec6156a079d6ecac5fac1cec51788de58878935035fe2",
+      "signed_message_sha256": "7d39e4d6bca00eaa822ddeb0e80e8027fcb35a7cbc3734a85f7aa3f6d8887f5e",
+      "openssl_exit_code": 0,
+      "package": "pcre2-10.48",
+      "archive_sha256": "0ac21badbca690bcb49ea7b04433d6851ce5a148c82fce024ce224fe64cbdb85",
+      "signed_date": "2026-10-08T09:58:46Z",
+      "all_compressed_blocks_match": true,
+      "compressed_block_count": 24,
+      "block_tamper_rejected": true,
+      "packing_list_file_hashes_match": true,
+      "verified_regular_payload_files": 130
+    },
+    {
+      "signature_valid_with_referenced_public_key": true,
+      "signature_tamper_rejected": true,
+      "public_key_record_sha256": "dea646a85d57873e538ec6156a079d6ecac5fac1cec51788de58878935035fe2",
+      "signed_message_sha256": "2bfb542ec4a3f161dbb8db0e1ab50735046a1707d0f9e7a2408523ef7b58b4e7",
+      "openssl_exit_code": 0,
+      "package": "bzip2-1.0.8p0",
+      "archive_sha256": "119a7fd98e081628e8fbccd3f7d53fa9c3fda4ce04a1b5b3be03c9a364ca0cf8",
+      "signed_date": "2026-04-25T19:24:42Z",
+      "all_compressed_blocks_match": true,
+      "compressed_block_count": 4,
+      "block_tamper_rejected": true,
+      "packing_list_file_hashes_match": true,
+      "verified_regular_payload_files": 14
+    },
+    {
+      "signature_valid_with_referenced_public_key": true,
+      "signature_tamper_rejected": true,
+      "public_key_record_sha256": "dea646a85d57873e538ec6156a079d6ecac5fac1cec51788de58878935035fe2",
+      "signed_message_sha256": "2bbbe618c3bde32c8cd3f364c48af7ab609104d06b3f09b43f6bf8edff4c3ec2",
+      "openssl_exit_code": 0,
+      "package": "curl-8.22.0",
+      "archive_sha256": "6ad71d3b71c8ce193ce15940af58a0c2332c434b9bf70ddf84cd64d2af594f3f",
+      "signed_date": "2026-10-08T09:58:22Z",
+      "all_compressed_blocks_match": true,
+      "compressed_block_count": 78,
+      "block_tamper_rejected": true,
+      "packing_list_file_hashes_match": true,
+      "verified_regular_payload_files": 554
+    },
+    {
+      "signature_valid_with_referenced_public_key": true,
+      "signature_tamper_rejected": true,
+      "public_key_record_sha256": "dea646a85d57873e538ec6156a079d6ecac5fac1cec51788de58878935035fe2",
+      "signed_message_sha256": "4e9056239482e37c108e60359457f299513e044752f4ab9a415756277a72f3ed",
+      "openssl_exit_code": 0,
+      "package": "ngtcp2-1.22.1",
+      "archive_sha256": "6fb358c279570f6d148b836eb0b697d41036357173e95228feb0403b72933016",
+      "signed_date": "2026-04-25T19:28:00Z",
+      "all_compressed_blocks_match": true,
+      "compressed_block_count": 15,
+      "block_tamper_rejected": true,
+      "packing_list_file_hashes_match": true,
+      "verified_regular_payload_files": 14
+    },
+    {
+      "signature_valid_with_referenced_public_key": true,
+      "signature_tamper_rejected": true,
+      "public_key_record_sha256": "dea646a85d57873e538ec6156a079d6ecac5fac1cec51788de58878935035fe2",
+      "signed_message_sha256": "20a5316a471c428e9cdca2fea07feec4eabd720b8c570bfb7bf82fe47b8b7113",
+      "openssl_exit_code": 0,
+      "package": "nghttp2-1.68.1",
+      "archive_sha256": "f3496ed063af1722b375b3f7e1abb56e46d8dc1c287e878d876a6543af165a18",
+      "signed_date": "2026-04-25T19:27:59Z",
+      "all_compressed_blocks_match": true,
+      "compressed_block_count": 8,
+      "block_tamper_rejected": true,
+      "packing_list_file_hashes_match": true,
+      "verified_regular_payload_files": 8
+    },
+    {
+      "signature_valid_with_referenced_public_key": true,
+      "signature_tamper_rejected": true,
+      "public_key_record_sha256": "dea646a85d57873e538ec6156a079d6ecac5fac1cec51788de58878935035fe2",
+      "signed_message_sha256": "d7ab9c6df1ca6d413276014abcddd7b2da49b109e895b0ec34fc2d749fa1a1cd",
+      "openssl_exit_code": 0,
+      "package": "nghttp3-1.15.0",
+      "archive_sha256": "ea52f268b98807fefdaeec0004fc1cfad34667cf2b7051f0a78e8a854f2aea3e",
+      "signed_date": "2026-04-25T19:27:59Z",
+      "all_compressed_blocks_match": true,
+      "compressed_block_count": 7,
+      "block_tamper_rejected": true,
+      "packing_list_file_hashes_match": true,
+      "verified_regular_payload_files": 8
+    }
+  ],
+  "base_signed_checksums": {
+    "signature_valid_with_referenced_public_key": true,
+    "signature_tamper_rejected": true,
+    "public_key_record_sha256": "f9981a5eabe383bf408109819e4d40f5c748eeab0cba517e57c562659706a174",
+    "signed_message_sha256": "50bec66f28426a22b9c9436f6a87cf3e7029e636bb915ba1d0db80d638881b87",
+    "openssl_exit_code": 0,
+    "downloaded_plain_manifest_identical": true,
+    "image_downloaded_or_verified": false,
+    "image_hashes": {
+      "base79.tgz": "923d2e03f06408d50d4848334398c6d04b5514dcac7917badfc178a0eef248de",
+      "bsd.rd": "6f0974bf92e28e2a97594987cfd1db135fc2fb4aea00f3f3e35ca6f70448f034",
+      "install79.img": "210b4a4ef8966960b0dc2a08eb3c7d1fc20088902968d3e9b5fe7d17a18634f5",
+      "install79.iso": "7a4a92e953618035097c796a90b54424a0f3ae775552e1e7d102cf8a5130449f"
+    }
+  },
+  "reference_key_trust": "Downloaded official public release-key text, package key matched previously read release page; no system trust store modification or independently preexisting offline trust anchor.",
+  "no_package_execution_or_install": true,
+  "limits": [
+    "Native signify -Vz/pkg_add verification against independently trusted guest release keys still required.",
+    "No base image or errata payload downloaded/verified; signed SHA256 list only.",
+    "Signatures bind received bytes/key, not freshness, vulnerability status, base ABI availability or runtime behavior."
+  ],
+  "reference_sources": [
+    {
+      "url": "https://raw.githubusercontent.com/openbsd/src/master/usr.bin/signify/zsig.c",
+      "local_sha256": "a5298522dfcc73d7481442beb41fe685d951b4c1cb3b0b06d4aa74f0ec6dccb4"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openbsd/src/master/usr.bin/signify/signify.c",
+      "local_sha256": "5c4297e804888d468a6bf28311081afc8ec71238e3590df4a4aa28dc21becfc9"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openbsd/src/master/etc/signify/openbsd-79-pkg.pub",
+      "local_sha256": "d130d7a56d927974194c71b0e25f5929c6e11dca73fb604cfccca64c6ae1d85c"
+    },
+    {
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/7.9/amd64/SHA256.sig",
+      "local_sha256": "99db2ba3d63cddeeb9a1166319e48bf4b22224c48bbdc4deff8ecadc0f7b2786"
+    }
+  ],
+  "evidence_class": "developer-controlled static cross-check, not native acceptance/independent attestation"
+}

@@ -6,8 +6,9 @@ Decision owner: Cam (@gonz0w). Requirements: RP-02–RP-07. Gates: G01–G07.
 ## Context and decision
 
 The owner approved HAProxy and OpenBSD base tools where they fit. Use one HAProxy
-beta engine, with Go management and a narrow helper. Prioritize h2 on client and
-backend sides and h3 on the frontend. Use official OpenBSD ports for all additional
+beta engine, with Go management and a narrow helper. Require HTTP/1.1 and HTTP/2
+client/upstream behavior; frontend HTTP/3 is an optional bonus, disabled by default
+until separately qualified and never a beta blocker. Use official OpenBSD ports for all additional
 runtime dependencies. Prefer the base LibreSSL integration provided by the port;
 do not substitute custom-built TLS libraries. Evaluate base acme-client/httpd for
 the persistent certificate lifecycle. No redundant relayd frontend is justified.
@@ -38,6 +39,12 @@ official-port alternative, dependency/license consequences and proposed scope to
 the owner before changing engines. Convenience alone is not a blocker, and beta
 will not ship both engines. Post-beta pledge patching belongs to a separately
 authorized reusable repository under the user's GitHub.
+
+The owner subsequently prioritized a secure, easy product over HTTP/3 adoption.
+An absent, experimental or lagging HTTP/3 capability is not a material blocker to
+the required baseline and does not trigger an engine change. Keep HAProxy unless
+exact-package/required-behavior evidence demonstrates a secure-simplicity issue
+warranting an owner recommendation. O01 is outside beta acceptance.
 
 ## Exact-version follow-up — 2026-10-18
 

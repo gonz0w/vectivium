@@ -16,7 +16,9 @@ acceptance cannot be inferred from portable checks or documents.
 HAProxy is the one provisional beta engine. Go management, a narrow privileged
 helper, OpenBSD base tools where suitable and official OpenBSD ports for every
 extra runtime dependency are direction constraints. Caddy may be reconsidered
-only for a recorded material HAProxy feasibility blocker. No silent engine swap.
+only for a material blocker to the secure/simple required HTTP/1.1 and HTTP/2
+baseline. HTTP/3 is optional, disabled by default until separately qualified and
+never a beta blocker or engine-switch trigger. No silent engine swap.
 The beta is not pledged. Pledge patches belong after beta in a separate reusable
 patchset repository under gonz0w, only when its name/payload is authorized.
 

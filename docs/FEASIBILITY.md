@@ -15,9 +15,10 @@ selection. [Sources](SOURCES.md) distinguish recipe facts from package claims.
    3.4.7 at `2d508744d1d6a2867856f4f5bb3263b38ce5e4f8`, with an added socat runtime
    dependency. Neither proves what the selected stable release packages. Do not
    assume 3.2 docs describe 3.4 behavior or mix -current ports/packages with release.
-3. **QUIC qualification absent.** Both examined 3.2.0 and exact 3.2.25 INSTALL
-   label frontend QUIC experimental. Need exact-package UDP/h3, rejection/fallback and long
-   connection/reload evidence with base LibreSSL on the chosen architecture.
+3. **Required baseline qualification absent.** Need actual HTTP/1.1/HTTP/2
+   routing/streaming, TLS identity/trust/mTLS, health checks and bounded reload/
+   recovery/cleanup evidence on the exact package. Experimental frontend QUIC is
+   optional, disabled by default and never a beta blocker; defer it to O01.
 4. **Persistent ACME/apply integration unresolved.** Need base-tool compatibility,
    challenge ownership, restore/rotation and journaled partial-failure proof. No
    certificate, issuer account, native fixture or live endpoint was created.
@@ -55,8 +56,9 @@ Build/test-only tools also require an explicit installation approval; none added
    Read manuals and changelogs matching the exact package, including security
    updates. Re-evaluate 3.2 limitations if the selected package is another series.
 4. After explicit fixture approval, inspect `haproxy -vv`, linkage, config validation
-   and protocol capability. Match QUIC/PROMEX flags, available muxes, LibreSSL and
-   rc integration to actual observed behavior. NO_TEST in a recipe is not test
+   and required h1/h2 capability. Match available muxes, LibreSSL and rc integration
+   to actual observed behavior. Record QUIC/PROMEX build facts without treating
+   QUIC as required or enabling it. NO_TEST in a recipe is not test
    success. Run G01–G06 scenarios with independent clients, then G07–G10 as their
    implementations enter. Record native architecture coverage honestly.
 5. Produce a source-bound feasibility report and owner decision: keep HAProxy,
@@ -65,7 +67,8 @@ Build/test-only tools also require an explicit installation approval; none added
 
 ## Pass definition
 
-G01 requires a complete coherent target manifest and actual capability evidence;
-G03 must demonstrate a real QUIC/UDP path, not browser Alt-Svc alone or a client
-that silently falls back to h2. A successful compile/`-vv`/syntax check cannot pass
-traffic, TLS, recovery, independence or beta gates. All evidence is pending now.
+G01 requires a coherent target manifest and actual required capability evidence;
+G03 requires explicit h1.1/h2 client/upstream, streaming, gRPC and WebSocket evidence.
+Only optional O01 requires real QUIC/UDP proof; it is disabled by default and
+excluded from beta. A successful compile/`-vv`/syntax check cannot pass traffic,
+TLS, recovery, independence or beta gates. All runtime evidence remains pending.

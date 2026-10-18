@@ -24,9 +24,12 @@ At each milestone entry define independent fixtures/oracles for [G01–G12](docs
 exact commands/packages/clients, wall-clock/CPU/memory/disk/fd limits, failure
 injection points, expected errors and cleanup. Retain failed/interrupted outputs.
 Use synthetic hostnames and disposable lab state. No real CA account or public
-endpoint without approval. Clients must prove h3-only operation using UDP evidence;
-browser success alone may be h2 fallback. Include negative TLS identity/trust/mTLS,
-h2/gRPC streams, WebSocket, certificate rotation and reload/drain/rollback cases.
+endpoint without approval. Baseline tests require HTTP/1.1/HTTP/2, negative TLS
+identity/trust/mTLS, h2/gRPC streams, WebSocket, health checks, persistent certificate
+rotation and reload/drain/rollback/cleanup. HTTP/3 is optional, disabled by default
+and never a beta blocker. Only a separately reviewed O01 lane may add UDP/h3
+experiments; h3-only plus UDP evidence is required there because browser success
+may be h2 fallback. Do not broaden the baseline fixture to attempt optional QUIC.
 
 Tests own unique fixture IDs, paths, PIDs and sockets and record creation/removal.
 Bound supervisors and cleanup under success/failure/timeout/interruption; never

@@ -38,11 +38,20 @@ following its submission/contact steps.
 
 | Request | Exact proposed scope and decision needed |
 | --- | --- |
-| First native fixture | Approve the [bounded M1a proposal](feasibility/2026-10-18-static-proposal.md), nominate an exact isolated amd64 host/backend and its resource/network/teardown policy. The Mac is arm64; do not silently substitute AMD64 TCG or claim ARM64 coverage. |
-| Native effects | Separately approve only the seven enumerated official 7.9 packages, guest-only temporary test keys, loopback listeners/capture and bounded owned processes in that fixture. No host trust/perimeter/DNS/WAF/service changes or public CA account. |
+| First native fixture | Approve the [exact baseline M1a fixture packet](feasibility/baseline-fixture-approval.md), nominate an exact isolated amd64 host/backend and its resource/network/teardown policy. The Mac is arm64; do not silently substitute AMD64 TCG or claim ARM64 coverage. |
+| Native effects | Separately approve only the seven enumerated official 7.9 packages, guest-only temporary test keys, TCP-only loopback listeners/capture and bounded owned processes in that fixture. No host trust/perimeter/DNS/WAF/service changes or public CA account. |
 | Pledge patchset | After beta, approve an exact reusable patchset repository name/payload under gonz0w. No patchset repo is created now; preserve affected upstream licenses/style and reproducible port patches. |
 | Open-source release | After homelab validation, approve the original-material license, exact immutable payload, public visibility and release action. Preserve upstream obligations; private publication grants no relicensing permission. |
 
 The prior `gonz0w/reverseproxy` HTTP 404 remains an observation only; it is no
 longer the proposed destination. The current rename/publication receipt records
 Vectivium collision checks, signed identities, private visibility and readback.
+
+## Required protocol priority update — 2026-10-18
+
+The owner accepts lagging HTTP/3 adoption to prioritize a secure, easy product.
+HTTP/1.1 and HTTP/2 are required; HTTP/3 is an optional bonus, disabled by default
+until separately qualified and never a beta blocker. This direction authorizes
+signed reviewed documentation/gate updates in the existing private repository;
+it does not authorize the fixture, UDP effects or an engine switch. See
+[ADR-0003](adr/0003-required-h1-h2-optional-h3.md).

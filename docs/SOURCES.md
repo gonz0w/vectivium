@@ -34,3 +34,10 @@ archive/file hashes and its bundled documentation. The 3.2.0 observations above
 remain historical; notably DNS-01 was added by 3.2.25, while external persistence
 and experimental frontend QUIC remain documented. No cross-version functionality
 or native pass is inferred. Original immutable source records are preserved.
+
+The [static signature follow-up](feasibility/signature-crosscheck.json) now records
+existing-OpenSSL Ed25519 verification of the seven package archives, signed
+compressed blocks and 761 packing-list file hashes against official reference
+keys, plus the signed base checksum list. It is a developer-controlled static
+cross-check, not native acceptance or an independently established offline trust
+anchor. Media/errata payload and loaded TLS versions remain unverified.
