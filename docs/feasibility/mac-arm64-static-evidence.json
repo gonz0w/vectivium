@@ -1,0 +1,288 @@
+{
+  "observed_at": "2026-10-18T20:28:37.388596+00:00",
+  "target": "OpenBSD 7.9 arm64/aarch64 release packages under installed Mac HVF",
+  "package_closure": [
+    {
+      "name": "haproxy-3.2.15",
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/7.9/packages/aarch64/haproxy-3.2.15.tgz",
+      "bytes": 2615849,
+      "sha256": "ff47a4bed0ff23801fddce8b54a358da9b615bee6e6d12ecf8a968b162b454de",
+      "signature_crosscheck": {
+        "signature_valid_with_referenced_public_key": true,
+        "signature_tamper_rejected": true,
+        "public_key_record_sha256": "dea646a85d57873e538ec6156a079d6ecac5fac1cec51788de58878935035fe2",
+        "signed_message_sha256": "3c80294974caf3195bb760e6ed4de9e5a3ce1bccdac1f62e3e533c2afb185dfc",
+        "openssl_exit_code": 0
+      },
+      "compressed_blocks_match": true,
+      "packing_list_files_match": 33,
+      "metadata": [
+        "@name haproxy-3.2.15",
+        "@arch aarch64,arm64",
+        "@depend devel/pcre2:pcre2-*:pcre2-10.44",
+        "@wantlib c.103.0",
+        "@wantlib crypto.57.2",
+        "@wantlib pcre2-8.0.7",
+        "@wantlib pcre2-posix.1.0",
+        "@wantlib pthread.28.1",
+        "@wantlib ssl.60.2",
+        "@wantlib z.7.2"
+      ],
+      "elf_needed": {
+        "sbin/haproxy": [
+          "libc.so.103.0",
+          "libcrypto.so.57.2",
+          "libpcre2-8.so.0.7",
+          "libpcre2-posix.so.1.0",
+          "libpthread.so.28.1",
+          "libssl.so.60.2",
+          "libz.so.7.2"
+        ]
+      }
+    },
+    {
+      "name": "pcre2-10.44",
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/7.9/packages/aarch64/pcre2-10.44.tgz",
+      "bytes": 1310950,
+      "sha256": "bfede14f9d4528dbec53802321ef337617976dc39abda5de81637b76e4b93282",
+      "signature_crosscheck": {
+        "signature_valid_with_referenced_public_key": true,
+        "signature_tamper_rejected": true,
+        "public_key_record_sha256": "dea646a85d57873e538ec6156a079d6ecac5fac1cec51788de58878935035fe2",
+        "signed_message_sha256": "d55d2b99b144c00fe320b05c462c4681fd1abecad219f12a52538bd7ead3dab0",
+        "openssl_exit_code": 0
+      },
+      "compressed_blocks_match": true,
+      "packing_list_files_match": 125,
+      "metadata": [
+        "@name pcre2-10.44",
+        "@arch aarch64,arm64",
+        "@depend archivers/bzip2:bzip2-*:bzip2-1.0.8p0",
+        "@wantlib bz2.10.4",
+        "@wantlib c.103.0",
+        "@wantlib curses.16.0",
+        "@wantlib readline.6.0",
+        "@wantlib z.7.2"
+      ],
+      "elf_needed": {
+        "bin/pcre2grep": [
+          "libbz2.so.10.4",
+          "libc.so.103.0",
+          "libpcre2-8.so.0.7",
+          "libz.so.7.2"
+        ],
+        "bin/pcre2test": [
+          "libc.so.103.0",
+          "libcurses.so.16.0",
+          "libpcre2-16.so.0.6",
+          "libpcre2-32.so.0.6",
+          "libpcre2-8.so.0.7",
+          "libpcre2-posix.so.1.0",
+          "libreadline.so.6.0"
+        ],
+        "lib/libpcre2-16.so.0.6": [],
+        "lib/libpcre2-32.so.0.6": [],
+        "lib/libpcre2-8.so.0.7": [],
+        "lib/libpcre2-posix.so.1.0": [
+          "libpcre2-8.so.0.7"
+        ]
+      }
+    },
+    {
+      "name": "bzip2-1.0.8p0",
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/7.9/packages/aarch64/bzip2-1.0.8p0.tgz",
+      "bytes": 214898,
+      "sha256": "dc173cfe3e254711f140d53d316eea32544ebdb176d1f8366a89f20f5e0735e5",
+      "signature_crosscheck": {
+        "signature_valid_with_referenced_public_key": true,
+        "signature_tamper_rejected": true,
+        "public_key_record_sha256": "dea646a85d57873e538ec6156a079d6ecac5fac1cec51788de58878935035fe2",
+        "signed_message_sha256": "c69ffe0e172aa3fe75320b36d01f684e9ad2d85289186187f457e0da3e1d1cda",
+        "openssl_exit_code": 0
+      },
+      "compressed_blocks_match": true,
+      "packing_list_files_match": 14,
+      "metadata": [
+        "@name bzip2-1.0.8p0",
+        "@arch aarch64,arm64",
+        "@wantlib c.103.0"
+      ],
+      "elf_needed": {
+        "bin/bzip2": [
+          "libbz2.so.10.4",
+          "libc.so.103.0"
+        ],
+        "bin/bzip2recover": [
+          "libc.so.103.0"
+        ],
+        "lib/libbz2.so.10.4": []
+      }
+    },
+    {
+      "name": "curl-8.19.0",
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/7.9/packages/aarch64/curl-8.19.0.tgz",
+      "bytes": 4674148,
+      "sha256": "9c3c81bcc58e3ce0aaf0ef741120056c6611efe4dd01c9553764bef264302a9a",
+      "signature_crosscheck": {
+        "signature_valid_with_referenced_public_key": true,
+        "signature_tamper_rejected": true,
+        "public_key_record_sha256": "dea646a85d57873e538ec6156a079d6ecac5fac1cec51788de58878935035fe2",
+        "signed_message_sha256": "f6c24ad40d79a5bdf4c70a1c3d6c87b1f2167e819e5713217193b72481c33462",
+        "openssl_exit_code": 0
+      },
+      "compressed_blocks_match": true,
+      "packing_list_files_match": 547,
+      "metadata": [
+        "@name curl-8.19.0",
+        "@arch aarch64,arm64",
+        "@depend net/ngtcp2:ngtcp2-*:ngtcp2-1.22.1",
+        "@depend www/nghttp2:nghttp2-*:nghttp2-1.68.1",
+        "@depend www/nghttp3:nghttp3-*:nghttp3-1.15.0",
+        "@wantlib c.103.0",
+        "@wantlib crypto.57.2",
+        "@wantlib nghttp2.0.24",
+        "@wantlib nghttp3.3.4",
+        "@wantlib ngtcp2.5.4",
+        "@wantlib ngtcp2_crypto_libressl.0.1",
+        "@wantlib pthread.28.1",
+        "@wantlib ssl.60.2",
+        "@wantlib z.7.2"
+      ],
+      "elf_needed": {
+        "bin/curl": [
+          "libc.so.103.0",
+          "libcrypto.so.57.2",
+          "libcurl.so.26.34",
+          "libnghttp2.so.0.24",
+          "libnghttp3.so.3.4",
+          "libngtcp2.so.5.4",
+          "libngtcp2_crypto_libressl.so.0.1",
+          "libpthread.so.28.1",
+          "libssl.so.60.2",
+          "libz.so.7.2"
+        ],
+        "lib/libcurl.so.26.34": [
+          "libcrypto.so.57.2",
+          "libnghttp2.so.0.24",
+          "libnghttp3.so.3.4",
+          "libngtcp2.so.5.4",
+          "libngtcp2_crypto_libressl.so.0.1",
+          "libpthread.so.28.1",
+          "libssl.so.60.2",
+          "libz.so.7.2"
+        ]
+      }
+    },
+    {
+      "name": "ngtcp2-1.22.1",
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/7.9/packages/aarch64/ngtcp2-1.22.1.tgz",
+      "bytes": 991707,
+      "sha256": "972d70ed75597852ac58cc344a5e78548d710d7009e12d2c352e9be1ecdea340",
+      "signature_crosscheck": {
+        "signature_valid_with_referenced_public_key": true,
+        "signature_tamper_rejected": true,
+        "public_key_record_sha256": "dea646a85d57873e538ec6156a079d6ecac5fac1cec51788de58878935035fe2",
+        "signed_message_sha256": "3fc04dc1338c3b572c7f0597a79f54ecacde00bcb25bdf5b831817b9a78cb50e",
+        "openssl_exit_code": 0
+      },
+      "compressed_blocks_match": true,
+      "packing_list_files_match": 14,
+      "metadata": [
+        "@name ngtcp2-1.22.1",
+        "@arch aarch64,arm64",
+        "@wantlib crypto.57.2",
+        "@wantlib ssl.60.2"
+      ],
+      "elf_needed": {
+        "lib/libngtcp2.so.5.4": [],
+        "lib/libngtcp2_crypto_libressl.so.0.1": [
+          "libcrypto.so.57.2",
+          "libngtcp2.so.5.4",
+          "libssl.so.60.2"
+        ]
+      }
+    },
+    {
+      "name": "nghttp2-1.68.1",
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/7.9/packages/aarch64/nghttp2-1.68.1.tgz",
+      "bytes": 519464,
+      "sha256": "71585168cd0e45a3744bf0db39c1ab7f3e907fba1f74315df13a5f3c3c25b874",
+      "signature_crosscheck": {
+        "signature_valid_with_referenced_public_key": true,
+        "signature_tamper_rejected": true,
+        "public_key_record_sha256": "dea646a85d57873e538ec6156a079d6ecac5fac1cec51788de58878935035fe2",
+        "signed_message_sha256": "19d1ffd303b3866b23b64359697ec661f3b8954646a1c845217eca5f1915d604",
+        "openssl_exit_code": 0
+      },
+      "compressed_blocks_match": true,
+      "packing_list_files_match": 8,
+      "metadata": [
+        "@name nghttp2-1.68.1",
+        "@arch aarch64,arm64"
+      ],
+      "elf_needed": {
+        "lib/libnghttp2.so.0.24": []
+      }
+    },
+    {
+      "name": "nghttp3-1.15.0",
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/7.9/packages/aarch64/nghttp3-1.15.0.tgz",
+      "bytes": 434528,
+      "sha256": "bbfc74d06d1e25aba122509ff74d13b63ec8a3fcfc1db73cc794a47f12a09763",
+      "signature_crosscheck": {
+        "signature_valid_with_referenced_public_key": true,
+        "signature_tamper_rejected": true,
+        "public_key_record_sha256": "dea646a85d57873e538ec6156a079d6ecac5fac1cec51788de58878935035fe2",
+        "signed_message_sha256": "de501d46add8665df644ff5591c9fa28e3ddf84a68d5188c6d538decf6026155",
+        "openssl_exit_code": 0
+      },
+      "compressed_blocks_match": true,
+      "packing_list_files_match": 8,
+      "metadata": [
+        "@name nghttp3-1.15.0",
+        "@arch aarch64,arm64"
+      ],
+      "elf_needed": {
+        "lib/libnghttp3.so.3.4": []
+      }
+    }
+  ],
+  "base_checksum_signature_crosscheck": {
+    "signature_valid_with_referenced_public_key": true,
+    "signature_tamper_rejected": true,
+    "public_key_record_sha256": "f9981a5eabe383bf408109819e4d40f5c748eeab0cba517e57c562659706a174",
+    "signed_message_sha256": "aeaba5084da8b72c540f3b46cbcaf82bfa7b3ac4057392893c24d1e6e1b7ab84",
+    "openssl_exit_code": 0
+  },
+  "install_iso": {
+    "url": "https://cdn.openbsd.org/pub/OpenBSD/7.9/arm64/install79.iso",
+    "bytes": 613474304,
+    "sha256": "49786ab82868b6e508a0117c0c1567694a2f6b46caf8972c726868617b8c22fb",
+    "downloaded": false
+  },
+  "aggregate_download": {
+    "iso_bytes": 613474304,
+    "all_34_syspatch_bytes": 53805880,
+    "package_bytes": 10761544,
+    "total_bytes": 678041728,
+    "one_gib": 1073741824,
+    "headroom_bytes": 395700096
+  },
+  "limits": [
+    "Official ARM64 release HAProxy is 3.2.15, PCRE2 10.44 and curl 8.19.0; stable binary updates directory absent for aarch64.",
+    "This is a trusted-official-artifact functional proposal, not beta acceptance, current-version security clearance or untrusted-worker qualification.",
+    "No media/syspatch payload downloaded or verified; native load/behavior remain unrun."
+  ],
+  "exact_package_manuals": [
+    {
+      "archive_member": "share/doc/haproxy/configuration.txt",
+      "sha256": "f38680d1250107607cd24675b036d140d53767d8f3e88502378fa9ad708fd345",
+      "source_package": "haproxy-3.2.15"
+    },
+    {
+      "archive_member": "share/doc/haproxy/management.txt",
+      "sha256": "c7ed9b1b2203d972363742d3e20c70fd8615b0e45842dcc3a6639ba953691519",
+      "source_package": "haproxy-3.2.15"
+    }
+  ]
+}

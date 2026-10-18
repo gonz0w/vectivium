@@ -5,11 +5,14 @@ selection. [Sources](SOURCES.md) distinguish recipe facts from package claims.
 
 ## First concrete blockers
 
-1. **Target tuple absent.** Select one supported OpenBSD release plus architecture
-   from the intended homelab and its matching official package/ports channel.
+1. **Functional fixture approval and eventual product tuple pending.** Keep the
+   first functional test on the local Mac, with coherent release/architecture
+   and official package inputs; homelab hardware qualification comes later.
    The [read-only follow-up](feasibility/2026-10-18-static-proposal.md) now recommends
-   7.9 amd64 and records official package checksums, declared/ELF closure and static
-   build strings. It is a proposal, not an accepted target or native readback.
+   an updated 7.9 amd64 reference and records static checksums/closure. The
+   [revised Mac-first packet](feasibility/baseline-fixture-approval.md) recommends
+   an ARM64/HVF release-package functional probe with explicit local TCG option.
+   No external amd64 host is required; no variant is approved or run yet.
 2. **Recipe/version drift.** The provided 3.2.23 recipe is pinned historically at
    `6561d015d65b17972e5c00e581b8813f0c431374`. Read-only pickup found current recipe
    3.4.7 at `2d508744d1d6a2867856f4f5bb3263b38ce5e4f8`, with an added socat runtime

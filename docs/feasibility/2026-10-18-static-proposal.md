@@ -1,7 +1,11 @@
 # First feasibility proposal — static research, 2026-10-18
 
-Recommendation: **OpenBSD 7.9 amd64, official 7.9-stable HAProxy 3.2.25**, with
-matching 7.9 base errata and package updates. This is the current official release
+Updated reference tuple: **OpenBSD 7.9 amd64, official 7.9-stable HAProxy 3.2.25**,
+with matching 7.9 base errata/package updates. This is no longer a prerequisite
+for the first functional test. Preserve the owner's local-Mac-first plan: the
+[revised packet](baseline-fixture-approval.md) recommends a bounded ARM64/HVF
+release-package probe, with explicit local amd64/TCG alternative if testing the
+updated 3.2.25 package first is preferred. This is the current official release
 at observation, released May 19, 2026. It is a proposed native experiment target,
 not an installed/qualified product. [Static evidence](static-package-evidence.json)
 contains exact archive hashes, dependency declarations, ELF DT_NEEDED and source
@@ -13,17 +17,22 @@ disabled by default until O01 qualification and cannot block beta. The concrete
 [baseline fixture approval request](baseline-fixture-approval.md) supersedes the
 original QUIC-oriented experiment scope; no runtime approval has been granted.
 
-## Why amd64 first
+## Local Mac first; homelab hardware later
 
-The Mac reports arm64. Official 7.9 release packages include HAProxy 3.2.15 for
-both amd64 and aarch64/arm64. The official 7.9 packages-stable directory currently
-offers amd64 and i386 only; its amd64 HAProxy is 3.2.25. Aarch64 packages-stable
-returned 404. Prefer the updated official amd64 binary for this first feasibility
-target rather than treating the older arm64 release binary as equally updated.
-This requires an approved isolated x86-64 homelab VM/backend; its exact host is
-not known. Do not start an emulated AMD64 TCG VM on this Mac or treat that as a
-qualified isolation boundary. ARM64 support/coverage is a separate future gate;
-an official matching stable-ports arm64 build would need a separate build plan.
+HTTP/1.1/HTTP/2 do not require amd64. Installed QEMU 11.1.1 advertises ARM64 HVF
+and x86 TCG on this arm64 Mac; required firmware is already present. Prefer the
+small ARM64/HVF functional probe, whose exact official release closure is
+[recorded separately](mac-arm64-static-evidence.json). It uses HAProxy 3.2.15,
+PCRE2 10.44 and curl 8.19.0 because the aarch64 stable binary-update directory is
+absent. This is not current-version security clearance or qualification of 3.2.25.
+
+The updated 3.2.25 amd64 tuple below remains a coherent official stable reference.
+If its exact-version coverage is required for the first probe, use the existing
+Mac's bounded TCG alternative after explicit approval, with functional-only,
+non-performance/non-isolation claims. A fresh unknown x86 KVM host is not required.
+Future actual-amd64 hardware qualification/performance belongs to the homelab
+phase. A matching ARM64 stable-ports build would need a separate build plan;
+neither architecture is silently qualified by evidence from the other.
 
 ## Resolve historical/current/release sources
 

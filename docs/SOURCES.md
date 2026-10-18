@@ -41,3 +41,10 @@ compressed blocks and 761 packing-list file hashes against official reference
 keys, plus the signed base checksum list. It is a developer-controlled static
 cross-check, not native acceptance or an independently established offline trust
 anchor. Media/errata payload and loaded TLS versions remain unverified.
+
+The [ARM64 Mac option](feasibility/mac-arm64-static-evidence.json) adds a separate
+official 7.9 release closure (HAProxy 3.2.15, PCRE2 10.44, curl 8.19.0), exact ELF
+imports, SHA256 and signature/block/file cross-checks. It is not blended with the
+updated amd64 package record. Media/patch directory sizes are included to bound
+the complete input set; their payload verification and actual VM behavior remain
+pending. The owner retains local Mac first, homelab later.

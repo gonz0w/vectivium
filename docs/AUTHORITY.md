@@ -38,7 +38,7 @@ following its submission/contact steps.
 
 | Request | Exact proposed scope and decision needed |
 | --- | --- |
-| First native fixture | Approve the [exact baseline M1a fixture packet](feasibility/baseline-fixture-approval.md), nominate an exact isolated amd64 host/backend and its resource/network/teardown policy. The Mac is arm64; do not silently substitute AMD64 TCG or claim ARM64 coverage. |
+| First functional fixture | Approve the [Mac-local M1a packet](feasibility/baseline-fixture-approval.md): ARM64/HVF with official release HAProxy 3.2.15, or explicitly choose updated 3.2.25 amd64/TCG functional-only. No new x86 host is required; preserve version/architecture/isolation/performance limits. |
 | Native effects | Separately approve only the seven enumerated official 7.9 packages, guest-only temporary test keys, TCP-only loopback listeners/capture and bounded owned processes in that fixture. No host trust/perimeter/DNS/WAF/service changes or public CA account. |
 | Pledge patchset | After beta, approve an exact reusable patchset repository name/payload under gonz0w. No patchset repo is created now; preserve affected upstream licenses/style and reproducible port patches. |
 | Open-source release | After homelab validation, approve the original-material license, exact immutable payload, public visibility and release action. Preserve upstream obligations; private publication grants no relicensing permission. |
@@ -55,3 +55,11 @@ until separately qualified and never a beta blocker. This direction authorizes
 signed reviewed documentation/gate updates in the existing private repository;
 it does not authorize the fixture, UDP effects or an engine switch. See
 [ADR-0003](adr/0003-required-h1-h2-optional-h3.md).
+
+## Local-Mac execution priority correction — 2026-10-18
+
+The owner chose local Mac CI now and homelab servers later. The earlier unknown
+x86-host prerequisite was too restrictive. The revised packet uses installed
+Mac capabilities and separates a trusted official-artifact functional lab from
+untrusted-worker isolation and future hardware/performance qualification. This
+corrects a proposal, not an execution approval. No variant may start yet.
