@@ -1,0 +1,50 @@
+[
+  {
+    "id": "ports-current.Makefile",
+    "repository": "openbsd/ports",
+    "path": "net/haproxy/Makefile",
+    "revision": "2d508744d1d6a2867856f4f5bb3263b38ce5e4f8",
+    "url": "https://github.com/openbsd/ports/blob/2d508744d1d6a2867856f4f5bb3263b38ce5e4f8/net/haproxy/Makefile",
+    "sha256": "fb7eaa947a4b4a51efeb560ec58bc4ab5bf4fde9bcc81b418b93ae6716abe5c0"
+  },
+  {
+    "id": "ports-3.2.23.Makefile",
+    "repository": "openbsd/ports",
+    "path": "net/haproxy/Makefile",
+    "revision": "6561d015d65b17972e5c00e581b8813f0c431374",
+    "url": "https://github.com/openbsd/ports/blob/6561d015d65b17972e5c00e581b8813f0c431374/net/haproxy/Makefile",
+    "sha256": "1b369c4d40936a119649a37bac19812faa93d959dbbbf2b5b3f2399686748a0c"
+  },
+  {
+    "id": "INSTALL-3.2.0",
+    "repository": "haproxy/haproxy",
+    "path": "INSTALL",
+    "revision": "e134140d282c006417945d78e7964cc8fa14586a",
+    "url": "https://github.com/haproxy/haproxy/blob/e134140d282c006417945d78e7964cc8fa14586a/INSTALL",
+    "sha256": "ef483a6a06664260f744b65aeed29e6ac0eec2e9f03403b92079526487b44ec0"
+  },
+  {
+    "id": "configuration-3.2.0.txt",
+    "repository": "haproxy/haproxy",
+    "path": "doc/configuration.txt",
+    "revision": "e134140d282c006417945d78e7964cc8fa14586a",
+    "url": "https://github.com/haproxy/haproxy/blob/e134140d282c006417945d78e7964cc8fa14586a/doc/configuration.txt",
+    "sha256": "861500867b48a24d3ee25da688915e8224a81c31aaaa53978ea460022352d4ce"
+  },
+  {
+    "id": "management-3.2.0.txt",
+    "repository": "haproxy/haproxy",
+    "path": "doc/management.txt",
+    "revision": "e134140d282c006417945d78e7964cc8fa14586a",
+    "url": "https://github.com/haproxy/haproxy/blob/e134140d282c006417945d78e7964cc8fa14586a/doc/management.txt",
+    "sha256": "e27c6ebd402cd57074e84e2c9835a1cd9d49d81416fb407ca20c162d1e61c3d7"
+  },
+  {
+    "id": "LICENSE-3.2.0",
+    "repository": "haproxy/haproxy",
+    "path": "LICENSE",
+    "revision": "e134140d282c006417945d78e7964cc8fa14586a",
+    "url": "https://github.com/haproxy/haproxy/blob/e134140d282c006417945d78e7964cc8fa14586a/LICENSE",
+    "sha256": "0717ca51fceaa25ac9e5ccc62e0c727dcf27796057201fb5fded56a25ff6ca28"
+  }
+]

@@ -1,0 +1,46 @@
+# Testing conventions
+
+## Foundation checks authorized now
+
+Run `make verify` with the existing Python 3 (pickup: 3.14.7). It parses JSON,
+checks local Markdown links, requirement/gate consistency, retained token hash
+and unchanged not-run product status. `make standards-check` also reads immutable
+Git blobs from `~/DEV/Suite-Standards` to check adopted file hashes without fetch,
+checkout changes or executing that repository's scripts. Review `git diff --check`
+and the full diff. These are document checks, not product/native/security tests.
+No install, listener, VM, certificate generation or native experiment is authorized.
+
+## Later milestone design
+
+Before candidate execution, use an approved qualified boundary under the pinned
+suite CI trust/capacity policy. No worker receives home, signing/SSH agent,
+provider credentials or live-LAN authority. No worker is qualified merely by a
+manifest, clean tree or available hypervisor. Capacity reservations are accounting,
+not isolation. Coordinate with the suite owner without taking over its lifecycle.
+Mac portable evidence does not establish OpenBSD behavior; emulated/architecture
+coverage must be labeled accurately. No extra native/VM tests in this task.
+
+At each milestone entry define independent fixtures/oracles for [G01–G12](docs/ACCEPTANCE.md),
+exact commands/packages/clients, wall-clock/CPU/memory/disk/fd limits, failure
+injection points, expected errors and cleanup. Retain failed/interrupted outputs.
+Use synthetic hostnames and disposable lab state. No real CA account or public
+endpoint without approval. Clients must prove h3-only operation using UDP evidence;
+browser success alone may be h2 fallback. Include negative TLS identity/trust/mTLS,
+h2/gRPC streams, WebSocket, certificate rotation and reload/drain/rollback cases.
+
+Tests own unique fixture IDs, paths, PIDs and sockets and record creation/removal.
+Bound supervisors and cleanup under success/failure/timeout/interruption; never
+kill by broad name or reclaim a resource solely because time elapsed. Reconcile
+actual ownership before teardown and never touch another task's fixture. Test
+cleanup preserves durable account/key/cert state according to the designed policy.
+
+When Go exists, use gofmt, affected-package tests, vet/static analysis, targeted
+race checks and bounded fuzzing of parsers/protocols as justified by behavior and
+the milestone threat model. Pin toolchain/modules; review advisories/provenance.
+Do not add placeholder implementation-mirroring tests or install a blanket tool
+suite. Native security/recovery and browser/accessibility evidence remain distinct.
+
+Record tested base/head/tree, standards/verifier/plan/input hashes, OS/arch/package
+closure, results, time bounds and cleanup receipts. Changed source/base/verifier/
+policy/environment invalidates dependent deep evidence. Require reviewed current
+gates before beta; no skipped result is converted into success.

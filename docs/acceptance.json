@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "status": "foundation-only",
+  "beta_pledged": false,
+  "gates": [
+    {
+      "id": "G01",
+      "requirements": [
+        "RP-01",
+        "RP-04"
+      ],
+      "status": "not-run",
+      "evidence": []
+    },
+    {
+      "id": "G02",
+      "requirements": [
+        "RP-02",
+        "RP-03"
+      ],
+      "status": "not-run",
+      "evidence": []
+    },
+    {
+      "id": "G03",
+      "requirements": [
+        "RP-03",
+        "RP-04"
+      ],
+      "status": "not-run",
+      "evidence": []
+    },
+    {
+      "id": "G04",
+      "requirements": [
+        "RP-05"
+      ],
+      "status": "not-run",
+      "evidence": []
+    },
+    {
+      "id": "G05",
+      "requirements": [
+        "RP-02",
+        "RP-06"
+      ],
+      "status": "not-run",
+      "evidence": []
+    },
+    {
+      "id": "G06",
+      "requirements": [
+        "RP-05",
+        "RP-06"
+      ],
+      "status": "not-run",
+      "evidence": []
+    },
+    {
+      "id": "G07",
+      "requirements": [
+        "RP-07"
+      ],
+      "status": "not-run",
+      "evidence": []
+    },
+    {
+      "id": "G08",
+      "requirements": [
+        "RP-08"
+      ],
+      "status": "not-run",
+      "evidence": []
+    },
+    {
+      "id": "G09",
+      "requirements": [
+        "RP-01",
+        "RP-06",
+        "RP-08"
+      ],
+      "status": "not-run",
+      "evidence": []
+    },
+    {
+      "id": "G10",
+      "requirements": [
+        "RP-09"
+      ],
+      "status": "not-run",
+      "evidence": []
+    },
+    {
+      "id": "G11",
+      "requirements": [
+        "RP-10"
+      ],
+      "status": "not-run",
+      "evidence": []
+    },
+    {
+      "id": "G12",
+      "requirements": [
+        "RP-10"
+      ],
+      "status": "not-run",
+      "evidence": []
+    }
+  ]
+}
