@@ -1,0 +1,344 @@
+{
+  "title": "Independent final N3 source/assumption review",
+  "disposition": "Eligible for source-only integration; no unresolved blocking finding in reviewed corrected code. Full fixture NOT dispatch-ready; no native/probe approval or product acceptance.",
+  "scope": "Independent agent adversarial review of source,all28bootstrap challenge dispositions,actual retained output/image evidence,pinned primary source,and author-run bounded offline receipts. No candidate/guest/product/build/VM/listener execution,signals,Git edits or historical report edits by reviewer.",
+  "source_manifest_sha256": "08315f6235e96f871fafa159be380cb2e9b8f1848eb466d1d0d338cf6758cd36",
+  "source_test_snapshot": {
+    "algorithm": "SHA256 of sorted compact JSON mapping relative path to bytes+sha256",
+    "sha256": "e06a67f15b2f8d90bc6e5ce6fff9047b3cdfd5b1d4ab056a63a3864feb6eacab",
+    "files": {
+      "tools/native_fixture/README.md": {
+        "bytes": 5142,
+        "sha256": "8d6e3b9ecd3dd8934f9ff5ead61de1ab88775f204421baf6ef5b930573a2a989"
+      },
+      "tools/native_fixture/bootstrap_checks.sh": {
+        "bytes": 4259,
+        "sha256": "2426dc121b24fdeb8713246f745c146f401d2f1f3af898ad3a6ad81893b14548"
+      },
+      "tools/native_fixture/guest.sh": {
+        "bytes": 11072,
+        "sha256": "3f7454fdb74c1e66b77d5a474cbae3c0158ed774f596d119306dc038875dfaca"
+      },
+      "tools/native_fixture/guest_lifecycle.sh": {
+        "bytes": 2237,
+        "sha256": "ebaae79e5ffdbd28bc730840a21dd834f493859d17df7a78584ad2308148ad9a"
+      },
+      "tools/native_fixture/host.py": {
+        "bytes": 40926,
+        "sha256": "cf376fef55ed3cc71f59feea99b14459fc6c3a7acc2577021125d2cb9b4f2277"
+      },
+      "tools/native_fixture/installed_checks.sh": {
+        "bytes": 3566,
+        "sha256": "9338661851bd5583ee85a58ae2bab7279ab610c5ff321089cf9fd3b10b95f817"
+      },
+      "tools/native_fixture/lifecycle.py": {
+        "bytes": 3489,
+        "sha256": "51d1ee9bcbf8a94e53dfe97a0aa51f199ffdfa44b7471fd0a199f9f344a6e993"
+      },
+      "tools/native_fixture/phase_audit.py": {
+        "bytes": 1782,
+        "sha256": "31b5e50d5ae8204944ebe303948627f6ea8a303a61e6ccbfdce4425aba2b3ccb"
+      },
+      "tools/native_fixture/ramdisk.sh": {
+        "bytes": 1844,
+        "sha256": "50799f090c087d77e6d15c987bc8a3b781ba0e07e214613c82d7e9f61504d0ba"
+      },
+      "tools/native_fixture/serial_driver.py": {
+        "bytes": 8416,
+        "sha256": "6a955e42f9771ebaab07a6e7efc08f806299641cbbfbfefdc0f049d0c0179141"
+      },
+      "tools/native_fixture/verify_inputs.py": {
+        "bytes": 2511,
+        "sha256": "a33a26be9c6448645f5d71f6efc9780809bc6fb1f23017ede2bce325a046fffb"
+      },
+      "tests/native_fixture/recorded-installer.json": {
+        "bytes": 21859,
+        "sha256": "13b42b5b0143dc6a44dabe6e59c1d39a7976f8f110269c8f640cb6bc399b9ff6"
+      },
+      "tests/native_fixture/release-output.json": {
+        "bytes": 13479,
+        "sha256": "12a4c72120b2953605d8aef0a7e45ad055a4554e84ca1b92cbcc189dec8159a3"
+      },
+      "tests/native_fixture/test_bootstrap_checks.py": {
+        "bytes": 10816,
+        "sha256": "c49370f93735dcc9678652757080758228c72c7a80066970b4759065358a8017"
+      },
+      "tests/native_fixture/test_guest_lifecycle.py": {
+        "bytes": 3555,
+        "sha256": "e2588b9d950d4772c031d917a3d94d2107c95f2ac2fae4a97fc95e80fbe3ba7d"
+      },
+      "tests/native_fixture/test_host.py": {
+        "bytes": 7468,
+        "sha256": "94afe4317ba892f3eee7c2f28e4fb5977c48888827a6d118c32efb14b1d22c70"
+      },
+      "tests/native_fixture/test_lifecycle.py": {
+        "bytes": 6194,
+        "sha256": "40db6f93424acc7ad6508817d21df597f69cd37b98f21df3a473a80caf4ce396"
+      },
+      "tests/native_fixture/test_phase.py": {
+        "bytes": 2607,
+        "sha256": "5ca8d0680db7f69b9755a635b0923ee75b654233cc394006e34e800c33f8a34c"
+      },
+      "tests/native_fixture/test_preflight.py": {
+        "bytes": 2235,
+        "sha256": "b43fa63bfce625ffa1c1b97ceac3fdc95d1fdef61423c2868552fb3f7116446c"
+      },
+      "tests/native_fixture/test_ramdisk.py": {
+        "bytes": 6541,
+        "sha256": "e92afcc36929d4b35520fb89794c871b0532f509cb9c18396d2d9ee909c5530e"
+      },
+      "tests/native_fixture/test_serial.py": {
+        "bytes": 5941,
+        "sha256": "8ec1c924a59a49723a7a3ee67449aa66a9aa42207148d8e712d205cb262f25c0"
+      }
+    }
+  },
+  "test_evidence": {
+    "run": "n3-offline/final2",
+    "tests": 51,
+    "test_seconds": 22.297,
+    "envelope_seconds": 22.577535250224173,
+    "exit_code": 0,
+    "remaining_group": [],
+    "cleanup_errors": [],
+    "run_path_absent": true,
+    "cleanup_confirmed": true,
+    "receipt_sha256": "b148de6e09c2ad0f77d5cbcfe2a51946dad5a41fc8a7f2253bfd23d6e0111884",
+    "log_sha256": "b2f043fa043841b09411005108383b03195d0d027839c405052884ae5e036791",
+    "profile_sha256": "886d07cb93a2a7e052b928ae92855e1e57f3cb243770285565062ff5abc1499e",
+    "source_and_test_hashes_match": true,
+    "qualification": "Evidence inspected, not rerun by reviewer; author envelope cleanup receipt, not a fresh independent process observer."
+  },
+  "retained_failures": {
+    "first": "46tests/4failures; dynamic heredoc temporary-file boundary behavior,not native failure",
+    "review1": "46tests/1failure; translated test path accidentally changed literal installurl content",
+    "review2": "47tests pass before final review fixes",
+    "final": "Envelope FileNotFoundError during sampled temp accounting at7.16s; cleanup confirmed; not test success",
+    "wrapper_fix": "One lstat per entry,tolerate only FileNotFoundError,count regular/symlink bytes without following; aggregate monitoring sampled,not quota; process/network/file boundary unchanged."
+  },
+  "adversarial_findings_addressed": [
+    "Both mount-order assumptions",
+    "Missing both-boot persistence/context proof",
+    "Global noglob side effect",
+    "Real OpenBSD Z/dash versus Mac-like mock",
+    "Public-key/ps/hash/context producer-status masking",
+    "Omitted reachable SMALL builtins,with explicit list and removal negatives",
+    "Synthetic postboot/firmware positives replaced by verified literal historical spans",
+    "Deterministic public media staging modes without claiming native ISO access"
+  ],
+  "assumption_dispositions": [
+    {
+      "id": "C01",
+      "status": "corrected-source; native-output-open",
+      "conclusion": "Both old positional mount guards use one bounded diagnostic snapshot and exact whole-token option-set checks; no claim about the unretained N2 failing mount string."
+    },
+    {
+      "id": "C02",
+      "status": "corrected-source",
+      "conclusion": "Exact source/target/fstype and local/readonly semantics retained. Only16hex.a annotation on exact sd0a accepted; wrong/raw/DUID-only aliases, duplicates and malformed flags fail."
+    },
+    {
+      "id": "C03",
+      "status": "image/source-closure-checked",
+      "conclusion": "New dd/sed/read-r use is within actual SMALL image/source closure. Explicit builtin list includes continue,colon,cd,left-bracket,echo; fixed MAKEDEV cd1 never reaches unrelated dodisk let/finddisks local. Removal-negative tests cover omissions."
+    },
+    {
+      "id": "C04",
+      "status": "corrected-source; persistence-native-open",
+      "conclusion": "Staged/final config pairs share explicit-status hash checks; exact readback required before READY. Five plausible-output/nonzero hash/context regressions now stop. Native write/sync/reboot persistence still unobserved."
+    },
+    {
+      "id": "C05",
+      "status": "actual-replay-grounded; mapping-native-open",
+      "conclusion": "Firmware root listing uses complete exact bsd file/etc directory entries from retained M1a grammar; no /etc listing was invented as actual. Fresh firmware mapping still must stop on mismatch."
+    },
+    {
+      "id": "C06",
+      "status": "actual-replay-grounded",
+      "conclusion": "I independently verified every retained release-output span is a literal substring of CR-normalized M1a console with matching original digest. Installer spans retain N1 provenance. New N3 receipts remain specified protocol, not claimed historical output."
+    },
+    {
+      "id": "C07",
+      "status": "documented-native-unknown",
+      "conclusion": "First boot rc.firsttime activity and automatic SSH/iked/isakmpd private keys are disclosed. RAMDISK-only discovery avoids installed first boot; separate base-only variant requires explicit effects."
+    },
+    {
+      "id": "C08",
+      "status": "historical-evidence-grounded; fresh-native-open",
+      "conclusion": "GENERIC#211 and patched#16 match actual M1a output. Driver and installed preflight distinguish phases; unsupported synthetic#13 removed. This is a historical functional target."
+    },
+    {
+      "id": "C09",
+      "status": "corrected-source",
+      "conclusion": "Both installed boots require root/media identity, fresh controller context, UID, exact persisted config hashes and public keys before patch/package mutation. installurl is not silently rewritten."
+    },
+    {
+      "id": "C10",
+      "status": "corrected-source; exact-native-records-open",
+      "conclusion": "Public payloads must be nonempty56character records equal to pinned references; reader/trailer failures propagate. Exact installed key records remain new discovery, not qualified by constructed controls."
+    },
+    {
+      "id": "C11",
+      "status": "historically-supported; fresh-native-open",
+      "conclusion": "Native signify-Vz with /dev/null verified-message output has actual M1a and dated zsig source evidence. Fresh native key/archive verification remains required, with no bypass."
+    },
+    {
+      "id": "C12",
+      "status": "historical-evidence-grounded; fresh-native-open",
+      "conclusion": "Exact local mirror/31patch output and#16 are historical M1a facts. New inventory producers retain status independently of sorting/cmp; context+patchhash receipt gates planned reboot. No auto rerun on exit2 or reorder-kernel conflict."
+    },
+    {
+      "id": "C13",
+      "status": "corrected-host-source; ISO-native-open",
+      "conclusion": "Public payload directories/files receive deterministic0755/0644 modes before ISO; symlink/nonregular payload nodes rejected. ISO mode representation and actual _syspatch readability remain unknown, not proven by host chmod."
+    },
+    {
+      "id": "C14",
+      "status": "historical-evidence-grounded; fresh-native-open",
+      "conclusion": "Seven exact package names and local pkg_add semantics have M1a evidence. Fresh ABI/scripts/native inventory are still required; minimum discovery omits packages entirely."
+    },
+    {
+      "id": "C15",
+      "status": "corrected-source; fresh-native-open",
+      "conclusion": "Both installed phases emit actual ifconfig and accept only lo0/enc0/pflog0. Exact QEMU no-NIC constraints remain; absence of NIC does not mean absence of base daemons/PF."
+    },
+    {
+      "id": "C16",
+      "status": "corrected-source",
+      "conclusion": "Global set-f removed; post-preflight caller regression expands all7package glob paths. Helpers do not intentionally leave caller shell globbing disabled."
+    },
+    {
+      "id": "C17",
+      "status": "corrected-known-bootstrap-producers",
+      "conclusion": "Explicit status checks now cover mount,config hashes/context,public-key trailers,inventories and guest ps fields. Nonzero-with-plausible-output cases test actual corrected functions. This does not claim every later full-product diagnostic/oracle is qualified."
+    },
+    {
+      "id": "C18",
+      "status": "corrected-source; actual-guest-lifecycle-open",
+      "conclusion": "Pinned OpenBSD header/ps source proves Z may show birth dash. Fresh Z is waited only for captured shell child, never signaled; absence required afterward; recycled still-present Z fails. Live signals retain original birth+comm checks."
+    },
+    {
+      "id": "C19",
+      "status": "native-open",
+      "conclusion": "Actual new daemon parent/child observations remain unknown. Parent/listener disappearance is not full descendant cleanup. Whole-VM teardown is a separate outer resource boundary; no broad process-name kills introduced."
+    },
+    {
+      "id": "C20",
+      "status": "native-open",
+      "conclusion": "New httpd prefork/log filenames/query-nonce behavior is source-derived and unobserved. Existing public-file0755/0644 correction is grounded by M1a403 history. Future raw log diagnostics remain necessary."
+    },
+    {
+      "id": "C21",
+      "status": "native-open; full-fixture-held",
+      "conclusion": "Full generated HAProxy bytes still need exact native-c validation and delivery. Portable compiler/goldens and fixed sleep are not native readiness."
+    },
+    {
+      "id": "C22",
+      "status": "native-open",
+      "conclusion": "Pristine positive delivery/default-deny/sentinel bounded-origin oracles remain unobserved and are not WAF/no-bypass product acceptance. No protocol fallback inferred as success."
+    },
+    {
+      "id": "C23",
+      "status": "native-open",
+      "conclusion": "Exact new curl TLS/mTLS exit/stderr/metrics remain unknown. Strict source-grounded classifiers must fail/inconclusive on unknown text; generic nonzero cannot pass. Mock/primary-source snippets do not establish actual LibreSSL diagnostics."
+    },
+    {
+      "id": "C24",
+      "status": "native-open; containment-explicit",
+      "conclusion": "Guest-generated keys/time-validity remain real effects, never performed here. Private material is not exported. RAMDISK proposal discloses installer password; one-boot variant additionally discloses base host keys."
+    },
+    {
+      "id": "C25",
+      "status": "improved-bootstrap-diagnostics; full-fixture-open",
+      "conclusion": "Mount/device/platform/hash diagnostics expose early setup failures; strict custody never converts VM exit into case success. Pre-trap/after-final-command diagnostic/export behavior remains a full-fixture discovery concern, not newly qualified."
+    },
+    {
+      "id": "C26",
+      "status": "normal-preparation-historically-observed",
+      "conclusion": "N2 exact host preparation/signatures/cross-build were observed; N3 public-mode source change is offline-tested only. Future object availability/tool/source/capacity and security disposition remain gates."
+    },
+    {
+      "id": "C27",
+      "status": "normal-error-teardown-actual; abrupt-recovery-mocked",
+      "conclusion": "N2 independent49PID/47group/handle/path/5unrelatedVM observations remain historical. N3 offline finalizer/recovery tests do not qualify every abrupt-loss path or hard memory isolation."
+    },
+    {
+      "id": "C28",
+      "status": "product-gates-open",
+      "conclusion": "All unexercised product/security/platform/ACME/reload/HTTP3/gRPC/WebSocket and full suite gates remain pending. Beta not pledged; no deployment, release or native dispatch approval."
+    }
+  ],
+  "minimum_discovery": "Propose one separately frozen/approved RAMDISK-only setup probe: omit Go/product binary,packages,patch archives,listeners,TLS keys; emit bounded shell/device/mount/context diagnostics,optionally stage/read back the exact two config files,then stop before first installed boot. It cannot prove reboot persistence/native keys/ISO consumer access. If those outputs are selected for discovery, choose a separate one-boot base-only scope explicitly,disclose automatic SSH/iked/isakmpd private keys and password,collect bounded public/read-only metadata and _syspatch access,then stop before patches/packages/product cases. No discovery packet was reviewed or authorized here.",
+  "n2_failure_limit": "Raw N2 failing mount listing absent. Source ordering contradicts old guard and is a plausible explanation,not proof of exact native string/cause.",
+  "documentation_reviewed": [
+    "AGENTS.md",
+    "docs/AUTHORITY.md",
+    "TESTING.md",
+    "tools/native_fixture/README.md",
+    "docs/milestones/M2a/N3/EDD.md",
+    "docs/milestones/M2a/N3/TDD.md",
+    "docs/milestones/M2a/N3/ASSUMPTIONS.md",
+    "docs/milestones/M2a/N3/DISCOVERY.md",
+    "docs/milestones/M2a/N3/RESULTS.md"
+  ],
+  "documentation_limit": "Final RESULTS,README,AUTHORITY,AGENTS,TESTING,ASSUMPTIONS,DISCOVERY and entry documents reviewed:51test evidence,earlier failures,N2 inference caveat,exhausted approvals,base-key effects and full-fixture hold are accurately separated. Routine signed/DCO/standards/canonical/PR checks remain integration requirements; this report grants no native approval.",
+  "evidence_bindings": {
+    "run_n3_offline.py": "21bfec2017beaaa2a9cbfa2df104f9cd401debcd2e2ab562b0373748f7d7c535",
+    "n3-bootstrap-challenge-ledger.json": "0eb22b6a289d619e62e9b0bd038d09eca15fd8b3d42437e5ad0fcdb2b99e035d",
+    "n3-bootstrap-challenge-ledger.txt": "b9d22d13a17f34c4f441e6dcd670efe39d51ed77ef322a08cda1174a8b67bdde",
+    "n3-challenge-references/provenance.json": "aed78f86ba0bb2b4b6f172d64c3b09b5785ce46f2306ced4fd90b233f12a0168",
+    "n3-offline/first/receipt.json": "a9eb73713169c5ad1caf074121ee090dfbb106c480ddd8a37dcb22c66190de34",
+    "n3-offline/review1/receipt.json": "6526e19e8a5cb1986c0c4c51dca3509c9d9f5695e8c931d73cd62c27eb9fa328",
+    "n3-offline/review2/receipt.json": "e3cd7a6f2eae21d60787dddb2b31491c92bd7806961e387f05643c758468a528",
+    "n3-offline/final/receipt.json": "eeef06dfa0c24cec744dc1af91ae4ac09677af31f7ea2edb4660ebfe6bbda1e1",
+    "n3-offline/final2/receipt.json": "b148de6e09c2ad0f77d5cbcfe2a51946dad5a41fc8a7f2253bfd23d6e0111884",
+    "n3-offline/final2/tests.log": "b2f043fa043841b09411005108383b03195d0d027839c405052884ae5e036791"
+  },
+  "documentation_bindings": {
+    "AGENTS.md": {
+      "bytes": 4180,
+      "sha256": "6d47791937e260320586425eabc99cd9ccd9febf3983e7fd84d49692c03e81b5"
+    },
+    "docs/AUTHORITY.md": {
+      "bytes": 10065,
+      "sha256": "1c0a7581148c5775b9211f30192991b699096aab21e19b8761158d8192131b80"
+    },
+    "TESTING.md": {
+      "bytes": 6039,
+      "sha256": "2201ce2e3964ad16c8004b5444de189bd7fdd6323c0bbbdeb94e67a901d51699"
+    },
+    "tools/native_fixture/README.md": {
+      "bytes": 5142,
+      "sha256": "8d6e3b9ecd3dd8934f9ff5ead61de1ab88775f204421baf6ef5b930573a2a989"
+    },
+    "docs/milestones/M2a/N3/EDD.md": {
+      "bytes": 2900,
+      "sha256": "2cb883e6a14f4cf6216afc5b50db0e44d4e1c5969f95d4d6b2582cced87b33bf"
+    },
+    "docs/milestones/M2a/N3/TDD.md": {
+      "bytes": 2059,
+      "sha256": "cff43b263282169df898c4effbe69d847641d57729709baeab0517ead3e601f6"
+    },
+    "docs/milestones/M2a/N3/ASSUMPTIONS.md": {
+      "bytes": 5567,
+      "sha256": "3582adf2670b7b58459bedbc96a4712a96772a76e0bd2523e6c657679241b60d"
+    },
+    "docs/milestones/M2a/N3/DISCOVERY.md": {
+      "bytes": 3643,
+      "sha256": "d863a4bf92141124582ac4f409c8a55a79414eb3449b0904895672114cfd9cdf"
+    },
+    "docs/milestones/M2a/N3/RESULTS.md": {
+      "bytes": 6317,
+      "sha256": "4a4ce33188a5a476f4e22f874e0e78379728f11b082f2ff92a11e9dae7d1784b"
+    }
+  },
+  "historical_unchanged_readback": {
+    "docs/milestones/M1a": true,
+    "docs/milestones/M2a/N1": true,
+    "docs/milestones/M2a/N2": true,
+    "cmd": true,
+    "internal": true,
+    "tests/native": true,
+    "go.mod": true
+  }
+}

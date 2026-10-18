@@ -1,0 +1,77 @@
+{
+  "scope": "Bounded read-only primary-source text retrieval, never code execution or software installation",
+  "openbsd_reference_revision": "d1c68a1e3f18d26699de3e99e0ae2a928434d823",
+  "sources": [
+    {
+      "path": "usr.sbin/httpd/server_http.c",
+      "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/usr.sbin/httpd/server_http.c",
+      "bytes": 51544,
+      "sha256": "2beb92c369194be923d162c2ae2be9054acc031d797cb4a670315db7aaf3c453"
+    },
+    {
+      "path": "usr.sbin/httpd/logger.c",
+      "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/usr.sbin/httpd/logger.c",
+      "bytes": 7167,
+      "sha256": "e454a7b6aff1744dd93f9ea14458f7334b985e8fcb5996fdc082ea57ba68eb66"
+    },
+    {
+      "path": "usr.sbin/httpd/proc.c",
+      "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/usr.sbin/httpd/proc.c",
+      "bytes": 20257,
+      "sha256": "4f49a227ea6ac0d2861ca91a755385aba7e32ffaf71fc5fb8ff5f0dd51c0a157"
+    },
+    {
+      "path": "bin/ps/print.c",
+      "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/bin/ps/print.c",
+      "bytes": 17243,
+      "sha256": "1ca17e9d92fb04ff7185af1a7827535fcb5f236ea0c19c68283e4f50f40fc770"
+    },
+    {
+      "path": "distrib/miniroot/install.sub",
+      "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/distrib/miniroot/install.sub",
+      "bytes": 107378,
+      "sha256": "517ff57809632e8106c267483d766f3901d98b2e9ae06fa95949f7e21a824df7"
+    },
+    {
+      "path": "usr.bin/signify/zsig.c",
+      "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/usr.bin/signify/zsig.c",
+      "bytes": 7631,
+      "sha256": "a5298522dfcc73d7481442beb41fe685d951b4c1cb3b0b06d4aa74f0ec6dccb4"
+    },
+    {
+      "path": "curl/lib/vtls/openssl.c",
+      "url": "https://raw.githubusercontent.com/curl/curl/curl-8_19_0/lib/vtls/openssl.c",
+      "bytes": 169926,
+      "sha256": "e45da1e08928d96daa824700c376af466cbc0a6405201635d8cdf4439a9e06c5"
+    },
+    {
+      "path": "sys/kern/kern_sysctl.c",
+      "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/sys/kern/kern_sysctl.c",
+      "bytes": 72634,
+      "sha256": "fe9fc1849806cdba8cef53e6dd1d11789edd0dd0892de0a94414f6b74ca8df11"
+    },
+    {
+      "path": "sys/kern/kern_exit.c",
+      "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/sys/kern/kern_exit.c",
+      "bytes": 23280,
+      "sha256": "f1df417212075f2c3fd873bc63ffc1463ee93726ba2e0462f07d2b23083819e3"
+    },
+    {
+      "path": "usr.sbin/httpd/server.c",
+      "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/usr.sbin/httpd/server.c",
+      "bytes": 35720,
+      "sha256": "72024f3d855337943204d9ec8b72a9ff8c08dea2a5bc1aaf4af3caa29510f8e5"
+    },
+    {
+      "path": "etc/root/root.profile",
+      "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/etc/root/root.profile",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "path": "sys/sys/sysctl.h",
+      "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/sys/sys/sysctl.h",
+      "bytes": 41206,
+      "sha256": "f7b6e6f36cf847837cd415a6b7ac8a241cc53eb4dfd0ec5620dde6fa6783fbe2"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "base": "ad7b3ecea8f83af4b3ade1276221b7d1fae7f1fd",
+  "kind": "offline documentation only",
+  "checks": [
+    {
+      "command": [
+        "make",
+        "verify"
+      ],
+      "exit_code": 0,
+      "stdout": "python3 tools/verify.py\nPASS foundation consistency: 164 JSON files, local links, 12 required + 1 optional not-run gates\nNo product/native/security acceptance asserted.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "make",
+        "standards-check"
+      ],
+      "exit_code": 0,
+      "stdout": "python3 tools/verify.py --standards-dir \"/Users/cam/DEV/Suite-Standards\"\nPASS offline standards hashes: 13 immutable blobs\nPASS foundation consistency: 164 JSON files, local links, 12 required + 1 optional not-run gates\nNo product/native/security acceptance asserted.\n",
+      "stderr": ""
+    }
+  ]
+}

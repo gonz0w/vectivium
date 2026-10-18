@@ -1,7 +1,7 @@
-# N2 corrected fixture source — no native approval
+# N3 corrected fixture source — not dispatch-ready
 
 This is a future Vectivium-only proposal, not an installed product or a launcher to
-run from the repository. M2a-N1-v3 failed and its one-run approval is exhausted.
+run from the repository. M2a-N1-v3 and M2a-N2-v4 failed; both approvals are exhausted.
 Historical source/results remain unchanged under docs/milestones/M2a/N1. The
 owner authorized these source corrections and bounded offline mock regressions,
 independent review, and the ordinary private own-repository PR workflow.
@@ -12,6 +12,14 @@ process adapters or a frozen native packet without a fresh human approval bound
 to that exact packet. No approval receipt is included or fabricated.
 
 ## Finite future behavior
+
+The full-fixture scope below is historical design, not a current request. N3
+adds bounded raw mount/device/platform diagnostics, option-order-independent
+strict read-only checks and persistent installed-state preflight. Actual #211
+and #16 boot output and the firmware root listing replace invented replay text.
+See [correction results](../../docs/milestones/M2a/N3/RESULTS.md), the
+[28-assumption audit](../../docs/milestones/M2a/N3/ASSUMPTIONS.md) and the
+[smaller discovery proposal](../../docs/milestones/M2a/N3/DISCOVERY.md).
 
 A later packet places these sources under executor/, pins its canonical source
 commit/tree, all tools/firmware/input hashes, models, expected configs, seven cached

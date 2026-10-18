@@ -8,35 +8,27 @@ P=/root/vectivium-probe
 M=/mnt/probe
 HAP= HB= HC= WEB= WB= WC=
 fail() { print -r -- "N1_FAIL $*"; exit 1; }
-test "$(uname -s)" = OpenBSD && test "$(uname -m)" = arm64 && test "$(uname -r)" = 7.9 || fail platform
-test "$(id -u)" = 0 || fail uid
-mkdir -p "$M"
-mount | grep -Fq "/dev/cd1c on $M type cd9660 (read-only," || fail payload-mount
-for kind in base pkg syspatch; do
-    test "$(sed -n '2p' "/etc/signify/openbsd-79-$kind.pub")" = "$(sed -n '2p' "$M/openbsd-79-$kind-reference.pub")" || fail "native-key-$kind"
-done
+. "$M/bootstrap_checks.sh"
+. "$M/installed_checks.sh"
+vx_installed_preflight "${1-}" "$M" "${2-}" || fail installed-preflight
 case ${1-} in
 patch)
-    print -r -- "file://$M" > /etc/installurl
     for archive in "$M"/packages/*.tgz; do
         signify -Vz -p /etc/signify/openbsd-79-pkg.pub -x "$archive" -m /dev/null || fail package-signature
     done
     syspatch || fail syspatch
-    syspatch -l | sort > /root/n1-patches.txt
-    cmp -s /root/n1-patches.txt "$M/expected-patches.txt" || fail patch-set
-    print N1_PATCHES_READY_REBOOT_SAME_GUEST
+    vx_inventory patches /root/n1-patches.txt "$M/expected-patches.txt" || fail patch-set
+    PATCH_HASH=$(sha256 -q /root/n1-patches.txt) || fail patch-hash
+    print -r -- "N3_PATCHES_READY $VX_CONTEXT $PATCH_HASH"
     exit 0
     ;;
 all) ;;
 *) fail 'usage: guest.sh patch|all';;
 esac
-uname -a | grep -q '7.9 GENERIC#16 arm64' || fail patched-kernel
-syspatch -l | sort > /root/n1-patches-after-reboot.txt
-cmp -s /root/n1-patches-after-reboot.txt "$M/expected-patches.txt" || fail patch-readback
+vx_inventory patches /root/n1-patches-after-reboot.txt "$M/expected-patches.txt" || fail patch-readback
 export PKG_PATH="$M/packages"
 pkg_add -I "$M/packages/haproxy-3.2.15.tgz" "$M/packages/curl-8.19.0.tgz" || fail package-install
-pkg_info -q | sort > /root/n1-packages.txt
-cmp -s /root/n1-packages.txt "$M/expected-packages.txt" || fail package-closure
+vx_inventory packages /root/n1-packages.txt "$M/expected-packages.txt" || fail package-closure
 test ! -e "$P" || fail existing-fixture
 mkdir "$P"; cd "$P"
 mkdir -p cases/pristine cases/baseline cases/mtls

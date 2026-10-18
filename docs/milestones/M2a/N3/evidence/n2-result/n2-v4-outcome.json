@@ -1,0 +1,123 @@
+{
+  "id": "Vectivium-M2a-N2-v4-outcome",
+  "recorded_at": "2026-10-18T23:09:12.655593+00:00",
+  "packet_manifest_sha256": "054526c8a88c8df6f16e55c8447451646979ae6be9a0d740fce4f922585cfe59",
+  "source_commit": "ad7b3ecea8f83af4b3ade1276221b7d1fae7f1fd",
+  "outcome": "failed-before-installed-boot-or-native-product-cases",
+  "approval_consumed": true,
+  "retry_repair_fallback_second_guest_extension_performed": false,
+  "times_utc": {
+    "started_at": "2026-10-18T23:05:40.221390+00:00",
+    "finished_at": "2026-10-18T23:07:34.213834+00:00",
+    "deadline_unix": "2026-10-19T00:05:40.221390+00:00"
+  },
+  "duration_seconds": 113.99244403839111,
+  "work_cutoff_utc": "2026-10-18T23:50:40.221390+00:00",
+  "completed": [
+    "fresh95-file packet and22-file canonical source binding",
+    "fresh tool hashes, capacity and unrelated VM continuity",
+    "restricted offline cross-build and boundary witness",
+    "36 pinned official object acquisition and signatures",
+    "one guest installer with frozen selected sets",
+    "MAKEDEV cd1 and exact block device number checks",
+    "read-only mount command and context-bound N2_MEDIA receipt",
+    "RAMDISK shell/root/installed-target checks before failed payload-source predicate",
+    "owned coordinator cleanup and independent final observation"
+  ],
+  "failure": {
+    "marker": "N2_BOOTSTRAP_FAIL payload-source",
+    "source": "executor/ramdisk.sh:15",
+    "classification": "bootstrap mount-source predicate rejected; native product acceptance inconclusive/not-run",
+    "raw_runtime_mount_output_retained": false,
+    "source_based_diagnosis": "Frozen RAMDISK and installed guest predicates require read-only as first flag followed by comma. Previously pinned OpenBSD mount.c optnames table puts local before read-only and prmount emits that order. This supplies a likely parser-ordering defect, not an observed exact runtime mount string. No correction was executed."
+  },
+  "not_reached": [
+    "persistent service/installurl bootstrap staging and readback",
+    "first installed GENERIC boot",
+    "syspatches",
+    "second reboot",
+    "package installation",
+    "synthetic TLS keys",
+    "HAProxy/httpd fixture listeners",
+    "HTTP/TLS cases",
+    "native case export"
+  ],
+  "cleanup": {
+    "independent_observer": "/root/independent_review",
+    "recorded_process_identities_absent": 49,
+    "exclusive_groups_empty": 47,
+    "no_job_handles": true,
+    "inputs_work_run_absent": true,
+    "unrelated_vms_unchanged": 5,
+    "deadline_met": true,
+    "evidence_bytes": 88825,
+    "serial_bytes": 20019,
+    "no_secure_erasure_claim": true
+  },
+  "source_and_packet_unchanged": true,
+  "product_gates": "G01-G12 pending; O01 disabled/nonblocking",
+  "beta_pledged": false,
+  "security_release_acceptance": false,
+  "evidence": [
+    {
+      "path": "native-packet-m2a-n2-v4-human-approval.json",
+      "bytes": 1171,
+      "sha256": "94f6cf1aa77c8b9499c1b9fdbbfd8621c2f55b8dfefd5df823bbe2657f18ace3"
+    },
+    {
+      "path": "n2-v4-dispatch-preflight.json",
+      "bytes": 3933,
+      "sha256": "3d67383ae7404d20c63a7237440a031e914b3b55023a3ee2fb528118261663b7"
+    },
+    {
+      "path": "n2-v4-independent-teardown.json",
+      "bytes": 39158,
+      "sha256": "9347fd4775cec376e05ffea833cc69f4670f558b6acc85bc605809b621270cf1"
+    },
+    {
+      "path": "n2-v4-independent-teardown.txt",
+      "bytes": 1356,
+      "sha256": "0e5a0cf07b385cdba647cdf8d50d75c0b1939e99926c8ab1a39cb47ad978a395"
+    },
+    {
+      "path": "probe-arm64-m2a-n2-v4/state.json",
+      "bytes": 8832,
+      "sha256": "8e8ca1a28a3899cdbdf98cac6607bf007fa2a902ade8d09ea4cdcfb16c4bd6bc"
+    },
+    {
+      "path": "probe-arm64-m2a-n2-v4/evidence/prepared.json",
+      "bytes": 8798,
+      "sha256": "bb9b4d81ef4ac6756bbfc103a7f6f402b4501f1974c66b19a3c35bc963367558"
+    },
+    {
+      "path": "probe-arm64-m2a-n2-v4/evidence/build.json",
+      "bytes": 335,
+      "sha256": "2f8276516112c4fe52f113575949fab62fbba78bc9f68c313ea938aeb3ad9293"
+    },
+    {
+      "path": "probe-arm64-m2a-n2-v4/evidence/qemu.result.json",
+      "bytes": 2918,
+      "sha256": "d2020d5711d0f98bbb2539742e90083f1069b9ab4dd95635d9db8a2469993525"
+    },
+    {
+      "path": "probe-arm64-m2a-n2-v4/evidence/qemu.log",
+      "bytes": 20019,
+      "sha256": "205cf00d804a68a28d5f2922c8b91ab13b0d40a5dc18bffa34acda4a557c41ee"
+    },
+    {
+      "path": "probe-arm64-m2a-n2-v4/evidence/native-finalizers.json",
+      "bytes": 309,
+      "sha256": "1a50250645af3cccce9913909a2f260eca56e946e551847cb14dc69abdd898a3"
+    },
+    {
+      "path": "probe-arm64-m2a-n2-v4/evidence/guest-custody.json",
+      "bytes": 4909,
+      "sha256": "9a6a0aeb9a95518be1df21f77306adcb1fd87003a59d05ddb5be8a4202cb4aa6"
+    },
+    {
+      "path": "probe-arm64-m2a-n2-v4/evidence/cleanup.json",
+      "bytes": 1457,
+      "sha256": "bd9f4586b6b3c83e6c8578bd6cf2cbff23524230c84372e140cc7073feb1e7e0"
+    }
+  ]
+}

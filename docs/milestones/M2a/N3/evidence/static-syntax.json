@@ -1,0 +1,25 @@
+{
+  "python": "AST parse only, no candidate imports",
+  "shell": "/bin/sh -n only; no script execution or native acceptance",
+  "paths": [
+    "tools/native_fixture/host.py",
+    "tools/native_fixture/lifecycle.py",
+    "tools/native_fixture/phase_audit.py",
+    "tools/native_fixture/serial_driver.py",
+    "tools/native_fixture/verify_inputs.py",
+    "tests/native_fixture/test_bootstrap_checks.py",
+    "tests/native_fixture/test_guest_lifecycle.py",
+    "tests/native_fixture/test_host.py",
+    "tests/native_fixture/test_lifecycle.py",
+    "tests/native_fixture/test_phase.py",
+    "tests/native_fixture/test_preflight.py",
+    "tests/native_fixture/test_ramdisk.py",
+    "tests/native_fixture/test_serial.py",
+    "tools/native_fixture/bootstrap_checks.sh",
+    "tools/native_fixture/guest.sh",
+    "tools/native_fixture/guest_lifecycle.sh",
+    "tools/native_fixture/installed_checks.sh",
+    "tools/native_fixture/ramdisk.sh"
+  ],
+  "status": "pass"
+}

@@ -132,3 +132,21 @@ finite corrections/tests/audit under [N2](milestones/M2a/N2/RESULTS.md) and the
 existing private own-repository PR workflow. It does not authorize a new guest,
 retry, listener, installation or reset under the consumed native approval. A new
 finite packet and explicit human approval remain prerequisites to any native run.
+
+## N2-v4 native outcome and N3 source-only correction
+
+The owner separately approved one exact N2-v4 packet, manifest SHA-256
+`054526c8a88c8df6f16e55c8447451646979ae6be9a0d740fce4f922585cfe59`.
+The attempt stopped at `N2_BOOTSTRAP_FAIL payload-source` after installation,
+before persistent bootstrap writes or first installed boot. Owned teardown was
+independently observed. The approval is consumed; retained approval/outcome and
+cleanup records are under [N3 evidence](milestones/M2a/N3/evidence/n2-result/).
+
+The subsequent owner request directs source-only mount identity/read-only
+corrections, bounded real diagnostics, an audit of all bootstrap assumptions
+against release implementations/output, realistic replay and independent
+challenge review. It explicitly forbids a new VM under the consumed approval.
+This authorizes the finite [N3 correction](milestones/M2a/N3/RESULTS.md) and
+existing private own-repository PR workflow. It does not approve native discovery
+or call the full fixture dispatch-ready. Preserve the source-based diagnosis
+caveat: the exact failing N2 mount listing was not retained.

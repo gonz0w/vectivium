@@ -1,0 +1,8 @@
+{
+  "approved": true,
+  "packet_manifest_sha256": "054526c8a88c8df6f16e55c8447451646979ae6be9a0d740fce4f922585cfe59",
+  "source_commit": "ad7b3ecea8f83af4b3ade1276221b7d1fae7f1fd",
+  "authorization_reference": "Human user answered yes to the exact corrected Vectivium N2 v4 one-attempt request, as transmitted in delegation from source thread 01a118a7-a822-702b-8f65-7b0c714a703f. One ARM64/HVF OpenBSD guest, 1 vCPU, 1 GiB RAM, 8 GiB disk, 60 minutes total including preparation and cleanup, new work stops at minute 45; 1 GiB aggregate staging, 64 MiB retained evidence, 8 MiB serial; exact pinned official host acquisition and offline cross-build; frozen guest sets/packages/patches and two planned same-guest reboots; disposable guest password/TLS keys; guest-only loopback HTTP/1.1, HTTP/2, routing/default-deny and negative TLS/mTLS. No guest network, forwarding, shared filesystem, UDP/H3, host configuration changes, deployment or publication. Owned cleanup with independent verification. Any mismatch stops; no retry, repair, fallback, second guest or extension.",
+  "transcript_user_reply": "yes",
+  "source_thread_id": "01a118a7-a822-702b-8f65-7b0c714a703f"
+}

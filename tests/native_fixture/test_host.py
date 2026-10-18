@@ -16,6 +16,20 @@ class Child:
 
 
 class HostTests(unittest.TestCase):
+    def test_public_payload_modes_are_explicit_and_symlinks_are_rejected(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory)/'payload';root.mkdir(mode=0o700)
+            (root/'syspatch').mkdir(mode=0o700)
+            (root/'syspatch/public.tgz').write_bytes(b'public synthetic archive')
+            (root/'vectivium').write_bytes(b'not executed')
+            host.public_payload_modes(root)
+            self.assertEqual(root.stat().st_mode & 0o777,0o755)
+            self.assertEqual((root/'syspatch').stat().st_mode & 0o777,0o755)
+            self.assertEqual((root/'syspatch/public.tgz').stat().st_mode & 0o777,0o644)
+            self.assertEqual((root/'vectivium').stat().st_mode & 0o777,0o755)
+            (root/'alias').symlink_to(root/'syspatch/public.tgz')
+            with self.assertRaises(AssertionError):host.public_payload_modes(root)
+
     def test_ps_absence_distinct_from_failure(self):
         for code,out,err,absent in [(1,'','',True),(2,'','denied',False),(0,'','',False),(1,'','denied',False)]:
             with self.subTest(code=code,err=err):

@@ -1,0 +1,60 @@
+{
+  "scope": "N3 finite source snapshot for offline checks and independent review; no native or dispatch acceptance",
+  "files": [
+    {
+      "path": "tools/native_fixture/README.md",
+      "bytes": 5142,
+      "sha256": "8d6e3b9ecd3dd8934f9ff5ead61de1ab88775f204421baf6ef5b930573a2a989"
+    },
+    {
+      "path": "tools/native_fixture/bootstrap_checks.sh",
+      "bytes": 4259,
+      "sha256": "2426dc121b24fdeb8713246f745c146f401d2f1f3af898ad3a6ad81893b14548"
+    },
+    {
+      "path": "tools/native_fixture/guest.sh",
+      "bytes": 11072,
+      "sha256": "3f7454fdb74c1e66b77d5a474cbae3c0158ed774f596d119306dc038875dfaca"
+    },
+    {
+      "path": "tools/native_fixture/guest_lifecycle.sh",
+      "bytes": 2237,
+      "sha256": "ebaae79e5ffdbd28bc730840a21dd834f493859d17df7a78584ad2308148ad9a"
+    },
+    {
+      "path": "tools/native_fixture/host.py",
+      "bytes": 40926,
+      "sha256": "cf376fef55ed3cc71f59feea99b14459fc6c3a7acc2577021125d2cb9b4f2277"
+    },
+    {
+      "path": "tools/native_fixture/installed_checks.sh",
+      "bytes": 3566,
+      "sha256": "9338661851bd5583ee85a58ae2bab7279ab610c5ff321089cf9fd3b10b95f817"
+    },
+    {
+      "path": "tools/native_fixture/lifecycle.py",
+      "bytes": 3489,
+      "sha256": "51d1ee9bcbf8a94e53dfe97a0aa51f199ffdfa44b7471fd0a199f9f344a6e993"
+    },
+    {
+      "path": "tools/native_fixture/phase_audit.py",
+      "bytes": 1782,
+      "sha256": "31b5e50d5ae8204944ebe303948627f6ea8a303a61e6ccbfdce4425aba2b3ccb"
+    },
+    {
+      "path": "tools/native_fixture/ramdisk.sh",
+      "bytes": 1844,
+      "sha256": "50799f090c087d77e6d15c987bc8a3b781ba0e07e214613c82d7e9f61504d0ba"
+    },
+    {
+      "path": "tools/native_fixture/serial_driver.py",
+      "bytes": 8416,
+      "sha256": "6a955e42f9771ebaab07a6e7efc08f806299641cbbfbfefdc0f049d0c0179141"
+    },
+    {
+      "path": "tools/native_fixture/verify_inputs.py",
+      "bytes": 2511,
+      "sha256": "a33a26be9c6448645f5d71f6efc9780809bc6fb1f23017ede2bce325a046fffb"
+    }
+  ]
+}
