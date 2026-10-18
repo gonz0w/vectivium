@@ -1,0 +1,206 @@
+{
+  "scope": "Primary source read only; dated source pin constrains audit, authenticated bsd.rd provides actual image inventory",
+  "revision": "d1c68a1e3f18d26699de3e99e0ae2a928434d823",
+  "files": [
+    {
+      "path": "distrib/arm64/ramdisk/list",
+      "revision": "d1c68a1e3f18d26699de3e99e0ae2a928434d823",
+      "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/distrib/arm64/ramdisk/list",
+      "bytes": 7719,
+      "sha256": "c623a2f2cc4de584601f9ce762df44b8a3f1bd84355caca5ad079bb6cd24e898",
+      "cvs_ident": "#\t$OpenBSD: list,v 1.25 2025/09/03 01:39:28 jsg Exp $"
+    },
+    {
+      "path": "distrib/arm64/ramdisk/Makefile",
+      "revision": "d1c68a1e3f18d26699de3e99e0ae2a928434d823",
+      "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/distrib/arm64/ramdisk/Makefile",
+      "bytes": 4897,
+      "sha256": "57a9110fb8ee1bf99ebf891db6af3bfe1e1440a7333e752793d7e4bd0450d871",
+      "cvs_ident": "#\t$OpenBSD: Makefile,v 1.36 2025/12/15 16:02:47 deraadt Exp $"
+    },
+    {
+      "path": "distrib/special/ksh/Makefile",
+      "revision": "d1c68a1e3f18d26699de3e99e0ae2a928434d823",
+      "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/distrib/special/ksh/Makefile",
+      "bytes": 507,
+      "sha256": "ca7cbd24e55b630d3bd260a49e854b7330f9d87822c5a8142a01d29a7bf5fb0a",
+      "cvs_ident": "#\t$OpenBSD: Makefile,v 1.8 2023/08/14 08:56:20 kn Exp $"
+    },
+    {
+      "path": "bin/ksh/c_sh.c",
+      "revision": "d1c68a1e3f18d26699de3e99e0ae2a928434d823",
+      "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/bin/ksh/c_sh.c",
+      "bytes": 20058,
+      "sha256": "07d03fa66b035573dfac8a5c15fd89af03cc2bb860cb2909ab7c0ca367bf26a4",
+      "cvs_ident": "/*\t$OpenBSD: c_sh.c,v 1.65 2023/09/14 18:32:03 cheloha Exp $\t*/"
+    },
+    {
+      "path": "bin/ksh/c_ksh.c",
+      "revision": "d1c68a1e3f18d26699de3e99e0ae2a928434d823",
+      "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/bin/ksh/c_ksh.c",
+      "bytes": 31215,
+      "sha256": "dd24a8ee25618f1d5ebe120df2298c93db6079a446f2dbead60a61fa88739170",
+      "cvs_ident": "/*\t$OpenBSD: c_ksh.c,v 1.63 2024/04/23 13:34:50 jsg Exp $\t*/"
+    },
+    {
+      "path": "bin/ksh/c_test.c",
+      "revision": "d1c68a1e3f18d26699de3e99e0ae2a928434d823",
+      "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/bin/ksh/c_test.c",
+      "bytes": 12654,
+      "sha256": "12d1d5a060091be0fd346c65ce7bcca929c4d70351d3f3d18a7358b5b084ff0a",
+      "cvs_ident": "/*\t$OpenBSD: c_test.c,v 1.29 2025/03/24 22:19:42 millert Exp $\t*/"
+    },
+    {
+      "path": "bin/ksh/main.c",
+      "revision": "d1c68a1e3f18d26699de3e99e0ae2a928434d823",
+      "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/bin/ksh/main.c",
+      "bytes": 18672,
+      "sha256": "107f9afecd0523f1dee4063dcfb0ea1d32e264c66a3a40cb293ae2ee1f60d23f",
+      "cvs_ident": "/*\t$OpenBSD: main.c,v 1.100 2023/07/23 23:42:03 kn Exp $\t*/"
+    },
+    {
+      "path": "bin/ksh/var.c",
+      "revision": "d1c68a1e3f18d26699de3e99e0ae2a928434d823",
+      "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/bin/ksh/var.c",
+      "bytes": 28115,
+      "sha256": "70ce08569e3e4ff578ecc14a2ac150128130e9778eb6647e660a5058d08be045",
+      "cvs_ident": "/*\t$OpenBSD: var.c,v 1.76 2026/03/05 05:40:37 deraadt Exp $\t*/"
+    },
+    {
+      "path": "bin/ksh/sh.h",
+      "revision": "d1c68a1e3f18d26699de3e99e0ae2a928434d823",
+      "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/bin/ksh/sh.h",
+      "bytes": 19774,
+      "sha256": "5a463ed9f246f4b96e4000ce7cf2b01d425f4f2d216f1babb3a49a02633e86c3",
+      "cvs_ident": "/*\t$OpenBSD: sh.h,v 1.78 2026/03/05 05:38:58 deraadt Exp $\t*/"
+    },
+    {
+      "path": "sys/ufs/ffs/fs.h",
+      "revision": "d1c68a1e3f18d26699de3e99e0ae2a928434d823",
+      "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/sys/ufs/ffs/fs.h",
+      "bytes": 25173,
+      "sha256": "b8ee79d0ed9c5e9a610cbd31526a413cb4e8f3d733a2a04591718c5941f40b63",
+      "cvs_ident": "/*\t$OpenBSD: fs.h,v 1.45 2024/02/03 18:51:58 beck Exp $\t*/"
+    },
+    {
+      "path": "sys/ufs/ufs/dinode.h",
+      "revision": "d1c68a1e3f18d26699de3e99e0ae2a928434d823",
+      "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/sys/ufs/ufs/dinode.h",
+      "bytes": 6725,
+      "sha256": "c1fc1eec3bd1af4b550f88983a8649e92cca770968e542f60a9bc979e82aa3c9",
+      "cvs_ident": "/*\t$OpenBSD: dinode.h,v 1.19 2020/05/28 15:48:29 otto Exp $\t*/"
+    },
+    {
+      "path": "sys/ufs/ufs/dir.h",
+      "revision": "d1c68a1e3f18d26699de3e99e0ae2a928434d823",
+      "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/sys/ufs/ufs/dir.h",
+      "bytes": 5494,
+      "sha256": "2fd78ab9cfc34650471bcfd7af53051f8e48a977e2102a3e5e2ceda8f792b4f0",
+      "cvs_ident": "/*\t$OpenBSD: dir.h,v 1.13 2024/01/09 03:15:59 guenther Exp $\t*/"
+    },
+    {
+      "path": "usr.sbin/rdsetroot/rdsetroot.c",
+      "revision": "d1c68a1e3f18d26699de3e99e0ae2a928434d823",
+      "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/usr.sbin/rdsetroot/rdsetroot.c",
+      "bytes": 7532,
+      "sha256": "fa70125fad76fe93ebf0543b8ee0249ddc9cf18189fb54eb3427c5905e91709c",
+      "cvs_ident": "/* $OpenBSD: rdsetroot.c,v 1.5 2023/04/24 14:06:01 krw Exp $ */"
+    },
+    {
+      "path": "distrib/special/md5/Makefile",
+      "revision": "d1c68a1e3f18d26699de3e99e0ae2a928434d823",
+      "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/distrib/special/md5/Makefile",
+      "bytes": 186,
+      "sha256": "6855b63f321da1a965b3a2ab47b533363742a3a3f93ffa667d86c25b968eba3a",
+      "cvs_ident": "#      $OpenBSD: Makefile,v 1.2 2014/01/11 04:01:13 deraadt Exp $"
+    },
+    {
+      "path": "bin/md5/md5.c",
+      "revision": "d1c68a1e3f18d26699de3e99e0ae2a928434d823",
+      "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/bin/md5/md5.c",
+      "bytes": 23417,
+      "sha256": "ac6b54e4dd18e9ac09fe1d631d6bc2c2e6c6bf120f87c41650c9cb50c3b20d8b",
+      "cvs_ident": "/*\t$OpenBSD: md5.c,v 1.99 2025/07/17 05:30:41 tb Exp $\t*/"
+    },
+    {
+      "path": "distrib/sets/lists/base/mi",
+      "revision": "d1c68a1e3f18d26699de3e99e0ae2a928434d823",
+      "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/distrib/sets/lists/base/mi",
+      "bytes": 226657,
+      "sha256": "0b80e6b7b9ecf4873e01c55e9979099d628c06e352a276ea0e5722ab16ccfc30",
+      "cvs_ident": "./altroot"
+    },
+    {
+      "path": "distrib/sets/lists/base/md.arm64",
+      "revision": "d1c68a1e3f18d26699de3e99e0ae2a928434d823",
+      "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/distrib/sets/lists/base/md.arm64",
+      "bytes": 22331,
+      "sha256": "e2727bc62bc6cb23742e7ee08bf6bc5e77e4da30d20edbfb7e76a915289b3f2b",
+      "cvs_ident": "./etc/examples/wsconsctl.conf"
+    },
+    {
+      "path": "bin/ps/keyword.c",
+      "revision": "d1c68a1e3f18d26699de3e99e0ae2a928434d823",
+      "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/bin/ps/keyword.c",
+      "bytes": 9672,
+      "sha256": "b5cdacb06f5797fe87b00e63f82055da1bf9fe2c2860ac3e2f0dcf76c53230d0",
+      "cvs_ident": "/*\t$OpenBSD: keyword.c,v 1.58 2025/07/02 13:24:48 deraadt Exp $\t*/"
+    },
+    {
+      "path": "bin/sleep/sleep.c",
+      "revision": "d1c68a1e3f18d26699de3e99e0ae2a928434d823",
+      "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/bin/sleep/sleep.c",
+      "bytes": 3391,
+      "sha256": "98affd0c962403792294b18e538b05b30401f12d39a04b3117b87805b78d6d3e",
+      "cvs_ident": "/*\t$OpenBSD: sleep.c,v 1.29 2020/02/25 15:46:15 cheloha Exp $\t*/"
+    },
+    {
+      "path": "usr.sbin/httpd/httpd.conf.5",
+      "revision": "d1c68a1e3f18d26699de3e99e0ae2a928434d823",
+      "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/usr.sbin/httpd/httpd.conf.5",
+      "bytes": 24763,
+      "sha256": "e24244e08c5fdfc96dfb2215f485266772a50bfd6ae84ca75f75cb471b35ba4f",
+      "cvs_ident": ".\\\"\t$OpenBSD: httpd.conf.5,v 1.129 2026/01/18 16:38:02 schwarze Exp $"
+    },
+    {
+      "path": "usr.sbin/httpd/httpd.c",
+      "revision": "d1c68a1e3f18d26699de3e99e0ae2a928434d823",
+      "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/usr.sbin/httpd/httpd.c",
+      "bytes": 26078,
+      "sha256": "e30278424c7979774b503f32c0ab5e9600c2f0b7134b9cc096b7424431f5e5ef",
+      "cvs_ident": "/*\t$OpenBSD: httpd.c,v 1.77 2026/03/02 19:24:58 rsadowski Exp $\t*/"
+    },
+    {
+      "path": "usr.sbin/syspatch/syspatch.sh",
+      "revision": "d1c68a1e3f18d26699de3e99e0ae2a928434d823",
+      "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/usr.sbin/syspatch/syspatch.sh",
+      "bytes": 9594,
+      "sha256": "8759f9ec0994032c33d6750444d5a3c8b4919e43f81b1fe5f5807aba14273824",
+      "cvs_ident": "#!/bin/ksh"
+    },
+    {
+      "path": "usr.bin/signify/signify.c",
+      "revision": "d1c68a1e3f18d26699de3e99e0ae2a928434d823",
+      "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/usr.bin/signify/signify.c",
+      "bytes": 21899,
+      "sha256": "5c4297e804888d468a6bf28311081afc8ec71238e3590df4a4aa28dc21becfc9",
+      "cvs_ident": "/* $OpenBSD: signify.c,v 1.137 2025/05/20 01:03:56 tedu Exp $ */"
+    },
+    {
+      "path": "usr.sbin/pkg_add/pkg_add",
+      "revision": "d1c68a1e3f18d26699de3e99e0ae2a928434d823",
+      "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/usr.sbin/pkg_add/pkg_add",
+      "bytes": 1494,
+      "sha256": "244beabda116f77b1fa7809ac7e4bf2a3a3198db7f670efeb7f40d8d8402e5e4",
+      "cvs_ident": "#! /usr/bin/perl"
+    },
+    {
+      "path": "usr.sbin/pkg_add/OpenBSD/Add.pm",
+      "revision": "d1c68a1e3f18d26699de3e99e0ae2a928434d823",
+      "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/usr.sbin/pkg_add/OpenBSD/Add.pm",
+      "bytes": 23389,
+      "sha256": "e20d25137ed18734726fba4f59d8f9a91805bcbca754b0a416d3464866e959c1",
+      "cvs_ident": "# ex:ts=8 sw=4:"
+    }
+  ]
+}

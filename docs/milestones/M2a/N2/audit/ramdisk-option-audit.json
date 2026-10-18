@@ -1,0 +1,491 @@
+{
+  "scope": "Read-only primary source and authenticated-image data audit of exact RAMDISK preflight and MAKEDEV cd1 command options; no command/guest execution or native qualification",
+  "revision": "d1c68a1e3f18d26699de3e99e0ae2a928434d823",
+  "actual_kernel_sha256": "ca9da7ec817f5a51dd75dd72a107022bc00290a42e968e205fb37765c1b0c55a",
+  "makedev_sha256": "218c6d373c6a5f6e3e913425ed8b0d5b236d9be7399dc154308741b0ccdcf0aa",
+  "command_options": [
+    {
+      "path": "bin/ls/ls.1",
+      "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/bin/ls/ls.1",
+      "bytes": 12312,
+      "sha256": "9a7bd10a09d5047745c7b204148f8dfcdca3fef326d3690e52c71d510ae5314a",
+      "lines": [
+        157,
+        166,
+        167,
+        168,
+        169,
+        300,
+        301,
+        302
+      ],
+      "evidence": [
+        {
+          "line": 157,
+          "text": ".It Fl l"
+        },
+        {
+          "line": 166,
+          "text": ".It Fl n"
+        },
+        {
+          "line": 167,
+          "text": "List in long format as in"
+        },
+        {
+          "line": 168,
+          "text": ".Fl l ,"
+        },
+        {
+          "line": 169,
+          "text": "but retain user and group IDs in a numeric format."
+        },
+        {
+          "line": 300,
+          "text": "If the file is a character special or block special file,"
+        },
+        {
+          "line": 301,
+          "text": "the major and minor device numbers for the file are displayed"
+        },
+        {
+          "line": 302,
+          "text": "in the size field."
+        }
+      ],
+      "supports": "ls -ln uses long form with numeric owner/group; special-file major/minor replace size"
+    },
+    {
+      "path": "bin/ls/print.c",
+      "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/bin/ls/print.c",
+      "bytes": 9271,
+      "sha256": "4957a9fba06cbc046700ffc7c7ef16c824a079e8d6ddcef9e101be94f79305bf",
+      "lines": [
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115
+      ],
+      "evidence": [
+        {
+          "line": 103,
+          "text": "\t\t\t    howmany((long long)sp->st_blocks, blocksize));"
+        },
+        {
+          "line": 104,
+          "text": "\t\t(void)strmode(sp->st_mode, buf);"
+        },
+        {
+          "line": 105,
+          "text": "\t\tnp = p->fts_pointer;"
+        },
+        {
+          "line": 106,
+          "text": "\t\t(void)printf(\"%s %*u \", buf, dp->s_nlink, sp->st_nlink);"
+        },
+        {
+          "line": 107,
+          "text": "\t\tif (!f_grouponly)"
+        },
+        {
+          "line": 108,
+          "text": "\t\t\t(void)printf(\"%-*s  \", dp->s_user, np->user);"
+        },
+        {
+          "line": 109,
+          "text": "\t\t(void)printf(\"%-*s  \", dp->s_group, np->group);"
+        },
+        {
+          "line": 110,
+          "text": "\t\tif (f_flags)"
+        },
+        {
+          "line": 111,
+          "text": "\t\t\t(void)printf(\"%-*s \", dp->s_flags, np->flags);"
+        },
+        {
+          "line": 112,
+          "text": "\t\tif (S_ISCHR(sp->st_mode) || S_ISBLK(sp->st_mode))"
+        },
+        {
+          "line": 113,
+          "text": "\t\t\t(void)printf(\"%*u, %*u \","
+        },
+        {
+          "line": 114,
+          "text": "\t\t\t    dp->s_major, major(sp->st_rdev),"
+        },
+        {
+          "line": 115,
+          "text": "\t\t\t    dp->s_minor, minor(sp->st_rdev));"
+        }
+      ],
+      "supports": "Major comma and minor are distinct whitespace-separated numeric fields; fifth/sixth after mode/nlink/uid/gid"
+    },
+    {
+      "path": "sbin/mknod/mknod.8",
+      "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/sbin/mknod/mknod.8",
+      "bytes": 4227,
+      "sha256": "08f5fb171dd0d8ffa2fbc07e07ecd37d9a6d48c7edc6e0b05cb1d736e13377f9",
+      "lines": [
+        41,
+        62,
+        63,
+        64,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135
+      ],
+      "evidence": [
+        {
+          "line": 41,
+          "text": ".Op Fl m Ar mode"
+        },
+        {
+          "line": 62,
+          "text": ".It Fl m Ar mode"
+        },
+        {
+          "line": 63,
+          "text": "Set the file permission bits of newly created device special files to"
+        },
+        {
+          "line": 64,
+          "text": ".Ar mode ."
+        },
+        {
+          "line": 120,
+          "text": ".Xr mkfifo 1 ,"
+        },
+        {
+          "line": 121,
+          "text": ".Xr mkfifo 2 ,"
+        },
+        {
+          "line": 122,
+          "text": ".Xr mknod 2 ,"
+        },
+        {
+          "line": 123,
+          "text": ".Xr MAKEDEV 8"
+        },
+        {
+          "line": 124,
+          "text": ".Sh STANDARDS"
+        },
+        {
+          "line": 125,
+          "text": "As an extension,"
+        },
+        {
+          "line": 126,
+          "text": ".Nm"
+        },
+        {
+          "line": 127,
+          "text": "can also take multiple lists of parameters in one go."
+        },
+        {
+          "line": 128,
+          "text": "Note that"
+        },
+        {
+          "line": 129,
+          "text": ".Fl m"
+        },
+        {
+          "line": 130,
+          "text": "is not reset from one list to the next so, for example, in"
+        },
+        {
+          "line": 131,
+          "text": ".Pp"
+        },
+        {
+          "line": 132,
+          "text": ".Dl mknod -m 700 name b 12 5 name2 b 12 6"
+        },
+        {
+          "line": 133,
+          "text": ".Pp"
+        },
+        {
+          "line": 134,
+          "text": "both"
+        },
+        {
+          "line": 135,
+          "text": ".Ar name"
+        }
+      ],
+      "supports": "mknod -m sets permission mode and supports sequential repeated node specifications"
+    },
+    {
+      "path": "sbin/mknod/mknod.c",
+      "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/sbin/mknod/mknod.c",
+      "bytes": 5116,
+      "sha256": "718e0021c1570e3831f1eecbf0225c08d37c0aaece6bb8cac1463148c0aaa845",
+      "lines": [
+        67,
+        68,
+        104,
+        112,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        198
+      ],
+      "evidence": [
+        {
+          "line": 67,
+          "text": "\twhile (argc > 1) {"
+        },
+        {
+          "line": 68,
+          "text": "\t\twhile ((ch = getopt(argc, argv, \"m:\")) != -1) {"
+        },
+        {
+          "line": 104,
+          "text": "\t\t\tif (argc < 2)"
+        },
+        {
+          "line": 112,
+          "text": "\t\t\t/* XXX computation offset by one for next getopt */"
+        },
+        {
+          "line": 119,
+          "text": "\t\t\t\tbreak;"
+        },
+        {
+          "line": 120,
+          "text": "\t\t\tcase 'b':"
+        },
+        {
+          "line": 121,
+          "text": "\t\t\t\tnode[n].mode |= S_IFBLK;"
+        },
+        {
+          "line": 122,
+          "text": "\t\t\t\tgoto common;"
+        },
+        {
+          "line": 123,
+          "text": "\t\t\tcase 'c':"
+        },
+        {
+          "line": 124,
+          "text": "\t\t\t\tnode[n].mode |= S_IFCHR;"
+        },
+        {
+          "line": 125,
+          "text": "common:"
+        },
+        {
+          "line": 126,
+          "text": "\t\t\t\tnode[n].dev = compute_device(argc, argv);"
+        },
+        {
+          "line": 127,
+          "text": "\t\t\t\targv+=3;"
+        },
+        {
+          "line": 128,
+          "text": "\t\t\t\targc-=3;"
+        },
+        {
+          "line": 198,
+          "text": "\t\tr = mknod(node[i].name, node[i].mode, node[i].dev);"
+        }
+      ],
+      "supports": "Parser loops through all arguments, handles -m and block/character node types before creating nodes"
+    },
+    {
+      "path": "bin/rm/rm.1",
+      "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/bin/rm/rm.1",
+      "bytes": 5355,
+      "sha256": "6a25d426c99c8355403a4d475861ec2cbdd47bde5d30b29ac9e8785d0da7ab68",
+      "lines": [
+        59,
+        60,
+        61,
+        62,
+        63
+      ],
+      "evidence": [
+        {
+          "line": 59,
+          "text": ".It Fl f"
+        },
+        {
+          "line": 60,
+          "text": "Attempt to remove the files without prompting for confirmation,"
+        },
+        {
+          "line": 61,
+          "text": "regardless of the file's permissions."
+        },
+        {
+          "line": 62,
+          "text": "If the file does not exist, do not display a diagnostic message or modify"
+        },
+        {
+          "line": 63,
+          "text": "the exit status to reflect an error."
+        }
+      ],
+      "supports": "rm -f removes named prior nodes without prompting; absent names are not failure"
+    },
+    {
+      "path": "sbin/sysctl/sysctl.8",
+      "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/sbin/sysctl/sysctl.8",
+      "bytes": 5777,
+      "sha256": "3be1964a2c3c71f8c57d47905b37e52dedf65a1c3414df0a4df47ee48d9cddec",
+      "lines": [
+        80,
+        81,
+        82
+      ],
+      "evidence": [
+        {
+          "line": 80,
+          "text": ".It Fl n"
+        },
+        {
+          "line": 81,
+          "text": "Suppress printing of the field name, only output the field value."
+        },
+        {
+          "line": 82,
+          "text": "Useful for setting shell variables."
+        }
+      ],
+      "supports": "sysctl -n prints only requested field value"
+    },
+    {
+      "path": "bin/chmod/chgrp.1",
+      "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/bin/chmod/chgrp.1",
+      "bytes": 3795,
+      "sha256": "c5cb10d7a83fdd827c099ec93a1a3e03d1cd1a07d9e9ab44e49b443309c9530f",
+      "lines": [
+        48,
+        49,
+        50,
+        51,
+        52,
+        100,
+        101,
+        102,
+        110,
+        111,
+        112,
+        113,
+        114
+      ],
+      "evidence": [
+        {
+          "line": 48,
+          "text": ".Ar group"
+        },
+        {
+          "line": 49,
+          "text": ".Ar"
+        },
+        {
+          "line": 50,
+          "text": ".Sh DESCRIPTION"
+        },
+        {
+          "line": 51,
+          "text": ".Nm"
+        },
+        {
+          "line": 52,
+          "text": "sets the group ID of the specified files."
+        },
+        {
+          "line": 100,
+          "text": ".Ar group"
+        },
+        {
+          "line": 101,
+          "text": "operand can be either a group name from the group database,"
+        },
+        {
+          "line": 102,
+          "text": "or a numeric group ID."
+        },
+        {
+          "line": 110,
+          "text": "set-user-ID and set-group-ID programs."
+        },
+        {
+          "line": 111,
+          "text": ".Pp"
+        },
+        {
+          "line": 112,
+          "text": "The user invoking"
+        },
+        {
+          "line": 113,
+          "text": ".Nm"
+        },
+        {
+          "line": 114,
+          "text": "must belong to the specified group and be the owner of the file,"
+        }
+      ],
+      "supports": "chgrp accepts group name plus file list; superuser can assign it"
+    }
+  ],
+  "actual_group_record": {
+    "path": "/etc/group",
+    "inode": 122,
+    "bytes": 261,
+    "sha256": "c039f20b8f70ada2602f7bb9c6e7b2a8d22a24b7a5c5b161f7c4d872596692e2",
+    "operator_record": "operator:*:5:root",
+    "method": "Read direct FFS1 inode/data bytes from authenticated rd_root; SHA256 matches inventory; no program execution"
+  },
+  "availability": [
+    "/bin/chgrp",
+    "/bin/sh",
+    "/bin/ls",
+    "/bin/mkdir",
+    "/bin/rm",
+    "/sbin/mknod",
+    "/sbin/mount_cd9660",
+    "/sbin/reboot",
+    "/sbin/sysctl"
+  ],
+  "closure": "Exact MAKEDEV cd1 branch uses sysctl -n, rm -f, mknod -m, chgrp operator, sh and actual SMALL-ksh builtins; preflight adds cd/ls -ln/set/test/mkdir/mount_cd9660 -o ro/print/reboot. Existing installed-command-audit covers mkdir, mount_cd9660, and reboot flags. Bootloader ls/boot remain a separate firmware syntax tier witnessed by retained N1 serial; no installed or RAMDISK shell invocation substitutes for firmware syntax.",
+  "limits": "Source/image tier proves availability/syntax and device arithmetic. Fresh guest device creation, mount and full finite-driver behavior remain unobserved and require a later separately approved native attempt."
+}

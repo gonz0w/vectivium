@@ -8,3 +8,6 @@ docs/milestones/M2a/N1/evidence/job/qemu.log -text -diff
 # Preserve captured Go metadata tabs and hdiutil's terminal blank line.
 docs/milestones/M2a/N1/evidence/job/build-metadata.log whitespace=-blank-at-eol
 docs/milestones/M2a/N1/evidence/job/payload-media.log whitespace=-blank-at-eof
+
+# Preserve exact source-only failure/replay logs.
+docs/milestones/M2a/N2/evidence/*/tests.log -text -diff

@@ -1,0 +1,688 @@
+{
+  "schema": 1,
+  "scope": "Finite command/flag audit of unchanged v3 guest.sh and shared oracles; source audit, not new native execution",
+  "source_revision": "d1c68a1e3f18d26699de3e99e0ae2a928434d823",
+  "guest_sha256": "1f19e60bcc7aa918b60b43dc663c12a85d8629163b58a5fbe491e20f8079bbd8",
+  "base_mi_sha256": "0b80e6b7b9ecf4873e01c55e9979099d628c06e352a276ea0e5722ab16ccfc30",
+  "commands": [
+    {
+      "command": "/bin/ksh",
+      "phase": "installed-base",
+      "forms": [
+        "set -eu",
+        "umask",
+        "export",
+        "test",
+        "print -r --",
+        "typeset",
+        "trap",
+        "kill",
+        "wait",
+        "heredocs/expansions"
+      ],
+      "availability_base_mi_line": 22,
+      "syntax_source": {
+        "path": "bin/ksh/ksh.1",
+        "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/bin/ksh/ksh.1",
+        "bytes": 135857,
+        "sha256": "b121bd3bc53876205a5c0f37666e6a5234d899ad0632fdd429fb5d3f598a3fbe"
+      },
+      "status": "source-supported syntax/availability, not new native qualification"
+    },
+    {
+      "command": "/bin/cat",
+      "phase": "installed-base",
+      "forms": [
+        "cat file",
+        "cat a b > file"
+      ],
+      "availability_base_mi_line": 4,
+      "syntax_source": {
+        "path": "bin/cat/cat.1",
+        "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/bin/cat/cat.1",
+        "bytes": 4848,
+        "sha256": "e97e1435864a1faf360100fdfaa36b3df4017b028c47ae5c2590a7de13ed7682"
+      },
+      "status": "source-supported syntax/availability, not new native qualification"
+    },
+    {
+      "command": "/bin/chmod",
+      "phase": "installed-base",
+      "forms": [
+        "numeric0600/0700/0644/0755"
+      ],
+      "availability_base_mi_line": 7,
+      "syntax_source": {
+        "path": "bin/chmod/chmod.1",
+        "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/bin/chmod/chmod.1",
+        "bytes": 9058,
+        "sha256": "f144ed2c2c0b7fd71a37c7696ad4bfe520319536ede26731042db41efcb08655"
+      },
+      "status": "source-supported syntax/availability, not new native qualification"
+    },
+    {
+      "command": "/bin/cp",
+      "phase": "installed-base",
+      "forms": [
+        "source destination"
+      ],
+      "availability_base_mi_line": 9,
+      "syntax_source": {
+        "path": "bin/cp/cp.1",
+        "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/bin/cp/cp.1",
+        "bytes": 7192,
+        "sha256": "e445a9c6a52be34bbbaf358767b56b6433e957b0f75789876595f7222d94d477"
+      },
+      "status": "source-supported syntax/availability, not new native qualification"
+    },
+    {
+      "command": "/bin/dd",
+      "phase": "installed-base",
+      "forms": [
+        "if=",
+        "of=",
+        "bs=1",
+        "skip=",
+        "count="
+      ],
+      "availability_base_mi_line": 13,
+      "syntax_source": {
+        "path": "bin/dd/dd.1",
+        "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/bin/dd/dd.1",
+        "bytes": 10837,
+        "sha256": "691f9c18d280d166fca39867462b531b2f1ca1976822ca5a7fb8b08a52ef536f"
+      },
+      "status": "source-supported syntax/availability, not new native qualification"
+    },
+    {
+      "command": "/bin/mkdir",
+      "phase": "installed-base",
+      "forms": [
+        "mkdir",
+        "-p"
+      ],
+      "availability_base_mi_line": 26,
+      "syntax_source": {
+        "path": "bin/mkdir/mkdir.1",
+        "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/bin/mkdir/mkdir.1",
+        "bytes": 3683,
+        "sha256": "0a5e83cc1ba4f9f2e024de66178f7641d5e17e0f6bd107282fc687d541c39252"
+      },
+      "status": "source-supported syntax/availability, not new native qualification"
+    },
+    {
+      "command": "/bin/ps",
+      "phase": "installed-base",
+      "forms": [
+        "-p PID",
+        "-o lstart=",
+        "-o comm="
+      ],
+      "availability_base_mi_line": 30,
+      "syntax_source": {
+        "path": "bin/ps/ps.1",
+        "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/bin/ps/ps.1",
+        "bytes": 18899,
+        "sha256": "00f5b8308e4bfd71caafcd8ef3f714d4862085e5f1524f9d94b973318239e6f8"
+      },
+      "status": "source-supported syntax/availability, not new native qualification"
+    },
+    {
+      "command": "/bin/sleep",
+      "phase": "installed-base",
+      "forms": [
+        "2",
+        ".1"
+      ],
+      "availability_base_mi_line": 39,
+      "syntax_source": {
+        "path": "bin/sleep/sleep.c",
+        "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/bin/sleep/sleep.c",
+        "bytes": 3391,
+        "sha256": "98affd0c962403792294b18e538b05b30401f12d39a04b3117b87805b78d6d3e"
+      },
+      "status": "source-supported syntax/availability, not new native qualification"
+    },
+    {
+      "command": "/bin/sha256",
+      "phase": "installed-base",
+      "forms": [
+        "-q file"
+      ],
+      "availability_base_mi_line": 37,
+      "syntax_source": {
+        "path": "bin/md5/md5.c",
+        "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/bin/md5/md5.c",
+        "bytes": 23417,
+        "sha256": "ac6b54e4dd18e9ac09fe1d631d6bc2c2e6c6bf120f87c41650c9cb50c3b20d8b"
+      },
+      "status": "source-supported syntax/availability, not new native qualification"
+    },
+    {
+      "command": "/bin/sync",
+      "phase": "installed-base",
+      "forms": [
+        "no options"
+      ],
+      "availability_base_mi_line": 41,
+      "syntax_source": null,
+      "status": "source-supported syntax/availability, not new native qualification"
+    },
+    {
+      "command": "/sbin/halt",
+      "phase": "installed-base",
+      "forms": [
+        "-p"
+      ],
+      "availability_base_mi_line": 375,
+      "syntax_source": {
+        "path": "sbin/reboot/reboot.8",
+        "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/sbin/reboot/reboot.8",
+        "bytes": 3588,
+        "sha256": "405ad77c0e47919298d664087e48f400eab1ae7d38a28d45d7bef959a854d752"
+      },
+      "status": "source-supported syntax/availability, not new native qualification"
+    },
+    {
+      "command": "/sbin/ifconfig",
+      "phase": "installed-base",
+      "forms": [
+        "-a"
+      ],
+      "availability_base_mi_line": 376,
+      "syntax_source": {
+        "path": "sbin/ifconfig/ifconfig.8",
+        "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/sbin/ifconfig/ifconfig.8",
+        "bytes": 74914,
+        "sha256": "2326e93e2c6564962b0c912cb5054edbcdb4bafab560898d4775c31f8ba45dd7"
+      },
+      "status": "source-supported syntax/availability, not new native qualification"
+    },
+    {
+      "command": "/sbin/mount",
+      "phase": "installed-base",
+      "forms": [
+        "no operands"
+      ],
+      "availability_base_mi_line": 385,
+      "syntax_source": {
+        "path": "sbin/mount/mount.8",
+        "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/sbin/mount/mount.8",
+        "bytes": 11379,
+        "sha256": "210f95b28c61915c4aa744d0db747a63f44ed734dd74f3dd74edc178703de092"
+      },
+      "status": "source-supported syntax/availability, not new native qualification"
+    },
+    {
+      "command": "/sbin/mount_cd9660",
+      "phase": "installed-base",
+      "forms": [
+        "special node"
+      ],
+      "availability_base_mi_line": 386,
+      "syntax_source": {
+        "path": "sbin/mount_cd9660/mount_cd9660.8",
+        "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/sbin/mount_cd9660/mount_cd9660.8",
+        "bytes": 3935,
+        "sha256": "b651607568afa5d65a61121cbb2c2232b7f316fb61417c3a7143a8f05508110d"
+      },
+      "status": "source-supported syntax/availability, not new native qualification"
+    },
+    {
+      "command": "/usr/bin/awk",
+      "phase": "installed-base",
+      "forms": [
+        "pattern/action",
+        "field $1",
+        "print"
+      ],
+      "availability_base_mi_line": 440,
+      "syntax_source": {
+        "path": "usr.bin/awk/awk.1",
+        "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/usr.bin/awk/awk.1",
+        "bytes": 23777,
+        "sha256": "e1d17fc24b09d3d3c3d13b8a2db1a69220ee8e9c029c6d9c0c03b47192486145"
+      },
+      "status": "source-supported syntax/availability, not new native qualification"
+    },
+    {
+      "command": "/usr/bin/cmp",
+      "phase": "installed-base",
+      "forms": [
+        "-s"
+      ],
+      "availability_base_mi_line": 462,
+      "syntax_source": {
+        "path": "usr.bin/cmp/cmp.1",
+        "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/usr.bin/cmp/cmp.1",
+        "bytes": 3653,
+        "sha256": "89280657b40a7ca53777720db6186a219511a88da7b3851fb9912c2ba95416be"
+      },
+      "status": "source-supported syntax/availability, not new native qualification"
+    },
+    {
+      "command": "/usr/bin/grep",
+      "phase": "installed-base",
+      "forms": [
+        "-q",
+        "-Fq",
+        "-Eq",
+        "-Eiq",
+        "-Ei"
+      ],
+      "availability_base_mi_line": 512,
+      "syntax_source": {
+        "path": "usr.bin/grep/grep.1",
+        "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/usr.bin/grep/grep.1",
+        "bytes": 9651,
+        "sha256": "f59b2be1ab1ebbdf6fb1bca8fa1d1c907cc55beb7b537ff246fa1b9685d79fa2"
+      },
+      "status": "source-supported syntax/availability, not new native qualification"
+    },
+    {
+      "command": "/usr/bin/id",
+      "phase": "installed-base",
+      "forms": [
+        "-u"
+      ],
+      "availability_base_mi_line": 526,
+      "syntax_source": {
+        "path": "usr.bin/id/id.1",
+        "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/usr.bin/id/id.1",
+        "bytes": 4656,
+        "sha256": "2493befb15efba0a56f12339a4b1034f57933a579327f8895b4d87df04e05fb4"
+      },
+      "status": "source-supported syntax/availability, not new native qualification"
+    },
+    {
+      "command": "/usr/bin/ldd",
+      "phase": "installed-base",
+      "forms": [
+        "no options",
+        " /usr/local/sbin/haproxy"
+      ],
+      "availability_base_mi_line": 549,
+      "syntax_source": null,
+      "status": "source-supported syntax/availability, not new native qualification"
+    },
+    {
+      "command": "/usr/bin/netstat",
+      "phase": "installed-base",
+      "forms": [
+        "-an -p tcp"
+      ],
+      "availability_base_mi_line": 585,
+      "syntax_source": {
+        "path": "usr.bin/netstat/netstat.1",
+        "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/usr.bin/netstat/netstat.1",
+        "bytes": 12060,
+        "sha256": "ece5687eae51015e4068b145a2f45d48a71139e6e55adb9657700b6649c3eba1"
+      },
+      "status": "source-supported syntax/availability, not new native qualification"
+    },
+    {
+      "command": "/usr/bin/printf",
+      "phase": "installed-base",
+      "forms": [
+        "literal format",
+        "%s",
+        "newline escape"
+      ],
+      "availability_base_mi_line": 622,
+      "syntax_source": {
+        "path": "usr.bin/printf/printf.1",
+        "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/usr.bin/printf/printf.1",
+        "bytes": 10826,
+        "sha256": "8d75a1628d868fef74ca216a4034f4e4df44490f58a1d17616a672c215e5f8eb"
+      },
+      "status": "source-supported syntax/availability, not new native qualification"
+    },
+    {
+      "command": "/usr/bin/sed",
+      "phase": "installed-base",
+      "forms": [
+        "-n 2p",
+        "s/regex/replacement/"
+      ],
+      "availability_base_mi_line": 648,
+      "syntax_source": {
+        "path": "usr.bin/sed/sed.1",
+        "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/usr.bin/sed/sed.1",
+        "bytes": 16826,
+        "sha256": "59fde004f4b500155d35c6943e539a7150d50d75770cb6dbb9ea6152d8af92f6"
+      },
+      "status": "source-supported syntax/availability, not new native qualification"
+    },
+    {
+      "command": "/usr/bin/sort",
+      "phase": "installed-base",
+      "forms": [
+        "no options",
+        "LC_ALL=C"
+      ],
+      "availability_base_mi_line": 665,
+      "syntax_source": {
+        "path": "usr.bin/sort/sort.1",
+        "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/usr.bin/sort/sort.1",
+        "bytes": 17100,
+        "sha256": "cfb2c025819b769e397a59227b97fc3395b1609971a46b3be42086a33ebd3870"
+      },
+      "status": "source-supported syntax/availability, not new native qualification"
+    },
+    {
+      "command": "/usr/bin/tr",
+      "phase": "installed-base",
+      "forms": [
+        "-d space",
+        "-d carriage-return"
+      ],
+      "availability_base_mi_line": 696,
+      "syntax_source": {
+        "path": "usr.bin/tr/tr.1",
+        "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/usr.bin/tr/tr.1",
+        "bytes": 8856,
+        "sha256": "f4d0e049da3d4d14ac159a3c519fde6b71dd6a52d77b9ee6a7a83d56707b493d"
+      },
+      "status": "source-supported syntax/availability, not new native qualification"
+    },
+    {
+      "command": "/usr/bin/uname",
+      "phase": "installed-base",
+      "forms": [
+        "-s",
+        "-m",
+        "-r",
+        "-a"
+      ],
+      "availability_base_mi_line": 703,
+      "syntax_source": {
+        "path": "usr.bin/uname/uname.1",
+        "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/usr.bin/uname/uname.1",
+        "bytes": 3524,
+        "sha256": "32ef30c725f1291b1b52c59e898ae736328e401c7f50d69c47ccc16a1edd20e2"
+      },
+      "status": "source-supported syntax/availability, not new native qualification"
+    },
+    {
+      "command": "/usr/bin/wc",
+      "phase": "installed-base",
+      "forms": [
+        "-c",
+        "-l"
+      ],
+      "availability_base_mi_line": 724,
+      "syntax_source": {
+        "path": "usr.bin/wc/wc.1",
+        "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/usr.bin/wc/wc.1",
+        "bytes": 4272,
+        "sha256": "56e9953288bc14dcb79c1780808b8d4b195176a33df33caf3700ed09363ff8ae"
+      },
+      "status": "source-supported syntax/availability, not new native qualification"
+    },
+    {
+      "command": "/usr/bin/signify",
+      "phase": "installed-base",
+      "forms": [
+        "-Vz -p public -x archive -m /dev/null"
+      ],
+      "availability_base_mi_line": 654,
+      "syntax_source": {
+        "path": "usr.bin/signify/signify.c",
+        "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/usr.bin/signify/signify.c",
+        "bytes": 21899,
+        "sha256": "5c4297e804888d468a6bf28311081afc8ec71238e3590df4a4aa28dc21becfc9"
+      },
+      "status": "source-supported syntax/availability, not new native qualification"
+    },
+    {
+      "command": "/usr/sbin/syspatch",
+      "phase": "installed-base",
+      "forms": [
+        "apply",
+        "-l",
+        "file:// mirror"
+      ],
+      "availability_base_mi_line": 3021,
+      "syntax_source": {
+        "path": "usr.sbin/syspatch/syspatch.sh",
+        "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/usr.sbin/syspatch/syspatch.sh",
+        "bytes": 9594,
+        "sha256": "8759f9ec0994032c33d6750444d5a3c8b4919e43f81b1fe5f5807aba14273824"
+      },
+      "status": "source-supported syntax/availability, not new native qualification"
+    },
+    {
+      "command": "/usr/sbin/pkg_add",
+      "phase": "installed-base",
+      "forms": [
+        "-I exact-haproxy exact-curl",
+        "PKG_PATH local payload"
+      ],
+      "availability_base_mi_line": 2965,
+      "syntax_source": {
+        "path": "usr.sbin/pkg_add/pkg_add.1",
+        "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/usr.sbin/pkg_add/pkg_add.1",
+        "bytes": 21576,
+        "sha256": "1b7d6ab0a5339db23c5a201408cc2c8866ca4684643fb7f26ef598c9eff401b3"
+      },
+      "status": "source-supported syntax/availability, not new native qualification"
+    },
+    {
+      "command": "/usr/sbin/pkg_info",
+      "phase": "installed-base",
+      "forms": [
+        "-q"
+      ],
+      "availability_base_mi_line": 2969,
+      "syntax_source": {
+        "path": "usr.sbin/pkg_add/pkg_info.1",
+        "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/usr.sbin/pkg_add/pkg_info.1",
+        "bytes": 9049,
+        "sha256": "0dbf8eaa29108e4457912f0d3f3807d81f7888fad1688091fec9bec7b9f8c626"
+      },
+      "status": "source-supported syntax/availability, not new native qualification"
+    },
+    {
+      "command": "/usr/sbin/httpd",
+      "phase": "installed-base",
+      "forms": [
+        "-n -f",
+        "-d -f",
+        "prefork1",
+        "TLS",
+        "access/error/style common"
+      ],
+      "availability_base_mi_line": 2913,
+      "syntax_source": {
+        "path": "usr.sbin/httpd/httpd.c",
+        "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/usr.sbin/httpd/httpd.c",
+        "bytes": 26078,
+        "sha256": "e30278424c7979774b503f32c0ab5e9600c2f0b7134b9cc096b7424431f5e5ef"
+      },
+      "status": "source-supported syntax/availability, not new native qualification"
+    },
+    {
+      "command": "/usr/bin/openssl",
+      "phase": "installed-base",
+      "forms": [
+        "req -x509 -newkey rsa:2048 -nodes -days -subj -keyout -out",
+        "x509 -req -days -in -CA -CAkey -CAcreateserial -CAserial -extfile -out",
+        "base64 -in"
+      ],
+      "availability_base_mi_line": 598,
+      "syntax_source": {
+        "path": "usr.bin/openssl/openssl.1",
+        "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/usr.bin/openssl/openssl.1",
+        "bytes": 189971,
+        "sha256": "4f713a7d85fead011e752c1b9cd4a8a99f3141c4f946b6bbaf27b9fef21807be"
+      },
+      "status": "source-supported syntax/availability, not new native qualification"
+    }
+  ],
+  "extra_sources": [
+    {
+      "path": "bin/ps/keyword.c",
+      "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/bin/ps/keyword.c",
+      "bytes": 9672,
+      "sha256": "b5cdacb06f5797fe87b00e63f82055da1bf9fe2c2860ac3e2f0dcf76c53230d0"
+    },
+    {
+      "path": "usr.sbin/httpd/httpd.conf.5",
+      "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/usr.sbin/httpd/httpd.conf.5",
+      "bytes": 24763,
+      "sha256": "e24244e08c5fdfc96dfb2215f485266772a50bfd6ae84ca75f75cb471b35ba4f"
+    },
+    {
+      "path": "sbin/mount/mount.c",
+      "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/sbin/mount/mount.c",
+      "bytes": 20550,
+      "sha256": "8955d8007b9c19222a7c44d824b9dd70922ad5d95a304eb3168d0d903fcff0a5"
+    },
+    {
+      "path": "usr.bin/openssl/openssl.c",
+      "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/usr.bin/openssl/openssl.c",
+      "bytes": 21696,
+      "sha256": "9d5648aeddd969ec8731113d20c028d1fc8c128b3f6902be3633a7c11fe18c4a"
+    },
+    {
+      "path": "usr.bin/openssl/enc.c",
+      "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/usr.bin/openssl/enc.c",
+      "bytes": 19697,
+      "sha256": "be2dda7d6f4d447b7ce8f497f28d134d151418edda69548a8e4896bc2b987051"
+    }
+  ],
+  "specific_evidence_lines": {
+    "bin/dd/dd.1": {
+      "if=": 60,
+      "of=": 64,
+      "bs=": 83,
+      "count=": 104,
+      "skip=": 127
+    },
+    "bin/ps/ps.1": {
+      "-o header suppression with =": 132,
+      "-p": 140,
+      "lstart uses strftime %c": 267
+    },
+    "usr.bin/cmp/cmp.1": {
+      "-s": 64
+    },
+    "usr.bin/grep/grep.1": {
+      "-E": 152,
+      "-F": 168,
+      "-i": 202,
+      "-q": 242
+    },
+    "usr.bin/netstat/netstat.1": {
+      "-a": 123,
+      "-n": 218,
+      "-p protocol": 245
+    },
+    "usr.sbin/pkg_add/pkg_add.1": {
+      "-I is noninteractive": 376
+    },
+    "usr.sbin/pkg_add/pkg_info.1": {
+      "-q": 216
+    },
+    "usr.bin/openssl/openssl.1": {
+      "ENC": 2065,
+      "REQ": 3532,
+      "X509": 5919,
+      "newkey": 3670,
+      "nodes": 3702,
+      "subj": 3741,
+      "CAcreateserial": 6484,
+      "CAkey": 6496,
+      "CAserial": 6504,
+      "extfile": 6545,
+      "x509 -req": 6569
+    },
+    "usr.bin/openssl/openssl.c": {
+      "base64 command dispatch to enc_main": 244
+    },
+    "usr.bin/openssl/enc.c": {
+      "-in": 168,
+      "base64 argv-name selection": 358
+    },
+    "sbin/mount/mount.c": {
+      "MNT_RDONLY printable flag read-only": 94,
+      "mount output source on target type": 484
+    }
+  },
+  "ports_docs": [
+    {
+      "archive": "haproxy-3.2.15-aarch64.tgz",
+      "archive_sha256": "ff47a4bed0ff23801fddce8b54a358da9b615bee6e6d12ecf8a968b162b454de",
+      "member": "man/man1/haproxy.1",
+      "member_sha256": "85e0811fa22044d66951bc0f7266a18ae40c1ff4fe462d054b0c04884fbc74d1",
+      "bytes": 7771
+    },
+    {
+      "archive": "haproxy-3.2.15-aarch64.tgz",
+      "archive_sha256": "ff47a4bed0ff23801fddce8b54a358da9b615bee6e6d12ecf8a968b162b454de",
+      "member": "share/doc/haproxy/configuration.txt",
+      "member_sha256": "f38680d1250107607cd24675b036d140d53767d8f3e88502378fa9ad708fd345",
+      "bytes": 1539475
+    },
+    {
+      "archive": "curl-8.19.0-aarch64.tgz",
+      "archive_sha256": "9c3c81bcc58e3ce0aaf0ef741120056c6611efe4dd01c9553764bef264302a9a",
+      "member": "man/man1/curl.1",
+      "member_sha256": "06b924d9bde4bf8d1f83e241d52432f69dbc135fba61d76d65c1cf533d37ec25",
+      "bytes": 270761
+    }
+  ],
+  "ports_forms": {
+    "haproxy": [
+      "-vv",
+      "-c -f",
+      "-db -f",
+      "h1/h2 bind, TLS, ACL and server configuration directives"
+    ],
+    "curl": [
+      "--silent",
+      "--show-error",
+      "--noproxy",
+      "--connect-timeout",
+      "--max-time",
+      "-D",
+      "-o",
+      "-w %{http_version} %{http_code}",
+      "--http1.1",
+      "--http2",
+      "--cacert",
+      "--resolve",
+      "-H",
+      "--cert",
+      "--key",
+      "-V"
+    ]
+  },
+  "mount_observation": {
+    "trace": "probe-arm64-m1a/evidence/console-redacted.log",
+    "sha256": "4689a9f64cac915972211cfae74e6330e6113b5224bc8ce2424d82100dd1dbc5",
+    "lines": [
+      198,
+      199
+    ],
+    "root": "/dev/rd0a on / type ffs (local)",
+    "installed_target": "/dev/sd0a on /mnt type ffs (asynchronous, local)",
+    "readonly_flag": "read-only",
+    "rule": "Reject read-only FFS target; readonly CD is expected."
+  },
+  "phase_notes": [
+    "Bootloader ls/boot are firmware-stage syntax observed in M1a, not shell utilities. Unknown disk identity stops.",
+    "RAMDISK actual-image inventories resolve availability: printf/cmp/wc/sort/ps absent; cat/ksh/sh/sha256/grep/sed/reboot present. MAKEDEV cd1 reachable branch is separately audited by owning task.",
+    "Installed-base external /usr/bin/printf is allowed only after installed GENERIC boot. It is not a RAMDISK builtin.",
+    "sync and ldd supply no options; base placement and exact M1a invocations support them.",
+    "M1a provides scoped prior observations for signify/syspatch/pkg_add/pkg_info/OpenSSL req+x509/httpd/HAProxy/curl/ldd/basic file operations; it does not qualify new logging/Base64 framing/ownership transitions.",
+    "pkg_add -I is noninteractive, not ignore dependencies; freshly compare exact seven-package closure."
+  ],
+  "remaining_option_support_gaps": [],
+  "remaining_review_gates": [
+    "Corrected RAMDISK setup/MAKEDEV device checks and finite phase-driver source must match actual inventory.",
+    "Guest daemon startup must distinguish pre-exec shell comm and stable expected daemon identity; exit/reap paths require review/mocks.",
+    "Source-supported commands do not prove new native ABI, config delivery, logging/sentinel ordering, exact TLS alerts, package/key comparisons or cleanup. A new native approval remains required."
+  ],
+  "actions": "Bounded pinned official text GETs and data/text-member reads only. No candidate/guest execution, VM, mount, install, listener or key generation."
+}

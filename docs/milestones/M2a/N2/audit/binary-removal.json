@@ -1,0 +1,37 @@
+{
+  "at": "2026-10-18T22:56:23.732855+00:00",
+  "scope": "Only this read-only audit acquisition/derived binary data; never mounted/executed",
+  "removed": [
+    {
+      "name": "bsd.rd",
+      "bytes": 18732300,
+      "sha256": "ca9da7ec817f5a51dd75dd72a107022bc00290a42e968e205fb37765c1b0c55a"
+    },
+    {
+      "name": "ramdisk.fs",
+      "bytes": 12582912,
+      "sha256": "4a79ac235370c714a1c1be17bb3dca23adbf1a8c01fcf319581217c68f5d22de"
+    },
+    {
+      "name": "instbin.audit-data",
+      "bytes": 2296816,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "name": "base.der",
+      "bytes": 44,
+      "sha256": "ac1882356cb505828d32d452dff7a7007f084318577edcf04f6c11e99e85b206"
+    },
+    {
+      "name": "base.sig",
+      "bytes": 64,
+      "sha256": "2bcb951601f647ce7741a45e13134cb4b400ab4ae1b6689cc0140f4d799210a0"
+    },
+    {
+      "name": "base.message",
+      "bytes": 1567,
+      "sha256": "aeaba5084da8b72c540f3b46cbcaf82bfa7b3ac4057392893c24d1e6e1b7ab84"
+    }
+  ],
+  "all_paths_absent": true
+}

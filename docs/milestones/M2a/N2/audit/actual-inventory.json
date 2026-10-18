@@ -1,0 +1,2683 @@
+{
+  "method": "bounded ELF rd_root extraction plus FFS1 inode/directory interpretation; no mount/execution",
+  "filesystem_sha256": "4a79ac235370c714a1c1be17bb3dca23adbf1a8c01fcf319581217c68f5d22de",
+  "entries": [
+    {
+      "path": "/",
+      "inode": 2,
+      "mode": "0o40755",
+      "bytes": 512,
+      "kind": 16384
+    },
+    {
+      "path": "/bin",
+      "inode": 3,
+      "mode": "0o40755",
+      "bytes": 512,
+      "kind": 16384
+    },
+    {
+      "path": "/bin/arch",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/bin/cat",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/bin/chmod",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/bin/chgrp",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/bin/cp",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/bin/date",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/bin/dd",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/bin/df",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/bin/ed",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/bin/hostname",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/bin/ksh",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/bin/sh",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/bin/ln",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/bin/ls",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/bin/sha256",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/bin/sha512",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/bin/mkdir",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/bin/mt",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/bin/eject",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/bin/mv",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/bin/pax",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/bin/tar",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/bin/rm",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/bin/sleep",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/bin/stty",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/bin/sync",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/dev",
+      "inode": 4,
+      "mode": "0o40755",
+      "bytes": 2048,
+      "kind": 16384
+    },
+    {
+      "path": "/dev/MAKEDEV",
+      "inode": 19,
+      "mode": "0o100644",
+      "bytes": 7519,
+      "kind": 32768,
+      "sha256": "218c6d373c6a5f6e3e913425ed8b0d5b236d9be7399dc154308741b0ccdcf0aa"
+    },
+    {
+      "path": "/dev/console",
+      "inode": 20,
+      "mode": "0o20600",
+      "bytes": 0,
+      "kind": 8192
+    },
+    {
+      "path": "/dev/tty",
+      "inode": 21,
+      "mode": "0o20666",
+      "bytes": 0,
+      "kind": 8192
+    },
+    {
+      "path": "/dev/mem",
+      "inode": 22,
+      "mode": "0o20640",
+      "bytes": 0,
+      "kind": 8192
+    },
+    {
+      "path": "/dev/kmem",
+      "inode": 23,
+      "mode": "0o20640",
+      "bytes": 0,
+      "kind": 8192
+    },
+    {
+      "path": "/dev/null",
+      "inode": 24,
+      "mode": "0o20666",
+      "bytes": 0,
+      "kind": 8192
+    },
+    {
+      "path": "/dev/zero",
+      "inode": 25,
+      "mode": "0o20666",
+      "bytes": 0,
+      "kind": 8192
+    },
+    {
+      "path": "/dev/stdin",
+      "inode": 26,
+      "mode": "0o20666",
+      "bytes": 0,
+      "kind": 8192
+    },
+    {
+      "path": "/dev/stdout",
+      "inode": 27,
+      "mode": "0o20666",
+      "bytes": 0,
+      "kind": 8192
+    },
+    {
+      "path": "/dev/stderr",
+      "inode": 28,
+      "mode": "0o20666",
+      "bytes": 0,
+      "kind": 8192
+    },
+    {
+      "path": "/dev/ksyms",
+      "inode": 29,
+      "mode": "0o20640",
+      "bytes": 0,
+      "kind": 8192
+    },
+    {
+      "path": "/dev/klog",
+      "inode": 30,
+      "mode": "0o20600",
+      "bytes": 0,
+      "kind": 8192
+    },
+    {
+      "path": "/dev/openprom",
+      "inode": 31,
+      "mode": "0o20600",
+      "bytes": 0,
+      "kind": 8192
+    },
+    {
+      "path": "/dev/bpf",
+      "inode": 32,
+      "mode": "0o20600",
+      "bytes": 0,
+      "kind": 8192
+    },
+    {
+      "path": "/dev/bpf0",
+      "inode": 33,
+      "mode": "0o20600",
+      "bytes": 0,
+      "kind": 8192
+    },
+    {
+      "path": "/dev/wd0a",
+      "inode": 34,
+      "mode": "0o60640",
+      "bytes": 0,
+      "kind": 24576
+    },
+    {
+      "path": "/dev/rwd0a",
+      "inode": 35,
+      "mode": "0o20640",
+      "bytes": 0,
+      "kind": 8192
+    },
+    {
+      "path": "/dev/wd0b",
+      "inode": 36,
+      "mode": "0o60640",
+      "bytes": 0,
+      "kind": 24576
+    },
+    {
+      "path": "/dev/rwd0b",
+      "inode": 37,
+      "mode": "0o20640",
+      "bytes": 0,
+      "kind": 8192
+    },
+    {
+      "path": "/dev/wd0c",
+      "inode": 38,
+      "mode": "0o60640",
+      "bytes": 0,
+      "kind": 24576
+    },
+    {
+      "path": "/dev/rwd0c",
+      "inode": 39,
+      "mode": "0o20640",
+      "bytes": 0,
+      "kind": 8192
+    },
+    {
+      "path": "/dev/wd0d",
+      "inode": 40,
+      "mode": "0o60640",
+      "bytes": 0,
+      "kind": 24576
+    },
+    {
+      "path": "/dev/rwd0d",
+      "inode": 41,
+      "mode": "0o20640",
+      "bytes": 0,
+      "kind": 8192
+    },
+    {
+      "path": "/dev/wd0e",
+      "inode": 42,
+      "mode": "0o60640",
+      "bytes": 0,
+      "kind": 24576
+    },
+    {
+      "path": "/dev/rwd0e",
+      "inode": 43,
+      "mode": "0o20640",
+      "bytes": 0,
+      "kind": 8192
+    },
+    {
+      "path": "/dev/wd0f",
+      "inode": 44,
+      "mode": "0o60640",
+      "bytes": 0,
+      "kind": 24576
+    },
+    {
+      "path": "/dev/rwd0f",
+      "inode": 45,
+      "mode": "0o20640",
+      "bytes": 0,
+      "kind": 8192
+    },
+    {
+      "path": "/dev/wd0g",
+      "inode": 46,
+      "mode": "0o60640",
+      "bytes": 0,
+      "kind": 24576
+    },
+    {
+      "path": "/dev/rwd0g",
+      "inode": 47,
+      "mode": "0o20640",
+      "bytes": 0,
+      "kind": 8192
+    },
+    {
+      "path": "/dev/wd0h",
+      "inode": 48,
+      "mode": "0o60640",
+      "bytes": 0,
+      "kind": 24576
+    },
+    {
+      "path": "/dev/rwd0h",
+      "inode": 49,
+      "mode": "0o20640",
+      "bytes": 0,
+      "kind": 8192
+    },
+    {
+      "path": "/dev/wd0i",
+      "inode": 50,
+      "mode": "0o60640",
+      "bytes": 0,
+      "kind": 24576
+    },
+    {
+      "path": "/dev/rwd0i",
+      "inode": 51,
+      "mode": "0o20640",
+      "bytes": 0,
+      "kind": 8192
+    },
+    {
+      "path": "/dev/wd0j",
+      "inode": 52,
+      "mode": "0o60640",
+      "bytes": 0,
+      "kind": 24576
+    },
+    {
+      "path": "/dev/rwd0j",
+      "inode": 53,
+      "mode": "0o20640",
+      "bytes": 0,
+      "kind": 8192
+    },
+    {
+      "path": "/dev/wd0k",
+      "inode": 54,
+      "mode": "0o60640",
+      "bytes": 0,
+      "kind": 24576
+    },
+    {
+      "path": "/dev/rwd0k",
+      "inode": 55,
+      "mode": "0o20640",
+      "bytes": 0,
+      "kind": 8192
+    },
+    {
+      "path": "/dev/wd0l",
+      "inode": 56,
+      "mode": "0o60640",
+      "bytes": 0,
+      "kind": 24576
+    },
+    {
+      "path": "/dev/rwd0l",
+      "inode": 57,
+      "mode": "0o20640",
+      "bytes": 0,
+      "kind": 8192
+    },
+    {
+      "path": "/dev/wd0m",
+      "inode": 58,
+      "mode": "0o60640",
+      "bytes": 0,
+      "kind": 24576
+    },
+    {
+      "path": "/dev/rwd0m",
+      "inode": 59,
+      "mode": "0o20640",
+      "bytes": 0,
+      "kind": 8192
+    },
+    {
+      "path": "/dev/wd0n",
+      "inode": 60,
+      "mode": "0o60640",
+      "bytes": 0,
+      "kind": 24576
+    },
+    {
+      "path": "/dev/rwd0n",
+      "inode": 61,
+      "mode": "0o20640",
+      "bytes": 0,
+      "kind": 8192
+    },
+    {
+      "path": "/dev/wd0o",
+      "inode": 62,
+      "mode": "0o60640",
+      "bytes": 0,
+      "kind": 24576
+    },
+    {
+      "path": "/dev/rwd0o",
+      "inode": 63,
+      "mode": "0o20640",
+      "bytes": 0,
+      "kind": 8192
+    },
+    {
+      "path": "/dev/wd0p",
+      "inode": 64,
+      "mode": "0o60640",
+      "bytes": 0,
+      "kind": 24576
+    },
+    {
+      "path": "/dev/rwd0p",
+      "inode": 65,
+      "mode": "0o20640",
+      "bytes": 0,
+      "kind": 8192
+    },
+    {
+      "path": "/dev/sd0a",
+      "inode": 66,
+      "mode": "0o60640",
+      "bytes": 0,
+      "kind": 24576
+    },
+    {
+      "path": "/dev/rsd0a",
+      "inode": 67,
+      "mode": "0o20640",
+      "bytes": 0,
+      "kind": 8192
+    },
+    {
+      "path": "/dev/sd0b",
+      "inode": 68,
+      "mode": "0o60640",
+      "bytes": 0,
+      "kind": 24576
+    },
+    {
+      "path": "/dev/rsd0b",
+      "inode": 69,
+      "mode": "0o20640",
+      "bytes": 0,
+      "kind": 8192
+    },
+    {
+      "path": "/dev/sd0c",
+      "inode": 70,
+      "mode": "0o60640",
+      "bytes": 0,
+      "kind": 24576
+    },
+    {
+      "path": "/dev/rsd0c",
+      "inode": 71,
+      "mode": "0o20640",
+      "bytes": 0,
+      "kind": 8192
+    },
+    {
+      "path": "/dev/sd0d",
+      "inode": 72,
+      "mode": "0o60640",
+      "bytes": 0,
+      "kind": 24576
+    },
+    {
+      "path": "/dev/rsd0d",
+      "inode": 73,
+      "mode": "0o20640",
+      "bytes": 0,
+      "kind": 8192
+    },
+    {
+      "path": "/dev/sd0e",
+      "inode": 74,
+      "mode": "0o60640",
+      "bytes": 0,
+      "kind": 24576
+    },
+    {
+      "path": "/dev/rsd0e",
+      "inode": 75,
+      "mode": "0o20640",
+      "bytes": 0,
+      "kind": 8192
+    },
+    {
+      "path": "/dev/sd0f",
+      "inode": 76,
+      "mode": "0o60640",
+      "bytes": 0,
+      "kind": 24576
+    },
+    {
+      "path": "/dev/rsd0f",
+      "inode": 77,
+      "mode": "0o20640",
+      "bytes": 0,
+      "kind": 8192
+    },
+    {
+      "path": "/dev/sd0g",
+      "inode": 78,
+      "mode": "0o60640",
+      "bytes": 0,
+      "kind": 24576
+    },
+    {
+      "path": "/dev/rsd0g",
+      "inode": 79,
+      "mode": "0o20640",
+      "bytes": 0,
+      "kind": 8192
+    },
+    {
+      "path": "/dev/sd0h",
+      "inode": 80,
+      "mode": "0o60640",
+      "bytes": 0,
+      "kind": 24576
+    },
+    {
+      "path": "/dev/rsd0h",
+      "inode": 81,
+      "mode": "0o20640",
+      "bytes": 0,
+      "kind": 8192
+    },
+    {
+      "path": "/dev/sd0i",
+      "inode": 82,
+      "mode": "0o60640",
+      "bytes": 0,
+      "kind": 24576
+    },
+    {
+      "path": "/dev/rsd0i",
+      "inode": 83,
+      "mode": "0o20640",
+      "bytes": 0,
+      "kind": 8192
+    },
+    {
+      "path": "/dev/sd0j",
+      "inode": 84,
+      "mode": "0o60640",
+      "bytes": 0,
+      "kind": 24576
+    },
+    {
+      "path": "/dev/rsd0j",
+      "inode": 85,
+      "mode": "0o20640",
+      "bytes": 0,
+      "kind": 8192
+    },
+    {
+      "path": "/dev/sd0k",
+      "inode": 86,
+      "mode": "0o60640",
+      "bytes": 0,
+      "kind": 24576
+    },
+    {
+      "path": "/dev/rsd0k",
+      "inode": 87,
+      "mode": "0o20640",
+      "bytes": 0,
+      "kind": 8192
+    },
+    {
+      "path": "/dev/sd0l",
+      "inode": 88,
+      "mode": "0o60640",
+      "bytes": 0,
+      "kind": 24576
+    },
+    {
+      "path": "/dev/rsd0l",
+      "inode": 89,
+      "mode": "0o20640",
+      "bytes": 0,
+      "kind": 8192
+    },
+    {
+      "path": "/dev/sd0m",
+      "inode": 90,
+      "mode": "0o60640",
+      "bytes": 0,
+      "kind": 24576
+    },
+    {
+      "path": "/dev/rsd0m",
+      "inode": 91,
+      "mode": "0o20640",
+      "bytes": 0,
+      "kind": 8192
+    },
+    {
+      "path": "/dev/sd0n",
+      "inode": 92,
+      "mode": "0o60640",
+      "bytes": 0,
+      "kind": 24576
+    },
+    {
+      "path": "/dev/rsd0n",
+      "inode": 93,
+      "mode": "0o20640",
+      "bytes": 0,
+      "kind": 8192
+    },
+    {
+      "path": "/dev/sd0o",
+      "inode": 94,
+      "mode": "0o60640",
+      "bytes": 0,
+      "kind": 24576
+    },
+    {
+      "path": "/dev/rsd0o",
+      "inode": 95,
+      "mode": "0o20640",
+      "bytes": 0,
+      "kind": 8192
+    },
+    {
+      "path": "/dev/sd0p",
+      "inode": 96,
+      "mode": "0o60640",
+      "bytes": 0,
+      "kind": 24576
+    },
+    {
+      "path": "/dev/rsd0p",
+      "inode": 97,
+      "mode": "0o20640",
+      "bytes": 0,
+      "kind": 8192
+    },
+    {
+      "path": "/dev/tty00",
+      "inode": 98,
+      "mode": "0o20660",
+      "bytes": 0,
+      "kind": 8192
+    },
+    {
+      "path": "/dev/cua00",
+      "inode": 99,
+      "mode": "0o20660",
+      "bytes": 0,
+      "kind": 8192
+    },
+    {
+      "path": "/dev/tty01",
+      "inode": 100,
+      "mode": "0o20660",
+      "bytes": 0,
+      "kind": 8192
+    },
+    {
+      "path": "/dev/cua01",
+      "inode": 101,
+      "mode": "0o20660",
+      "bytes": 0,
+      "kind": 8192
+    },
+    {
+      "path": "/dev/rd0a",
+      "inode": 102,
+      "mode": "0o60640",
+      "bytes": 0,
+      "kind": 24576
+    },
+    {
+      "path": "/dev/rrd0a",
+      "inode": 103,
+      "mode": "0o20640",
+      "bytes": 0,
+      "kind": 8192
+    },
+    {
+      "path": "/dev/rd0c",
+      "inode": 104,
+      "mode": "0o60640",
+      "bytes": 0,
+      "kind": 24576
+    },
+    {
+      "path": "/dev/rrd0c",
+      "inode": 105,
+      "mode": "0o20640",
+      "bytes": 0,
+      "kind": 8192
+    },
+    {
+      "path": "/dev/bio",
+      "inode": 106,
+      "mode": "0o20600",
+      "bytes": 0,
+      "kind": 8192
+    },
+    {
+      "path": "/dev/diskmap",
+      "inode": 107,
+      "mode": "0o20640",
+      "bytes": 0,
+      "kind": 8192
+    },
+    {
+      "path": "/dev/cd0a",
+      "inode": 108,
+      "mode": "0o60640",
+      "bytes": 0,
+      "kind": 24576
+    },
+    {
+      "path": "/dev/rcd0a",
+      "inode": 109,
+      "mode": "0o20640",
+      "bytes": 0,
+      "kind": 8192
+    },
+    {
+      "path": "/dev/cd0c",
+      "inode": 110,
+      "mode": "0o60640",
+      "bytes": 0,
+      "kind": 24576
+    },
+    {
+      "path": "/dev/rcd0c",
+      "inode": 111,
+      "mode": "0o20640",
+      "bytes": 0,
+      "kind": 8192
+    },
+    {
+      "path": "/dev/ttyC0",
+      "inode": 112,
+      "mode": "0o20600",
+      "bytes": 0,
+      "kind": 8192
+    },
+    {
+      "path": "/dev/wskbd0",
+      "inode": 113,
+      "mode": "0o20600",
+      "bytes": 0,
+      "kind": 8192
+    },
+    {
+      "path": "/dev/wskbd1",
+      "inode": 114,
+      "mode": "0o20600",
+      "bytes": 0,
+      "kind": 8192
+    },
+    {
+      "path": "/dev/wskbd2",
+      "inode": 115,
+      "mode": "0o20600",
+      "bytes": 0,
+      "kind": 8192
+    },
+    {
+      "path": "/dev/urandom",
+      "inode": 116,
+      "mode": "0o20644",
+      "bytes": 0,
+      "kind": 8192
+    },
+    {
+      "path": "/dev/efi",
+      "inode": 117,
+      "mode": "0o20600",
+      "bytes": 0,
+      "kind": 8192
+    },
+    {
+      "path": "/dev/random",
+      "inode": 118,
+      "mode": "0o120755",
+      "bytes": 7,
+      "kind": 40960,
+      "sha256": "65528fe876bd676b0dfcc9a8aca8988e026766f99eec1e1fb48f46b2f635e225",
+      "target": "urandom"
+    },
+    {
+      "path": "/etc",
+      "inode": 5,
+      "mode": "0o40755",
+      "bytes": 512,
+      "kind": 16384
+    },
+    {
+      "path": "/etc/firmware",
+      "inode": 119,
+      "mode": "0o40755",
+      "bytes": 1024,
+      "kind": 16384
+    },
+    {
+      "path": "/etc/firmware/kue",
+      "inode": 130,
+      "mode": "0o100644",
+      "bytes": 4578,
+      "kind": 32768,
+      "sha256": "5c705f64cf3dd416cbc9dffb9b1f047ff946896d6e2e658b001598bda1ff347c"
+    },
+    {
+      "path": "/etc/firmware/zd1211",
+      "inode": 131,
+      "mode": "0o100644",
+      "bytes": 5120,
+      "kind": 32768,
+      "sha256": "1fce695719db781e6df983111309284703f96c73896cf092a4b1edbee1611fe5"
+    },
+    {
+      "path": "/etc/firmware/zd1211b",
+      "inode": 132,
+      "mode": "0o100644",
+      "bytes": 5120,
+      "kind": 32768,
+      "sha256": "c2589e2d761a72a88fda208a255bc9eeb6fab35b9f9127165cfb3290b9ede104"
+    },
+    {
+      "path": "/etc/firmware/rum-rt2573",
+      "inode": 133,
+      "mode": "0o100644",
+      "bytes": 2048,
+      "kind": 32768,
+      "sha256": "a57745fa55b7700ff410bc69f3630c889e46d771ac17f6c48bda1c02908116bc"
+    },
+    {
+      "path": "/etc/firmware/run-rt2870",
+      "inode": 134,
+      "mode": "0o100644",
+      "bytes": 4096,
+      "kind": 32768,
+      "sha256": "38975a6cfb7cdc5c45275d6533dbc5802b99a43a174acde255aaf1de41354fe3"
+    },
+    {
+      "path": "/etc/firmware/run-rt3071",
+      "inode": 135,
+      "mode": "0o100644",
+      "bytes": 4096,
+      "kind": 32768,
+      "sha256": "29dde613c43531d153840a1529c017d150e590329b8ed58efcfee9974ddb512d"
+    },
+    {
+      "path": "/etc/firmware/atu-at76c503-i3863-ext",
+      "inode": 136,
+      "mode": "0o100644",
+      "bytes": 5864,
+      "kind": 32768,
+      "sha256": "0f64b8397a01ddfcd26d96f9c01bd1e6bb5715ebec0647402d08de7f4014c6e6"
+    },
+    {
+      "path": "/etc/firmware/atu-at76c503-i3863-int",
+      "inode": 137,
+      "mode": "0o100644",
+      "bytes": 22072,
+      "kind": 32768,
+      "sha256": "c7068dc9d591c453b6140aeaa7c8b592a9e2a63c79b2aac3ce7df2e2974dec07"
+    },
+    {
+      "path": "/etc/firmware/atu-at76c503-rfmd-acc-ext",
+      "inode": 138,
+      "mode": "0o100644",
+      "bytes": 15380,
+      "kind": 32768,
+      "sha256": "5e836a4c3e8547c563506a313747bcee91a1e270611c2af741fd78eed5a670a9"
+    },
+    {
+      "path": "/etc/firmware/atu-at76c503-rfmd-acc-int",
+      "inode": 139,
+      "mode": "0o100644",
+      "bytes": 22312,
+      "kind": 32768,
+      "sha256": "c7f0f0355a0bfa05d5b24ff39eb41080d67f65e2b2563e308a77fa0e91108d84"
+    },
+    {
+      "path": "/etc/firmware/atu-at76c505-rfmd-ext",
+      "inode": 140,
+      "mode": "0o100644",
+      "bytes": 14888,
+      "kind": 32768,
+      "sha256": "55767228f86af85fe49fcdef151fff61b47712558822914259c1f8ec992e8fe2"
+    },
+    {
+      "path": "/etc/firmware/atu-at76c505-rfmd-int",
+      "inode": 141,
+      "mode": "0o100644",
+      "bytes": 20548,
+      "kind": 32768,
+      "sha256": "9a1b0e35621323fd2d4616ddc2a684519c6c9e9025148f4715d2741bf4bd6166"
+    },
+    {
+      "path": "/etc/firmware/atu-intersil-ext",
+      "inode": 142,
+      "mode": "0o100644",
+      "bytes": 5832,
+      "kind": 32768,
+      "sha256": "f2a697978f53b3d5cd71326f9481ced657936fcf99e189ced27bba4f3fe221d5"
+    },
+    {
+      "path": "/etc/firmware/atu-intersil-int",
+      "inode": 143,
+      "mode": "0o100644",
+      "bytes": 22228,
+      "kind": 32768,
+      "sha256": "a6ec2e0e5c88d23f740bb41745a13c3c019b1795a92b00c36d3b0f38329ae810"
+    },
+    {
+      "path": "/etc/firmware/atu-rfmd-ext",
+      "inode": 144,
+      "mode": "0o100644",
+      "bytes": 15428,
+      "kind": 32768,
+      "sha256": "93c160a64c381f5683ef0fd7217682cac26fb0553f0c28e39bf02c69a263dd87"
+    },
+    {
+      "path": "/etc/firmware/atu-rfmd-int",
+      "inode": 145,
+      "mode": "0o100644",
+      "bytes": 22436,
+      "kind": 32768,
+      "sha256": "91140d9133d30b07f2a9c92292085e97613548f02090fbcfd391e277349e1127"
+    },
+    {
+      "path": "/etc/firmware/atu-rfmd2958-ext",
+      "inode": 146,
+      "mode": "0o100644",
+      "bytes": 15532,
+      "kind": 32768,
+      "sha256": "886d3cebb6909ca10eff4e0952282e5795fc86931f48d836a5d98786bf0c8513"
+    },
+    {
+      "path": "/etc/firmware/atu-rfmd2958-int",
+      "inode": 147,
+      "mode": "0o100644",
+      "bytes": 21364,
+      "kind": 32768,
+      "sha256": "74ec76a13fb5f5058a01c48119315134ff801e31152ad67503293d29d736f4b7"
+    },
+    {
+      "path": "/etc/firmware/rsu-rtl8712",
+      "inode": 148,
+      "mode": "0o100644",
+      "bytes": 122328,
+      "kind": 32768,
+      "sha256": "6e84ec69c300b0182c9bc8fa41e88281eeb04013c4a34c341748052c3c6a9d3d"
+    },
+    {
+      "path": "/etc/firmware/atu-rfmd2958smc-ext",
+      "inode": 149,
+      "mode": "0o100644",
+      "bytes": 16669,
+      "kind": 32768,
+      "sha256": "a7101d654e4b7ae75c1e2fa5c221ea626283c4258f6c715118a345a57e16d3c1"
+    },
+    {
+      "path": "/etc/firmware/atu-rfmd2958smc-int",
+      "inode": 150,
+      "mode": "0o100644",
+      "bytes": 20236,
+      "kind": 32768,
+      "sha256": "565ac1e1ce2124f85fbb359f89957ca8d58051a832482516727f00d96e3e1cd9"
+    },
+    {
+      "path": "/etc/firmware/urtwn-rtl8188eu",
+      "inode": 151,
+      "mode": "0o100644",
+      "bytes": 13904,
+      "kind": 32768,
+      "sha256": "1241ddbfc87f0495e0bf09d8b94c94680b60a3d8eeab89462b3c4d8d3e8a1ee0"
+    },
+    {
+      "path": "/etc/firmware/urtwn-rtl8188ftv",
+      "inode": 152,
+      "mode": "0o100644",
+      "bytes": 21020,
+      "kind": 32768,
+      "sha256": "e6189d6d7032b83f0ed4284629c43db66262449a866f33fd329e611239f62e1f"
+    },
+    {
+      "path": "/etc/firmware/urtwn-rtl8192cT",
+      "inode": 153,
+      "mode": "0o100644",
+      "bytes": 16116,
+      "kind": 32768,
+      "sha256": "da7c57ce4426864c7ff2e417373098046a9454f7b8108ed42210209bfa9d07bc"
+    },
+    {
+      "path": "/etc/firmware/urtwn-rtl8192cU",
+      "inode": 154,
+      "mode": "0o100644",
+      "bytes": 16116,
+      "kind": 32768,
+      "sha256": "99c540f91f473829b67840395f74e9d8caeb06b9f0c430872473ff5357fa3bb1"
+    },
+    {
+      "path": "/etc/firmware/urtwn-rtl8192eu",
+      "inode": 155,
+      "mode": "0o100644",
+      "bytes": 31818,
+      "kind": 32768,
+      "sha256": "c6e5beeeb2a716ce417a9ede5974d0876b18ebf0368c195da8a181f6ba6d9b4b"
+    },
+    {
+      "path": "/etc/signify",
+      "inode": 120,
+      "mode": "0o40755",
+      "bytes": 512,
+      "kind": 16384
+    },
+    {
+      "path": "/etc/signify/openbsd-79-base.pub",
+      "inode": 156,
+      "mode": "0o100644",
+      "bytes": 104,
+      "kind": 32768,
+      "sha256": "b7ee8e7981549a1f707a4ed05115a99959a5f9e34b9bed9f9a098be17dd7e4b1"
+    },
+    {
+      "path": "/etc/ssl",
+      "inode": 121,
+      "mode": "0o40755",
+      "bytes": 512,
+      "kind": 16384
+    },
+    {
+      "path": "/etc/ssl/cert.pem",
+      "inode": 157,
+      "mode": "0o100444",
+      "bytes": 217328,
+      "kind": 32768,
+      "sha256": "ce188915681b1ffe82833e4cced9fa82e8f923e095837846d9b4e107f86a8976"
+    },
+    {
+      "path": "/etc/group",
+      "inode": 122,
+      "mode": "0o100644",
+      "bytes": 261,
+      "kind": 32768,
+      "sha256": "c039f20b8f70ada2602f7bb9c6e7b2a8d22a24b7a5c5b161f7c4d872596692e2"
+    },
+    {
+      "path": "/etc/protocols",
+      "inode": 123,
+      "mode": "0o100644",
+      "bytes": 41,
+      "kind": 32768,
+      "sha256": "dd97f28220a7ffcb51b258c08c9dfa74f675d98a7566e361e5d97d4b5e2746fe"
+    },
+    {
+      "path": "/etc/passwd",
+      "inode": 124,
+      "mode": "0o100644",
+      "bytes": 665,
+      "kind": 32768,
+      "sha256": "e18be9ab50193962e045641951b897623c823719760284f96814d4a169ba882f"
+    },
+    {
+      "path": "/etc/spwd.db",
+      "inode": 125,
+      "mode": "0o100640",
+      "bytes": 40960,
+      "kind": 32768,
+      "sha256": "d8d42b91968cda682daf522c8a1f49962a7c3436640d97e5379fd5d78579139f"
+    },
+    {
+      "path": "/etc/services",
+      "inode": 126,
+      "mode": "0o100644",
+      "bytes": 110,
+      "kind": 32768,
+      "sha256": "5d18d5946ad4081480a252a189fcd1dadab127a0968d41ab21401591c1f92a5d"
+    },
+    {
+      "path": "/etc/pwd.db",
+      "inode": 127,
+      "mode": "0o100644",
+      "bytes": 40960,
+      "kind": 32768,
+      "sha256": "b543f28836b313e2a1113d6669ef540da2a02141c6063deafed0cb56f7f0c7cb"
+    },
+    {
+      "path": "/etc/fstab",
+      "inode": 128,
+      "mode": "0o120755",
+      "bytes": 19,
+      "kind": 40960,
+      "sha256": "e7e98e8ac96090f7410b967c0ca5b966bfb31532a7fcb585a71043022b325a06",
+      "target": "/tmp/i/fstab.shadow"
+    },
+    {
+      "path": "/etc/hosts",
+      "inode": 129,
+      "mode": "0o120755",
+      "bytes": 12,
+      "kind": 40960,
+      "sha256": "3d88643456abbed07e9d8cbfccf4a36d433b95ea8b474c4e1814498f9ad99e0d",
+      "target": "/tmp/i/hosts"
+    },
+    {
+      "path": "/mnt",
+      "inode": 6,
+      "mode": "0o40755",
+      "bytes": 512,
+      "kind": 16384
+    },
+    {
+      "path": "/mnt2",
+      "inode": 7,
+      "mode": "0o40755",
+      "bytes": 512,
+      "kind": 16384
+    },
+    {
+      "path": "/sbin",
+      "inode": 8,
+      "mode": "0o40755",
+      "bytes": 1024,
+      "kind": 16384
+    },
+    {
+      "path": "/sbin/chown",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/sbin/bioctl",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/sbin/dhcpleased",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/sbin/disklabel",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/sbin/dmesg",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/sbin/fdisk",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/sbin/fsck",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/sbin/fsck_ext2fs",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/sbin/fsck_ffs",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/sbin/fsck_msdos",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/sbin/growfs",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/sbin/ifconfig",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/sbin/init",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/sbin/kbd",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/sbin/mknod",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/sbin/mount",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/sbin/mount_cd9660",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/sbin/mount_ext2fs",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/sbin/mount_ffs",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/sbin/mount_msdos",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/sbin/mount_nfs",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/sbin/mount_udf",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/sbin/newfs",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/sbin/newfs_ext2fs",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/sbin/newfs_msdos",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/sbin/ping",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/sbin/ping6",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/sbin/reboot",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/sbin/halt",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/sbin/resolvd",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/sbin/route",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/sbin/slaacd",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/sbin/sysctl",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/sbin/umount",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/tmp",
+      "inode": 9,
+      "mode": "0o41777",
+      "bytes": 512,
+      "kind": 16384
+    },
+    {
+      "path": "/usr",
+      "inode": 10,
+      "mode": "0o40755",
+      "bytes": 512,
+      "kind": 16384
+    },
+    {
+      "path": "/usr/bin",
+      "inode": 158,
+      "mode": "0o40755",
+      "bytes": 512,
+      "kind": 16384
+    },
+    {
+      "path": "/usr/bin/doas",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/usr/bin/encrypt",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/usr/bin/grep",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/usr/bin/egrep",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/usr/bin/fgrep",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/usr/bin/gzip",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/usr/bin/gunzip",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/usr/bin/gzcat",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/usr/bin/more",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/usr/bin/less",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/usr/bin/sed",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/usr/bin/signify",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/usr/bin/tee",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/usr/bin/ftp",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/usr/mdec",
+      "inode": 159,
+      "mode": "0o40755",
+      "bytes": 512,
+      "kind": 16384
+    },
+    {
+      "path": "/usr/mdec/rpi",
+      "inode": 162,
+      "mode": "0o40755",
+      "bytes": 1024,
+      "kind": 16384
+    },
+    {
+      "path": "/usr/mdec/rpi/bcm2710-rpi-2-b.dtb",
+      "inode": 163,
+      "mode": "0o100644",
+      "bytes": 32495,
+      "kind": 32768,
+      "sha256": "70ce751b8541573227b53dc2e6e99cdef1a9dd70188cb4ca30ccb8ea48510524"
+    },
+    {
+      "path": "/usr/mdec/rpi/bcm2710-rpi-3-b.dtb",
+      "inode": 164,
+      "mode": "0o100644",
+      "bytes": 34687,
+      "kind": 32768,
+      "sha256": "3ebde6c06becb3f7ce397508264cb12eab398cb934d8e4fc6f2d859d299d9e62"
+    },
+    {
+      "path": "/usr/mdec/rpi/bcm2710-rpi-3-b-plus.dtb",
+      "inode": 165,
+      "mode": "0o100644",
+      "bytes": 35322,
+      "kind": 32768,
+      "sha256": "324c18a632cc23e6d88c5df124e72210641da428cf30d846fc9f005d9a2fab62"
+    },
+    {
+      "path": "/usr/mdec/rpi/bcm2710-rpi-cm3.dtb",
+      "inode": 166,
+      "mode": "0o100644",
+      "bytes": 32258,
+      "kind": 32768,
+      "sha256": "a96312e9a5bbe95a2d89159f7b6c0351c3f87d228975db356e3afb92c7c6ab67"
+    },
+    {
+      "path": "/usr/mdec/rpi/bcm2710-rpi-zero-2-w.dtb",
+      "inode": 167,
+      "mode": "0o100644",
+      "bytes": 33664,
+      "kind": 32768,
+      "sha256": "eca6bd75bee063e117480d3ee269c5d74cd7fce824bdfb65bb4af4b7308595b6"
+    },
+    {
+      "path": "/usr/mdec/rpi/bcm2711-rpi-4-b.dtb",
+      "inode": 168,
+      "mode": "0o100644",
+      "bytes": 56211,
+      "kind": 32768,
+      "sha256": "4bc9dd6182025add23a750b18ff748e46d4e939434530e8057c6bfa1ce6f1c16"
+    },
+    {
+      "path": "/usr/mdec/rpi/bcm2711-rpi-400.dtb",
+      "inode": 169,
+      "mode": "0o100644",
+      "bytes": 56215,
+      "kind": 32768,
+      "sha256": "3ce06c773943f5bb7b92ebc0a8fa0031980bf9af2511612e986ea58f07feecf5"
+    },
+    {
+      "path": "/usr/mdec/rpi/bcm2711-rpi-cm4.dtb",
+      "inode": 170,
+      "mode": "0o100644",
+      "bytes": 56732,
+      "kind": 32768,
+      "sha256": "8d31c84f86b092f44fe4e676b688d206e88a712f8af55e76969cfef2019ff944"
+    },
+    {
+      "path": "/usr/mdec/rpi/bcm2712-d-rpi-5-b.dtb",
+      "inode": 171,
+      "mode": "0o100644",
+      "bytes": 78227,
+      "kind": 32768,
+      "sha256": "6fe63c8010b5fd1e17cb2459a380e89bfb129b0e3a8cd1dc82bb4c962d5d5481"
+    },
+    {
+      "path": "/usr/mdec/rpi/bcm2712-rpi-5-b.dtb",
+      "inode": 172,
+      "mode": "0o100644",
+      "bytes": 78231,
+      "kind": 32768,
+      "sha256": "98538e8fc1d4adacb356d7f1eecacfd318b35bac5615e2b47bb3b632c29f5d12"
+    },
+    {
+      "path": "/usr/mdec/rpi/bcm2712-rpi-500.dtb",
+      "inode": 173,
+      "mode": "0o100644",
+      "bytes": 78187,
+      "kind": 32768,
+      "sha256": "6e20da5b93ff0b48fe735818e2165586300ed00e25cebeb506b968c314b4f924"
+    },
+    {
+      "path": "/usr/mdec/rpi/bcm2712-rpi-cm5-cm4io.dtb",
+      "inode": 174,
+      "mode": "0o100644",
+      "bytes": 78945,
+      "kind": 32768,
+      "sha256": "748d3cdb773c11e4f8f3bb2e6b97d8ffd6306ec08345692b2aaafa9d51cbb535"
+    },
+    {
+      "path": "/usr/mdec/rpi/bcm2712-rpi-cm5-cm5io.dtb",
+      "inode": 175,
+      "mode": "0o100644",
+      "bytes": 79011,
+      "kind": 32768,
+      "sha256": "5632603c29a65da9dc93a1b9b80f45245ff813cd13f97a6af5e0686d58e6b615"
+    },
+    {
+      "path": "/usr/mdec/rpi/bcm2712-rpi-cm5l-cm4io.dtb",
+      "inode": 176,
+      "mode": "0o100644",
+      "bytes": 78986,
+      "kind": 32768,
+      "sha256": "ecf47e064dd63a3ff7111633b546b73b4bde10f01ed2ae86f8161d6da4d3854d"
+    },
+    {
+      "path": "/usr/mdec/rpi/bcm2712-rpi-cm5l-cm5io.dtb",
+      "inode": 177,
+      "mode": "0o100644",
+      "bytes": 79052,
+      "kind": 32768,
+      "sha256": "fb68988882eab2a73a27e2cf2d621d2438de426fb2aa3e017986ea0f24ff04d7"
+    },
+    {
+      "path": "/usr/mdec/rpi/bcm2712d0-rpi-5-b.dtb",
+      "inode": 178,
+      "mode": "0o100644",
+      "bytes": 78235,
+      "kind": 32768,
+      "sha256": "582b085e2568434fed4d0a51add9cbcf20bbe450748f8318b2390145b583dbfd"
+    },
+    {
+      "path": "/usr/mdec/rpi/bootcode.bin",
+      "inode": 179,
+      "mode": "0o100644",
+      "bytes": 52476,
+      "kind": 32768,
+      "sha256": "b7f7faf1a1c6957e2abb79b5a5171eea7e75de60745481ab9c3890801619cef9"
+    },
+    {
+      "path": "/usr/mdec/rpi/start.elf",
+      "inode": 180,
+      "mode": "0o100755",
+      "bytes": 2988128,
+      "kind": 32768,
+      "sha256": "ab505256b80c54a8c34684156e2146ebd373a389cd1b95a4d6accdc54b7f93a5"
+    },
+    {
+      "path": "/usr/mdec/rpi/start4.elf",
+      "inode": 181,
+      "mode": "0o100644",
+      "bytes": 2263968,
+      "kind": 32768,
+      "sha256": "2cc344f6171797317ae0b6197191803b45e2f3cda091f0da31c0a3f0bfc47593"
+    },
+    {
+      "path": "/usr/mdec/rpi/fixup.dat",
+      "inode": 182,
+      "mode": "0o100644",
+      "bytes": 7325,
+      "kind": 32768,
+      "sha256": "35b72b06f658102d1eee57c29fde503e4a590edd280a314ab69874ca9ea5233b"
+    },
+    {
+      "path": "/usr/mdec/rpi/fixup4.dat",
+      "inode": 183,
+      "mode": "0o100644",
+      "bytes": 5456,
+      "kind": 32768,
+      "sha256": "ca84b2fae239fc9041ac1bdc8648c1e33b9c6e67c4bd073b651b96dc2726c553"
+    },
+    {
+      "path": "/usr/mdec/rpi/bcm2712d0.dtbo",
+      "inode": 184,
+      "mode": "0o100644",
+      "bytes": 1363,
+      "kind": 32768,
+      "sha256": "b73210c9256ff4b4963365f9acc49c0f7449f17eeddf21355e23dd011da899ec"
+    },
+    {
+      "path": "/usr/mdec/rpi/disable-bt.dtbo",
+      "inode": 185,
+      "mode": "0o100644",
+      "bytes": 1073,
+      "kind": 32768,
+      "sha256": "ea69d22dedc607fee75eec57d8a4cc0f0eab93cd75393e61a64c49fbac912d02"
+    },
+    {
+      "path": "/usr/mdec/rpi/u-boot.bin",
+      "inode": 186,
+      "mode": "0o100644",
+      "bytes": 697712,
+      "kind": 32768,
+      "sha256": "839d9f1c766c10e3185702d54e225fbce22780fe337bc5a91bb70675379145eb"
+    },
+    {
+      "path": "/usr/sbin",
+      "inode": 160,
+      "mode": "0o40755",
+      "bytes": 512,
+      "kind": 16384
+    },
+    {
+      "path": "/usr/sbin/chroot",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/usr/sbin/installboot",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/usr/sbin/pwd_mkdb",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/usr/share",
+      "inode": 161,
+      "mode": "0o40755",
+      "bytes": 512,
+      "kind": 16384
+    },
+    {
+      "path": "/usr/share/keymaps",
+      "inode": 187,
+      "mode": "0o40755",
+      "bytes": 512,
+      "kind": 16384
+    },
+    {
+      "path": "/usr/share/misc",
+      "inode": 188,
+      "mode": "0o40755",
+      "bytes": 512,
+      "kind": 16384
+    },
+    {
+      "path": "/usr/share/misc/termcap",
+      "inode": 189,
+      "mode": "0o100644",
+      "bytes": 1799,
+      "kind": 32768,
+      "sha256": "7688b82356053b57a3c25b2ea5bbf781a5c99c8f4278b7366dce1481f05b067e"
+    },
+    {
+      "path": "/var",
+      "inode": 11,
+      "mode": "0o40755",
+      "bytes": 512,
+      "kind": 16384
+    },
+    {
+      "path": "/var/db",
+      "inode": 190,
+      "mode": "0o40755",
+      "bytes": 512,
+      "kind": 16384
+    },
+    {
+      "path": "/var/db/dhcpleased",
+      "inode": 195,
+      "mode": "0o40755",
+      "bytes": 512,
+      "kind": 16384
+    },
+    {
+      "path": "/var/empty",
+      "inode": 191,
+      "mode": "0o40755",
+      "bytes": 512,
+      "kind": 16384
+    },
+    {
+      "path": "/var/tmp",
+      "inode": 192,
+      "mode": "0o41777",
+      "bytes": 512,
+      "kind": 16384
+    },
+    {
+      "path": "/var/run",
+      "inode": 193,
+      "mode": "0o40755",
+      "bytes": 512,
+      "kind": 16384
+    },
+    {
+      "path": "/var/tzlist",
+      "inode": 194,
+      "mode": "0o100644",
+      "bytes": 9358,
+      "kind": 32768,
+      "sha256": "40d4edb5390a10375922dbe2f8e41c145ac63a9bb4b7606db83fa9aa3ed1e28d"
+    },
+    {
+      "path": "/.profile",
+      "inode": 12,
+      "mode": "0o100644",
+      "bytes": 1767,
+      "kind": 32768,
+      "sha256": "c06ce29bd3420600ba9d61365846790b73ddf7ffe7a409fce2560cca779ba015"
+    },
+    {
+      "path": "/install.sub",
+      "inode": 13,
+      "mode": "0o100755",
+      "bytes": 65062,
+      "kind": 32768,
+      "sha256": "f09addaebd014f2788822dbde4ccf731661f9ad19a0077c78a671db6a7118a1a"
+    },
+    {
+      "path": "/install.md",
+      "inode": 14,
+      "mode": "0o100644",
+      "bytes": 4912,
+      "kind": 32768,
+      "sha256": "3929d16188e746ec72885ddd820aaa2ee9c67d43257cab4aea2f199c14bb554d"
+    },
+    {
+      "path": "/autoinstall",
+      "inode": 15,
+      "mode": "0o120755",
+      "bytes": 11,
+      "kind": 40960,
+      "sha256": "86dd90a49a3d5d634f98dcf698777a5953124155ecb79ca865bc2dbe17e4508f",
+      "target": "install.sub"
+    },
+    {
+      "path": "/install",
+      "inode": 16,
+      "mode": "0o120755",
+      "bytes": 11,
+      "kind": 40960,
+      "sha256": "86dd90a49a3d5d634f98dcf698777a5953124155ecb79ca865bc2dbe17e4508f",
+      "target": "install.sub"
+    },
+    {
+      "path": "/upgrade",
+      "inode": 17,
+      "mode": "0o120755",
+      "bytes": 11,
+      "kind": 40960,
+      "sha256": "86dd90a49a3d5d634f98dcf698777a5953124155ecb79ca865bc2dbe17e4508f",
+      "target": "install.sub"
+    }
+  ],
+  "executables": [
+    {
+      "path": "/bin/arch",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/bin/cat",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/bin/chmod",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/bin/chgrp",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/bin/cp",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/bin/date",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/bin/dd",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/bin/df",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/bin/ed",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/bin/hostname",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/bin/ksh",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/bin/sh",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/bin/ln",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/bin/ls",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/bin/sha256",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/bin/sha512",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/bin/mkdir",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/bin/mt",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/bin/eject",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/bin/mv",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/bin/pax",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/bin/tar",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/bin/rm",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/bin/sleep",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/bin/stty",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/bin/sync",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/sbin/chown",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/sbin/bioctl",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/sbin/dhcpleased",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/sbin/disklabel",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/sbin/dmesg",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/sbin/fdisk",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/sbin/fsck",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/sbin/fsck_ext2fs",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/sbin/fsck_ffs",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/sbin/fsck_msdos",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/sbin/growfs",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/sbin/ifconfig",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/sbin/init",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/sbin/kbd",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/sbin/mknod",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/sbin/mount",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/sbin/mount_cd9660",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/sbin/mount_ext2fs",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/sbin/mount_ffs",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/sbin/mount_msdos",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/sbin/mount_nfs",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/sbin/mount_udf",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/sbin/newfs",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/sbin/newfs_ext2fs",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/sbin/newfs_msdos",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/sbin/ping",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/sbin/ping6",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/sbin/reboot",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/sbin/halt",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/sbin/resolvd",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/sbin/route",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/sbin/slaacd",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/sbin/sysctl",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/sbin/umount",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/usr/bin/doas",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/usr/bin/encrypt",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/usr/bin/grep",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/usr/bin/egrep",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/usr/bin/fgrep",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/usr/bin/gzip",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/usr/bin/gunzip",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/usr/bin/gzcat",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/usr/bin/more",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/usr/bin/less",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/usr/bin/sed",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/usr/bin/signify",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/usr/bin/tee",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/usr/bin/ftp",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/usr/mdec/rpi/start.elf",
+      "inode": 180,
+      "mode": "0o100755",
+      "bytes": 2988128,
+      "kind": 32768,
+      "sha256": "ab505256b80c54a8c34684156e2146ebd373a389cd1b95a4d6accdc54b7f93a5"
+    },
+    {
+      "path": "/usr/sbin/chroot",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/usr/sbin/installboot",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/usr/sbin/pwd_mkdb",
+      "inode": 18,
+      "mode": "0o100755",
+      "bytes": 2296816,
+      "kind": 32768,
+      "sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c"
+    },
+    {
+      "path": "/install.sub",
+      "inode": 13,
+      "mode": "0o100755",
+      "bytes": 65062,
+      "kind": 32768,
+      "sha256": "f09addaebd014f2788822dbde4ccf731661f9ad19a0077c78a671db6a7118a1a"
+    }
+  ]
+}

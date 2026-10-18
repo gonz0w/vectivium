@@ -1,0 +1,279 @@
+{
+  "shell_inode": 18,
+  "shell_sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c",
+  "method": "Read-only ELF mapped-pointer table extraction; names and function pointers resolved into file-backed/executable segments; no binary execution",
+  "tables": [
+    {
+      "table": "shbuiltins",
+      "file_offset": 241392,
+      "entries": [
+        {
+          "encoded_name": "*=.",
+          "name": ".",
+          "function_address": 3159020
+        },
+        {
+          "encoded_name": "*=:",
+          "name": ":",
+          "function_address": 3157864
+        },
+        {
+          "encoded_name": "[",
+          "name": "[",
+          "function_address": 3163936
+        },
+        {
+          "encoded_name": "*=break",
+          "name": "break",
+          "function_address": 3161376
+        },
+        {
+          "encoded_name": "=builtin",
+          "name": "builtin",
+          "function_address": 3163612
+        },
+        {
+          "encoded_name": "*=continue",
+          "name": "continue",
+          "function_address": 3161376
+        },
+        {
+          "encoded_name": "*=eval",
+          "name": "eval",
+          "function_address": 3160656
+        },
+        {
+          "encoded_name": "*=exec",
+          "name": "exec",
+          "function_address": 3163460
+        },
+        {
+          "encoded_name": "*=exit",
+          "name": "exit",
+          "function_address": 3161132
+        },
+        {
+          "encoded_name": "+false",
+          "name": "false",
+          "function_address": 3157864
+        },
+        {
+          "encoded_name": "*=return",
+          "name": "return",
+          "function_address": 3161132
+        },
+        {
+          "encoded_name": "*=set",
+          "name": "set",
+          "function_address": 3161692
+        },
+        {
+          "encoded_name": "*=shift",
+          "name": "shift",
+          "function_address": 3157884
+        },
+        {
+          "encoded_name": "*=times",
+          "name": "times",
+          "function_address": 3162172
+        },
+        {
+          "encoded_name": "*=trap",
+          "name": "trap",
+          "function_address": 3160872
+        },
+        {
+          "encoded_name": "+=wait",
+          "name": "wait",
+          "function_address": 3159268
+        },
+        {
+          "encoded_name": "+read",
+          "name": "read",
+          "function_address": 3159412
+        },
+        {
+          "encoded_name": "test",
+          "name": "test",
+          "function_address": 3163936
+        },
+        {
+          "encoded_name": "+true",
+          "name": "true",
+          "function_address": 3157864
+        },
+        {
+          "encoded_name": "ulimit",
+          "name": "ulimit",
+          "function_address": 3166844
+        },
+        {
+          "encoded_name": "+umask",
+          "name": "umask",
+          "function_address": 3158088
+        },
+        {
+          "encoded_name": "*=unset",
+          "name": "unset",
+          "function_address": 3161944
+        },
+        {
+          "encoded_name": "suspend",
+          "name": "suspend",
+          "function_address": 3163620
+        }
+      ]
+    },
+    {
+      "table": "kshbuiltins",
+      "file_offset": 241016,
+      "entries": [
+        {
+          "encoded_name": "+alias",
+          "name": "alias",
+          "function_address": 3153488
+        },
+        {
+          "encoded_name": "+cd",
+          "name": "cd",
+          "function_address": 3148096
+        },
+        {
+          "encoded_name": "+command",
+          "name": "command",
+          "function_address": 3151608
+        },
+        {
+          "encoded_name": "echo",
+          "name": "echo",
+          "function_address": 3149376
+        },
+        {
+          "encoded_name": "*=export",
+          "name": "export",
+          "function_address": 3151616
+        },
+        {
+          "encoded_name": "+fc",
+          "name": "fc",
+          "function_address": 3209852
+        },
+        {
+          "encoded_name": "+getopts",
+          "name": "getopts",
+          "function_address": 3156760
+        },
+        {
+          "encoded_name": "+jobs",
+          "name": "jobs",
+          "function_address": 3155164
+        },
+        {
+          "encoded_name": "+kill",
+          "name": "kill",
+          "function_address": 3155604
+        },
+        {
+          "encoded_name": "let",
+          "name": "let",
+          "function_address": 3155044
+        },
+        {
+          "encoded_name": "print",
+          "name": "print",
+          "function_address": 3149376
+        },
+        {
+          "encoded_name": "pwd",
+          "name": "pwd",
+          "function_address": 3149080
+        },
+        {
+          "encoded_name": "*=readonly",
+          "name": "readonly",
+          "function_address": 3151616
+        },
+        {
+          "encoded_name": "type",
+          "name": "type",
+          "function_address": 3151612
+        },
+        {
+          "encoded_name": "=typeset",
+          "name": "typeset",
+          "function_address": 3151616
+        },
+        {
+          "encoded_name": "+unalias",
+          "name": "unalias",
+          "function_address": 3154652
+        },
+        {
+          "encoded_name": "whence",
+          "name": "whence",
+          "function_address": 3150604
+        },
+        {
+          "encoded_name": "+bg",
+          "name": "bg",
+          "function_address": 3155368
+        },
+        {
+          "encoded_name": "+fg",
+          "name": "fg",
+          "function_address": 3155368
+        },
+        {
+          "encoded_name": "bind",
+          "name": "bind",
+          "function_address": 3157360
+        }
+      ]
+    }
+  ],
+  "builtin_names": [
+    ".",
+    ":",
+    "[",
+    "alias",
+    "bg",
+    "bind",
+    "break",
+    "builtin",
+    "cd",
+    "command",
+    "continue",
+    "echo",
+    "eval",
+    "exec",
+    "exit",
+    "export",
+    "false",
+    "fc",
+    "fg",
+    "getopts",
+    "jobs",
+    "kill",
+    "let",
+    "print",
+    "pwd",
+    "read",
+    "readonly",
+    "return",
+    "set",
+    "shift",
+    "suspend",
+    "test",
+    "times",
+    "trap",
+    "true",
+    "type",
+    "typeset",
+    "ulimit",
+    "umask",
+    "unalias",
+    "unset",
+    "wait",
+    "whence"
+  ]
+}

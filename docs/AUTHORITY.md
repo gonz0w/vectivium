@@ -122,3 +122,13 @@ scope without individual confirmation. It does not waive applicable checks,
 independent review, native/product gates, signatures/DCO, canonical verification
 or protections, and grants no deployment, credential/security change, public
 release or third-party repository/contact authority. Only Vectivium is owned here.
+
+## N2 bounded source correction — 2026-10-18
+
+Following N1, the owner directed source-only fixes for RAMDISK command assumptions
+and ownership/reaping, an actual minimal-image inventory audit, meaningful offline
+negative replay and independent guardian recovery review. This authorizes the
+finite corrections/tests/audit under [N2](milestones/M2a/N2/RESULTS.md) and the
+existing private own-repository PR workflow. It does not authorize a new guest,
+retry, listener, installation or reset under the consumed native approval. A new
+finite packet and explicit human approval remain prerequisites to any native run.
