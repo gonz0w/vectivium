@@ -11,6 +11,7 @@ RC = hashlib.sha256(b'sshd_flags=NO\nntpd_flags=NO\nsmtpd_flags=NO\nunwind_flags
 URL = hashlib.sha256(b'file:///mnt/probe\n').hexdigest()
 PASSWORD = 'VectiviumN1Only'
 PROMPT = 'vectivium-n1# '
+PATCHES_SHA256 = 'fd11078ec8240ffdc6fb876e156d4ccdec648516c217dffe8d4fba6a28ed1917'
 
 
 def steps(context):
@@ -38,14 +39,14 @@ def steps(context):
          ("Location of sets? (cd0 cd1 disk or 'done') [done]", 'done'),
          ("What timezone are you in? ('?' for list) [Canada/Mountain]", 'UTC'),
          ('Exit to (S)hell, (H)alt or (R)eboot? [reboot]', 's'),
-         (PROMPT, 'cd /dev && /bin/sh MAKEDEV cd1 && cd / && set -- $(ls -ln /dev/cd1c) && test "${1#b}" != "$1" && test "$5" = 6, && test "$6" = 66 && mkdir /probe && mount_cd9660 -o ro /dev/cd1c /probe && print N2_MEDIA_'+context),
+         (PROMPT, 'cd /dev && /bin/sh MAKEDEV cd1 && cd / && D=$(ls -ln /dev/cd1c) && test ${#D} -le 256 && print -r -- "N3_DEVICE $D" && set -- $D && test "${1#b}" != "$1" && test "$5" = 6, && test "$6" = 66 && mkdir /probe && mount_cd9660 -o ro /dev/cd1c /probe && print N2_MEDIA_'+context),
          (PROMPT, '/bin/sh /probe/ramdisk.sh '+context),
          (PROMPT, 'reboot')]
     # Same guest/disk only; verify firmware mapping each time, never fallback.
     for mode in ['patch', 'all']:
-        s.extend([('boot>', 'ls sd1a:/etc'), ('boot>', 'boot sd1a:/bsd'),
+        s.extend([('boot>', 'ls sd1a:/'), ('boot>', 'boot sd1a:/bsd'),
                   ('login:', 'root'), ('Password:', PASSWORD),
-                  (PROMPT, 'mkdir -p /mnt/probe && mount_cd9660 -o ro /dev/cd1c /mnt/probe && /bin/ksh /mnt/probe/guest.sh '+mode)])
+                  (PROMPT, 'mkdir -p /mnt/probe && mount_cd9660 -o ro /dev/cd1c /mnt/probe && /bin/ksh /mnt/probe/guest.sh '+mode+' '+context)])
         if mode == 'patch': s.append((PROMPT, 'reboot'))
     return s, ready
 
@@ -88,7 +89,7 @@ class Driver:
         at = self.buffer.rfind(expected)
         if self.buffer[at+len(expected):].strip():
             raise SerialError('Output after prompt; queued or stale protocol data')
-        if self.index == 0 and 'OpenBSD/arm64 BOOTAA64 1.24' not in self.buffer:
+        if self.index in [0,25,31] and 'OpenBSD/arm64 BOOTAA64 1.24' not in self.buffer:
             raise SerialError('Unexpected bootloader')
         if self.index == 1 and 'OpenBSD 7.9 (RAMDISK) #211' not in self.buffer:
             raise SerialError('Expected RAMDISK kernel')
@@ -104,12 +105,21 @@ class Driver:
             raise SerialError('Unverified payload device/mount')
         if self.index == 24 and not self.seen_bootstrap:
             raise SerialError('Bootstrap not committed/read back; reboot forbidden')
-        if response == 'boot sd1a:/bsd' and not all(x in self.buffer for x in ['rc.conf.local','installurl']):
-            raise SerialError('Firmware target not identified')
-        if expected == 'login:' and not re.search(r'OpenBSD 7\.9 \(GENERIC\)',self.buffer):
-            raise SerialError('Expected installed GENERIC kernel')
-        if self.index == 30 and 'N1_PATCHES_READY_REBOOT_SAME_GUEST\n' not in self.buffer:
-            raise SerialError('Patch receipt absent; reboot forbidden')
+        if response == 'boot sd1a:/bsd':
+            # Actual BOOTAA64 ls grammar from retained M1a trace. Names must be
+            # complete entries; substrings such as bsd.old/backup-etc cannot pass.
+            entries = re.findall(r'^[|/\\-]*([d-])[rwx-]{9}\s+\d+,\d+\s+\d+\s+(\S+)\s*$',self.buffer,re.M)
+            if entries.count(('-', 'bsd')) != 1 or entries.count(('d', 'etc')) != 1:
+                raise SerialError('Firmware target not identified')
+        if expected == 'login:':
+            build = '211' if self.index == 27 else '16'
+            if not re.search(r'OpenBSD 7\.9 \(GENERIC\) #'+build+r':',self.buffer):
+                raise SerialError('Expected installed GENERIC build')
+        if self.index == 30:
+            ready = f'N3_INSTALLED_READY patch {self.context} GENERIC#211\n'
+            patched = f'N3_PATCHES_READY {self.context} {PATCHES_SHA256}\n'
+            if self.buffer.count(ready) != 1 or self.buffer.count(patched) != 1:
+                raise SerialError('Patch/context/readback receipt absent; reboot forbidden')
         self.index += 1
         self.buffer = ''
         self.deadline = self.now()+600  # installer/set extraction/patch command bound

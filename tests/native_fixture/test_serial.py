@@ -2,9 +2,10 @@ import re
 import json
 from pathlib import Path
 import unittest
-from serial_driver import ConsoleFilter, Driver, PASSWORD, PROMPT, SerialError
+from serial_driver import ConsoleFilter, Driver, PASSWORD, PATCHES_SHA256, PROMPT, SerialError
 
 CONTEXT = 'a'*64
+RELEASE = json.loads(Path(__file__).with_name('release-output.json').read_text())
 
 
 def frame(driver, index):
@@ -17,11 +18,13 @@ def frame(driver, index):
         21:'CONGRATULATIONS! Your OpenBSD install has been successfully completed!\n',
         23:'N2_MEDIA_'+CONTEXT+'\n',
         24:driver.receipt+'\n',
-        26:'rc.conf.local installurl\n',
-        27:'OpenBSD 7.9 (GENERIC) #13\n',
-        30:'N1_PATCHES_READY_REBOOT_SAME_GUEST\n',
-        32:'rc.conf.local installurl\n',
-        33:'OpenBSD 7.9 (GENERIC) #16\n',
+        25:'OpenBSD/arm64 BOOTAA64 1.24\n',
+        26:RELEASE['firmware_root_listing'],
+        27:RELEASE['original_boot_to_login'].removesuffix('login:'),
+        30:'N3_INSTALLED_READY patch '+CONTEXT+' GENERIC#211\nN3_PATCHES_READY '+CONTEXT+' '+PATCHES_SHA256+'\n',
+        31:'OpenBSD/arm64 BOOTAA64 1.24\n',
+        32:RELEASE['firmware_root_listing'],
+        33:RELEASE['patched_boot_to_login'].removesuffix('login:'),
     }.get(index,'')
     return before+prompt
 
@@ -104,8 +107,9 @@ class SerialTests(unittest.TestCase):
                              (1,'RAMDISK','GENERIC'),(10,'sd0.','sd0 sd1.'),
                              (17,'[X] man79.tgz','[X] comp79.tgz'),
                              (21,'successfully completed!','failed'),
-                             (26,'installurl','other'),(27,'GENERIC','RAMDISK'),
-                             (30,'N1_PATCHES_READY_REBOOT_SAME_GUEST','N1_PATCH_FAILED')]:
+                             (26,'    etc','    etc.old'),(27,'GENERIC','RAMDISK'),
+                             (30,'N3_PATCHES_READY','N3_PATCH_FAILED'),
+                             (30,PATCHES_SHA256,'0'*64),(33,'#16:','#211:')]:
             d=self.driver();self.replay(d,index)
             with self.subTest(index=index),self.assertRaises(SerialError):
                 d.feed(frame(d,index).replace(old,new))

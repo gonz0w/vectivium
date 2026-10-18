@@ -17,7 +17,7 @@ if name=='ls':
     print(('crw-r-----' if fail=='type' else 'brw-r-----')+' 1 0 5 '+('7,' if fail=='major' else '6,')+' '+('67' if fail=='minor' else '66')+' Oct 18 00:00 cd1c')
 elif name=='mkdir':Path(sys.argv[1]).mkdir()
 elif name=='mount_cd9660':sys.exit(1 if fail=='mount' else 0)
-elif name=='print':print(' '.join(sys.argv[1:]))
+elif name=='print':print(' '.join(sys.argv[3:] if sys.argv[1:3]==['-r','--'] else sys.argv[1:]))
 else:raise RuntimeError(name)
 '''
 
@@ -36,7 +36,8 @@ class PreflightTests(unittest.TestCase):
                     'TMPDIR':str(root),'MOCK_FAIL':fail,'LC_ALL':'C','PYTHONDONTWRITEBYTECODE':'1'},capture_output=True,timeout=10)
                 if not fail:
                     self.assertEqual(result.returncode,0,result.stderr)
-                    self.assertEqual(result.stdout.decode(),'N2_MEDIA_'+CONTEXT+'\n')
+                    self.assertTrue(result.stdout.decode().endswith('N2_MEDIA_'+CONTEXT+'\n'))
+                    self.assertIn('N3_DEVICE brw-r-----',result.stdout.decode())
                 else:
                     self.assertNotEqual(result.returncode,0)
                     self.assertNotIn(b'N2_MEDIA_',result.stdout)

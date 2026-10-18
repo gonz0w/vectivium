@@ -1,0 +1,1359 @@
+{
+  "kind": "Independent agent read-only post-return teardown/outcome observation; no independent human/native acceptance",
+  "observed_at_utc": "2026-10-18T23:08:39.248125+00:00",
+  "completed_at_utc": "2026-10-18T23:08:39.547054+00:00",
+  "actions": "Only metadata/content reads, ps and lsof; no signals, repair, process control, VM/test/listener/guest execution, or Git changes",
+  "packet_manifest_sha256": "054526c8a88c8df6f16e55c8447451646979ae6be9a0d740fce4f922585cfe59",
+  "source_commit": "ad7b3ecea8f83af4b3ade1276221b7d1fae7f1fd",
+  "checks": {
+    "ps_observation_known": true,
+    "all_recorded_pids_absent": true,
+    "all_recorded_identities_absent": true,
+    "all_owned_groups_absent": true,
+    "all_process_records_bound": true,
+    "no_job_handles": true,
+    "disposable_paths_absent": true,
+    "five_unrelated_vms_unchanged": true,
+    "observation_before_deadline": true,
+    "coordinator_finish_before_deadline": true,
+    "evidence_bound": true,
+    "serial_bound": true,
+    "packet_unchanged": true
+  },
+  "teardown_verified": true,
+  "known_owned_pgids_policy": "Worker/watchers/job guardian are recorded exclusive session leaders; coordinator PID/birth checked absent; coordinator outer-shell PGID was not recorded and is not inferred to be owned. All recorded owned groups checked independently.",
+  "process_identities": [
+    {
+      "pid": 47031,
+      "recorded_birth": "Sun Oct 18 17:05:40 2026",
+      "roles": [
+        "coordinator"
+      ],
+      "sources": [
+        "control/base-signature.json",
+        "control/base-tamper.json",
+        "control/build-boundary.json",
+        "control/build-metadata.json",
+        "control/bzip2-1.0.8p0-signature.json",
+        "control/bzip2-1.0.8p0-tamper.json",
+        "control/cross-build.json",
+        "control/curl-8.19.0-signature.json",
+        "control/curl-8.19.0-tamper.json",
+        "control/haproxy-3.2.15-signature.json",
+        "control/haproxy-3.2.15-tamper.json",
+        "control/nghttp2-1.68.1-signature.json",
+        "control/nghttp2-1.68.1-tamper.json",
+        "control/nghttp3-1.15.0-signature.json",
+        "control/nghttp3-1.15.0-tamper.json",
+        "control/ngtcp2-1.22.1-signature.json",
+        "control/ngtcp2-1.22.1-tamper.json",
+        "control/patches-signature.json",
+        "control/patches-tamper.json",
+        "control/payload-media.json",
+        "control/pcre2-10.44-signature.json",
+        "control/pcre2-10.44-tamper.json",
+        "evidence/base-signature.result.json",
+        "evidence/base-tamper.result.json",
+        "evidence/build-boundary.result.json",
+        "evidence/build-metadata.result.json",
+        "evidence/bzip2-1.0.8p0-signature.result.json",
+        "evidence/bzip2-1.0.8p0-tamper.result.json",
+        "evidence/cross-build.result.json",
+        "evidence/curl-8.19.0-signature.result.json",
+        "evidence/curl-8.19.0-tamper.result.json",
+        "evidence/haproxy-3.2.15-signature.result.json",
+        "evidence/haproxy-3.2.15-tamper.result.json",
+        "evidence/nghttp2-1.68.1-signature.result.json",
+        "evidence/nghttp2-1.68.1-tamper.result.json",
+        "evidence/nghttp3-1.15.0-signature.result.json",
+        "evidence/nghttp3-1.15.0-tamper.result.json",
+        "evidence/ngtcp2-1.22.1-signature.result.json",
+        "evidence/ngtcp2-1.22.1-tamper.result.json",
+        "evidence/patches-signature.result.json",
+        "evidence/patches-tamper.result.json",
+        "evidence/payload-media.result.json",
+        "evidence/pcre2-10.44-signature.result.json",
+        "evidence/pcre2-10.44-tamper.result.json",
+        "evidence/prepared.json"
+      ],
+      "current": null,
+      "recorded_identity_absent": true,
+      "pid_absent": true
+    },
+    {
+      "pid": 47055,
+      "recorded_birth": "Sun Oct 18 17:05:40 2026",
+      "roles": [
+        "job-guardian"
+      ],
+      "sources": [
+        "evidence/prepared.json",
+        "state.json"
+      ],
+      "current": null,
+      "recorded_identity_absent": true,
+      "pid_absent": true
+    },
+    {
+      "pid": 47088,
+      "recorded_birth": "Sun Oct 18 17:05:40 2026",
+      "roles": [
+        "worker"
+      ],
+      "sources": [
+        "control/build-boundary.json",
+        "evidence/build-boundary.result.json"
+      ],
+      "current": null,
+      "recorded_identity_absent": true,
+      "pid_absent": true
+    },
+    {
+      "pid": 47093,
+      "recorded_birth": "Sun Oct 18 17:05:40 2026",
+      "roles": [
+        "worker-watcher"
+      ],
+      "sources": [
+        "control/build-boundary.json",
+        "evidence/build-boundary.result.json"
+      ],
+      "current": null,
+      "recorded_identity_absent": true,
+      "pid_absent": true
+    },
+    {
+      "pid": 48010,
+      "recorded_birth": "Sun Oct 18 17:05:48 2026",
+      "roles": [
+        "worker"
+      ],
+      "sources": [
+        "control/cross-build.json",
+        "evidence/cross-build.result.json"
+      ],
+      "current": null,
+      "recorded_identity_absent": true,
+      "pid_absent": true
+    },
+    {
+      "pid": 48013,
+      "recorded_birth": "Sun Oct 18 17:05:48 2026",
+      "roles": [
+        "worker-watcher"
+      ],
+      "sources": [
+        "control/cross-build.json",
+        "evidence/cross-build.result.json"
+      ],
+      "current": null,
+      "recorded_identity_absent": true,
+      "pid_absent": true
+    },
+    {
+      "pid": 48861,
+      "recorded_birth": "Sun Oct 18 17:05:57 2026",
+      "roles": [
+        "worker"
+      ],
+      "sources": [
+        "control/build-metadata.json",
+        "evidence/build-metadata.result.json"
+      ],
+      "current": null,
+      "recorded_identity_absent": true,
+      "pid_absent": true
+    },
+    {
+      "pid": 48864,
+      "recorded_birth": "Sun Oct 18 17:05:57 2026",
+      "roles": [
+        "worker-watcher"
+      ],
+      "sources": [
+        "control/build-metadata.json",
+        "evidence/build-metadata.result.json"
+      ],
+      "current": null,
+      "recorded_identity_absent": true,
+      "pid_absent": true
+    },
+    {
+      "pid": 48906,
+      "recorded_birth": "Sun Oct 18 17:05:58 2026",
+      "roles": [
+        "worker"
+      ],
+      "sources": [
+        "control/base-signature.json",
+        "evidence/base-signature.result.json"
+      ],
+      "current": null,
+      "recorded_identity_absent": true,
+      "pid_absent": true
+    },
+    {
+      "pid": 48909,
+      "recorded_birth": "Sun Oct 18 17:05:58 2026",
+      "roles": [
+        "worker-watcher"
+      ],
+      "sources": [
+        "control/base-signature.json",
+        "evidence/base-signature.result.json"
+      ],
+      "current": null,
+      "recorded_identity_absent": true,
+      "pid_absent": true
+    },
+    {
+      "pid": 48968,
+      "recorded_birth": "Sun Oct 18 17:05:59 2026",
+      "roles": [
+        "worker"
+      ],
+      "sources": [
+        "control/base-tamper.json",
+        "evidence/base-tamper.result.json"
+      ],
+      "current": null,
+      "recorded_identity_absent": true,
+      "pid_absent": true
+    },
+    {
+      "pid": 48971,
+      "recorded_birth": "Sun Oct 18 17:05:59 2026",
+      "roles": [
+        "worker-watcher"
+      ],
+      "sources": [
+        "control/base-tamper.json",
+        "evidence/base-tamper.result.json"
+      ],
+      "current": null,
+      "recorded_identity_absent": true,
+      "pid_absent": true
+    },
+    {
+      "pid": 49525,
+      "recorded_birth": "Sun Oct 18 17:06:30 2026",
+      "roles": [
+        "worker"
+      ],
+      "sources": [
+        "control/patches-signature.json",
+        "evidence/patches-signature.result.json"
+      ],
+      "current": null,
+      "recorded_identity_absent": true,
+      "pid_absent": true
+    },
+    {
+      "pid": 49528,
+      "recorded_birth": "Sun Oct 18 17:06:30 2026",
+      "roles": [
+        "worker-watcher"
+      ],
+      "sources": [
+        "control/patches-signature.json",
+        "evidence/patches-signature.result.json"
+      ],
+      "current": null,
+      "recorded_identity_absent": true,
+      "pid_absent": true
+    },
+    {
+      "pid": 49543,
+      "recorded_birth": "Sun Oct 18 17:06:30 2026",
+      "roles": [
+        "worker"
+      ],
+      "sources": [
+        "control/patches-tamper.json",
+        "evidence/patches-tamper.result.json"
+      ],
+      "current": null,
+      "recorded_identity_absent": true,
+      "pid_absent": true
+    },
+    {
+      "pid": 49546,
+      "recorded_birth": "Sun Oct 18 17:06:30 2026",
+      "roles": [
+        "worker-watcher"
+      ],
+      "sources": [
+        "control/patches-tamper.json",
+        "evidence/patches-tamper.result.json"
+      ],
+      "current": null,
+      "recorded_identity_absent": true,
+      "pid_absent": true
+    },
+    {
+      "pid": 49567,
+      "recorded_birth": "Sun Oct 18 17:06:31 2026",
+      "roles": [
+        "worker"
+      ],
+      "sources": [
+        "control/bzip2-1.0.8p0-signature.json",
+        "evidence/bzip2-1.0.8p0-signature.result.json"
+      ],
+      "current": null,
+      "recorded_identity_absent": true,
+      "pid_absent": true
+    },
+    {
+      "pid": 49570,
+      "recorded_birth": "Sun Oct 18 17:06:31 2026",
+      "roles": [
+        "worker-watcher"
+      ],
+      "sources": [
+        "control/bzip2-1.0.8p0-signature.json",
+        "evidence/bzip2-1.0.8p0-signature.result.json"
+      ],
+      "current": null,
+      "recorded_identity_absent": true,
+      "pid_absent": true
+    },
+    {
+      "pid": 49586,
+      "recorded_birth": "Sun Oct 18 17:06:32 2026",
+      "roles": [
+        "worker"
+      ],
+      "sources": [
+        "control/bzip2-1.0.8p0-tamper.json",
+        "evidence/bzip2-1.0.8p0-tamper.result.json"
+      ],
+      "current": null,
+      "recorded_identity_absent": true,
+      "pid_absent": true
+    },
+    {
+      "pid": 49589,
+      "recorded_birth": "Sun Oct 18 17:06:32 2026",
+      "roles": [
+        "worker-watcher"
+      ],
+      "sources": [
+        "control/bzip2-1.0.8p0-tamper.json",
+        "evidence/bzip2-1.0.8p0-tamper.result.json"
+      ],
+      "current": null,
+      "recorded_identity_absent": true,
+      "pid_absent": true
+    },
+    {
+      "pid": 49603,
+      "recorded_birth": "Sun Oct 18 17:06:32 2026",
+      "roles": [
+        "worker"
+      ],
+      "sources": [
+        "control/curl-8.19.0-signature.json",
+        "evidence/curl-8.19.0-signature.result.json"
+      ],
+      "current": null,
+      "recorded_identity_absent": true,
+      "pid_absent": true
+    },
+    {
+      "pid": 49607,
+      "recorded_birth": "Sun Oct 18 17:06:32 2026",
+      "roles": [
+        "worker-watcher"
+      ],
+      "sources": [
+        "control/curl-8.19.0-signature.json",
+        "evidence/curl-8.19.0-signature.result.json"
+      ],
+      "current": null,
+      "recorded_identity_absent": true,
+      "pid_absent": true
+    },
+    {
+      "pid": 49623,
+      "recorded_birth": "Sun Oct 18 17:06:33 2026",
+      "roles": [
+        "worker"
+      ],
+      "sources": [
+        "control/curl-8.19.0-tamper.json",
+        "evidence/curl-8.19.0-tamper.result.json"
+      ],
+      "current": null,
+      "recorded_identity_absent": true,
+      "pid_absent": true
+    },
+    {
+      "pid": 49626,
+      "recorded_birth": "Sun Oct 18 17:06:33 2026",
+      "roles": [
+        "worker-watcher"
+      ],
+      "sources": [
+        "control/curl-8.19.0-tamper.json",
+        "evidence/curl-8.19.0-tamper.result.json"
+      ],
+      "current": null,
+      "recorded_identity_absent": true,
+      "pid_absent": true
+    },
+    {
+      "pid": 49642,
+      "recorded_birth": "Sun Oct 18 17:06:33 2026",
+      "roles": [
+        "worker"
+      ],
+      "sources": [
+        "control/haproxy-3.2.15-signature.json",
+        "evidence/haproxy-3.2.15-signature.result.json"
+      ],
+      "current": null,
+      "recorded_identity_absent": true,
+      "pid_absent": true
+    },
+    {
+      "pid": 49645,
+      "recorded_birth": "Sun Oct 18 17:06:33 2026",
+      "roles": [
+        "worker-watcher"
+      ],
+      "sources": [
+        "control/haproxy-3.2.15-signature.json",
+        "evidence/haproxy-3.2.15-signature.result.json"
+      ],
+      "current": null,
+      "recorded_identity_absent": true,
+      "pid_absent": true
+    },
+    {
+      "pid": 49674,
+      "recorded_birth": "Sun Oct 18 17:06:34 2026",
+      "roles": [
+        "worker"
+      ],
+      "sources": [
+        "control/haproxy-3.2.15-tamper.json",
+        "evidence/haproxy-3.2.15-tamper.result.json"
+      ],
+      "current": null,
+      "recorded_identity_absent": true,
+      "pid_absent": true
+    },
+    {
+      "pid": 49677,
+      "recorded_birth": "Sun Oct 18 17:06:34 2026",
+      "roles": [
+        "worker-watcher"
+      ],
+      "sources": [
+        "control/haproxy-3.2.15-tamper.json",
+        "evidence/haproxy-3.2.15-tamper.result.json"
+      ],
+      "current": null,
+      "recorded_identity_absent": true,
+      "pid_absent": true
+    },
+    {
+      "pid": 49691,
+      "recorded_birth": "Sun Oct 18 17:06:34 2026",
+      "roles": [
+        "worker"
+      ],
+      "sources": [
+        "control/nghttp2-1.68.1-signature.json",
+        "evidence/nghttp2-1.68.1-signature.result.json"
+      ],
+      "current": null,
+      "recorded_identity_absent": true,
+      "pid_absent": true
+    },
+    {
+      "pid": 49694,
+      "recorded_birth": "Sun Oct 18 17:06:34 2026",
+      "roles": [
+        "worker-watcher"
+      ],
+      "sources": [
+        "control/nghttp2-1.68.1-signature.json",
+        "evidence/nghttp2-1.68.1-signature.result.json"
+      ],
+      "current": null,
+      "recorded_identity_absent": true,
+      "pid_absent": true
+    },
+    {
+      "pid": 49709,
+      "recorded_birth": "Sun Oct 18 17:06:35 2026",
+      "roles": [
+        "worker"
+      ],
+      "sources": [
+        "control/nghttp2-1.68.1-tamper.json",
+        "evidence/nghttp2-1.68.1-tamper.result.json"
+      ],
+      "current": null,
+      "recorded_identity_absent": true,
+      "pid_absent": true
+    },
+    {
+      "pid": 49712,
+      "recorded_birth": "Sun Oct 18 17:06:35 2026",
+      "roles": [
+        "worker-watcher"
+      ],
+      "sources": [
+        "control/nghttp2-1.68.1-tamper.json",
+        "evidence/nghttp2-1.68.1-tamper.result.json"
+      ],
+      "current": null,
+      "recorded_identity_absent": true,
+      "pid_absent": true
+    },
+    {
+      "pid": 49728,
+      "recorded_birth": "Sun Oct 18 17:06:35 2026",
+      "roles": [
+        "worker"
+      ],
+      "sources": [
+        "control/nghttp3-1.15.0-signature.json",
+        "evidence/nghttp3-1.15.0-signature.result.json"
+      ],
+      "current": null,
+      "recorded_identity_absent": true,
+      "pid_absent": true
+    },
+    {
+      "pid": 49731,
+      "recorded_birth": "Sun Oct 18 17:06:35 2026",
+      "roles": [
+        "worker-watcher"
+      ],
+      "sources": [
+        "control/nghttp3-1.15.0-signature.json",
+        "evidence/nghttp3-1.15.0-signature.result.json"
+      ],
+      "current": null,
+      "recorded_identity_absent": true,
+      "pid_absent": true
+    },
+    {
+      "pid": 49745,
+      "recorded_birth": "Sun Oct 18 17:06:36 2026",
+      "roles": [
+        "worker"
+      ],
+      "sources": [
+        "control/nghttp3-1.15.0-tamper.json",
+        "evidence/nghttp3-1.15.0-tamper.result.json"
+      ],
+      "current": null,
+      "recorded_identity_absent": true,
+      "pid_absent": true
+    },
+    {
+      "pid": 49748,
+      "recorded_birth": "Sun Oct 18 17:06:36 2026",
+      "roles": [
+        "worker-watcher"
+      ],
+      "sources": [
+        "control/nghttp3-1.15.0-tamper.json",
+        "evidence/nghttp3-1.15.0-tamper.result.json"
+      ],
+      "current": null,
+      "recorded_identity_absent": true,
+      "pid_absent": true
+    },
+    {
+      "pid": 49763,
+      "recorded_birth": "Sun Oct 18 17:06:37 2026",
+      "roles": [
+        "worker"
+      ],
+      "sources": [
+        "control/ngtcp2-1.22.1-signature.json",
+        "evidence/ngtcp2-1.22.1-signature.result.json"
+      ],
+      "current": null,
+      "recorded_identity_absent": true,
+      "pid_absent": true
+    },
+    {
+      "pid": 49767,
+      "recorded_birth": "Sun Oct 18 17:06:37 2026",
+      "roles": [
+        "worker-watcher"
+      ],
+      "sources": [
+        "control/ngtcp2-1.22.1-signature.json",
+        "evidence/ngtcp2-1.22.1-signature.result.json"
+      ],
+      "current": null,
+      "recorded_identity_absent": true,
+      "pid_absent": true
+    },
+    {
+      "pid": 49782,
+      "recorded_birth": "Sun Oct 18 17:06:37 2026",
+      "roles": [
+        "worker"
+      ],
+      "sources": [
+        "control/ngtcp2-1.22.1-tamper.json",
+        "evidence/ngtcp2-1.22.1-tamper.result.json"
+      ],
+      "current": null,
+      "recorded_identity_absent": true,
+      "pid_absent": true
+    },
+    {
+      "pid": 49785,
+      "recorded_birth": "Sun Oct 18 17:06:37 2026",
+      "roles": [
+        "worker-watcher"
+      ],
+      "sources": [
+        "control/ngtcp2-1.22.1-tamper.json",
+        "evidence/ngtcp2-1.22.1-tamper.result.json"
+      ],
+      "current": null,
+      "recorded_identity_absent": true,
+      "pid_absent": true
+    },
+    {
+      "pid": 49799,
+      "recorded_birth": "Sun Oct 18 17:06:38 2026",
+      "roles": [
+        "worker"
+      ],
+      "sources": [
+        "control/pcre2-10.44-signature.json",
+        "evidence/pcre2-10.44-signature.result.json"
+      ],
+      "current": null,
+      "recorded_identity_absent": true,
+      "pid_absent": true
+    },
+    {
+      "pid": 49802,
+      "recorded_birth": "Sun Oct 18 17:06:38 2026",
+      "roles": [
+        "worker-watcher"
+      ],
+      "sources": [
+        "control/pcre2-10.44-signature.json",
+        "evidence/pcre2-10.44-signature.result.json"
+      ],
+      "current": null,
+      "recorded_identity_absent": true,
+      "pid_absent": true
+    },
+    {
+      "pid": 49817,
+      "recorded_birth": "Sun Oct 18 17:06:38 2026",
+      "roles": [
+        "worker"
+      ],
+      "sources": [
+        "control/pcre2-10.44-tamper.json",
+        "evidence/pcre2-10.44-tamper.result.json"
+      ],
+      "current": null,
+      "recorded_identity_absent": true,
+      "pid_absent": true
+    },
+    {
+      "pid": 49820,
+      "recorded_birth": "Sun Oct 18 17:06:38 2026",
+      "roles": [
+        "worker-watcher"
+      ],
+      "sources": [
+        "control/pcre2-10.44-tamper.json",
+        "evidence/pcre2-10.44-tamper.result.json"
+      ],
+      "current": null,
+      "recorded_identity_absent": true,
+      "pid_absent": true
+    },
+    {
+      "pid": 49836,
+      "recorded_birth": "Sun Oct 18 17:06:39 2026",
+      "roles": [
+        "worker"
+      ],
+      "sources": [
+        "control/payload-media.json",
+        "evidence/payload-media.result.json"
+      ],
+      "current": null,
+      "recorded_identity_absent": true,
+      "pid_absent": true
+    },
+    {
+      "pid": 49839,
+      "recorded_birth": "Sun Oct 18 17:06:39 2026",
+      "roles": [
+        "worker-watcher"
+      ],
+      "sources": [
+        "control/payload-media.json",
+        "evidence/payload-media.result.json"
+      ],
+      "current": null,
+      "recorded_identity_absent": true,
+      "pid_absent": true
+    },
+    {
+      "pid": 50034,
+      "recorded_birth": "Sun Oct 18 17:07:06 2026",
+      "roles": [
+        "coordinator"
+      ],
+      "sources": [
+        "control/qemu.json",
+        "evidence/qemu.result.json",
+        "state.json"
+      ],
+      "current": null,
+      "recorded_identity_absent": true,
+      "pid_absent": true
+    },
+    {
+      "pid": 50058,
+      "recorded_birth": "Sun Oct 18 17:07:06 2026",
+      "roles": [
+        "worker"
+      ],
+      "sources": [
+        "control/qemu.json",
+        "evidence/qemu.result.json"
+      ],
+      "current": null,
+      "recorded_identity_absent": true,
+      "pid_absent": true
+    },
+    {
+      "pid": 50062,
+      "recorded_birth": "Sun Oct 18 17:07:06 2026",
+      "roles": [
+        "worker-watcher"
+      ],
+      "sources": [
+        "control/qemu.json",
+        "evidence/qemu.result.json"
+      ],
+      "current": null,
+      "recorded_identity_absent": true,
+      "pid_absent": true
+    }
+  ],
+  "owned_groups": [
+    {
+      "pgid": 47055,
+      "members": []
+    },
+    {
+      "pgid": 47088,
+      "members": []
+    },
+    {
+      "pgid": 47093,
+      "members": []
+    },
+    {
+      "pgid": 48010,
+      "members": []
+    },
+    {
+      "pgid": 48013,
+      "members": []
+    },
+    {
+      "pgid": 48861,
+      "members": []
+    },
+    {
+      "pgid": 48864,
+      "members": []
+    },
+    {
+      "pgid": 48906,
+      "members": []
+    },
+    {
+      "pgid": 48909,
+      "members": []
+    },
+    {
+      "pgid": 48968,
+      "members": []
+    },
+    {
+      "pgid": 48971,
+      "members": []
+    },
+    {
+      "pgid": 49525,
+      "members": []
+    },
+    {
+      "pgid": 49528,
+      "members": []
+    },
+    {
+      "pgid": 49543,
+      "members": []
+    },
+    {
+      "pgid": 49546,
+      "members": []
+    },
+    {
+      "pgid": 49567,
+      "members": []
+    },
+    {
+      "pgid": 49570,
+      "members": []
+    },
+    {
+      "pgid": 49586,
+      "members": []
+    },
+    {
+      "pgid": 49589,
+      "members": []
+    },
+    {
+      "pgid": 49603,
+      "members": []
+    },
+    {
+      "pgid": 49607,
+      "members": []
+    },
+    {
+      "pgid": 49623,
+      "members": []
+    },
+    {
+      "pgid": 49626,
+      "members": []
+    },
+    {
+      "pgid": 49642,
+      "members": []
+    },
+    {
+      "pgid": 49645,
+      "members": []
+    },
+    {
+      "pgid": 49674,
+      "members": []
+    },
+    {
+      "pgid": 49677,
+      "members": []
+    },
+    {
+      "pgid": 49691,
+      "members": []
+    },
+    {
+      "pgid": 49694,
+      "members": []
+    },
+    {
+      "pgid": 49709,
+      "members": []
+    },
+    {
+      "pgid": 49712,
+      "members": []
+    },
+    {
+      "pgid": 49728,
+      "members": []
+    },
+    {
+      "pgid": 49731,
+      "members": []
+    },
+    {
+      "pgid": 49745,
+      "members": []
+    },
+    {
+      "pgid": 49748,
+      "members": []
+    },
+    {
+      "pgid": 49763,
+      "members": []
+    },
+    {
+      "pgid": 49767,
+      "members": []
+    },
+    {
+      "pgid": 49782,
+      "members": []
+    },
+    {
+      "pgid": 49785,
+      "members": []
+    },
+    {
+      "pgid": 49799,
+      "members": []
+    },
+    {
+      "pgid": 49802,
+      "members": []
+    },
+    {
+      "pgid": 49817,
+      "members": []
+    },
+    {
+      "pgid": 49820,
+      "members": []
+    },
+    {
+      "pgid": 49836,
+      "members": []
+    },
+    {
+      "pgid": 49839,
+      "members": []
+    },
+    {
+      "pgid": 50058,
+      "members": []
+    },
+    {
+      "pgid": 50062,
+      "members": []
+    }
+  ],
+  "unbound_process_records": [],
+  "json_read_errors": [],
+  "ps_errors": [],
+  "lsof": {
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": ""
+  },
+  "disposable_absence": {
+    "inputs": true,
+    "work": true,
+    "run": true
+  },
+  "unrelated_vms": [
+    {
+      "pid": 25341,
+      "recorded_birth": "Fri Oct 16 07:03:06 2026",
+      "current": {
+        "pid": 25341,
+        "birth": "Fri Oct 16 07:03:06 2026",
+        "pgid": 25341,
+        "state": "Ss",
+        "command": "qemu-system-x86_64 -machine q35 -accel tcg -cpu max -smp 2 -m 2048 -drive if=none,id=root,format=qcow2,file=/Users/cam/DEV/fvwm3/builddir/codex-2026-10-13/ci-asset-preflight/linux-amd64-qualification.qcow2 -device virtio-blk-pci,drive=root,bootindex=1 -drive if=none,id=seed,format=raw,readonly=on,file=/Users/cam/DEV/fvwm3/builddir/codex-2026-10-05/svg-isolation/linux-amd64-vm/seed.iso -device virtio-blk-pci,drive=seed -netdev user,id=net0,hostfwd=tcp:127.0.0.1:2495-:22 -device virtio-net-pci,netdev=net0 -nographic -monitor none"
+      },
+      "same_birth": true,
+      "same_pgid": true,
+      "same_command": true
+    },
+    {
+      "pid": 44720,
+      "recorded_birth": "Tue Oct 13 08:28:32 2026",
+      "current": {
+        "pid": 44720,
+        "birth": "Tue Oct 13 08:28:32 2026",
+        "pgid": 44720,
+        "state": "Ss",
+        "command": "qemu-system-aarch64 -machine virt -accel hvf -cpu host -smp 2 -m 2048 -bios /opt/homebrew/share/qemu/edk2-aarch64-code.fd -device ramfb -device qemu-xhci -device usb-kbd -device usb-tablet -drive if=none,id=root,format=qcow2,file=/Users/cam/DEV/fvwm3/builddir/codex-2026-10-13/ci-asset-preflight/freebsd-arm64-qualification.qcow2 -device virtio-blk-pci,drive=root,bootindex=1 -netdev user,id=net0,hostfwd=tcp:127.0.0.1:2491-:22 -device virtio-net-pci,netdev=net0 -nographic -monitor none"
+      },
+      "same_birth": true,
+      "same_pgid": true,
+      "same_command": true
+    },
+    {
+      "pid": 44722,
+      "recorded_birth": "Tue Oct 13 08:28:32 2026",
+      "current": {
+        "pid": 44722,
+        "birth": "Tue Oct 13 08:28:32 2026",
+        "pgid": 44722,
+        "state": "Ss",
+        "command": "qemu-system-aarch64 -machine virt -accel hvf -cpu host -smp 2 -m 2048 -bios /opt/homebrew/share/qemu/edk2-aarch64-code.fd -device ramfb -device qemu-xhci -device usb-kbd -device usb-tablet -drive if=none,id=root,format=qcow2,file=/Users/cam/DEV/fvwm3/builddir/codex-2026-10-13/ci-asset-preflight/openbsd-arm64-qualification.qcow2 -device virtio-blk-pci,drive=root,bootindex=1 -netdev user,id=net0,hostfwd=tcp:127.0.0.1:2492-:22 -device virtio-net-pci,netdev=net0 -nographic -monitor none"
+      },
+      "same_birth": true,
+      "same_pgid": true,
+      "same_command": true
+    },
+    {
+      "pid": 55197,
+      "recorded_birth": "Fri Oct 16 07:13:53 2026",
+      "current": {
+        "pid": 55197,
+        "birth": "Fri Oct 16 07:13:53 2026",
+        "pgid": 55197,
+        "state": "Rs",
+        "command": "qemu-system-x86_64 -machine q35 -accel tcg -cpu max -smp 2 -m 4096 -vga std -drive if=none,id=root,format=qcow2,file=/Users/cam/DEV/fvwm3/builddir/codex-2026-10-16/style-wildcard-batch/openbsd-amd64-recovery.qcow2 -device virtio-blk-pci,drive=root,bootindex=1 -netdev user,id=net0,hostfwd=tcp:127.0.0.1:2494-:22 -device e1000e,netdev=net0 -nographic -monitor none -qmp unix:/private/tmp/fvwm-style-openbsd-qmp.sock,server=on,wait=off"
+      },
+      "same_birth": true,
+      "same_pgid": true,
+      "same_command": true
+    },
+    {
+      "pid": 88355,
+      "recorded_birth": "Fri Oct 16 18:56:40 2026",
+      "current": {
+        "pid": 88355,
+        "birth": "Fri Oct 16 18:56:40 2026",
+        "pgid": 88355,
+        "state": "Ss",
+        "command": "qemu-system-x86_64 -machine pc -accel tcg -cpu max -smp 2 -m 4096 -vga std -drive if=pflash,format=raw,readonly=on,file=/opt/homebrew/share/qemu/edk2-x86_64-code.fd -drive if=pflash,format=raw,file=/Users/cam/DEV/fvwm3/builddir/codex-2026-10-16/style-simplification-batch/freebsd-amd64-repaired-efi.fd -drive if=none,id=root,format=qcow2,file=/Users/cam/DEV/fvwm3/builddir/codex-2026-10-16/style-simplification-batch/freebsd-amd64-repaired.qcow2 -device virtio-blk-pci,drive=root,bootindex=1 -netdev user,id=net0,hostfwd=tcp:127.0.0.1:2493-:22 -device virtio-net-pci,netdev=net0 -display none -chardev socket,id=serial0,path=/private/tmp/fvwm-style-simplification-freebsd-serial.sock,server=on,wait=off,logfile=/Users/cam/DEV/fvwm3/builddir/codex-2026-10-16/style-simplification-batch/freebsd-amd64-repaired-serial.log -serial chardev:serial0 -monitor none -qmp unix:/private/tmp/fvwm-style-simplification-freebsd.sock,server=on,wait=off"
+      },
+      "same_birth": true,
+      "same_pgid": true,
+      "same_command": true
+    }
+  ],
+  "deadline_utc": "2026-10-19T00:05:40.221390+00:00",
+  "finished_at_utc": "2026-10-18T23:07:34.213834+00:00",
+  "evidence_bytes": 88825,
+  "evidence_files": [
+    {
+      "path": "evidence/base-signature.log",
+      "bytes": 32,
+      "sha256": "0fd23954193f64e60f5b4b5f381cd1ea9d580aece00a6bbbc98e664302ce6b79"
+    },
+    {
+      "path": "evidence/base-signature.result.json",
+      "bytes": 1949,
+      "sha256": "e81fec66764054450a743579efba9a38bd74f24de1021c62e700039122c84227"
+    },
+    {
+      "path": "evidence/base-tamper.log",
+      "bytes": 182,
+      "sha256": "2dda295a0aeb4883ae87e270836803b5d2d70125e736990572df6a85b0479646"
+    },
+    {
+      "path": "evidence/base-tamper.result.json",
+      "bytes": 1950,
+      "sha256": "ec5d292c6e57f75c886df0efe93912d38df6ef0b23cb133d8bb8ccb923032267"
+    },
+    {
+      "path": "evidence/build-boundary.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/build-boundary.result.json",
+      "bytes": 2241,
+      "sha256": "90db9c324ed2f8969a1e9284e7b7d82e4275904f0acdd7659613fe748734973d"
+    },
+    {
+      "path": "evidence/build-metadata.log",
+      "bytes": 340,
+      "sha256": "1f030207da65de2f9e9d73664479c42d98c67c4725b117963e95bdfaef60029a"
+    },
+    {
+      "path": "evidence/build-metadata.result.json",
+      "bytes": 2307,
+      "sha256": "9e029ae2d356aadeb2d10bfc0a168c716cf25bc6a3dd9543328dd71b3bb81440"
+    },
+    {
+      "path": "evidence/build.json",
+      "bytes": 335,
+      "sha256": "2f8276516112c4fe52f113575949fab62fbba78bc9f68c313ea938aeb3ad9293"
+    },
+    {
+      "path": "evidence/bzip2-1.0.8p0-signature.log",
+      "bytes": 32,
+      "sha256": "0fd23954193f64e60f5b4b5f381cd1ea9d580aece00a6bbbc98e664302ce6b79"
+    },
+    {
+      "path": "evidence/bzip2-1.0.8p0-signature.result.json",
+      "bytes": 1976,
+      "sha256": "fa055ebd3f6d70b9d288d80ba3891caf30566c4e55d06d9c5f9e08876a3196d8"
+    },
+    {
+      "path": "evidence/bzip2-1.0.8p0-tamper.log",
+      "bytes": 182,
+      "sha256": "2dda295a0aeb4883ae87e270836803b5d2d70125e736990572df6a85b0479646"
+    },
+    {
+      "path": "evidence/bzip2-1.0.8p0-tamper.result.json",
+      "bytes": 1977,
+      "sha256": "f0a8a8b6687863c22e23e70d7f29b5cd9dd35eb57338bc9db41c6c574ac5690f"
+    },
+    {
+      "path": "evidence/capacity-initial.json",
+      "bytes": 869,
+      "sha256": "cefbadfe1656eb557bfb629ff286434c3caf4376857d9d9d9d01c7bf13853f4d"
+    },
+    {
+      "path": "evidence/capacity-launch.json",
+      "bytes": 869,
+      "sha256": "4b937dd3d67cd9f519910193929b92cd41fb320e73c457ff8a16739ac3ded48d"
+    },
+    {
+      "path": "evidence/cleanup-attempt.json",
+      "bytes": 1898,
+      "sha256": "3823137cb6fc4bf91b828bd5485cbca2eaba67756c581c5b64dc4b02e75a644c"
+    },
+    {
+      "path": "evidence/cleanup.json",
+      "bytes": 1457,
+      "sha256": "bd9f4586b6b3c83e6c8578bd6cf2cbff23524230c84372e140cc7073feb1e7e0"
+    },
+    {
+      "path": "evidence/cross-build.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/cross-build.result.json",
+      "bytes": 2414,
+      "sha256": "f2f3ed4c99a56b88a93fcd9b0cc34c4aae3d94ffba659fa11e7a822b495eecdc"
+    },
+    {
+      "path": "evidence/curl-8.19.0-signature.log",
+      "bytes": 32,
+      "sha256": "0fd23954193f64e60f5b4b5f381cd1ea9d580aece00a6bbbc98e664302ce6b79"
+    },
+    {
+      "path": "evidence/curl-8.19.0-signature.result.json",
+      "bytes": 1970,
+      "sha256": "9986ff973f117e7b64b9388f9ba2be686c2d8057658311bb9fd92403782fa24f"
+    },
+    {
+      "path": "evidence/curl-8.19.0-tamper.log",
+      "bytes": 182,
+      "sha256": "2dda295a0aeb4883ae87e270836803b5d2d70125e736990572df6a85b0479646"
+    },
+    {
+      "path": "evidence/curl-8.19.0-tamper.result.json",
+      "bytes": 1971,
+      "sha256": "1ceafdb3ce9a870785fb6a6c3bb768fc22818bb89b51e2905ab05036c9b0cae0"
+    },
+    {
+      "path": "evidence/guest-custody.json",
+      "bytes": 4909,
+      "sha256": "9a6a0aeb9a95518be1df21f77306adcb1fd87003a59d05ddb5be8a4202cb4aa6"
+    },
+    {
+      "path": "evidence/haproxy-3.2.15-signature.log",
+      "bytes": 32,
+      "sha256": "0fd23954193f64e60f5b4b5f381cd1ea9d580aece00a6bbbc98e664302ce6b79"
+    },
+    {
+      "path": "evidence/haproxy-3.2.15-signature.result.json",
+      "bytes": 1979,
+      "sha256": "e71adeec3e311c3181295807f07461063c960e321e8b91d16b526f6ea0e8e790"
+    },
+    {
+      "path": "evidence/haproxy-3.2.15-tamper.log",
+      "bytes": 182,
+      "sha256": "2dda295a0aeb4883ae87e270836803b5d2d70125e736990572df6a85b0479646"
+    },
+    {
+      "path": "evidence/haproxy-3.2.15-tamper.result.json",
+      "bytes": 1980,
+      "sha256": "d344e22e9965794ac7cd30cd6e0d11712882095dbd473f70c865a20a7c3b7579"
+    },
+    {
+      "path": "evidence/native-finalizers.json",
+      "bytes": 309,
+      "sha256": "1a50250645af3cccce9913909a2f260eca56e946e551847cb14dc69abdd898a3"
+    },
+    {
+      "path": "evidence/nghttp2-1.68.1-signature.log",
+      "bytes": 32,
+      "sha256": "0fd23954193f64e60f5b4b5f381cd1ea9d580aece00a6bbbc98e664302ce6b79"
+    },
+    {
+      "path": "evidence/nghttp2-1.68.1-signature.result.json",
+      "bytes": 1979,
+      "sha256": "8506a5dd0f95c967d1d5851a3a1016c2458fc2d8490e4499b7744102df4e3154"
+    },
+    {
+      "path": "evidence/nghttp2-1.68.1-tamper.log",
+      "bytes": 182,
+      "sha256": "2dda295a0aeb4883ae87e270836803b5d2d70125e736990572df6a85b0479646"
+    },
+    {
+      "path": "evidence/nghttp2-1.68.1-tamper.result.json",
+      "bytes": 1980,
+      "sha256": "6866816b37dcd31ce408a708d33b7c565187347f041b6c038ade4448488a1238"
+    },
+    {
+      "path": "evidence/nghttp3-1.15.0-signature.log",
+      "bytes": 32,
+      "sha256": "0fd23954193f64e60f5b4b5f381cd1ea9d580aece00a6bbbc98e664302ce6b79"
+    },
+    {
+      "path": "evidence/nghttp3-1.15.0-signature.result.json",
+      "bytes": 1979,
+      "sha256": "4624875d8ac183a9163be3b1bc61c59f381b7415af4c25a3280e8f5ba14a4c0b"
+    },
+    {
+      "path": "evidence/nghttp3-1.15.0-tamper.log",
+      "bytes": 182,
+      "sha256": "2dda295a0aeb4883ae87e270836803b5d2d70125e736990572df6a85b0479646"
+    },
+    {
+      "path": "evidence/nghttp3-1.15.0-tamper.result.json",
+      "bytes": 1980,
+      "sha256": "c5750e0a8e03d65cd6ccc649cb761b875192ced85702e097eb70e0b7f2c11df4"
+    },
+    {
+      "path": "evidence/ngtcp2-1.22.1-signature.log",
+      "bytes": 32,
+      "sha256": "0fd23954193f64e60f5b4b5f381cd1ea9d580aece00a6bbbc98e664302ce6b79"
+    },
+    {
+      "path": "evidence/ngtcp2-1.22.1-signature.result.json",
+      "bytes": 1976,
+      "sha256": "bf2b4bba9b26572526c7c746769f9c3c3caa7c58059890396b83ae28af2bbbbc"
+    },
+    {
+      "path": "evidence/ngtcp2-1.22.1-tamper.log",
+      "bytes": 182,
+      "sha256": "2dda295a0aeb4883ae87e270836803b5d2d70125e736990572df6a85b0479646"
+    },
+    {
+      "path": "evidence/ngtcp2-1.22.1-tamper.result.json",
+      "bytes": 1977,
+      "sha256": "c8b5d8c48db8fc10be6beca0a3420e302c33a9fc1516c4053553aafbf2d145be"
+    },
+    {
+      "path": "evidence/patches-signature.log",
+      "bytes": 32,
+      "sha256": "0fd23954193f64e60f5b4b5f381cd1ea9d580aece00a6bbbc98e664302ce6b79"
+    },
+    {
+      "path": "evidence/patches-signature.result.json",
+      "bytes": 1958,
+      "sha256": "f4b8905f811cc9ccdbfc5b52810c35af449a6361b5ad6b499bd7887d95a7ad8f"
+    },
+    {
+      "path": "evidence/patches-tamper.log",
+      "bytes": 182,
+      "sha256": "2dda295a0aeb4883ae87e270836803b5d2d70125e736990572df6a85b0479646"
+    },
+    {
+      "path": "evidence/patches-tamper.result.json",
+      "bytes": 1959,
+      "sha256": "8c384ad83fc772819584179070cce4f9c831a4dcb699fb765e08fca8427511bf"
+    },
+    {
+      "path": "evidence/payload-media.log",
+      "bytes": 26,
+      "sha256": "acbda05770a9d2523ce896b9f246cc2cf7e6622c2473d7ddcf7ec77bad5f1227"
+    },
+    {
+      "path": "evidence/payload-media.result.json",
+      "bytes": 1709,
+      "sha256": "83c5b755103acb16140e403a456cda3d6b00e55e0e813bee858c4099343d7fee"
+    },
+    {
+      "path": "evidence/pcre2-10.44-signature.log",
+      "bytes": 32,
+      "sha256": "0fd23954193f64e60f5b4b5f381cd1ea9d580aece00a6bbbc98e664302ce6b79"
+    },
+    {
+      "path": "evidence/pcre2-10.44-signature.result.json",
+      "bytes": 1970,
+      "sha256": "872ae652bc716b1de9c861a0f1b1a2a44ba3b679f34913f51bca1eb35e324823"
+    },
+    {
+      "path": "evidence/pcre2-10.44-tamper.log",
+      "bytes": 182,
+      "sha256": "2dda295a0aeb4883ae87e270836803b5d2d70125e736990572df6a85b0479646"
+    },
+    {
+      "path": "evidence/pcre2-10.44-tamper.result.json",
+      "bytes": 1971,
+      "sha256": "1e7e524d6c03a35a4de97e164376534917de06bfc1e17c00a069a018d7313cfe"
+    },
+    {
+      "path": "evidence/prepared.json",
+      "bytes": 8798,
+      "sha256": "bb9b4d81ef4ac6756bbfc103a7f6f402b4501f1974c66b19a3c35bc963367558"
+    },
+    {
+      "path": "evidence/qemu.log",
+      "bytes": 20019,
+      "sha256": "205cf00d804a68a28d5f2922c8b91ab13b0d40a5dc18bffa34acda4a557c41ee"
+    },
+    {
+      "path": "evidence/qemu.result.json",
+      "bytes": 2918,
+      "sha256": "d2020d5711d0f98bbb2539742e90083f1069b9ab4dd95635d9db8a2469993525"
+    }
+  ],
+  "evidence_symlinks": [],
+  "serial_bytes": 20019,
+  "serial_sha256": "205cf00d804a68a28d5f2922c8b91ab13b0d40a5dc18bffa34acda4a557c41ee",
+  "serial_markers": {
+    "media_receipt": 1,
+    "payload_source_failure": 1,
+    "bootstrap_ready": 0,
+    "patch_ready": 0,
+    "native_complete": 0,
+    "script_exit": 0,
+    "installed_generic_banner": 0
+  },
+  "outcome": {
+    "result": "FAILED before first reboot and product/native cases",
+    "observed_failure": "N2_BOOTSTRAP_FAIL payload-source",
+    "preparation_recorded_complete": true,
+    "guest_launched": true,
+    "qemu_primary_error": {
+      "type": "SerialError",
+      "error": "Guest error; stop"
+    },
+    "qemu_cleanup_errors": [],
+    "qemu_reaped_exit": 0,
+    "qemu_log_hash_matches_receipt": true,
+    "native_finalizer_errors": [
+      {
+        "step": "command",
+        "type": "SerialError",
+        "error": "Guest error; stop"
+      },
+      {
+        "step": "custody",
+        "type": "AssertionError",
+        "error": "Native run failed/inconclusive or custody incomplete; VM exit is not case success"
+      }
+    ],
+    "guest_custody_complete": false,
+    "guest_artifacts_exported": 0,
+    "missing_guest_artifacts": 118,
+    "scope": "Actual serial has one media receipt then one payload-source failure, no bootstrap-ready/patch-ready/installed-GENERIC/native-complete markers. Persistent file writes are after the failing guard in frozen script and were not reached. No installed boot, patch/package phase, product execution or TLS/protocol cases is evidenced; no acceptance follows.",
+    "approval": "One-attempt approval consumed; no repair/retry performed by observer"
+  },
+  "packet_manifest_mismatches": [],
+  "record_bindings": {
+    "n2-v4-dispatch-preflight.json": "3d67383ae7404d20c63a7237440a031e914b3b55023a3ee2fb528118261663b7",
+    "native-packet-m2a-n2-v4-human-approval.json": "94f6cf1aa77c8b9499c1b9fdbbfd8621c2f55b8dfefd5df823bbe2657f18ace3",
+    "probe-arm64-m2a-n2-v4/state.json": "8e8ca1a28a3899cdbdf98cac6607bf007fa2a902ade8d09ea4cdcfb16c4bd6bc",
+    "probe-arm64-m2a-n2-v4/evidence/cleanup.json": "bd9f4586b6b3c83e6c8578bd6cf2cbff23524230c84372e140cc7073feb1e7e0",
+    "probe-arm64-m2a-n2-v4/evidence/qemu.result.json": "d2020d5711d0f98bbb2539742e90083f1069b9ab4dd95635d9db8a2469993525",
+    "probe-arm64-m2a-n2-v4/evidence/native-finalizers.json": "1a50250645af3cccce9913909a2f260eca56e946e551847cb14dc69abdd898a3",
+    "probe-arm64-m2a-n2-v4/evidence/guest-custody.json": "9a6a0aeb9a95518be1df21f77306adcb1fd87003a59d05ddb5be8a4202cb4aa6"
+  }
+}

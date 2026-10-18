@@ -1,0 +1,1680 @@
+{
+  "scope": "Static assertion/raise and shell-guard review index; not a completeness proof or native execution evidence",
+  "files": [
+    {
+      "path": "tools/native_fixture/bootstrap_checks.sh",
+      "sha256": "2426dc121b24fdeb8713246f745c146f401d2f1f3af898ad3a6ad81893b14548",
+      "guards": [
+        {
+          "line": 10,
+          "kind": "shell-review-candidate",
+          "text": "print -r -- \"$VX_MOUNTS\" | dd bs=1 count=4096 2>/dev/null || return 1"
+        },
+        {
+          "line": 13,
+          "kind": "shell-review-candidate",
+          "text": "test \"$VX_MOUNT_STATUS\" = 0 && test -n \"$VX_MOUNTS\" &&"
+        },
+        {
+          "line": 14,
+          "kind": "shell-review-candidate",
+          "text": "test ${#VX_MOUNTS} -le 4096"
+        },
+        {
+          "line": 26,
+          "kind": "shell-review-candidate",
+          "text": "case $VX_LINE in *\" on $VX_TARGET type \"*) ;; *) continue;; esac"
+        },
+        {
+          "line": 28,
+          "kind": "shell-review-candidate",
+          "text": "test \"$VX_COUNT\" = 1 || return 1"
+        },
+        {
+          "line": 29,
+          "kind": "shell-review-candidate",
+          "text": "case $VX_LINE in"
+        },
+        {
+          "line": 32,
+          "kind": "shell-review-candidate",
+          "text": "test \"$VX_SOURCE\" = /dev/sd0a || return 1"
+        },
+        {
+          "line": 35,
+          "kind": "shell-review-candidate",
+          "text": "case $VX_ALIAS in *.a) ;; *) return 1;; esac"
+        },
+        {
+          "line": 37,
+          "kind": "shell-review-candidate",
+          "text": "test ${#VX_ALIAS} = 16 || return 1"
+        },
+        {
+          "line": 38,
+          "kind": "shell-review-candidate",
+          "text": "case $VX_ALIAS in *[!a-f0-9]*) return 1;; esac;;"
+        },
+        {
+          "line": 39,
+          "kind": "shell-review-candidate",
+          "text": "*) return 1;;"
+        },
+        {
+          "line": 43,
+          "kind": "shell-review-candidate",
+          "text": "case $VX_FLAGS in ''|,*|*,|*,,*) return 1;; esac"
+        },
+        {
+          "line": 50,
+          "kind": "shell-review-candidate",
+          "text": "case $VX_FLAG in ' '*) VX_FLAG=${VX_FLAG#' '};; esac"
+        },
+        {
+          "line": 51,
+          "kind": "shell-review-candidate",
+          "text": "case $VX_FLAG in"
+        },
+        {
+          "line": 54,
+          "kind": "shell-review-candidate",
+          "text": "*) return 1;;"
+        },
+        {
+          "line": 56,
+          "kind": "shell-review-candidate",
+          "text": "case $VX_SEEN in *\" $VX_FLAG \"*) return 1;; esac"
+        },
+        {
+          "line": 58,
+          "kind": "shell-review-candidate",
+          "text": "case $VX_REST in *,*) VX_REST=${VX_REST#*,};; *) break;; esac"
+        },
+        {
+          "line": 60,
+          "kind": "shell-review-candidate",
+          "text": "test \"$VX_LOCAL\" = 1 || return 1"
+        },
+        {
+          "line": 61,
+          "kind": "shell-review-candidate",
+          "text": "case $VX_MODE in"
+        },
+        {
+          "line": 62,
+          "kind": "shell-review-candidate",
+          "text": "ro) test \"$VX_RO\" = 1 && test \"$VX_RW\" = 0 || return 1;;"
+        },
+        {
+          "line": 63,
+          "kind": "shell-review-candidate",
+          "text": "rw) test \"$VX_RO\" = 0 || return 1;;"
+        },
+        {
+          "line": 64,
+          "kind": "shell-review-candidate",
+          "text": "*) return 1;;"
+        },
+        {
+          "line": 67,
+          "kind": "shell-review-candidate",
+          "text": "test \"$VX_COUNT\" = 1"
+        },
+        {
+          "line": 73,
+          "kind": "shell-review-candidate",
+          "text": "VX_RC_HASH=$(sha256 -q \"$1/rc.conf.local\") || return 1"
+        },
+        {
+          "line": 74,
+          "kind": "shell-review-candidate",
+          "text": "VX_URL_HASH=$(sha256 -q \"$1/installurl\") || return 1"
+        },
+        {
+          "line": 76,
+          "kind": "shell-review-candidate",
+          "text": "test \"$VX_RC_HASH\" = ef92e108a2675ef12007d0b7dec21449f80352c6c772998c9207a83b109cc3b1 &&"
+        },
+        {
+          "line": 77,
+          "kind": "shell-review-candidate",
+          "text": "test \"$VX_URL_HASH\" = 0efdba4e3e52893d63a012753c613aada98873d5d36a255adef29f3961efa0dd"
+        },
+        {
+          "line": 82,
+          "kind": "shell-review-candidate",
+          "text": "# public payload. Comments may differ; empty/malformed equal lines must fail."
+        },
+        {
+          "line": 83,
+          "kind": "shell-review-candidate",
+          "text": "VX_KEY_LEFT=$(sed -n '2p' \"$1\") || return 1"
+        },
+        {
+          "line": 84,
+          "kind": "shell-review-candidate",
+          "text": "VX_KEY_RIGHT=$(sed -n '2p' \"$2\") || return 1"
+        },
+        {
+          "line": 85,
+          "kind": "shell-review-candidate",
+          "text": "test ${#VX_KEY_LEFT} = 56 && test ${#VX_KEY_RIGHT} = 56 || return 1"
+        },
+        {
+          "line": 86,
+          "kind": "shell-review-candidate",
+          "text": "case $VX_KEY_LEFT in *[!A-Za-z0-9+/]*) return 1;; esac"
+        },
+        {
+          "line": 87,
+          "kind": "shell-review-candidate",
+          "text": "case $VX_KEY_RIGHT in *[!A-Za-z0-9+/]*) return 1;; esac"
+        },
+        {
+          "line": 89,
+          "kind": "shell-review-candidate",
+          "text": "test \"$VX_KEY_LEFT\" = \"$VX_KEY_RIGHT\" || return 1"
+        },
+        {
+          "line": 90,
+          "kind": "shell-review-candidate",
+          "text": "VX_KEY_TAIL_LEFT=$(sed -n '3,$p' \"$1\") || return 1"
+        },
+        {
+          "line": 91,
+          "kind": "shell-review-candidate",
+          "text": "VX_KEY_TAIL_RIGHT=$(sed -n '3,$p' \"$2\") || return 1"
+        },
+        {
+          "line": 92,
+          "kind": "shell-review-candidate",
+          "text": "test \"$VX_KEY_TAIL_LEFT\" = '' && test \"$VX_KEY_TAIL_RIGHT\" = ''"
+        }
+      ]
+    },
+    {
+      "path": "tools/native_fixture/guest.sh",
+      "sha256": "3f7454fdb74c1e66b77d5a474cbae3c0158ed774f596d119306dc038875dfaca",
+      "guards": [
+        {
+          "line": 10,
+          "kind": "shell-review-candidate",
+          "text": "fail() { print -r -- \"N1_FAIL $*\"; exit 1; }"
+        },
+        {
+          "line": 13,
+          "kind": "shell-review-candidate",
+          "text": "vx_installed_preflight \"${1-}\" \"$M\" \"${2-}\" || fail installed-preflight"
+        },
+        {
+          "line": 14,
+          "kind": "shell-review-candidate",
+          "text": "case ${1-} in"
+        },
+        {
+          "line": 17,
+          "kind": "shell-review-candidate",
+          "text": "signify -Vz -p /etc/signify/openbsd-79-pkg.pub -x \"$archive\" -m /dev/null || fail package-signature"
+        },
+        {
+          "line": 19,
+          "kind": "shell-review-candidate",
+          "text": "syspatch || fail syspatch"
+        },
+        {
+          "line": 20,
+          "kind": "shell-review-candidate",
+          "text": "vx_inventory patches /root/n1-patches.txt \"$M/expected-patches.txt\" || fail patch-set"
+        },
+        {
+          "line": 21,
+          "kind": "shell-review-candidate",
+          "text": "PATCH_HASH=$(sha256 -q /root/n1-patches.txt) || fail patch-hash"
+        },
+        {
+          "line": 23,
+          "kind": "shell-review-candidate",
+          "text": "exit 0"
+        },
+        {
+          "line": 26,
+          "kind": "shell-review-candidate",
+          "text": "*) fail 'usage: guest.sh patch|all';;"
+        },
+        {
+          "line": 28,
+          "kind": "shell-review-candidate",
+          "text": "vx_inventory patches /root/n1-patches-after-reboot.txt \"$M/expected-patches.txt\" || fail patch-readback"
+        },
+        {
+          "line": 30,
+          "kind": "shell-review-candidate",
+          "text": "pkg_add -I \"$M/packages/haproxy-3.2.15.tgz\" \"$M/packages/curl-8.19.0.tgz\" || fail package-install"
+        },
+        {
+          "line": 31,
+          "kind": "shell-review-candidate",
+          "text": "vx_inventory packages /root/n1-packages.txt \"$M/expected-packages.txt\" || fail package-closure"
+        },
+        {
+          "line": 32,
+          "kind": "shell-review-candidate",
+          "text": "test ! -e \"$P\" || fail existing-fixture"
+        },
+        {
+          "line": 38,
+          "kind": "shell-review-candidate",
+          "text": "case $CTX in ''|*[!a-f0-9]*) fail context;; esac"
+        },
+        {
+          "line": 39,
+          "kind": "shell-review-candidate",
+          "text": "test ${#CTX} = 64 || fail context-size"
+        },
+        {
+          "line": 45,
+          "kind": "shell-review-candidate",
+          "text": "if test -f \"$file\" && test ! -L \"$file\"; then"
+        },
+        {
+          "line": 46,
+          "kind": "shell-review-candidate",
+          "text": "bytes=$(wc -c < \"$file\" | tr -d ' ');test \"$bytes\" -le 65536 || continue"
+        },
+        {
+          "line": 54,
+          "kind": "shell-review-candidate",
+          "text": "test -f \"$file\" && test ! -L \"$file\" || continue"
+        },
+        {
+          "line": 55,
+          "kind": "shell-review-candidate",
+          "text": "case ${file##*/} in exit.code|stderr|metrics|headers|body|class|context|target|arguments|expected.metrics|expected.body|expected.exit|alpn.headers|origin.before|origin.after|origin.delta|nonce.txt) ;; *) continue;; esac"
+        },
+        {
+          "line": 56,
+          "kind": "shell-review-candidate",
+          "text": "bytes=$(wc -c < \"$file\" | tr -d ' ');test \"$bytes\" -le 65536 || continue"
+        },
+        {
+          "line": 71,
+          "kind": "shell-review-candidate",
+          "text": "if test \"$rc\" = 0; then print N1_NATIVE_CASES_COMPLETE; else print N1_NATIVE_CASES_FAILED_OR_INCONCLUSIVE; fi"
+        },
+        {
+          "line": 77,
+          "kind": "shell-review-candidate",
+          "text": "trap 'exit 1' HUP INT TERM"
+        },
+        {
+          "line": 82,
+          "kind": "shell-review-candidate",
+          "text": "grep -q 'HAProxy version 3.2.15-' readback.txt || fail haproxy-version"
+        },
+        {
+          "line": 83,
+          "kind": "shell-review-candidate",
+          "text": "grep -q 'curl 8.19.0' readback.txt || fail curl-version"
+        },
+        {
+          "line": 86,
+          "kind": "shell-review-candidate",
+          "text": "cmp -s interfaces.txt expected-interfaces.txt || fail external-interface"
+        },
+        {
+          "line": 87,
+          "kind": "shell-review-candidate",
+          "text": "test \"$(sha256 -q \"$M/vectivium\")\" = \"$(cat \"$M/binary.sha256\")\" || fail binary-hash"
+        },
+        {
+          "line": 90,
+          "kind": "shell-review-candidate",
+          "text": "./vectivium check < model.json > check.stdout 2> check.stderr || fail model-check"
+        },
+        {
+          "line": 91,
+          "kind": "shell-review-candidate",
+          "text": "test ! -s check.stderr || fail check-diagnostic"
+        },
+        {
+          "line": 93,
+          "kind": "shell-review-candidate",
+          "text": "cmp -s expected-check.txt check.stdout || fail check-output"
+        },
+        {
+          "line": 94,
+          "kind": "shell-review-candidate",
+          "text": "./vectivium render < model.json > generated.cfg 2> render.stderr || fail model-render"
+        },
+        {
+          "line": 95,
+          "kind": "shell-review-candidate",
+          "text": "test ! -s render.stderr || fail render-diagnostic"
+        },
+        {
+          "line": 96,
+          "kind": "shell-review-candidate",
+          "text": "cmp -s generated.cfg \"$M/expected-generated.cfg\" || fail generated-bytes"
+        },
+        {
+          "line": 97,
+          "kind": "shell-review-candidate",
+          "text": "openssl req -x509 -newkey rsa:2048 -nodes -days 2 -subj /CN=VectiviumN1CA -keyout ca.key -out ca.pem >/dev/null 2>&1 || fail ca-create"
+        },
+        {
+          "line": 98,
+          "kind": "shell-review-candidate",
+          "text": "openssl req -newkey rsa:2048 -nodes -subj /CN=proxy.test -keyout server.key -out server.csr >/dev/null 2>&1 || fail server-key"
+        },
+        {
+          "line": 99,
+          "kind": "shell-review-candidate",
+          "text": "printf 'subjectAltName=DNS:proxy.test,DNS:origin.test\\nextendedKeyUsage=serverAuth\\n' > server.ext"
+        },
+        {
+          "line": 100,
+          "kind": "shell-review-candidate",
+          "text": "openssl x509 -req -days 1 -in server.csr -CA ca.pem -CAkey ca.key -CAcreateserial -extfile server.ext -out server.pem >/dev/null 2>&1 || fail server-cert"
+        },
+        {
+          "line": 102,
+          "kind": "shell-review-candidate",
+          "text": "openssl req -x509 -newkey rsa:2048 -nodes -days 2 -subj /CN=UntrustedN1CA -keyout badca.key -out badca.pem >/dev/null 2>&1 || fail badca-create"
+        },
+        {
+          "line": 103,
+          "kind": "shell-review-candidate",
+          "text": "openssl req -newkey rsa:2048 -nodes -subj /CN=n1-client -keyout client.key -out client.csr >/dev/null 2>&1 || fail client-key"
+        },
+        {
+          "line": 105,
+          "kind": "shell-review-candidate",
+          "text": "openssl x509 -req -days 1 -in client.csr -CA ca.pem -CAkey ca.key -CAserial ca.srl -extfile client.ext -out client.pem >/dev/null 2>&1 || fail client-cert"
+        },
+        {
+          "line": 106,
+          "kind": "shell-review-candidate",
+          "text": "openssl x509 -req -days 1 -in client.csr -CA badca.pem -CAkey badca.key -CAcreateserial -extfile client.ext -out wrong-client.pem >/dev/null 2>&1 || fail wrong-client"
+        },
+        {
+          "line": 114,
+          "kind": "shell-review-candidate",
+          "text": "server \"origin.test\" {"
+        },
+        {
+          "line": 128,
+          "kind": "shell-review-candidate",
+          "text": "httpd -n -f \"$P/httpd.conf\" > httpd-check.log 2>&1 || fail httpd-configuration"
+        },
+        {
+          "line": 131,
+          "kind": "shell-review-candidate",
+          "text": "capture_owner \"$WEB\" httpd || fail httpd-owner"
+        },
+        {
+          "line": 135,
+          "kind": "shell-review-candidate",
+          "text": "haproxy -c -f \"$P/$cfg\" > \"validate-$cfg.log\" 2>&1 || return 1"
+        },
+        {
+          "line": 138,
+          "kind": "shell-review-candidate",
+          "text": "capture_owner \"$HAP\" haproxy || return 1"
+        },
+        {
+          "line": 141,
+          "kind": "shell-review-candidate",
+          "text": "kill -0 \"$HAP\" 2>/dev/null || return 1"
+        },
+        {
+          "line": 143,
+          "kind": "shell-review-candidate",
+          "text": "start_proxy generated.cfg generated.log || fail generated-start"
+        },
+        {
+          "line": 147,
+          "kind": "shell-review-candidate",
+          "text": "vx_capture \"$name\" \"$flag\" --cacert \"$P/ca.pem\" --resolve proxy.test:8443:127.0.0.1 \"https://proxy.test:8443/index.txt?n1=$nonce\" || return 1"
+        },
+        {
+          "line": 149,
+          "kind": "shell-review-candidate",
+          "text": "vx_artifacts \"$dir\" || return 1"
+        },
+        {
+          "line": 150,
+          "kind": "shell-review-candidate",
+          "text": "printf '0\\n' > \"$dir/expected.exit\";printf '%s 200\\n' \"$version\" > \"$dir/expected.metrics\""
+        },
+        {
+          "line": 152,
+          "kind": "shell-review-candidate",
+          "text": "if cmp -s \"$dir/exit.code\" \"$dir/expected.exit\" && cmp -s \"$dir/metrics\" \"$dir/expected.metrics\" && cmp -s \"$dir/body\" \"$dir/expected.body\" && test ! -s \"$dir/stderr\"; then"
+        },
+        {
+          "line": 153,
+          "kind": "shell-review-candidate",
+          "text": "print -r -- \"N1_PASS $name\";return 0"
+        },
+        {
+          "line": 155,
+          "kind": "shell-review-candidate",
+          "text": "print -r -- \"N1_INCONCLUSIVE $name\";return 1"
+        },
+        {
+          "line": 157,
+          "kind": "shell-review-candidate",
+          "text": "pristine_positive pristine_h11 1.1 --http1.1 \"h11_${CTX}\" || fail pristine-h11"
+        },
+        {
+          "line": 158,
+          "kind": "shell-review-candidate",
+          "text": "pristine_positive pristine_h2 2 --http2 \"h2_${CTX}\" || fail pristine-h2"
+        },
+        {
+          "line": 161,
+          "kind": "shell-review-candidate",
+          "text": "while test \"$n\" -lt 20; do"
+        },
+        {
+          "line": 165,
+          "kind": "shell-review-candidate",
+          "text": "grep -Fq \"n1=h11_${CTX}\" \"$ACCESS\" && grep -Fq \"n1=h2_${CTX}\" \"$ACCESS\" || fail origin-log-positive-controls"
+        },
+        {
+          "line": 166,
+          "kind": "shell-review-candidate",
+          "text": "test \"$(wc -c < \"$ACCESS\" | tr -d ' ')\" -le 65536 || fail positive-log-bound"
+        },
+        {
+          "line": 170,
+          "kind": "shell-review-candidate",
+          "text": "vx_capture default_deny --http2 --cacert \"$P/ca.pem\" --resolve proxy.test:8443:127.0.0.1 -H 'Host: unconfigured.test' \"https://proxy.test:8443/index.txt?n1=deny_${CTX}\" || fail deny-capture"
+        },
+        {
+          "line": 172,
+          "kind": "shell-review-candidate",
+          "text": "vx_artifacts \"$D\" || fail deny-artifacts"
+        },
+        {
+          "line": 173,
+          "kind": "shell-review-candidate",
+          "text": "printf '0\\n' > \"$D/expected.exit\";printf '2 404\\n' > \"$D/expected.metrics\""
+        },
+        {
+          "line": 174,
+          "kind": "shell-review-candidate",
+          "text": "cmp -s \"$D/exit.code\" \"$D/expected.exit\" && cmp -s \"$D/metrics\" \"$D/expected.metrics\" && test ! -s \"$D/stderr\" || fail deny-status"
+        },
+        {
+          "line": 175,
+          "kind": "shell-review-candidate",
+          "text": "if grep -Fq VECTIVIUM_ORIGIN_OK \"$D/body\";then fail deny-origin-body;fi"
+        },
+        {
+          "line": 177,
+          "kind": "shell-review-candidate",
+          "text": "pristine_positive deny_sentinel 2 --http2 \"sentinel_${CTX}\" || fail deny-sentinel"
+        },
+        {
+          "line": 179,
+          "kind": "shell-review-candidate",
+          "text": "while ! grep -Fq \"n1=sentinel_${CTX}\" \"$ACCESS\" 2>/dev/null && test \"$n\" -lt 20;do sleep .1;n=$((n+1));done"
+        },
+        {
+          "line": 180,
+          "kind": "shell-review-candidate",
+          "text": "grep -Fq \"n1=sentinel_${CTX}\" \"$ACCESS\" || fail origin-log-sentinel"
+        },
+        {
+          "line": 182,
+          "kind": "shell-review-candidate",
+          "text": "test \"$after\" -ge \"$before\" && test $((after-before)) -le 65536 || fail origin-log-bound"
+        },
+        {
+          "line": 184,
+          "kind": "shell-review-candidate",
+          "text": "dd if=\"$ACCESS\" of=\"$D/origin.delta\" bs=1 skip=\"$before\" count=$((after-before)) 2>/dev/null || fail origin-delta"
+        },
+        {
+          "line": 185,
+          "kind": "shell-review-candidate",
+          "text": "grep -Fq \"n1=sentinel_${CTX}\" \"$D/origin.delta\" || fail sentinel-outside-delta"
+        },
+        {
+          "line": 186,
+          "kind": "shell-review-candidate",
+          "text": "if grep -Fq \"n1=deny_${CTX}\" \"$D/origin.delta\";then fail deny-forwarded;fi"
+        },
+        {
+          "line": 188,
+          "kind": "shell-review-candidate",
+          "text": "owned_stop \"$HAP\" \"$HB\" \"$HC\" || fail pristine-stop"
+        },
+        {
+          "line": 191,
+          "kind": "shell-review-candidate",
+          "text": "cmp -s instrumented.cfg \"$M/expected-instrumented.cfg\" || fail instrumentation-diff"
+        },
+        {
+          "line": 192,
+          "kind": "shell-review-candidate",
+          "text": "start_proxy instrumented.cfg instrumented.log || fail instrumentation-start"
+        },
+        {
+          "line": 195,
+          "kind": "shell-review-candidate",
+          "text": "/bin/ksh \"$M/protocol_tls_cases.sh\" baseline || fail corrected-baseline"
+        },
+        {
+          "line": 196,
+          "kind": "shell-review-candidate",
+          "text": "owned_stop \"$HAP\" \"$HB\" \"$HC\" || fail baseline-stop"
+        },
+        {
+          "line": 199,
+          "kind": "shell-review-candidate",
+          "text": "cmp -s mtls.cfg \"$M/expected-mtls.cfg\" || fail mtls-diff"
+        },
+        {
+          "line": 200,
+          "kind": "shell-review-candidate",
+          "text": "start_proxy mtls.cfg mtls.log || fail mtls-start"
+        },
+        {
+          "line": 203,
+          "kind": "shell-review-candidate",
+          "text": "/bin/ksh \"$M/protocol_tls_cases.sh\" mtls || fail corrected-mtls"
+        },
+        {
+          "line": 204,
+          "kind": "shell-review-candidate",
+          "text": "owned_stop \"$HAP\" \"$HB\" \"$HC\" || fail mtls-stop"
+        },
+        {
+          "line": 206,
+          "kind": "shell-review-candidate",
+          "text": "owned_stop \"$WEB\" \"$WB\" \"$WC\" || fail origin-stop"
+        },
+        {
+          "line": 208,
+          "kind": "shell-review-candidate",
+          "text": "if netstat -an -p tcp | grep LISTEN | grep -Eq '\\.(8443|8444)[[:space:]]';then fail remaining-listener;fi"
+        },
+        {
+          "line": 210,
+          "kind": "shell-review-candidate",
+          "text": "exit 0"
+        }
+      ]
+    },
+    {
+      "path": "tools/native_fixture/guest_lifecycle.sh",
+      "sha256": "ebaae79e5ffdbd28bc730840a21dd834f493859d17df7a78584ad2308148ad9a",
+      "guards": [
+        {
+          "line": 4,
+          "kind": "shell-review-candidate",
+          "text": "value=$(ps -p \"$1\" -o \"$2=\") || return 1"
+        },
+        {
+          "line": 5,
+          "kind": "shell-review-candidate",
+          "text": "test -n \"$value\" && test ${#value} -le 256 || return 1"
+        },
+        {
+          "line": 13,
+          "kind": "shell-review-candidate",
+          "text": "first=$(birth \"$pid\") || return 1"
+        },
+        {
+          "line": 14,
+          "kind": "shell-review-candidate",
+          "text": "test -n \"$first\" || return 1"
+        },
+        {
+          "line": 15,
+          "kind": "shell-review-candidate",
+          "text": "while test \"$n\" -lt 20; do"
+        },
+        {
+          "line": 16,
+          "kind": "shell-review-candidate",
+          "text": "now=$(birth \"$pid\") || return 1"
+        },
+        {
+          "line": 17,
+          "kind": "shell-review-candidate",
+          "text": "actual=$(comm \"$pid\") || return 1"
+        },
+        {
+          "line": 18,
+          "kind": "shell-review-candidate",
+          "text": "status=$(state \"$pid\") || return 1"
+        },
+        {
+          "line": 19,
+          "kind": "shell-review-candidate",
+          "text": "test \"$now\" = \"$first\" && test -n \"$status\" || return 1"
+        },
+        {
+          "line": 20,
+          "kind": "shell-review-candidate",
+          "text": "case $status in Z*) wait \"$pid\" 2>/dev/null || true; return 1;; esac"
+        },
+        {
+          "line": 21,
+          "kind": "shell-review-candidate",
+          "text": "if test \"$actual\" = \"$expected\"; then"
+        },
+        {
+          "line": 22,
+          "kind": "shell-review-candidate",
+          "text": "OWNER_BIRTH=$first;OWNER_COMM=$actual;return 0"
+        },
+        {
+          "line": 26,
+          "kind": "shell-review-candidate",
+          "text": "return 1"
+        },
+        {
+          "line": 30,
+          "kind": "shell-review-candidate",
+          "text": "test -n \"$pid\" || return 0"
+        },
+        {
+          "line": 31,
+          "kind": "shell-review-candidate",
+          "text": "while test \"$n\" -le 40; do"
+        },
+        {
+          "line": 32,
+          "kind": "shell-review-candidate",
+          "text": "if ! kill -0 \"$pid\" 2>/dev/null; then wait \"$pid\" 2>/dev/null || true; return 0; fi"
+        },
+        {
+          "line": 33,
+          "kind": "shell-review-candidate",
+          "text": "test -n \"$expected_birth\" && test -n \"$expected_comm\" || return 1"
+        },
+        {
+          "line": 34,
+          "kind": "shell-review-candidate",
+          "text": "status=$(state \"$pid\") || return 1"
+        },
+        {
+          "line": 35,
+          "kind": "shell-review-candidate",
+          "text": "test -n \"$status\" || return 1"
+        },
+        {
+          "line": 36,
+          "kind": "shell-review-candidate",
+          "text": "case $status in"
+        },
+        {
+          "line": 43,
+          "kind": "shell-review-candidate",
+          "text": "! kill -0 \"$pid\" 2>/dev/null; return $?;;"
+        },
+        {
+          "line": 45,
+          "kind": "shell-review-candidate",
+          "text": "now=$(birth \"$pid\") || return 1"
+        },
+        {
+          "line": 46,
+          "kind": "shell-review-candidate",
+          "text": "test \"$now\" = \"$expected_birth\" || return 1"
+        },
+        {
+          "line": 47,
+          "kind": "shell-review-candidate",
+          "text": "actual=$(comm \"$pid\") || return 1"
+        },
+        {
+          "line": 48,
+          "kind": "shell-review-candidate",
+          "text": "test \"$actual\" = \"$expected_comm\" || return 1"
+        },
+        {
+          "line": 49,
+          "kind": "shell-review-candidate",
+          "text": "if test \"$n\" = 0; then kill \"$pid\" || return 1; fi"
+        },
+        {
+          "line": 50,
+          "kind": "shell-review-candidate",
+          "text": "if test \"$n\" = 20; then kill -KILL \"$pid\" || return 1; fi"
+        },
+        {
+          "line": 53,
+          "kind": "shell-review-candidate",
+          "text": "return 1"
+        }
+      ]
+    },
+    {
+      "path": "tools/native_fixture/host.py",
+      "sha256": "cf376fef55ed3cc71f59feea99b14459fc6c3a7acc2577021125d2cb9b4f2277",
+      "guards": [
+        {
+          "line": 64,
+          "kind": "Raise",
+          "text": "raise CustodyError('Malformed ps row; unknown is not absence')"
+        },
+        {
+          "line": 77,
+          "kind": "Raise",
+          "text": "raise CustodyError('ps failed/ambiguous; refusing absence claim')"
+        },
+        {
+          "line": 80,
+          "kind": "Raise",
+          "text": "raise CustodyError('Wrong ps identity')"
+        },
+        {
+          "line": 88,
+          "kind": "Raise",
+          "text": "raise CustodyError('Group observation unavailable')"
+        },
+        {
+          "line": 115,
+          "kind": "Raise",
+          "text": "raise RuntimeError('Unexpected staging symlink')"
+        },
+        {
+          "line": 125,
+          "kind": "Assert",
+          "text": "assert not CANCEL, 'Cancelled'"
+        },
+        {
+          "line": 126,
+          "kind": "Assert",
+          "text": "assert not (JOB/'cancel.json').exists(), 'Durably cancelled'"
+        },
+        {
+          "line": 128,
+          "kind": "Assert",
+          "text": "assert not current['finished'], 'Already finished'"
+        },
+        {
+          "line": 130,
+          "kind": "Assert",
+          "text": "assert time.monotonic() < boundary and time.time() < state['deadline_unix'] - (900 if test_work else 0), 'Original deadline'"
+        },
+        {
+          "line": 131,
+          "kind": "Assert",
+          "text": "assert bytes_in([PACKET, JOB/'inputs', JOB/'work']) <= CAP, 'Staging/build/download bound'"
+        },
+        {
+          "line": 132,
+          "kind": "Assert",
+          "text": "assert bytes_in([JOB/'evidence']) <= 67108864, 'Evidence bound'"
+        },
+        {
+          "line": 134,
+          "kind": "Assert",
+          "text": "assert not disk.exists() or disk.stat().st_size == 8589934592, 'Raw disk bound'"
+        },
+        {
+          "line": 140,
+          "kind": "Assert",
+          "text": "assert approval['approved'] is True and approval['packet_manifest_sha256'] == digest"
+        },
+        {
+          "line": 141,
+          "kind": "Assert",
+          "text": "assert approval['authorization_reference'].strip(), 'Explicit human authorization reference required'"
+        },
+        {
+          "line": 142,
+          "kind": "Assert",
+          "text": "assert approval['source_commit'] == load(manifest)['source_commit']"
+        },
+        {
+          "line": 143,
+          "kind": "Assert",
+          "text": "assert re.fullmatch('[a-f0-9]{40}', approval['source_commit'])"
+        },
+        {
+          "line": 145,
+          "kind": "Assert",
+          "text": "assert Path(sys.executable).resolve()==Path(python['path']) and sha(sys.executable)==python['sha256']"
+        },
+        {
+          "line": 148,
+          "kind": "Assert",
+          "text": "assert p.is_relative_to(PACKET) and not p.is_symlink() and p.is_file()"
+        },
+        {
+          "line": 149,
+          "kind": "Assert",
+          "text": "assert p.stat().st_size == item['bytes'] and sha(p) == item['sha256']"
+        },
+        {
+          "line": 150,
+          "kind": "Assert",
+          "text": "assert subprocess.check_output(['git', '-C', '/Users/cam/DEV/Vectivium', 'rev-parse', 'HEAD'], text=True, timeout=5).strip() == approval['source_commit']"
+        },
+        {
+          "line": 151,
+          "kind": "Assert",
+          "text": "assert not subprocess.check_output(['git', '-C', '/Users/cam/DEV/Vectivium', 'status', '--porcelain=v1'], text=True, timeout=5).strip()"
+        },
+        {
+          "line": 168,
+          "kind": "Raise",
+          "text": "raise SystemExit(2)"
+        },
+        {
+          "line": 170,
+          "kind": "Assert",
+          "text": "assert os.getpid() == owner['pid'] and os.getpgrp() == owner['pid']"
+        },
+        {
+          "line": 220,
+          "kind": "Assert",
+          "text": "assert not owner_path.exists(), 'No command retries/reinitialization'"
+        },
+        {
+          "line": 234,
+          "kind": "Assert",
+          "text": "assert row and row['pgid'] == child.pid"
+        },
+        {
+          "line": 244,
+          "kind": "Assert",
+          "text": "assert guard_row"
+        },
+        {
+          "line": 250,
+          "kind": "Assert",
+          "text": "assert owner_path.with_suffix('.ready').exists() and guard.poll() is None"
+        },
+        {
+          "line": 263,
+          "kind": "Assert",
+          "text": "assert time.monotonic()-exited_at < 5, 'Serial pipe did not reach EOF'"
+        },
+        {
+          "line": 274,
+          "kind": "Assert",
+          "text": "total += len(ready); assert total <= 8388608, 'Serial bound'"
+        },
+        {
+          "line": 278,
+          "kind": "Assert",
+          "text": "assert child.poll() is None"
+        },
+        {
+          "line": 280,
+          "kind": "Raise",
+          "text": "if pending: raise RuntimeError('Truncated serial redaction boundary')"
+        },
+        {
+          "line": 284,
+          "kind": "Assert",
+          "text": "assert log_path.stat().st_size <= 2097152, 'Tool log bound'"
+        },
+        {
+          "line": 287,
+          "kind": "Assert",
+          "text": "assert code != 0 if expected == 'nonzero' else code == expected, 'Tool/guest failure; no retry'"
+        },
+        {
+          "line": 328,
+          "kind": "Raise",
+          "text": "raise primary"
+        },
+        {
+          "line": 330,
+          "kind": "Raise",
+          "text": "raise CustodyError('Command cleanup incomplete: '+repr(cleanup['errors'])+'; inspect failed receipt')"
+        },
+        {
+          "line": 347,
+          "kind": "Assert",
+          "text": "row=process(int(parts[0]));assert row"
+        },
+        {
+          "line": 349,
+          "kind": "Assert",
+          "text": "assert cpus>=4 and load[0]<cpus-2 and available>=8*1024**3 and disk>=12*1024**3,'Insufficient foreground headroom'"
+        },
+        {
+          "line": 378,
+          "kind": "Assert",
+          "text": "assert not path.is_symlink(), 'Unexpected public payload symlink'"
+        },
+        {
+          "line": 379,
+          "kind": "Assert",
+          "text": "assert path.is_dir() or path.is_file(), 'Unexpected payload node'"
+        },
+        {
+          "line": 386,
+          "kind": "Assert",
+          "text": "assert not JOB.exists() and not JOB.is_symlink(),'Existing job; inspect, never reinitialize'"
+        },
+        {
+          "line": 401,
+          "kind": "Assert",
+          "text": "assert (JOB/'control/jobwatch.ready').exists() and sentinel.poll() is None"
+        },
+        {
+          "line": 405,
+          "kind": "Assert",
+          "text": "assert sha(openssl)==verification['existing_host_primitive']['sha256']"
+        },
+        {
+          "line": 408,
+          "kind": "Assert",
+          "text": "assert sha(path)==x['sha256']"
+        },
+        {
+          "line": 424,
+          "kind": "Assert",
+          "text": "assert forbidden.read_text()=='synthetic boundary witness';canary.unlink();forbidden.unlink()"
+        },
+        {
+          "line": 429,
+          "kind": "Assert",
+          "text": "assert header[:6]==b'\\x7fELF\\x02\\x01' and struct.unpack_from('<H',header,18)[0]==183"
+        },
+        {
+          "line": 432,
+          "kind": "Assert",
+          "text": "assert 'GOOS=openbsd' in metadata and 'GOARCH=arm64' in metadata"
+        },
+        {
+          "line": 442,
+          "kind": "Assert",
+          "text": "assert base==(PACKET/'verification/7.9-arm64-SHA256').read_bytes()"
+        },
+        {
+          "line": 456,
+          "kind": "Assert",
+          "text": "assert item['url'].startswith('https://cdn.openbsd.org/pub/OpenBSD/')"
+        },
+        {
+          "line": 459,
+          "kind": "Assert",
+          "text": "assert response.geturl()==item['url'],'Unexpected redirect'"
+        },
+        {
+          "line": 462,
+          "kind": "Assert",
+          "text": "limits_ok(state);count+=len(data);assert count<=item['bytes'];output.write(data)"
+        },
+        {
+          "line": 463,
+          "kind": "Assert",
+          "text": "assert dest.stat().st_size==item['bytes'] and sha(dest)==item['sha256']"
+        },
+        {
+          "line": 464,
+          "kind": "Assert",
+          "text": "assert base_sums['install79.iso']==sha(JOB/'inputs/install79.iso')"
+        },
+        {
+          "line": 466,
+          "kind": "Assert",
+          "text": "sums=checksum_manifest(signed);assert len(sums)==34"
+        },
+        {
+          "line": 468,
+          "kind": "Assert",
+          "text": "assert re.fullmatch(r'syspatch79-[0-9]{3}_[a-z0-9]+\\.tgz',name)"
+        },
+        {
+          "line": 469,
+          "kind": "Assert",
+          "text": "assert sha(patches/name)==digest"
+        },
+        {
+          "line": 487,
+          "kind": "Assert",
+          "text": "assert len(expected_patches)==31 and len(expected_packages)==7"
+        },
+        {
+          "line": 526,
+          "kind": "Raise",
+          "text": "raise CustodyError('Coordinator PID reused; quarantine')"
+        },
+        {
+          "line": 529,
+          "kind": "Raise",
+          "text": "raise CustodyError('Coordinator command changed')"
+        },
+        {
+          "line": 537,
+          "kind": "Raise",
+          "text": "raise CustodyError('Coordinator identity changed while quiescing')"
+        },
+        {
+          "line": 539,
+          "kind": "Raise",
+          "text": "raise CustodyError('Coordinator not absent; quarantine')"
+        },
+        {
+          "line": 548,
+          "kind": "Assert",
+          "text": "assert path.exists(),'Missing serial evidence; no native success'"
+        },
+        {
+          "line": 554,
+          "kind": "Assert",
+          "text": "assert not relative.is_absolute() and '..' not in relative.parts and size<=65536"
+        },
+        {
+          "line": 557,
+          "kind": "Assert",
+          "text": "assert allowed,'Unexpected extraction path'"
+        },
+        {
+          "line": 559,
+          "kind": "Assert",
+          "text": "assert len(raw)==size and hashlib.sha256(raw).hexdigest()==digest"
+        },
+        {
+          "line": 560,
+          "kind": "Assert",
+          "text": "assert b'PRIVATE KEY' not in raw and b'VectiviumN1Only' not in raw"
+        },
+        {
+          "line": 562,
+          "kind": "Assert",
+          "text": "assert not dest.exists(),'Duplicate custody artifact';dest.write_bytes(raw)"
+        },
+        {
+          "line": 588,
+          "kind": "Assert",
+          "text": "assert complete,'Native run failed/inconclusive or custody incomplete; VM exit is not case success'"
+        },
+        {
+          "line": 593,
+          "kind": "Assert",
+          "text": "assert state['packet_manifest_sha256']==digest and state['prepared'] and not state['launched']"
+        },
+        {
+          "line": 598,
+          "kind": "Assert",
+          "text": "for name,digest in state['input_hashes'].items():assert sha(JOB/'inputs'/name)==digest"
+        },
+        {
+          "line": 599,
+          "kind": "Assert",
+          "text": "pins=load(PACKET/'inputs.json');qemu=pins['tools']['qemu'];assert sha(qemu['path'])==qemu['sha256']"
+        },
+        {
+          "line": 615,
+          "kind": "Raise",
+          "text": "if observed['errors']: raise CustodyError('Native attempt failed: '+repr(observed['errors']))"
+        },
+        {
+          "line": 623,
+          "kind": "Assert",
+          "text": "assert load(JOB/'cancel.json')['reason'], 'Invalid prior cancellation'"
+        },
+        {
+          "line": 656,
+          "kind": "Raise",
+          "text": "if group(owner['pid']):raise CustodyError('Worker group remains; quarantine')"
+        },
+        {
+          "line": 662,
+          "kind": "Raise",
+          "text": "if observed['errors']:raise CustodyError('Cleanup observation failed: '+repr(observed['errors']))"
+        },
+        {
+          "line": 676,
+          "kind": "Assert",
+          "text": "assert all(h.returncode==1 and not h.stdout and not h.stderr for h in observations),'Open disposable handles or incomplete observation; quarantine'"
+        },
+        {
+          "line": 682,
+          "kind": "Assert",
+          "text": "assert target.parent==JOB and not target.is_symlink()"
+        },
+        {
+          "line": 684,
+          "kind": "Assert",
+          "text": "assert not target.exists();removed.append(str(target))"
+        },
+        {
+          "line": 694,
+          "kind": "Raise",
+          "text": "if sys.flags.optimize:raise RuntimeError('Python optimization disables validation; forbidden')"
+        },
+        {
+          "line": 714,
+          "kind": "Raise",
+          "text": "raise"
+        }
+      ]
+    },
+    {
+      "path": "tools/native_fixture/installed_checks.sh",
+      "sha256": "9338661851bd5583ee85a58ae2bab7279ab610c5ff321089cf9fd3b10b95f817",
+      "guards": [
+        {
+          "line": 5,
+          "kind": "shell-review-candidate",
+          "text": "case $VX_PHASE in patch) VX_KERNEL=GENERIC#211;; all) VX_KERNEL=GENERIC#16;; *) return 1;; esac"
+        },
+        {
+          "line": 6,
+          "kind": "shell-review-candidate",
+          "text": "VX_UNAME=$(uname -a) || return 1"
+        },
+        {
+          "line": 7,
+          "kind": "shell-review-candidate",
+          "text": "test ${#VX_UNAME} -le 256 || return 1"
+        },
+        {
+          "line": 11,
+          "kind": "shell-review-candidate",
+          "text": "test -z \"$VX_EXTRA\" && test -n \"$VX_HOST\" && test \"$VX_SYSTEM\" = OpenBSD && test \"$VX_RELEASE\" = 7.9 &&"
+        },
+        {
+          "line": 12,
+          "kind": "shell-review-candidate",
+          "text": "test \"$VX_BUILD\" = \"$VX_KERNEL\" && test \"$VX_ARCH\" = arm64"
+        },
+        {
+          "line": 13,
+          "kind": "shell-review-candidate",
+          "text": "} || return 1"
+        },
+        {
+          "line": 14,
+          "kind": "shell-review-candidate",
+          "text": "VX_UID=$(id -u) || return 1"
+        },
+        {
+          "line": 15,
+          "kind": "shell-review-candidate",
+          "text": "test ${#VX_UID} -le 16 || return 1"
+        },
+        {
+          "line": 17,
+          "kind": "shell-review-candidate",
+          "text": "test \"$VX_UID\" = 0 || return 1"
+        },
+        {
+          "line": 18,
+          "kind": "shell-review-candidate",
+          "text": "vx_mount_snapshot || return 1"
+        },
+        {
+          "line": 19,
+          "kind": "shell-review-candidate",
+          "text": "vx_mount_require /dev/sd0a / ffs rw || return 1"
+        },
+        {
+          "line": 20,
+          "kind": "shell-review-candidate",
+          "text": "vx_mount_require /dev/cd1c \"$VX_MEDIA\" cd9660 ro || return 1"
+        },
+        {
+          "line": 21,
+          "kind": "shell-review-candidate",
+          "text": "VX_CONTEXT=$(cat \"$VX_MEDIA/context.txt\") || return 1"
+        },
+        {
+          "line": 22,
+          "kind": "shell-review-candidate",
+          "text": "test ${#VX_CONTEXT} = 64 || return 1"
+        },
+        {
+          "line": 23,
+          "kind": "shell-review-candidate",
+          "text": "case $VX_CONTEXT in *[!a-f0-9]*) return 1;; esac"
+        },
+        {
+          "line": 25,
+          "kind": "shell-review-candidate",
+          "text": "test \"$VX_CONTEXT\" = \"$VX_EXPECTED_CONTEXT\" || return 1"
+        },
+        {
+          "line": 27,
+          "kind": "shell-review-candidate",
+          "text": "vx_bootstrap_files /etc || return 1"
+        },
+        {
+          "line": 31,
+          "kind": "shell-review-candidate",
+          "text": "VX_KEY_HASH=$(sha256 -q \"$VX_KEY_PATH\") || return 1"
+        },
+        {
+          "line": 33,
+          "kind": "shell-review-candidate",
+          "text": "vx_public_key_equal \"$VX_KEY_PATH\" \"$VX_REFERENCE\" || return 1"
+        },
+        {
+          "line": 35,
+          "kind": "shell-review-candidate",
+          "text": "VX_IFACES=$(ifconfig -a 2>&1) || return 1"
+        },
+        {
+          "line": 36,
+          "kind": "shell-review-candidate",
+          "text": "test ${#VX_IFACES} -le 4096 || return 1"
+        },
+        {
+          "line": 43,
+          "kind": "shell-review-candidate",
+          "text": "case $VX_LINE in"
+        },
+        {
+          "line": 46,
+          "kind": "shell-review-candidate",
+          "text": "case $VX_NAME in lo0|enc0|pflog0) ;; *) return 1;; esac"
+        },
+        {
+          "line": 47,
+          "kind": "shell-review-candidate",
+          "text": "case $VX_NAMES in *\" $VX_NAME \"*) return 1;; esac"
+        },
+        {
+          "line": 51,
+          "kind": "shell-review-candidate",
+          "text": "case $VX_NAMES in *' lo0 '*) ;; *) return 1;; esac"
+        },
+        {
+          "line": 52,
+          "kind": "shell-review-candidate",
+          "text": "case $VX_NAMES in *' enc0 '*) ;; *) return 1;; esac"
+        },
+        {
+          "line": 53,
+          "kind": "shell-review-candidate",
+          "text": "case $VX_NAMES in *' pflog0 '*) ;; *) return 1;; esac"
+        },
+        {
+          "line": 54,
+          "kind": "shell-review-candidate",
+          "text": "} || return 1"
+        },
+        {
+          "line": 59,
+          "kind": "shell-review-candidate",
+          "text": "# Do not hide a producer failure behind sort/cmp. Preserve bounded actual"
+        },
+        {
+          "line": 63,
+          "kind": "shell-review-candidate",
+          "text": "case $VX_KIND in"
+        },
+        {
+          "line": 66,
+          "kind": "shell-review-candidate",
+          "text": "*) return 1;;"
+        },
+        {
+          "line": 69,
+          "kind": "shell-review-candidate",
+          "text": "print -r -- \"$VX_INVENTORY\" | dd bs=1 count=4096 2>/dev/null || return 1"
+        },
+        {
+          "line": 72,
+          "kind": "shell-review-candidate",
+          "text": "test \"$VX_INVENTORY_STATUS\" = 0 && test -n \"$VX_INVENTORY\" && test ${#VX_INVENTORY} -le 4096 || return 1"
+        },
+        {
+          "line": 73,
+          "kind": "shell-review-candidate",
+          "text": "print -r -- \"$VX_INVENTORY\" > \"$VX_ACTUAL.raw\" || return 1"
+        },
+        {
+          "line": 74,
+          "kind": "shell-review-candidate",
+          "text": "sort \"$VX_ACTUAL.raw\" > \"$VX_ACTUAL\" || return 1"
+        },
+        {
+          "line": 75,
+          "kind": "shell-review-candidate",
+          "text": "cmp -s \"$VX_ACTUAL\" \"$VX_EXPECTED\""
+        }
+      ]
+    },
+    {
+      "path": "tools/native_fixture/lifecycle.py",
+      "sha256": "51d1ee9bcbf8a94e53dfe97a0aa51f199ffdfa44b7471fd0a199f9f344a6e993",
+      "guards": [
+        {
+          "line": 23,
+          "kind": "Raise",
+          "text": "raise CustodyError('Not the recorded Popen child')"
+        },
+        {
+          "line": 30,
+          "kind": "Raise",
+          "text": "raise CustodyError('Changed process identity; refusing signal')"
+        },
+        {
+          "line": 33,
+          "kind": "Raise",
+          "text": "raise CustodyError('Incoherent group observation')"
+        },
+        {
+          "line": 36,
+          "kind": "Raise",
+          "text": "raise CustodyError('Changed leader in group observation')"
+        },
+        {
+          "line": 55,
+          "kind": "Raise",
+          "text": "raise CustodyError('Signal absence disagrees with fresh observation')"
+        },
+        {
+          "line": 62,
+          "kind": "Raise",
+          "text": "raise CustodyError('Live owned group remains; quarantine')"
+        },
+        {
+          "line": 81,
+          "kind": "Raise",
+          "text": "raise CustodyError('Recovery quarantined: ' + repr(result['errors']))"
+        }
+      ]
+    },
+    {
+      "path": "tools/native_fixture/phase_audit.py",
+      "sha256": "31b5e50d5ae8204944ebe303948627f6ea8a303a61e6ccbfdce4425aba2b3ccb",
+      "guards": [
+        {
+          "line": 20,
+          "kind": "Raise",
+          "text": "if missing: raise ValueError('Missing actual RAMDISK commands: '+repr(sorted(missing)))"
+        },
+        {
+          "line": 25,
+          "kind": "Raise",
+          "text": "raise ValueError('Unaudited RAMDISK source; command closure invalidated')"
+        },
+        {
+          "line": 27,
+          "kind": "Raise",
+          "text": "raise ValueError('Unaudited shared bootstrap source; closure invalidated')"
+        }
+      ]
+    },
+    {
+      "path": "tools/native_fixture/ramdisk.sh",
+      "sha256": "50799f090c087d77e6d15c987bc8a3b781ba0e07e214613c82d7e9f61504d0ba",
+      "guards": [
+        {
+          "line": 7,
+          "kind": "shell-review-candidate",
+          "text": "fail() { print -r -- \"N2_BOOTSTRAP_FAIL $*\"; exit 1; }"
+        },
+        {
+          "line": 9,
+          "kind": "shell-review-candidate",
+          "text": "case $CTX in ''|*[!a-f0-9]*) fail context;; esac"
+        },
+        {
+          "line": 10,
+          "kind": "shell-review-candidate",
+          "text": "test ${#CTX} = 64 || fail context-size"
+        },
+        {
+          "line": 12,
+          "kind": "shell-review-candidate",
+          "text": "SHELL_HASH=$(sha256 -q /bin/sh) || fail ramdisk-hash-command"
+        },
+        {
+          "line": 13,
+          "kind": "shell-review-candidate",
+          "text": "test ${#SHELL_HASH} = 64 || fail ramdisk-hash-format"
+        },
+        {
+          "line": 15,
+          "kind": "shell-review-candidate",
+          "text": "test \"$SHELL_HASH\" = 1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c || fail ramdisk-identity"
+        },
+        {
+          "line": 16,
+          "kind": "shell-review-candidate",
+          "text": "vx_mount_snapshot || fail mount-observation"
+        },
+        {
+          "line": 17,
+          "kind": "shell-review-candidate",
+          "text": "vx_mount_require /dev/rd0a / ffs rw || fail ramdisk-root"
+        },
+        {
+          "line": 18,
+          "kind": "shell-review-candidate",
+          "text": "vx_mount_require /dev/sd0a /mnt ffs rw || fail installed-target"
+        },
+        {
+          "line": 19,
+          "kind": "shell-review-candidate",
+          "text": "vx_mount_require /dev/cd1c /probe cd9660 ro || fail payload-source"
+        },
+        {
+          "line": 20,
+          "kind": "shell-review-candidate",
+          "text": "MEDIA_CONTEXT=$(cat /probe/context.txt) || fail payload-context-command"
+        },
+        {
+          "line": 21,
+          "kind": "shell-review-candidate",
+          "text": "test \"$MEDIA_CONTEXT\" = \"$CTX\" || fail payload-context"
+        },
+        {
+          "line": 23,
+          "kind": "shell-review-candidate",
+          "text": "mkdir \"$D\" || fail reused-staging"
+        },
+        {
+          "line": 35,
+          "kind": "shell-review-candidate",
+          "text": "vx_bootstrap_files \"$D\" || fail staged-config-readback"
+        },
+        {
+          "line": 37,
+          "kind": "shell-review-candidate",
+          "text": "mv \"$D/rc.conf.local\" /mnt/etc/rc.conf.local || fail rc-apply"
+        },
+        {
+          "line": 38,
+          "kind": "shell-review-candidate",
+          "text": "mv \"$D/installurl\" /mnt/etc/installurl || fail url-apply"
+        },
+        {
+          "line": 39,
+          "kind": "shell-review-candidate",
+          "text": "vx_bootstrap_files /mnt/etc || fail final-config-readback"
+        }
+      ]
+    },
+    {
+      "path": "tools/native_fixture/serial_driver.py",
+      "sha256": "6a955e42f9771ebaab07a6e7efc08f806299641cbbfbfefdc0f049d0c0179141",
+      "guards": [
+        {
+          "line": 57,
+          "kind": "Raise",
+          "text": "raise SerialError('Unverified packet/outer media')"
+        },
+        {
+          "line": 65,
+          "kind": "Raise",
+          "text": "raise SerialError('Serial phase timeout; no repair/retry')"
+        },
+        {
+          "line": 72,
+          "kind": "Raise",
+          "text": "raise SerialError('Serial phase bound')"
+        },
+        {
+          "line": 74,
+          "kind": "Raise",
+          "text": "raise SerialError('Guest error; stop')"
+        },
+        {
+          "line": 78,
+          "kind": "Raise",
+          "text": "raise SerialError('Premature/duplicate/wrong bootstrap receipt')"
+        },
+        {
+          "line": 84,
+          "kind": "Raise",
+          "text": "raise SerialError('Unexpected installer prompt')"
+        },
+        {
+          "line": 88,
+          "kind": "Raise",
+          "text": "raise SerialError('Repeated prompt; no queued response')"
+        },
+        {
+          "line": 91,
+          "kind": "Raise",
+          "text": "raise SerialError('Output after prompt; queued or stale protocol data')"
+        },
+        {
+          "line": 93,
+          "kind": "Raise",
+          "text": "raise SerialError('Unexpected bootloader')"
+        },
+        {
+          "line": 95,
+          "kind": "Raise",
+          "text": "raise SerialError('Expected RAMDISK kernel')"
+        },
+        {
+          "line": 97,
+          "kind": "Raise",
+          "text": "raise SerialError('Ambiguous install disk')"
+        },
+        {
+          "line": 101,
+          "kind": "Raise",
+          "text": "raise SerialError('Unexpected selected sets')"
+        },
+        {
+          "line": 103,
+          "kind": "Raise",
+          "text": "raise SerialError('Installer did not complete')"
+        },
+        {
+          "line": 105,
+          "kind": "Raise",
+          "text": "raise SerialError('Unverified payload device/mount')"
+        },
+        {
+          "line": 107,
+          "kind": "Raise",
+          "text": "raise SerialError('Bootstrap not committed/read back; reboot forbidden')"
+        },
+        {
+          "line": 113,
+          "kind": "Raise",
+          "text": "raise SerialError('Firmware target not identified')"
+        },
+        {
+          "line": 117,
+          "kind": "Raise",
+          "text": "raise SerialError('Expected installed GENERIC build')"
+        },
+        {
+          "line": 122,
+          "kind": "Raise",
+          "text": "raise SerialError('Patch/context/readback receipt absent; reboot forbidden')"
+        },
+        {
+          "line": 131,
+          "kind": "Raise",
+          "text": "raise SerialError('Serial EOF before finite bootstrap completed')"
+        },
+        {
+          "line": 145,
+          "kind": "Raise",
+          "text": "raise SerialError('Unsupported terminal escape')"
+        },
+        {
+          "line": 146,
+          "kind": "Raise",
+          "text": "if len(self.escape)>64:raise SerialError('Unbounded terminal escape')"
+        },
+        {
+          "line": 153,
+          "kind": "Raise",
+          "text": "if self.escape:raise SerialError('Truncated terminal escape')"
+        }
+      ]
+    },
+    {
+      "path": "tools/native_fixture/verify_inputs.py",
+      "sha256": "a33a26be9c6448645f5d71f6efc9780809bc6fb1f23017ede2bce325a046fffb",
+      "guards": [
+        {
+          "line": 15,
+          "kind": "Assert",
+          "text": "assert len(parts) == 3 and parts[0].startswith(b'untrusted comment: ')"
+        },
+        {
+          "line": 18,
+          "kind": "Assert",
+          "text": "assert len(signature) == 74 and len(key) == 42"
+        },
+        {
+          "line": 19,
+          "kind": "Assert",
+          "text": "assert key[:2] == signature[:2] == b'Ed' and key[2:10] == signature[2:10]"
+        },
+        {
+          "line": 26,
+          "kind": "Assert",
+          "text": "assert command(label + '-signature', argv) == 0"
+        },
+        {
+          "line": 28,
+          "kind": "Assert",
+          "text": "assert command(label + '-tamper', argv, expected='nonzero') != 0"
+        },
+        {
+          "line": 35,
+          "kind": "Assert",
+          "text": "assert len(result) == len(pairs) and pairs"
+        },
+        {
+          "line": 41,
+          "kind": "Assert",
+          "text": "assert raw[:4] == b'\\x1f\\x8b\\x08\\x10'"
+        },
+        {
+          "line": 46,
+          "kind": "Assert",
+          "text": "assert set(values) == {'date', 'key', 'algorithm', 'blocksize'}"
+        },
+        {
+          "line": 47,
+          "kind": "Assert",
+          "text": "assert values['key'] == 'openbsd-79-pkg.sec' and values['algorithm'] == 'SHA512/256'"
+        },
+        {
+          "line": 48,
+          "kind": "Assert",
+          "text": "assert int(values['blocksize']) == 65536"
+        },
+        {
+          "line": 52,
+          "kind": "Assert",
+          "text": "assert hashes == sums.decode().splitlines()"
+        },
+        {
+          "line": 54,
+          "kind": "Assert",
+          "text": "assert hashlib.new('sha512_256', altered).hexdigest() != hashes[0]"
+        }
+      ]
+    }
+  ]
+}

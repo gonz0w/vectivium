@@ -1,0 +1,38 @@
+{
+  "unfiltered_exit_code": 2,
+  "unfiltered_output_sha256": "6610ff661e14058d81ee3a5dbc26feeb6d86d090ffded5c90820e485c228e743",
+  "verbatim_exceptions": [
+    {
+      "path": "docs/milestones/M2a/N3/audit/references/sbin/mount/mount.c",
+      "sha256": "8955d8007b9c19222a7c44d824b9dd70922ad5d95a304eb3168d0d903fcff0a5"
+    },
+    {
+      "path": "docs/milestones/M2a/N3/audit/references/sys/sys/sysctl.h",
+      "sha256": "f7b6e6f36cf847837cd415a6b7ac8a241cc53eb4dfd0ec5620dde6fa6783fbe2"
+    },
+    {
+      "path": "docs/milestones/M2a/N3/evidence/final/tests.log",
+      "sha256": "01101082d08a345d87d7f8075754740a97301cfdac474d28f138836762182175"
+    },
+    {
+      "path": "docs/milestones/M2a/N3/evidence/n2-result/qemu.log",
+      "sha256": "205cf00d804a68a28d5f2922c8b91ab13b0d40a5dc18bffa34acda4a557c41ee"
+    }
+  ],
+  "reason": "Preserve original upstream reference and observed serial/interrupted-test output bytes; no whitespace normalization of evidence",
+  "authored_source_document_check_exit_code": 0,
+  "command": [
+    "git",
+    "-C",
+    "/Users/cam/DEV/Vectivium",
+    "diff",
+    "--cached",
+    "--check",
+    "--",
+    ".",
+    ":(exclude)docs/milestones/M2a/N3/audit/references/sbin/mount/mount.c",
+    ":(exclude)docs/milestones/M2a/N3/audit/references/sys/sys/sysctl.h",
+    ":(exclude)docs/milestones/M2a/N3/evidence/final/tests.log",
+    ":(exclude)docs/milestones/M2a/N3/evidence/n2-result/qemu.log"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "results": {},
+  "errors": [
+    {
+      "step": "command",
+      "type": "SerialError",
+      "error": "Guest error; stop"
+    },
+    {
+      "step": "custody",
+      "type": "AssertionError",
+      "error": "Native run failed/inconclusive or custody incomplete; VM exit is not case success"
+    }
+  ]
+}

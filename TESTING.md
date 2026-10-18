@@ -83,3 +83,15 @@ is distinct from native acceptance. The retained one-off envelope has explicit
 workspace paths; it is not a general CI worker or permission to execute a native
 fixture. No new guest is approved. Do not invoke tools/native_fixture/host.py
 outside a separately approved exact packet.
+
+## N3 source-only mount/bootstrap correction
+
+The [N3 EDD](docs/milestones/M2a/N3/EDD.md),
+[TDD](docs/milestones/M2a/N3/TDD.md) and
+[results](docs/milestones/M2a/N3/RESULTS.md) define the bounded offline replay.
+It executes only mocked native interfaces in the retained deny-network Mac
+sandbox: 300 seconds total, 240 seconds work, 90 CPU seconds/process, fd64,
+8 MiB/file and 64 MiB aggregate temporary files. No native/product execution.
+Actual image/source audit and literal historical transcripts remain distinct
+from constructed controls. A new native packet and human approval are required;
+passing mocks do not close the remaining setup-discovery or product gates.

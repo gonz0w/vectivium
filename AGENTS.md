@@ -54,3 +54,10 @@ Current owner direction authorizes coherent own-repository PRs, review and eligi
 merges without per-PR confirmation. Preserve applicable checks, independent review,
 source/signature/DCO/canonical verification and protection rules. This does not
 authorize another VM, deployment, public release or expanded security effects.
+
+The exact N2-v4 one-guest approval is exhausted: it failed at payload-source
+before installed boot or product cases and its owned resources were removed.
+The owner then authorized N3 source-only corrections, realistic offline replay
+and independent challenge of every bootstrap assumption. No new guest is
+authorized. Preserve the missing-raw-mount diagnosis caveat and the open native
+observations in docs/milestones/M2a/N3/. Do not call this fixture dispatch-ready.

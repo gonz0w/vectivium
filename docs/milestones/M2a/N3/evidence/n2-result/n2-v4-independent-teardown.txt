@@ -1,0 +1,12 @@
+Independent N2 v4 post-return observation
+
+Observed UTC: 2026-10-18T23:08:39.248125+00:00
+Outcome: failed at N2_BOOTSTRAP_FAIL payload-source after one context-bound N2_MEDIA receipt, before bootstrap-ready/first reboot. No native/product case acceptance.
+Teardown verified: True
+49 recorded PID/birth identities absent; 47 owned groups absent; no job handles; inputs/work/run absent; all5 unrelated VMs have unchanged birth, PGID and complete command.
+Evidence 88825 bytes; serial 20019 bytes. Finish 2026-10-18T23:07:34.213834+00:00; deadline 2026-10-19T00:05:40.221390+00:00.
+Checks: {"all_owned_groups_absent": true, "all_process_records_bound": true, "all_recorded_identities_absent": true, "all_recorded_pids_absent": true, "coordinator_finish_before_deadline": true, "disposable_paths_absent": true, "evidence_bound": true, "five_unrelated_vms_unchanged": true, "no_job_handles": true, "observation_before_deadline": true, "packet_unchanged": true, "ps_observation_known": true, "serial_bound": true}
+
+Scope: read-only independent agent observation, not human/native acceptance. Coordinator outer-shell PGID was not recorded and is not inferred as an owned group; recorded worker/watcher/guardian groups were checked. No signals, repairs or execution. Approval consumed.
+
+JSON SHA256 9347fd4775cec376e05ffea833cc69f4670f558b6acc85bc605809b621270cf1

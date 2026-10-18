@@ -367,6 +367,20 @@ def sandbox_profile(build, source, goroot):
 '''
 
 
+def public_payload_modes(payload):
+    """Public signed media only: deterministic traversal/readability before ISO.
+
+    This never repairs guest permissions or includes private keys. Actual ISO
+    modes and the unprivileged syspatch consumer remain native discovery gates.
+    """
+    paths = [payload] + sorted(payload.rglob('*'))
+    for path in paths:
+        assert not path.is_symlink(), 'Unexpected public payload symlink'
+        assert path.is_dir() or path.is_file(), 'Unexpected payload node'
+    for path in paths:
+        path.chmod(0o755 if path.is_dir() or path == payload/'vectivium' else 0o644)
+
+
 def prepare(approval, started):
     digest=verify_packet(approval)
     assert not JOB.exists() and not JOB.is_symlink(),'Existing job; inspect, never reinitialize'
@@ -461,7 +475,7 @@ def prepare(approval, started):
         shutil.copyfile(PACKET/'verification'/name,payload/name)
     for name in ['probe_oracles.sh','protocol_tls_cases.sh']:
         shutil.copyfile(PACKET/'source/tests/native'/name,payload/name)
-    for name in ['guest.sh','ramdisk.sh','guest_lifecycle.sh']:
+    for name in ['guest.sh','ramdisk.sh','guest_lifecycle.sh','bootstrap_checks.sh','installed_checks.sh']:
         shutil.copyfile(PACKET/'executor'/name,payload/name)
     shutil.copyfile(PACKET/'models/native-model.json',payload/'model.json')
     for name in ['generated.cfg','instrumented.cfg','mtls.cfg']:
@@ -475,6 +489,7 @@ def prepare(approval, started):
     (payload/'expected-packages.txt').write_text('\n'.join(expected_packages)+'\n')
     (payload/'context.txt').write_text(state['packet_manifest_sha256']+'\n')
     shutil.rmtree(verification_dir)
+    public_payload_modes(payload)
     command(state,'payload-media',['/usr/bin/hdiutil','makehybrid','-iso','-joliet','-o',str(JOB/'inputs/payload.iso'),str(payload)])
     limits_ok(state)
     files={str(p.relative_to(JOB/'inputs')):sha(p) for p in (JOB/'inputs').rglob('*') if p.is_file()}

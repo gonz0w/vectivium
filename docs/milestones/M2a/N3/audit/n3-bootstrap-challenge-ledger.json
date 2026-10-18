@@ -1,0 +1,517 @@
+{
+  "title": "Independent N3 challenge ledger: finite bootstrap assumptions",
+  "scope": "Source-only independent challenge, no candidate/native/build/listener/VM execution, signals, Git or historical evidence edits. Read-only primary-source text retrieval retained separately. This is not final candidate acceptance.",
+  "canonical_source_scope": "N2 canonical fixture source challenged before N3 corrections; candidate observations are explicitly labeled and may change.",
+  "evidence_tiers": {
+    "actual-exact": "Authenticated7.9arm64 image data or retained M1a/N1/N2 native output from pinned same inputs; only exact observed slice qualifies.",
+    "dated-source": "Pinned OpenBSD source reference d1c68a1e3f18d26699de3e99e0ae2a928434d823, not claimed exact release build checkout; curl tag8.19.0 primary source not proof of every ports patch/macro.",
+    "mock": "Invented offline scenario/controlled return values; proves branch behavior, not actual native output or availability."
+  },
+  "n2_cause_limit": "Ordering defect is source-evidenced and explains observed payload-source failure plausibly, but raw failing mount output was not retained, so exact runtime cause/string remains inference.",
+  "challenges": [
+    {
+      "id": "C01",
+      "phase": "mounts",
+      "assertion": "cd9660 read-only option appears first",
+      "evidence_tier": "dated-reference-source + actual-N2-failure-marker",
+      "status": "canonical-source-blocker",
+      "evidence": [
+        "ramdisk-audit/installed-command-source-cache.json:sbin/mount/mount.c optnames local before read-only; prmount emits table order",
+        "canonical ramdisk.sh payload-source and guest.sh payload-mount",
+        "probe-arm64-m2a-n2-v4/evidence/qemu.log"
+      ],
+      "challenge": "Both guards require (read-only,; ordinary source-derived local, read-only contradicts them. N2 raw mount output was not retained, so exact runtime string/cause remains inference.",
+      "smallest_safe_action": "Use one retained mount snapshot; match bounded exact source,target,fstype and a closed set of complete option tokens independent of order; diagnose before FAIL.",
+      "meaningful_offline_test": "Positive fixtures derived from dated mount.c and retained M1a mount records, reordered options, readonly-only, wrong source/target/type, duplicate target, malformed/contradictory/duplicate flags and producer failure."
+    },
+    {
+      "id": "C02",
+      "phase": "mounts",
+      "assertion": "Mounted device spelling/alias and writable installed target are known",
+      "evidence_tier": "actual-M1a/N2-accepted-guards + dated-reference-source",
+      "status": "partly-observed",
+      "evidence": [
+        "M1a console: /dev/rd0a on / type ffs (local); /dev/sd0a on /mnt type ffs (asynchronous, local)",
+        "N2 console: installer verbose DUID annotation; passed ramdisk-root/installed-target before payload-source",
+        "mount.c prmount prints f_mntfromspec only in verbose mode"
+      ],
+      "challenge": "A verbose installer DUID annotation is not proof plain mount always uses it. Accepting arbitrary aliases would weaken root/target binding. Read-write on nonverbose mount is normally absence of read-only, not mandatory rw token.",
+      "smallest_safe_action": "Keep exact devices /dev/rd0a,/dev/sd0a,/dev/cd1c and exact targets; allow only source-supported optional16hex.a annotation on sd0a; retain raw snapshot at each phase.",
+      "meaningful_offline_test": "Plain and verbose source-derived records; DUID-only/raw/wrong disk/duplicate target rejected; rw without literal rw accepted only when no ro and local present."
+    },
+    {
+      "id": "C03",
+      "phase": "RAMDISK tools/device",
+      "assertion": "SMALL shell, commands, MAKEDEV cd1 and media mount chain work",
+      "evidence_tier": "actual-authenticated-image + actual-N2-chain",
+      "status": "observed-through-media-receipt",
+      "evidence": [
+        "actual-inventory270 entries/79 executable paths; builtin pointer tables23+20; MAKEDEV hash218c6d...",
+        "N2 unique context-bound N2_MEDIA receipt; ramdisk shell hash guard reached payload-source"
+      ],
+      "challenge": "N2 now supplies runtime evidence that creating block6/66 and mount_cd9660 -o ro succeeded; it still supplies no printed mount option string. New shared checks add dd/read-r that must be included in the finite audit.",
+      "smallest_safe_action": "Retain exact image/source custody; require actual inventory for every new helper command and exact reviewed source hash. Do not re-download or execute image in this source task.",
+      "meaningful_offline_test": "Actual command inventory + source read-r grammar and dd bs/count flags; missing/type/major/minor/mount failures using actual controller command string."
+    },
+    {
+      "id": "C04",
+      "phase": "RAMDISK persistent files",
+      "assertion": "Staged writes/readback and sync persist both config files",
+      "evidence_tier": "actual-M1a-cat-heredoc + source + mocks",
+      "status": "new-exact-behavior-unobserved",
+      "evidence": [
+        "M1a console successful cat heredoc and rc.conf.local readback",
+        "N2 stopped before staging/mkdir or writes",
+        "canonical ramdisk.sh independent SHA256 values"
+      ],
+      "challenge": "N2 never reached exact two-file staging. Mac mocks cannot prove OpenBSD write/sync/reboot persistence. Sequential replacements are not atomic together.",
+      "smallest_safe_action": "Keep staged/final exact hashes and one-shot staging; add BOTH installed-boot file hash readbacks before any rewrite. Do not repair mismatches.",
+      "meaningful_offline_test": "Missing cat, empty redirection, second-file write failure, each move/final hash error, readonly target, reused stage; assert no READY/reboot on failure."
+    },
+    {
+      "id": "C05",
+      "phase": "firmware",
+      "assertion": "sd1a is the installed disk and ls sd1a:/etc is recognized",
+      "evidence_tier": "actual-M1a-root-ls/boot + source analogy",
+      "status": "new-exact-directory-output-unobserved",
+      "evidence": [
+        "M1a console ls sd1a:/ and successful boot sd1a:/bsd",
+        "same pinned QEMU drives and firmware in N2",
+        "canonical serial_driver.py checks filenames rc.conf.local/installurl"
+      ],
+      "challenge": "The exact /etc listing was synthetic in tests; names alone do not prove file contents or root identity. Prior wrong sd2a lookup and automatic CD selection must not become fallback.",
+      "smallest_safe_action": "Retain the exact fresh firmware listing before a single fixed boot; require known files and later installed root/config hashes. Unexpected mapping stops; no alternate disk.",
+      "meaningful_offline_test": "Recorded M1a listing/banners and wrong mapping/files; no generated positive listing claimed as actual."
+    },
+    {
+      "id": "C06",
+      "phase": "installer/console",
+      "assertion": "Exact prompts and kernel permit finite one-answer protocol",
+      "evidence_tier": "actual-N1/N2-first23frames + invented-later-frames",
+      "status": "partly-observed",
+      "evidence": [
+        "N1 recorded-installer.json23frames and N2 console",
+        "canonical test_serial frame postboot invents GENERIC#13; actual M1a initial GENERIC#211"
+      ],
+      "challenge": "Only installer-through-shell has exact recorded replay. Synthetic postboot #13 is not actual target evidence. Echo/redraw/CSI/chunking/prompt timing remain material.",
+      "smallest_safe_action": "Use actual M1a postboot transcript fragments with explicit hostname-only normalization; keep one response and bounded stream, fresh context and exact phase receipts.",
+      "meaningful_offline_test": "Actual split/coalesced fragments; preserved echoes, wrong kernel, unknown/repeated prompts, delayed/duplicate/context-spoofed markers, truncated escapes and EOF."
+    },
+    {
+      "id": "C07",
+      "phase": "first installed boot",
+      "assertion": "No unplanned boot activity affects phase assumptions",
+      "evidence_tier": "actual-M1a + dated-installer-source",
+      "status": "known-background-output-unmodeled",
+      "evidence": [
+        "M1a first boot runs rc.firsttime fw_update and syspatch -c; generated SSH/iked/isakmpd keys despite disabled sshd",
+        "n3-challenge-references/distrib/miniroot/install.sub3014-3030"
+      ],
+      "challenge": "New file:///mnt/probe mirror is not mounted at rc.firsttime, so automatic availability check may fail before login. Guest-generated host keys occur as part of base boot; do not claim no guest key creation just because sshd disabled. No NIC prevents external delivery but does not remove attempts.",
+      "smallest_safe_action": "Disclose base boot effects; preserve output before login; do not turn incidental boot error text into invented success. Capture/read-only root/config state after login; no host trust changes.",
+      "meaningful_offline_test": "Actual rc.firsttime transcript fragments and expected noninteractive local mirror error; unknown question still stops."
+    },
+    {
+      "id": "C08",
+      "phase": "kernel/phase",
+      "assertion": "Initial GENERIC#211 and patched GENERIC#16 are coherent",
+      "evidence_tier": "actual-exact7.9-arm64-M1a + frozen-inputs",
+      "status": "observed-historical-target",
+      "evidence": [
+        "M1a banner GENERIC#211 then #16; uname OpenBSD vectivium-probe.fixture.invalid 7.9 GENERIC#16 arm64",
+        "same authenticated install ISO and patch34 hashes"
+      ],
+      "challenge": "Current initial driver only checks GENERIC substring; patched uname expected#16 is supported for this historical set, not a current shipping target or GENERIC.MP.",
+      "smallest_safe_action": "Require bounded actual uname/kernel before each phase, initial211 versus postpatch16; exact source target remains historical functional only.",
+      "meaningful_offline_test": "Actual initial/patched forms, MP/wrong release/wrong architecture/swapped phase rejected."
+    },
+    {
+      "id": "C09",
+      "phase": "installed root/config",
+      "assertion": "rc.conf.local/installurl survived reboot",
+      "evidence_tier": "canonical-source-only + unobserved",
+      "status": "canonical-coverage-gap",
+      "evidence": [
+        "guest.sh patch rewrites installurl before proving persisted original",
+        "firmware checks only filenames"
+      ],
+      "challenge": "Pre-reboot hashes and filenames do not prove mounted installed root/settings after reboot.",
+      "smallest_safe_action": "Before any mutation on BOTH boots retain mount, uname/id, exact two config hashes and media context. Stop mismatch; do not rewrite installurl to conceal it.",
+      "meaningful_offline_test": "Missing/changed/trailing-newline files on either boot; ensure failure precedes package/patch/config effects."
+    },
+    {
+      "id": "C10",
+      "phase": "keys",
+      "assertion": "Native base/pkg/syspatch public-key line2 equals references",
+      "evidence_tier": "actual-RAMDISK-base-key + actual-M1a-compatible-signatures + host-N2-verification",
+      "status": "exact-installed-records-unobserved",
+      "evidence": [
+        "RAMDISK base.pub hash matches b7ee8... reference",
+        "M1a exact signify-Vz and syspatch succeeded",
+        "N2 host verified full signed package blocks and manifest"
+      ],
+      "challenge": "Exact installed pkg/syspatch/base payload lines were not exported. M1a validates compatible cryptographic keys, not all native text records/comments. Empty equal sed results must not pass.",
+      "smallest_safe_action": "Retain bounded public payload/hash before equality; require correct length/grammar/nonempty and pinned reference. Do not install keys or bypass failure.",
+      "meaningful_offline_test": "Missing/empty/truncated/malformed/extra-line/mismatch records fail; comments may differ only when payload equal."
+    },
+    {
+      "id": "C11",
+      "phase": "native signify",
+      "assertion": "signify -Vz -p native.pkg -x archive -m /dev/null verifies full archive",
+      "evidence_tier": "actual-exact-M1a-invocation + dated-zsig-source",
+      "status": "supported",
+      "evidence": [
+        "M1a probe_guest.sh patch executes these commands before successful patch receipt",
+        "signify.c-z dispatch; n3-challenge-references/usr.bin/signify/zsig.c verifies signed header and block hashes, writes verified stream to devnull"
+      ],
+      "challenge": "Do not confuse host Ed25519+SHA512/256 verification with native invocation or base checksum verification. -m/dev/null is output of gzip verification, not a signature bypass.",
+      "smallest_safe_action": "Keep native exact command, public-key equality before it and official cache hash binding. Preserve nonzero diagnostics rather than retry/ignore.",
+      "meaningful_offline_test": "Mock actual argument vector/error propagation; malformed key or archive must stop, not generic nonzero counted as successful integrity."
+    },
+    {
+      "id": "C12",
+      "phase": "syspatch mirror",
+      "assertion": "Local mirror layout,31 applicable patches and kernel match",
+      "evidence_tier": "actual-M1a + dated-syspatch-source",
+      "status": "historically-observed",
+      "evidence": [
+        "syspatch.sh appends /syspatch/7.9/arm64, accepts file://, unpriv _syspatch ftp+signify, skips missing-set archives",
+        "M1a actual31names omit001/020/032_xserver; kernel#16"
+      ],
+      "challenge": "Filtering X patches is grounded by M1a set selection, not universal release logic. syspatch can exit2 for no missing patches/self-update, and may reject active reorder_kernel. Do not treat arbitrary nonzero as pass or auto rerun.",
+      "smallest_safe_action": "Freeze same base/man sets and34archive inputs; retain producer status and unsorted inventory before comparison; require one planned syspatch success and31 exact names; stop any other code.",
+      "meaningful_offline_test": "Wrong mirror suffix, missing archive, changed patch set, producer failure hidden by sort, kernel mismatch and unexpected exit2."
+    },
+    {
+      "id": "C13",
+      "phase": "public media permissions",
+      "assertion": "Unprivileged _syspatch can read payload paths",
+      "evidence_tier": "actual-M1a-old-media + source; current ISO permissions unknown",
+      "status": "future-readback-needed",
+      "evidence": [
+        "syspatch.sh unpriv() uses _syspatch, requires traversable mirror",
+        "host.py creates payload dirs/files with inherited host umask; hdiutil filesystem permission representation not retained"
+      ],
+      "challenge": "Root successfully mounting/reading media does not prove _syspatch readability. Existing successful M1a uses similar media, but exact future mode treatment is not pinned.",
+      "smallest_safe_action": "Set deterministic public payload permissions during future approved preparation, or preflight read-only unprivileged accessibility with explicit bounded command before applying patches; document added command closure. No extra dependency.",
+      "meaningful_offline_test": "Simulate unreadable directory/file and preserved root-only binary policy; do not claim Mac chmod alone proves ISO mode behavior."
+    },
+    {
+      "id": "C14",
+      "phase": "packages",
+      "assertion": "pkg_add -I installs exactly7cached aarch64 packages",
+      "evidence_tier": "actual-M1a-exact7names + exact-cache-metadata",
+      "status": "supported-historical-target",
+      "evidence": [
+        "M1a pkg_add command and pkg_info-q seven names recorded",
+        "pkg_add-I means noninteractive, not ignore dependencies",
+        "frozen seven signed archives"
+      ],
+      "challenge": "Package metadata/platform ABI/current policy still require fresh native readback. Package scripts create _haproxy/rcscript; no start should be inferred. Naming arm64 kernel versus aarch64 package directory is intentional.",
+      "smallest_safe_action": "Capture empty prior inventory if freshness claimed, then install one planned exact command, preserve actual status+names before equality; no network package source, no added deps or forced signature/ABI overrides.",
+      "meaningful_offline_test": "Extra/missing/version-shift package, stderr/producer failure, failed install and wrong arch; all mismatch stops."
+    },
+    {
+      "id": "C15",
+      "phase": "interfaces/PF",
+      "assertion": "Only lo0,enc0,pflog0 exist; no external guest NIC",
+      "evidence_tier": "actual-M1a + exact-QEMU-argv",
+      "status": "supported-under-same-machine",
+      "evidence": [
+        "M1a ifconfig-a lo0/enc0/pflog0; pf enabled by installed boot",
+        "N2 QEMU -nic none -nodefaults no host forwarding/shared dirs"
+      ],
+      "challenge": "No NIC does not mean no guest base daemons/PF. Interface list must be captured before parsing, not manufactured; hardware/kernel variation can add an interface and must stop.",
+      "smallest_safe_action": "Read-only ifconfig-a on both boots; closed exact set and observed loopback address. Do not modify PF/services/interfaces to make it pass.",
+      "meaningful_offline_test": "Actual multiline ifconfig, unexpected/duplicate/missing name and failed producer; ignore indented address lines only."
+    },
+    {
+      "id": "C16",
+      "phase": "shell/phase",
+      "assertion": "New preflight helpers preserve caller shell options",
+      "evidence_tier": "source-only-new-candidate",
+      "status": "candidate-blocker-found",
+      "evidence": [
+        "n3-candidate installed_checks.sh initially set-f without restoration",
+        "guest.sh patch for archives glob and artifact export globs"
+      ],
+      "challenge": "Global noglob makes literal packages/*.tgz reach signify and prevents case artifact expansion; this is a real new source contradiction, not OpenBSD qualification uncertainty.",
+      "smallest_safe_action": "Scope noglob parsing or restore caller state on all returns; prove actual package/export glob expansion after preflight.",
+      "meaningful_offline_test": "Do not merely assert preflight returns0; execute bounded mock caller continuation containing real glob patterns and verify expected paths."
+    },
+    {
+      "id": "C17",
+      "phase": "shell/statuses",
+      "assertion": "Command failures are not masked by pipelines or set-e contexts",
+      "evidence_tier": "source + mocks",
+      "status": "requires-explicit-statuses",
+      "evidence": [
+        "canonical mount|grep, syspatch-l|sort, pkg_info-q|sort, ps|sed and listener pipelines",
+        "functions called on left of || disable reliable errexit propagation"
+      ],
+      "challenge": "Empty-success/partial output or missing command can be hidden by a successful final pipeline stage. CLI existence/options alone do not prove producer status.",
+      "smallest_safe_action": "Capture producer output/status separately, retain bounded diagnostics first, then parse/compare; every meaningful function explicitly returns failure.",
+      "meaningful_offline_test": "Failed producer with plausible output, empty-success, malformed/truncated values, failed sort/cmp/write; no unrelated command-name signaling."
+    },
+    {
+      "id": "C18",
+      "phase": "guest process identity",
+      "assertion": "Zombie retains start time like Mac mock",
+      "evidence_tier": "dated-OpenBSD-kernel+ps-source; no actual guest ps sample",
+      "status": "canonical-source-blocker",
+      "evidence": [
+        "sys/sys/sysctl.h FILL_KPROC memset0; p_uvalid only !PS_ZOMBIE",
+        "ps/print.c lstarted outputs dash when !p_uvalid; kern_sysctl skips starttime onPS_EXITING",
+        "canonical owned_stop birth equality before Z; mock preserves recorded birth"
+      ],
+      "challenge": "Real OpenBSD Z can have birth dash, so equality fails before wait. Earlier claim that this mock establishes OpenBSD reap behavior was too strong.",
+      "smallest_safe_action": "For recorded $! child with nonempty captured metadata, fresh Z permits wait-only/no signal then fresh absence; changed live process still requires original birth+comm. Recycled Z still present must fail.",
+      "meaningful_offline_test": "Realistic Z/dash transition, no-signal foreign/recycled Z, live reuse, unknown ps, early exec, vanished child and unsuccessful reap."
+    },
+    {
+      "id": "C19",
+      "phase": "guest daemons",
+      "assertion": "httpd-d/HAProxy-db PIDs/comm and descendants drain",
+      "evidence_tier": "dated-source + M1a functional processes; exact capture unobserved",
+      "status": "partly-supported",
+      "evidence": [
+        "ps comm aliases ucomm=p_comm; httpd proc_init skips daemon() in debug and execs children",
+        "httpd parent SIGTERM->parent_shutdown->proc_kill waits children",
+        "M1a foreground daemons used but new birth/comm capture not exported"
+      ],
+      "challenge": "Exact owner observations still unknown. Parent-only KILL can leave httpd children; no remaining TCP listener is not proof every guest child absent. Whole-VM teardown remains outer ultimate cleanup.",
+      "smallest_safe_action": "Capture bounded actual PID/birth/comm/state before cases and after stop; keep strict live ownership; disclose guest descendant versus VM resource scopes. No broad process-name kill.",
+      "meaningful_offline_test": "Parent exit with listener descendant, early shell->exec, Z/dash, surviving child, late exit; no success on unknown observation."
+    },
+    {
+      "id": "C20",
+      "phase": "origin setup",
+      "assertion": "HTTPD paths,permissions,TLS and access-log layout work",
+      "evidence_tier": "actual-M1a-core + dated-httpd-source",
+      "status": "new-log-config-unobserved",
+      "evidence": [
+        "M1a403 due umask077 corrected public directory0755/file0644; canonical applies that fix",
+        "httpd.conf man logdir/chroot/common; server_http.c includes query in common; logger writes append via dprintf"
+      ],
+      "challenge": "New prefork1/custom log names and nonce query grammar were never natively exercised. Common log format is source-derived, not a captured native record. Root/htdocs resolution and key readability must stay exact.",
+      "smallest_safe_action": "Retain httpd-n output, startup log and bounded raw access-log excerpts before checking; no expectation repair if actual log differs.",
+      "meaningful_offline_test": "Source-derived common query log with realistic asynchronous delay, missing log, oversized log, wrong nonce and startup/config failure."
+    },
+    {
+      "id": "C21",
+      "phase": "generated HAProxy",
+      "assertion": "Rendered exact config is valid and backend TLS works",
+      "evidence_tier": "portable compiler + exact package docs + M1a-related-config",
+      "status": "new-rendered-config-native-validation-pending",
+      "evidence": [
+        "N2 cross-built ELF but never executed product",
+        "M1a related verifyhost/SNI backend TLS functional; expected generated.cfg has new exact rules/check/check-sni/alpn",
+        "official cached HAProxy3.2.15 configuration text"
+      ],
+      "challenge": "Docs/syntax plan and portable golden cannot qualify full rendered bytes on exact native engine. Readiness sleep2 is not a native service witness.",
+      "smallest_safe_action": "Run one planned haproxy-c per exact config only in future approved guest; retain diagnostic status/output before proceeding; require actual positive delivery and origin witness.",
+      "meaningful_offline_test": "Explicit validation failure, early exit and startup lag; no engine fallback or changed expected config during attempt."
+    },
+    {
+      "id": "C22",
+      "phase": "pristine cases",
+      "assertion": "H1.1/H2 metrics,body and bounded no-bypass witness prove the case",
+      "evidence_tier": "M1a-partial + stdlib compiler tests + source-derived new logs",
+      "status": "new-oracles-native-pending",
+      "evidence": [
+        "M1a original HTTP1 oracle weak; later explicit h2 stream proved2",
+        "current strict curl flags/metrics/body and ordered origin sentinel are source-only"
+      ],
+      "challenge": "A negotiated protocol alone is not successful origin delivery. Sentinel proves a bounded observed interval, not eternal no-bypass or WAF acceptance. Async absence must not pass without positive witnesses.",
+      "smallest_safe_action": "Retain exit/stderr/metrics/body, both unique origin nonces and final sentinel in bounded log delta; classify any mismatch inconclusive/fail.",
+      "meaningful_offline_test": "H2 fallback, stale body,503,TLS failure, wrong target/context, log lag/truncation, deny forwarded, sentinel outside delta and missing witness."
+    },
+    {
+      "id": "C23",
+      "phase": "negative TLS/mTLS",
+      "assertion": "Exact curl status/error classifiers match LibreSSL4.3",
+      "evidence_tier": "exact-curl-source + cached package version; no actual retained negative stderr",
+      "status": "native-diagnostic-discovery-pending",
+      "evidence": [
+        "M1a negatives only generic failure markers; negative.err overwritten/not exported",
+        "curl8.19.0 openssl.c trust/name format, LibreSSL-dependent SSL/connect/read alert paths; early/posthandshake differences"
+      ],
+      "challenge": "Actual code/message/metric may differ: client-cert requirement may arrive during handshake/read and library macros may affect exit status. Never widen to generic TLS/connectivity errors or count missing diagnostics as correct rejection.",
+      "smallest_safe_action": "Retain exact per-case native exit+stderr+metrics+empty artifacts and valid same-context positive control before classification. Unknown diagnostic stops and remains unknown; later source-only review may add precise justified form, never automatic fallback.",
+      "meaningful_offline_test": "Representative source-grounded forms plus wrong/truncated/spoofed alerts, expired cert, unrelated connectivity, missing artifacts and mismatched control. Fake curl cannot establish native wording."
+    },
+    {
+      "id": "C24",
+      "phase": "certificates",
+      "assertion": "Synthetic CA/server/client material works and stays contained",
+      "evidence_tier": "actual-M1a-same-openssl-pattern + source",
+      "status": "historically-supported-new-keys-pending",
+      "evidence": [
+        "M1a LibreSSL req/x509 keys/extensions and correct/wrong client exercised",
+        "canonical explicit SAN,serverAuth/clientAuth,temporary CA paths"
+      ],
+      "challenge": "New key generation/time/randomness remains real execution. Guest clock changes can cause not-yet-valid/expired diagnostics; key material must never enter serial/export. No real CA/baseACME lifecycle is covered.",
+      "smallest_safe_action": "Retain public cert metadata/time if needed, never private key bytes; exact validity checks before cases are read-only; raw mismatch stops. Whole disk unlink is not secure erasure.",
+      "meaningful_offline_test": "Wrong clock/identity/key-permission/issuer, export whitelist rejects key artifacts; no new host credential/trust."
+    },
+    {
+      "id": "C25",
+      "phase": "error/custody",
+      "assertion": "Every failure produces bounded useful evidence before stop",
+      "evidence_tier": "N2 actual failure + source",
+      "status": "canonical-observability-gap",
+      "evidence": [
+        "N2 payload-source stderr marker retained but raw mount hidden",
+        "driver feed returns immediately when done after sending all; pre-trap failures may leave shell until timeout",
+        "collect_serial strict status/artifact checks"
+      ],
+      "challenge": "All-phase N1_FAIL after final command is not actively inspected by driver due done check; custody still refuses pass, but failure latency/artifact preservation policy must be explicit. Before-trap failures cannot export fixture artifacts.",
+      "smallest_safe_action": "Retain checks before FAIL; distinguish immediate host abort from allowing one fixed guest failure-export/halt path; never claim case success from VM exit. No repair/retry.",
+      "meaningful_offline_test": "Failure before trap, after final command, artifact export failure/truncation/duplicate/path traversal/private key, unknown final status and EOF before COMPLETE."
+    },
+    {
+      "id": "C26",
+      "phase": "host preparation",
+      "assertion": "Pinned downloads/signatures/build are stable and bounded",
+      "evidence_tier": "actual-N1/N2-host-preparation",
+      "status": "observed-for-exact-pins",
+      "evidence": [
+        "N2 prepared true;896719109 staging bytes; full signature/tamper receipts; cross-build ELF hashes",
+        "host one clock, approved HTTPS destinations/proxy-redirect denial and exact7cache"
+      ],
+      "challenge": "Availability of old official objects is a future condition; successful cached/earlier prep is not current package-security acceptance. Host build runs toolchain, not product; later product native behavior unknown.",
+      "smallest_safe_action": "Fresh exact hash/length/signature/tool/source/capacity checks in separately approved prepare; mismatch stops and cleanup. No alternative mirror/new package/retry without scope change.",
+      "meaningful_offline_test": "Wrong pin/content/truncated/redirect/object unavailable, staging/evidence overbound, tool mismatch, dirty source and cancellation before launch."
+    },
+    {
+      "id": "C27",
+      "phase": "host lifecycle",
+      "assertion": "All owned identities/groups/handles disappear without collateral effects",
+      "evidence_tier": "actual-independent-N2-teardown + source/mocked-recovery",
+      "status": "normal-failure-path-observed; guardian-loss-unobserved",
+      "evidence": [
+        "N2 independent49identities/47groups absent; no handles; disposable paths absent;5unrelatedVMs unchanged",
+        "normal SerialError cleanup all finalizers no errors; owner reap0/guard0"
+      ],
+      "challenge": "This supports normal error teardown, not every abrupt-supervisor-loss path or general worker qualification. Coordinator outer-shell PGID was not recorded as an owned group. RSS threshold is monitoring, not hard memory isolation.",
+      "smallest_safe_action": "Keep exact roles/PID birth/group custody, every finalizer, durable cancel/quiescence/handle checks and fresh independent observer. Unknown observation quarantines; no broad kill.",
+      "meaningful_offline_test": "Lost parent, fsync/state/lock errors, open handles, changed identity, Z, descendants and observers failing; preserve failures not normal-success receipts."
+    },
+    {
+      "id": "C28",
+      "phase": "scope/security",
+      "assertion": "Runtime protocol/native product gates can be inferred from audits",
+      "evidence_tier": "none",
+      "status": "prohibited-inference",
+      "evidence": [
+        "G01-G12 remain not-run; optionalH3 disabled; beta not pledged"
+      ],
+      "challenge": "One functional guest with historical package versions cannot qualify shipping security, H3/UDP, backendh2/gRPC/WebSockets,ACME persistence/recovery,performance,WAF/PF/DNS/UI or installation lifecycle.",
+      "smallest_safe_action": "Explicitly separate case outcome, cleanup outcome and product gate status; no beta or security acceptance.",
+      "meaningful_offline_test": "Reports must preserve not-run and exhausted approval, rather than relabeling existing evidence."
+    }
+  ],
+  "smallest_safe_discovery_plan": [
+    {
+      "phase": "source-only now",
+      "actions": [
+        "Correct both mount guards and own-child Z/dash handling; remove persistent noglob side effect.",
+        "Retain one actual diagnostic snapshot before each invariant check; preserve producer status, not only last pipeline stage.",
+        "Replace synthetic positives with explicitly provenance-tagged actual M1a/N1/N2 transcripts or dated-source-derived grammar; mark remaining invented scenarios as mocks.",
+        "Offline regressions may exercise corrected source only inside separately reviewed bounded no-network/no-credential envelope; no native inference."
+      ]
+    },
+    {
+      "phase": "minimum later separately approved native discovery",
+      "actions": [
+        "Use one exact frozen guest/pins/deadline; no retry/repair/alternate device.",
+        "Before persistent RAMDISK writes: retain bounded raw mount snapshot/device identity/context; stop if closed grammar fails.",
+        "Before mutations on each installed boot: retain exact uname/id/mount/config hashes/public key records/interfaces and phase context; stop mismatch.",
+        "Before patch application, establish local mirror readability by the actual unprivileged consumer without changing permissions to repair the guest; retain status.",
+        "After one patch invocation/reboot and one package install, retain raw bounded inventories/kernel/tool readbacks before comparison.",
+        "In the fixed case slice, preserve validation/startup/log/negative diagnostic artifacts even when strict classifier is inconclusive. Unknown output is a discovery result, not permission to change expectations or repeat.",
+        "Power off/stop through owned coordinator and obtain a fresh independent read-only PID/group/handle/path/unrelated-VM/deadline/bounds observer."
+      ]
+    }
+  ],
+  "reviewed_input_bindings": {
+    "/Users/cam/DEV/Vectivium/tools/native_fixture/host.py": {
+      "bytes": 40233,
+      "sha256": "cabe28514ccf44b81da6056256d6bf1ea0a2241537b65f0e8f67d04151019101"
+    },
+    "/Users/cam/DEV/Vectivium/tools/native_fixture/serial_driver.py": {
+      "bytes": 7689,
+      "sha256": "ae93fd61965a9327d16ec38e582dac5a06097b9464813e46b97ec2b81f966c42"
+    },
+    "/Users/cam/DEV/Vectivium/tools/native_fixture/ramdisk.sh": {
+      "bytes": 2155,
+      "sha256": "a38395fa7a474a243ad67e689dc9d80938db701ea8666de885df848a627714ef"
+    },
+    "/Users/cam/DEV/Vectivium/tools/native_fixture/guest.sh": {
+      "bytes": 11490,
+      "sha256": "842ed29d20432d8541119bf523d681066013b559f456b6f3f47a413ee68c41b3"
+    },
+    "/Users/cam/DEV/Vectivium/tools/native_fixture/guest_lifecycle.sh": {
+      "bytes": 1710,
+      "sha256": "64baad6b864e46156408c9d4e6ead07df97b7dc1ca4041309486677a75a35b5f"
+    },
+    "/Users/cam/DEV/Vectivium/tools/native_fixture/verify_inputs.py": {
+      "bytes": 2511,
+      "sha256": "a33a26be9c6448645f5d71f6efc9780809bc6fb1f23017ede2bce325a046fffb"
+    },
+    "/Users/cam/DEV/Vectivium/tests/native_fixture/test_serial.py": {
+      "bytes": 5569,
+      "sha256": "a9d23c56882acd05abb32b0842cc524dc06ff3e80e99daa279c7905932561601"
+    },
+    "/Users/cam/DEV/Vectivium/tests/native_fixture/test_ramdisk.py": {
+      "bytes": 5148,
+      "sha256": "51ad326f693ea06ba050098bcc3f3a77bb024e7cea33e56c6b16236455563906"
+    },
+    "/Users/cam/DEV/Vectivium/tests/native_fixture/test_guest_lifecycle.py": {
+      "bytes": 2421,
+      "sha256": "caac3c061632b266a83e2ed91455a4a761336dd53fe2a8c71383a4775853f4c2"
+    },
+    "/Users/cam/DEV/Vectivium/tests/native_fixture/test_host.py": {
+      "bytes": 6574,
+      "sha256": "bf1cb2e9106ebf91736f1d028198104a6e7938695e3bb3cdf68df113b713b969"
+    },
+    "probe-arm64-m1a/evidence/console-redacted.log": {
+      "bytes": 107001,
+      "sha256": "4689a9f64cac915972211cfae74e6330e6113b5224bc8ce2424d82100dd1dbc5"
+    },
+    "probe-arm64-m1a/evidence/launch.json": {
+      "bytes": 2005,
+      "sha256": "4db42f413665a74d058ad064dc52a99369704841a26e1307bd358f279d979494"
+    },
+    "probe-arm64-m2a-n1-v3/evidence/qemu.log": {
+      "bytes": 33326,
+      "sha256": "55f766b70194390facbd983a030e688b9d23df7e57d4c92ce7f3593e2075c757"
+    },
+    "probe-arm64-m2a-n2-v4/evidence/qemu.log": {
+      "bytes": 20019,
+      "sha256": "205cf00d804a68a28d5f2922c8b91ab13b0d40a5dc18bffa34acda4a557c41ee"
+    },
+    "probe-arm64-m2a-n2-v4/evidence/prepared.json": {
+      "bytes": 8798,
+      "sha256": "bb9b4d81ef4ac6756bbfc103a7f6f402b4501f1974c66b19a3c35bc963367558"
+    },
+    "n2-v4-independent-teardown.json": {
+      "bytes": 39158,
+      "sha256": "9347fd4775cec376e05ffea833cc69f4670f558b6acc85bc605809b621270cf1"
+    },
+    "ramdisk-audit/installed-command-source-cache.json": {
+      "bytes": 723516,
+      "sha256": "efe56ce28b5b0f930e1b99556641b00f3e7e233696be8b35972067caa23c72f2"
+    },
+    "ramdisk-audit/ramdisk-option-source-cache.json": {
+      "bytes": 50903,
+      "sha256": "f434f27b946d56ec54612f85a59149b06872e3ba3daf92fb337e87a0bb261650"
+    },
+    "n3-challenge-references/provenance.json": {
+      "bytes": 3511,
+      "sha256": "aed78f86ba0bb2b4b6f172d64c3b09b5785ce46f2306ced4fd90b233f12a0168"
+    }
+  },
+  "primary_references": "n3-challenge-references/provenance.json with exact URL/path/length/SHA256; caches are text only. One root.profile guessed URL404 is retained as unsuccessful research, not evidence about installed profile.",
+  "remaining_gate": "Final independent review must bind corrected candidate, actual bounded offline results and each challenge disposition. Unknown native outputs stay explicit; no VM authorization follows from this ledger."
+}

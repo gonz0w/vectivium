@@ -1,0 +1,91 @@
+{
+  "exit_code": null,
+  "owner": {
+    "pid": 50058,
+    "birth": "Sun Oct 18 17:07:06 2026",
+    "supervisor_pid": 50034,
+    "supervisor_birth": "Sun Oct 18 17:07:06 2026",
+    "argv": [
+      "/opt/homebrew/Cellar/qemu/11.1.1/bin/qemu-system-aarch64",
+      "-name",
+      "vectivium-n2-v4",
+      "-machine",
+      "virt-11.1",
+      "-accel",
+      "hvf",
+      "-cpu",
+      "host",
+      "-smp",
+      "1",
+      "-m",
+      "1024",
+      "-nodefaults",
+      "-no-user-config",
+      "-nic",
+      "none",
+      "-display",
+      "none",
+      "-monitor",
+      "none",
+      "-serial",
+      "stdio",
+      "-drive",
+      "if=pflash,format=raw,readonly=on,file=/Users/cam/Documents/Codex/2026-10-18/task-2/probe-arm64-m2a-n2-v4/inputs/edk2-aarch64-code.fd",
+      "-drive",
+      "if=pflash,format=raw,file=/Users/cam/Documents/Codex/2026-10-18/task-2/probe-arm64-m2a-n2-v4/inputs/edk2-arm-vars.fd",
+      "-drive",
+      "if=none,id=os,format=raw,file=/Users/cam/Documents/Codex/2026-10-18/task-2/probe-arm64-m2a-n2-v4/run/guest.raw",
+      "-device",
+      "virtio-blk-pci,drive=os",
+      "-device",
+      "virtio-scsi-pci,id=scsi",
+      "-drive",
+      "if=none,id=install,format=raw,media=cdrom,readonly=on,file=/Users/cam/Documents/Codex/2026-10-18/task-2/probe-arm64-m2a-n2-v4/inputs/install79.iso",
+      "-device",
+      "scsi-cd,drive=install,bus=scsi.0",
+      "-drive",
+      "if=none,id=payload,format=raw,media=cdrom,readonly=on,file=/Users/cam/Documents/Codex/2026-10-18/task-2/probe-arm64-m2a-n2-v4/inputs/payload.iso",
+      "-device",
+      "scsi-cd,drive=payload,bus=scsi.0"
+    ],
+    "environment": {
+      "PATH": "/usr/bin:/bin:/usr/sbin:/sbin",
+      "HOME": "/Users/cam/Documents/Codex/2026-10-18/task-2/probe-arm64-m2a-n2-v4/work",
+      "TMPDIR": "/Users/cam/Documents/Codex/2026-10-18/task-2/probe-arm64-m2a-n2-v4/work",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "OPENSSL_CONF": "/dev/null",
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "cwd": "/Users/cam/Documents/Codex/2026-10-18/task-2/probe-arm64-m2a-n2-v4/work",
+    "marker": "/Users/cam/Documents/Codex/2026-10-18/task-2/probe-arm64-m2a-n2-v4",
+    "stop_unix": 1792367440.22139,
+    "stop_monotonic": 2759519.483356375,
+    "guardian_pid": 50062,
+    "guardian_birth": "Sun Oct 18 17:07:06 2026"
+  },
+  "group_absent": true,
+  "primary_error": {
+    "type": "SerialError",
+    "error": "Guest error; stop"
+  },
+  "cleanup": {
+    "results": {
+      "stop": {
+        "group_absent": true,
+        "live_members_absent": true,
+        "pending_reap": []
+      },
+      "reap": 0,
+      "guard": 0,
+      "close": null,
+      "group": [],
+      "guard_group": [],
+      "log_hash": "205cf00d804a68a28d5f2922c8b91ab13b0d40a5dc18bffa34acda4a557c41ee",
+      "log_bytes": 20019
+    },
+    "errors": []
+  },
+  "log_sha256": "205cf00d804a68a28d5f2922c8b91ab13b0d40a5dc18bffa34acda4a557c41ee",
+  "log_bound_met": true
+}

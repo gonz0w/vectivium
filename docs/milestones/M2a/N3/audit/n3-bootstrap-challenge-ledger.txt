@@ -1,0 +1,134 @@
+Independent N3 bootstrap challenge ledger
+
+28 material assumptions challenged. No native or candidate execution; not final N3 acceptance.
+
+Concrete blockers found: C01 both mount-order guards; C09 missing postboot persisted config proof; C16 new candidate global set-f; C18 OpenBSD zombie birth dash. N2 ordering cause remains inference without raw mount output.
+
+C01 mounts — canonical-source-blocker
+Both guards require (read-only,; ordinary source-derived local, read-only contradicts them. N2 raw mount output was not retained, so exact runtime string/cause remains inference.
+Action: Use one retained mount snapshot; match bounded exact source,target,fstype and a closed set of complete option tokens independent of order; diagnose before FAIL.
+
+C02 mounts — partly-observed
+A verbose installer DUID annotation is not proof plain mount always uses it. Accepting arbitrary aliases would weaken root/target binding. Read-write on nonverbose mount is normally absence of read-only, not mandatory rw token.
+Action: Keep exact devices /dev/rd0a,/dev/sd0a,/dev/cd1c and exact targets; allow only source-supported optional16hex.a annotation on sd0a; retain raw snapshot at each phase.
+
+C03 RAMDISK tools/device — observed-through-media-receipt
+N2 now supplies runtime evidence that creating block6/66 and mount_cd9660 -o ro succeeded; it still supplies no printed mount option string. New shared checks add dd/read-r that must be included in the finite audit.
+Action: Retain exact image/source custody; require actual inventory for every new helper command and exact reviewed source hash. Do not re-download or execute image in this source task.
+
+C04 RAMDISK persistent files — new-exact-behavior-unobserved
+N2 never reached exact two-file staging. Mac mocks cannot prove OpenBSD write/sync/reboot persistence. Sequential replacements are not atomic together.
+Action: Keep staged/final exact hashes and one-shot staging; add BOTH installed-boot file hash readbacks before any rewrite. Do not repair mismatches.
+
+C05 firmware — new-exact-directory-output-unobserved
+The exact /etc listing was synthetic in tests; names alone do not prove file contents or root identity. Prior wrong sd2a lookup and automatic CD selection must not become fallback.
+Action: Retain the exact fresh firmware listing before a single fixed boot; require known files and later installed root/config hashes. Unexpected mapping stops; no alternate disk.
+
+C06 installer/console — partly-observed
+Only installer-through-shell has exact recorded replay. Synthetic postboot #13 is not actual target evidence. Echo/redraw/CSI/chunking/prompt timing remain material.
+Action: Use actual M1a postboot transcript fragments with explicit hostname-only normalization; keep one response and bounded stream, fresh context and exact phase receipts.
+
+C07 first installed boot — known-background-output-unmodeled
+New file:///mnt/probe mirror is not mounted at rc.firsttime, so automatic availability check may fail before login. Guest-generated host keys occur as part of base boot; do not claim no guest key creation just because sshd disabled. No NIC prevents external delivery but does not remove attempts.
+Action: Disclose base boot effects; preserve output before login; do not turn incidental boot error text into invented success. Capture/read-only root/config state after login; no host trust changes.
+
+C08 kernel/phase — observed-historical-target
+Current initial driver only checks GENERIC substring; patched uname expected#16 is supported for this historical set, not a current shipping target or GENERIC.MP.
+Action: Require bounded actual uname/kernel before each phase, initial211 versus postpatch16; exact source target remains historical functional only.
+
+C09 installed root/config — canonical-coverage-gap
+Pre-reboot hashes and filenames do not prove mounted installed root/settings after reboot.
+Action: Before any mutation on BOTH boots retain mount, uname/id, exact two config hashes and media context. Stop mismatch; do not rewrite installurl to conceal it.
+
+C10 keys — exact-installed-records-unobserved
+Exact installed pkg/syspatch/base payload lines were not exported. M1a validates compatible cryptographic keys, not all native text records/comments. Empty equal sed results must not pass.
+Action: Retain bounded public payload/hash before equality; require correct length/grammar/nonempty and pinned reference. Do not install keys or bypass failure.
+
+C11 native signify — supported
+Do not confuse host Ed25519+SHA512/256 verification with native invocation or base checksum verification. -m/dev/null is output of gzip verification, not a signature bypass.
+Action: Keep native exact command, public-key equality before it and official cache hash binding. Preserve nonzero diagnostics rather than retry/ignore.
+
+C12 syspatch mirror — historically-observed
+Filtering X patches is grounded by M1a set selection, not universal release logic. syspatch can exit2 for no missing patches/self-update, and may reject active reorder_kernel. Do not treat arbitrary nonzero as pass or auto rerun.
+Action: Freeze same base/man sets and34archive inputs; retain producer status and unsorted inventory before comparison; require one planned syspatch success and31 exact names; stop any other code.
+
+C13 public media permissions — future-readback-needed
+Root successfully mounting/reading media does not prove _syspatch readability. Existing successful M1a uses similar media, but exact future mode treatment is not pinned.
+Action: Set deterministic public payload permissions during future approved preparation, or preflight read-only unprivileged accessibility with explicit bounded command before applying patches; document added command closure. No extra dependency.
+
+C14 packages — supported-historical-target
+Package metadata/platform ABI/current policy still require fresh native readback. Package scripts create _haproxy/rcscript; no start should be inferred. Naming arm64 kernel versus aarch64 package directory is intentional.
+Action: Capture empty prior inventory if freshness claimed, then install one planned exact command, preserve actual status+names before equality; no network package source, no added deps or forced signature/ABI overrides.
+
+C15 interfaces/PF — supported-under-same-machine
+No NIC does not mean no guest base daemons/PF. Interface list must be captured before parsing, not manufactured; hardware/kernel variation can add an interface and must stop.
+Action: Read-only ifconfig-a on both boots; closed exact set and observed loopback address. Do not modify PF/services/interfaces to make it pass.
+
+C16 shell/phase — candidate-blocker-found
+Global noglob makes literal packages/*.tgz reach signify and prevents case artifact expansion; this is a real new source contradiction, not OpenBSD qualification uncertainty.
+Action: Scope noglob parsing or restore caller state on all returns; prove actual package/export glob expansion after preflight.
+
+C17 shell/statuses — requires-explicit-statuses
+Empty-success/partial output or missing command can be hidden by a successful final pipeline stage. CLI existence/options alone do not prove producer status.
+Action: Capture producer output/status separately, retain bounded diagnostics first, then parse/compare; every meaningful function explicitly returns failure.
+
+C18 guest process identity — canonical-source-blocker
+Real OpenBSD Z can have birth dash, so equality fails before wait. Earlier claim that this mock establishes OpenBSD reap behavior was too strong.
+Action: For recorded $! child with nonempty captured metadata, fresh Z permits wait-only/no signal then fresh absence; changed live process still requires original birth+comm. Recycled Z still present must fail.
+
+C19 guest daemons — partly-supported
+Exact owner observations still unknown. Parent-only KILL can leave httpd children; no remaining TCP listener is not proof every guest child absent. Whole-VM teardown remains outer ultimate cleanup.
+Action: Capture bounded actual PID/birth/comm/state before cases and after stop; keep strict live ownership; disclose guest descendant versus VM resource scopes. No broad process-name kill.
+
+C20 origin setup — new-log-config-unobserved
+New prefork1/custom log names and nonce query grammar were never natively exercised. Common log format is source-derived, not a captured native record. Root/htdocs resolution and key readability must stay exact.
+Action: Retain httpd-n output, startup log and bounded raw access-log excerpts before checking; no expectation repair if actual log differs.
+
+C21 generated HAProxy — new-rendered-config-native-validation-pending
+Docs/syntax plan and portable golden cannot qualify full rendered bytes on exact native engine. Readiness sleep2 is not a native service witness.
+Action: Run one planned haproxy-c per exact config only in future approved guest; retain diagnostic status/output before proceeding; require actual positive delivery and origin witness.
+
+C22 pristine cases — new-oracles-native-pending
+A negotiated protocol alone is not successful origin delivery. Sentinel proves a bounded observed interval, not eternal no-bypass or WAF acceptance. Async absence must not pass without positive witnesses.
+Action: Retain exit/stderr/metrics/body, both unique origin nonces and final sentinel in bounded log delta; classify any mismatch inconclusive/fail.
+
+C23 negative TLS/mTLS — native-diagnostic-discovery-pending
+Actual code/message/metric may differ: client-cert requirement may arrive during handshake/read and library macros may affect exit status. Never widen to generic TLS/connectivity errors or count missing diagnostics as correct rejection.
+Action: Retain exact per-case native exit+stderr+metrics+empty artifacts and valid same-context positive control before classification. Unknown diagnostic stops and remains unknown; later source-only review may add precise justified form, never automatic fallback.
+
+C24 certificates — historically-supported-new-keys-pending
+New key generation/time/randomness remains real execution. Guest clock changes can cause not-yet-valid/expired diagnostics; key material must never enter serial/export. No real CA/baseACME lifecycle is covered.
+Action: Retain public cert metadata/time if needed, never private key bytes; exact validity checks before cases are read-only; raw mismatch stops. Whole disk unlink is not secure erasure.
+
+C25 error/custody — canonical-observability-gap
+All-phase N1_FAIL after final command is not actively inspected by driver due done check; custody still refuses pass, but failure latency/artifact preservation policy must be explicit. Before-trap failures cannot export fixture artifacts.
+Action: Retain checks before FAIL; distinguish immediate host abort from allowing one fixed guest failure-export/halt path; never claim case success from VM exit. No repair/retry.
+
+C26 host preparation — observed-for-exact-pins
+Availability of old official objects is a future condition; successful cached/earlier prep is not current package-security acceptance. Host build runs toolchain, not product; later product native behavior unknown.
+Action: Fresh exact hash/length/signature/tool/source/capacity checks in separately approved prepare; mismatch stops and cleanup. No alternative mirror/new package/retry without scope change.
+
+C27 host lifecycle — normal-failure-path-observed; guardian-loss-unobserved
+This supports normal error teardown, not every abrupt-supervisor-loss path or general worker qualification. Coordinator outer-shell PGID was not recorded as an owned group. RSS threshold is monitoring, not hard memory isolation.
+Action: Keep exact roles/PID birth/group custody, every finalizer, durable cancel/quiescence/handle checks and fresh independent observer. Unknown observation quarantines; no broad kill.
+
+C28 scope/security — prohibited-inference
+One functional guest with historical package versions cannot qualify shipping security, H3/UDP, backendh2/gRPC/WebSockets,ACME persistence/recovery,performance,WAF/PF/DNS/UI or installation lifecycle.
+Action: Explicitly separate case outcome, cleanup outcome and product gate status; no beta or security acceptance.
+
+Smallest future discovery plan (fresh approval required):
+source-only now
+- Correct both mount guards and own-child Z/dash handling; remove persistent noglob side effect.
+- Retain one actual diagnostic snapshot before each invariant check; preserve producer status, not only last pipeline stage.
+- Replace synthetic positives with explicitly provenance-tagged actual M1a/N1/N2 transcripts or dated-source-derived grammar; mark remaining invented scenarios as mocks.
+- Offline regressions may exercise corrected source only inside separately reviewed bounded no-network/no-credential envelope; no native inference.
+minimum later separately approved native discovery
+- Use one exact frozen guest/pins/deadline; no retry/repair/alternate device.
+- Before persistent RAMDISK writes: retain bounded raw mount snapshot/device identity/context; stop if closed grammar fails.
+- Before mutations on each installed boot: retain exact uname/id/mount/config hashes/public key records/interfaces and phase context; stop mismatch.
+- Before patch application, establish local mirror readability by the actual unprivileged consumer without changing permissions to repair the guest; retain status.
+- After one patch invocation/reboot and one package install, retain raw bounded inventories/kernel/tool readbacks before comparison.
+- In the fixed case slice, preserve validation/startup/log/negative diagnostic artifacts even when strict classifier is inconclusive. Unknown output is a discovery result, not permission to change expectations or repeat.
+- Power off/stop through owned coordinator and obtain a fresh independent read-only PID/group/handle/path/unrelated-VM/deadline/bounds observer.
+
+JSON SHA256 0eb22b6a289d619e62e9b0bd038d09eca15fd8b3d42437e5ad0fcdb2b99e035d

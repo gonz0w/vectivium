@@ -26,6 +26,7 @@ Initial 0-RTT remains disabled in any future HTTP/3 lane.
 - [Offline model compiler and reviewed results](docs/milestones/M2a/RESULTS.md)
 - [Subsequent native preparation/bootstrap failure and cleanup](docs/milestones/M2a/N1/RESULTS.md)
 - [Source-only bootstrap/reaping correction and audit](docs/milestones/M2a/N2/RESULTS.md)
+- [N2 native failure and N3 source correction; no dispatch readiness](docs/milestones/M2a/N3/RESULTS.md)
 
 Run `make verify` using the existing Python 3 interpreter for offline documentation
 consistency only. It starts no listener, VM, daemon or external connection. There

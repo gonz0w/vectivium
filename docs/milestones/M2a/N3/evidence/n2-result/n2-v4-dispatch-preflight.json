@@ -1,0 +1,48 @@
+{
+  "observed_at": "2026-10-18T23:05:28.716591+00:00",
+  "source_commit": "ad7b3ecea8f83af4b3ade1276221b7d1fae7f1fd",
+  "manifest_sha256": "054526c8a88c8df6f16e55c8447451646979ae6be9a0d740fce4f922585cfe59",
+  "verified_files": 95,
+  "cpus": 18,
+  "load": [
+    6.37890625,
+    6.900390625,
+    7.09814453125
+  ],
+  "available_bytes": 71894138880,
+  "disk_free_bytes": 639444955136,
+  "unrelated_vms": [
+    {
+      "pid": 25341,
+      "birth": "Fri Oct 16 07:03:06 2026",
+      "pgid": 25341,
+      "command": "qemu-system-x86_64 -machine q35 -accel tcg -cpu max -smp 2 -m 2048 -drive if=none,id=root,format=qcow2,file=/Users/cam/DEV/fvwm3/builddir/codex-2026-10-13/ci-asset-preflight/linux-amd64-qualification.qcow2 -device virtio-blk-pci,drive=root,bootindex=1 -drive if=none,id=seed,format=raw,readonly=on,file=/Users/cam/DEV/fvwm3/builddir/codex-2026-10-05/svg-isolation/linux-amd64-vm/seed.iso -device virtio-blk-pci,drive=seed -netdev user,id=net0,hostfwd=tcp:127.0.0.1:2495-:22 -device virtio-net-pci,netdev=net0 -nographic -monitor none"
+    },
+    {
+      "pid": 44720,
+      "birth": "Tue Oct 13 08:28:32 2026",
+      "pgid": 44720,
+      "command": "qemu-system-aarch64 -machine virt -accel hvf -cpu host -smp 2 -m 2048 -bios /opt/homebrew/share/qemu/edk2-aarch64-code.fd -device ramfb -device qemu-xhci -device usb-kbd -device usb-tablet -drive if=none,id=root,format=qcow2,file=/Users/cam/DEV/fvwm3/builddir/codex-2026-10-13/ci-asset-preflight/freebsd-arm64-qualification.qcow2 -device virtio-blk-pci,drive=root,bootindex=1 -netdev user,id=net0,hostfwd=tcp:127.0.0.1:2491-:22 -device virtio-net-pci,netdev=net0 -nographic -monitor none"
+    },
+    {
+      "pid": 44722,
+      "birth": "Tue Oct 13 08:28:32 2026",
+      "pgid": 44722,
+      "command": "qemu-system-aarch64 -machine virt -accel hvf -cpu host -smp 2 -m 2048 -bios /opt/homebrew/share/qemu/edk2-aarch64-code.fd -device ramfb -device qemu-xhci -device usb-kbd -device usb-tablet -drive if=none,id=root,format=qcow2,file=/Users/cam/DEV/fvwm3/builddir/codex-2026-10-13/ci-asset-preflight/openbsd-arm64-qualification.qcow2 -device virtio-blk-pci,drive=root,bootindex=1 -netdev user,id=net0,hostfwd=tcp:127.0.0.1:2492-:22 -device virtio-net-pci,netdev=net0 -nographic -monitor none"
+    },
+    {
+      "pid": 55197,
+      "birth": "Fri Oct 16 07:13:53 2026",
+      "pgid": 55197,
+      "command": "qemu-system-x86_64 -machine q35 -accel tcg -cpu max -smp 2 -m 4096 -vga std -drive if=none,id=root,format=qcow2,file=/Users/cam/DEV/fvwm3/builddir/codex-2026-10-16/style-wildcard-batch/openbsd-amd64-recovery.qcow2 -device virtio-blk-pci,drive=root,bootindex=1 -netdev user,id=net0,hostfwd=tcp:127.0.0.1:2494-:22 -device e1000e,netdev=net0 -nographic -monitor none -qmp unix:/private/tmp/fvwm-style-openbsd-qmp.sock,server=on,wait=off"
+    },
+    {
+      "pid": 88355,
+      "birth": "Fri Oct 16 18:56:40 2026",
+      "pgid": 88355,
+      "command": "qemu-system-x86_64 -machine pc -accel tcg -cpu max -smp 2 -m 4096 -vga std -drive if=pflash,format=raw,readonly=on,file=/opt/homebrew/share/qemu/edk2-x86_64-code.fd -drive if=pflash,format=raw,file=/Users/cam/DEV/fvwm3/builddir/codex-2026-10-16/style-simplification-batch/freebsd-amd64-repaired-efi.fd -drive if=none,id=root,format=qcow2,file=/Users/cam/DEV/fvwm3/builddir/codex-2026-10-16/style-simplification-batch/freebsd-amd64-repaired.qcow2 -device virtio-blk-pci,drive=root,bootindex=1 -netdev user,id=net0,hostfwd=tcp:127.0.0.1:2493-:22 -device virtio-net-pci,netdev=net0 -display none -chardev socket,id=serial0,path=/private/tmp/fvwm-style-simplification-freebsd-serial.sock,server=on,wait=off,logfile=/Users/cam/DEV/fvwm3/builddir/codex-2026-10-16/style-simplification-batch/freebsd-amd64-repaired-serial.log -serial chardev:serial0 -monitor none -qmp unix:/private/tmp/fvwm-style-simplification-freebsd.sock,server=on,wait=off"
+    }
+  ],
+  "job_absent": true,
+  "no_native_launch_in_preflight": true
+}
