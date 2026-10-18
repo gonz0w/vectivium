@@ -63,3 +63,12 @@ x86-host prerequisite was too restrictive. The revised packet uses installed
 Mac capabilities and separates a trusted official-artifact functional lab from
 untrusted-worker isolation and future hardware/performance qualification. This
 corrects a proposal, not an execution approval. No variant may start yet.
+
+## One approved Mac-local functional probe — 2026-10-18
+
+The owner answered yes to the disclosed disposable ARM64/HVF probe, including
+verified guest packages, temporary synthetic TLS keys and deletion of its owned
+VM/disk/staging/keys with small redacted results retained. The exact effects and
+limits are in [M1a EDD](milestones/M1a/EDD.md) and [TDD](milestones/M1a/TDD.md).
+This is one trusted functional fixture, not general native/VM permission,
+untrusted-worker qualification, deployment or current-version security acceptance.
