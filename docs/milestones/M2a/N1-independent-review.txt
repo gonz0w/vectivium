@@ -1,0 +1,80 @@
+Independent agent review: Vectivium N1 failed-attempt outcome/evidence delta
+
+Result: no blocking finding identified in the reviewed source-only outcome delta.
+It is appropriate for a coherent own-repository PR integrating the offline
+preview and honest failed-attempt evidence, subject to current base/head/tree,
+applicable checks, signatures/DCO, protections and canonical merge verification.
+This is not native/product acceptance or permission for another VM run.
+
+Reviewed candidate: /Users/cam/Documents/Codex/2026-10-18/task-2/n1-outcome-candidate
+Base product commit: cac8e0ba250f62bcfc34d873489a5d8d8f63e374.
+Candidate inventory at review: 128 files. Snapshot SHA-256:
+209e5d5e11e2f4642216ead8c57477825346e2ba23d53e89b59d00b90aebf566
+Snapshot definition: SHA-256 of JSON-serialized sorted regular-file records
+{path,bytes,sha256}, paths relative to the candidate, sort_keys=True and separators
+(',',':'). This excludes this external review report.
+N1 RESULTS.md SHA-256:
+cf9f69da49609b799fe8621c51b31a5709db4767ddf4a0641cd73608d79618b5
+N1 retained-files.json SHA-256:
+fc19c9ef73f5eb8ab631bf98ce8a080c6ee1756e2ed22b9edeba587a30c8ef1c
+
+I reviewed the eight existing-file documentation/adoption/attribute changes,
+the new result, retained source/approval/evidence subset and raw job evidence.
+All 119 retention entries match recorded size/SHA-256. Copied job/control records
+match their original files. The four historical executor/runbook files match the
+frozen approved v3 byte-for-byte. The product implementation, previous M2a result,
+artifact manifest, standards pin and verifier are not changed by this candidate.
+Local Markdown links resolve against the candidate/base repository. The raw
+serial capture is correctly marked -text -diff for byte-preserving retention.
+
+The outcome is accurately scoped. Host preparation, cross-build and signed input
+verification completed, but native product/config/protocol/TLS cases were NOT RUN.
+Serial records both RAMDISK printf-not-found errors and the already queued reboot
+back to the installer. No installed-system boot, guest patch/all entry, ports
+package installation, product binary execution, HAProxy/HTTPD listener or synthetic
+TLS key generation is supported by this run. It is a failed fixture/bootstrap
+attempt, not a HAProxy delivery verdict. No repair/retry or additional guest is
+claimed. Operator cancellation provenance is distinguished from case evidence.
+
+The teardown history is preserved honestly: qemu.watch.json reported
+ownership-changed/group_absent=false, coordinator quarantine remained, and no normal
+QEMU result receipt was fabricated. That is not successful coordinator teardown.
+The later separate job-guardian receipt records recovery/removal at 22:13:45 UTC.
+The 22:15:46 UTC post-return observer records 49 unique original PID/birth
+identities and owned groups absent, no open job handles, all disposable directories
+absent, and five unrelated VM birth/command identities unchanged. I confirmed the
+disposable directories are currently absent and the retained receipt assertions
+are internally consistent. This is evidence review, not an independent human
+observation of the historical process states.
+
+The 87,382-byte value is correctly described as the pre-observer evidence count.
+The candidate's retained evidence subtree totals 153,272 bytes. The preserved
+quarantine and strict incomplete custody result are not relabeled as successes.
+The original cleanup deadline remained 23:07:52 UTC and recorded cleanup/final
+observation preceded it. No secure-erasure or qualified-worker claim is made.
+
+The publication receipt records the exact unchanged signed/DCO cac8e0b source,
+matching tree and private feat/offline-plan branch, with GitHub valid-signature
+readback. Its historical commit/publication-pending wording is not rewritten.
+Updated authority correctly supersedes that historical restriction for the
+approved payload and reflects delegated own-suite PR/review/eligible-merge work
+without waiving gates, protections or effect boundaries. Contribution/standards
+wording now directs readers to that current authority. Vectivium remains the only
+owned repository here.
+
+The known bootstrap failure and observed ownership-check/teardown failure prevent
+reusing this coordinator as a future launcher without a fresh reviewed packet.
+An exit/reaping race is a suspected cause; contemporaneous process state was not
+retained to prove a zombie. The result correctly states that limitation. The prior
+static review remains unchanged historical evidence; it is not retroactively
+treated as dynamic qualification. Source-only preview PR eligibility does not
+depend on pretending this run passed. Native generated-config syntax/delivery,
+Go/OpenBSD execution, actual TLS diagnostic behavior, current shipping package/
+security selection and full management/helper/persistence acceptance remain
+unqualified. G01-G12 remain pending, O01 disabled/nonblocking, beta not pledged.
+
+This independent agent review used file reads, JSON inspection, local Git reads,
+hash comparisons and static link inspection only. It ran no candidate/product/
+native test, build, fixture, VM, listener or network command. It does not approve
+a release, deployment, new native attempt or expanded effects. Preserve any later
+base/source changes as new dependent review/check identities before merging.

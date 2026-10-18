@@ -1,0 +1,35 @@
+{
+  "scope": "source/static only; no candidate imports/execution, build, downloads, signatures, fixture or VM",
+  "records": [
+    {
+      "path": "executor/host.py",
+      "check": "Python AST parse only",
+      "sha256": "3ff2e7e1ce62313dad792cc1f5b2111e24ea7210f0d54138f7422372565d385f"
+    },
+    {
+      "path": "executor/verify_inputs.py",
+      "check": "Python AST parse only",
+      "sha256": "a33a26be9c6448645f5d71f6efc9780809bc6fb1f23017ede2bce325a046fffb"
+    },
+    {
+      "path": "executor/guest.sh",
+      "check": "ksh -n parse only",
+      "sha256": "1f19e60bcc7aa918b60b43dc663c12a85d8629163b58a5fbe491e20f8079bbd8"
+    },
+    {
+      "path": "source/tests/native/probe_oracles.sh",
+      "check": "ksh -n parse only",
+      "sha256": "79ac5c69eed3d49c32e212fbd368e8de242ab611e9b35e58a7d132fb7d832bac"
+    },
+    {
+      "path": "source/tests/native/protocol_tls_cases.sh",
+      "check": "ksh -n parse only",
+      "sha256": "9e26a6ccea7e07962bc1ecb7028bd3a22e6dae0e58e2e9b71bfb05715cec8880"
+    }
+  ],
+  "product_commit_unchanged": "cac8e0ba250f62bcfc34d873489a5d8d8f63e374",
+  "product_worktree_clean": true,
+  "all_retained_git_blobs_match": true,
+  "cached_package_and_tool_hashes_match": true,
+  "independent_review_sha256": "d802dfa7c404b78fcd998bfc62dde9e144767b072a020995ac0ee79ca069d61b"
+}

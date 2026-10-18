@@ -1,0 +1,222 @@
+{
+  "id": "Vectivium-M2a-N1-v3",
+  "source_commit": "cac8e0ba250f62bcfc34d873489a5d8d8f63e374",
+  "state": "not approved; static-only preparation",
+  "files": [
+    {
+      "path": "PLAN.md",
+      "bytes": 16400,
+      "sha256": "bebd012b7ca57729eb04f97aad3ea5e74ebc6e557a50ff0307859b2a72d07688"
+    },
+    {
+      "path": "REVIEW-CLARIFICATIONS.md",
+      "bytes": 4052,
+      "sha256": "f95fb18f78b68df983597d54dbf0f8c300a3c1d09ed0b0c04d2fd5cd0b465e9e"
+    },
+    {
+      "path": "STATIC-CHECKS.json",
+      "bytes": 1320,
+      "sha256": "ec56553218e52f769024f7b6fdd68ec430b1736a5f2ebb92bf06f85a20c1d3d3"
+    },
+    {
+      "path": "cases.json",
+      "bytes": 1808,
+      "sha256": "cc178ecf2007bcec7b40144bb1751a45d125170cca9e0a9e4d4eb8b500b16262"
+    },
+    {
+      "path": "executor/README.md",
+      "bytes": 8274,
+      "sha256": "5ace8fa4625a2d5071d50835aad83abce5fd0830a29b287272bbed207943ab59"
+    },
+    {
+      "path": "executor/guest.sh",
+      "bytes": 12419,
+      "sha256": "1f19e60bcc7aa918b60b43dc663c12a85d8629163b58a5fbe491e20f8079bbd8"
+    },
+    {
+      "path": "executor/host.py",
+      "bytes": 37010,
+      "sha256": "3ff2e7e1ce62313dad792cc1f5b2111e24ea7210f0d54138f7422372565d385f"
+    },
+    {
+      "path": "executor/verify_inputs.py",
+      "bytes": 2511,
+      "sha256": "a33a26be9c6448645f5d71f6efc9780809bc6fb1f23017ede2bce325a046fffb"
+    },
+    {
+      "path": "expected/generated.cfg",
+      "bytes": 706,
+      "sha256": "427a85694359d8022a0a203ee20a02df75f2684f73f3ee5b2d0c3bd4944bf2fd"
+    },
+    {
+      "path": "expected/instrumented.cfg",
+      "bytes": 767,
+      "sha256": "fea0942257caf7e6df9689a6a00dabb1a89b341b6bb0e98c9449bdb2f0a88b64"
+    },
+    {
+      "path": "expected/mtls.cfg",
+      "bytes": 820,
+      "sha256": "8b0877168bdf70250a9314defb6952dc93bb64d9125f3e0da4ca500bb2eec287"
+    },
+    {
+      "path": "inputs.json",
+      "bytes": 16778,
+      "sha256": "c9f9c24ec7ba16ca4bf55b09c9f3346d58d2f840a3da7cf5c4d089d19dd4b3d9"
+    },
+    {
+      "path": "models/native-model.json",
+      "bytes": 455,
+      "sha256": "177687d472425fb7e4f6ee88fc68f195648be40533c30ad4802abb2f8df8e317"
+    },
+    {
+      "path": "packages/bzip2-1.0.8p0.tgz",
+      "bytes": 214898,
+      "sha256": "dc173cfe3e254711f140d53d316eea32544ebdb176d1f8366a89f20f5e0735e5"
+    },
+    {
+      "path": "packages/curl-8.19.0.tgz",
+      "bytes": 4674148,
+      "sha256": "9c3c81bcc58e3ce0aaf0ef741120056c6611efe4dd01c9553764bef264302a9a"
+    },
+    {
+      "path": "packages/haproxy-3.2.15.tgz",
+      "bytes": 2615849,
+      "sha256": "ff47a4bed0ff23801fddce8b54a358da9b615bee6e6d12ecf8a968b162b454de"
+    },
+    {
+      "path": "packages/nghttp2-1.68.1.tgz",
+      "bytes": 519464,
+      "sha256": "71585168cd0e45a3744bf0db39c1ab7f3e907fba1f74315df13a5f3c3c25b874"
+    },
+    {
+      "path": "packages/nghttp3-1.15.0.tgz",
+      "bytes": 434528,
+      "sha256": "bbfc74d06d1e25aba122509ff74d13b63ec8a3fcfc1db73cc794a47f12a09763"
+    },
+    {
+      "path": "packages/ngtcp2-1.22.1.tgz",
+      "bytes": 991707,
+      "sha256": "972d70ed75597852ac58cc344a5e78548d710d7009e12d2c352e9be1ecdea340"
+    },
+    {
+      "path": "packages/pcre2-10.44.tgz",
+      "bytes": 1310950,
+      "sha256": "bfede14f9d4528dbec53802321ef337617976dc39abda5de81637b76e4b93282"
+    },
+    {
+      "path": "packet.json",
+      "bytes": 3114,
+      "sha256": "bfffcdfa93b990541fae7ee9e2cb627c330c15e06c70df361bdb4a6c9b91bd36"
+    },
+    {
+      "path": "references/cleanup.json",
+      "bytes": 1809,
+      "sha256": "6f56b4a45694e87b1de1c624be69645a95733e8390425b3fb15e7384b3d6410a"
+    },
+    {
+      "path": "references/independent-review.txt",
+      "bytes": 1962,
+      "sha256": "0f4a416ee2bc99bd5499a03b90e3b11c4655d05135d776d17ecdd3ce053dc549"
+    },
+    {
+      "path": "references/input-validation.json",
+      "bytes": 23300,
+      "sha256": "ef09cd2efe5cd054a7da0d6e8b92b37f2ccb8178269984465bc46bef4ad57c67"
+    },
+    {
+      "path": "references/lifecycle/probe_guardian.py",
+      "bytes": 2369,
+      "sha256": "c761eafaa88bf8a8a21a1ae1f62ce1c12d6daa091d5688e02a64c38799173cae"
+    },
+    {
+      "path": "references/lifecycle/probe_supervise.py",
+      "bytes": 6789,
+      "sha256": "3562dcbad6fd14558ec1238792902ca870a11d51f40cc966fa94464a24f1b553"
+    },
+    {
+      "path": "references/receipt.json",
+      "bytes": 6007,
+      "sha256": "a15aa343658284c596f5381ef02e64fd8f57498dfa0fb935db65d2153ba92195"
+    },
+    {
+      "path": "source/cmd/vectivium/main.go",
+      "bytes": 710,
+      "sha256": "3515826f4f90d8249451a264848d05974fb325d8341bb6535683a46a7c6cffef"
+    },
+    {
+      "path": "source/go.mod",
+      "bytes": 46,
+      "sha256": "ae74fea4208befb4af7becde5ed9583d2b20de71e0b0bca801d2fdfb506fdb04"
+    },
+    {
+      "path": "source/internal/plan/plan.go",
+      "bytes": 7677,
+      "sha256": "8c4c3540ed4216b5714d56f05c307595f347ea137752cdd4ab589f4f7d4e9c2b"
+    },
+    {
+      "path": "source/internal/plan/testdata/basic.cfg",
+      "bytes": 708,
+      "sha256": "e29749b9bbc81a6cda06e63d5ed1ead3574d450b4f8d17dbaca09f03a4ceca2e"
+    },
+    {
+      "path": "source/tests/native/README.md",
+      "bytes": 2233,
+      "sha256": "74c208a6e91c37535ec3a9a21238ec269cda77e4ddf13e533060bfe0434d01b4"
+    },
+    {
+      "path": "source/tests/native/probe_oracles.sh",
+      "bytes": 5419,
+      "sha256": "79ac5c69eed3d49c32e212fbd368e8de242ab611e9b35e58a7d132fb7d832bac"
+    },
+    {
+      "path": "source/tests/native/protocol_tls_cases.sh",
+      "bytes": 1930,
+      "sha256": "9e26a6ccea7e07962bc1ecb7028bd3a22e6dae0e58e2e9b71bfb05715cec8880"
+    },
+    {
+      "path": "source-manifest.json",
+      "bytes": 4665,
+      "sha256": "a798dbb4f2b9331e2d913f7f5972e22c257361b2989b2f996a9d05f54c39920e"
+    },
+    {
+      "path": "verification/7.9-arm64-SHA256",
+      "bytes": 1567,
+      "sha256": "aeaba5084da8b72c540f3b46cbcaf82bfa7b3ac4057392893c24d1e6e1b7ab84"
+    },
+    {
+      "path": "verification/7.9-arm64-SHA256.sig",
+      "bytes": 1719,
+      "sha256": "a2c36265c14dcf35f16ca6df9f8529991c3e0cf8a0f49f6ec0ed46b102bc4ed0"
+    },
+    {
+      "path": "verification/historical-probe-prepare.py",
+      "bytes": 5891,
+      "sha256": "fcd7f1c52dbc03a81c84403dab1b4b976531f92fb0314297b2f792d75a4925fa"
+    },
+    {
+      "path": "verification/openbsd-79-base-reference.pub",
+      "bytes": 104,
+      "sha256": "b7ee8e7981549a1f707a4ed05115a99959a5f9e34b9bed9f9a098be17dd7e4b1"
+    },
+    {
+      "path": "verification/openbsd-79-pkg-reference.pub",
+      "bytes": 108,
+      "sha256": "d130d7a56d927974194c71b0e25f5929c6e11dca73fb604cfccca64c6ae1d85c"
+    },
+    {
+      "path": "verification/openbsd-79-syspatch-reference.pub",
+      "bytes": 108,
+      "sha256": "68aa67092732966f152fb832d2f34a256e4b0bc4759d5b74a79ead8eb8435fed"
+    },
+    {
+      "path": "verification/verify_static_signatures.py",
+      "bytes": 7111,
+      "sha256": "1966a0f81ccaaaa7ada3fe6d2e0589ef63bc6d2b896198fe113516b65ed7217e"
+    },
+    {
+      "path": "verification.json",
+      "bytes": 3130,
+      "sha256": "a1a77d02d14aed4c047bfadc6edcfa5b3126872a29ffacd737a8dd10cfd57cb0"
+    }
+  ]
+}

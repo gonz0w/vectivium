@@ -13,9 +13,10 @@ separate repositories, signed Conventional Commits/DCO, requirement/design/test
 traceability, exact evidence identities, least-privilege qualified worker boundary,
 capacity coordination, no false beta claims and BSD Classic/no-JS direction.
 Read the pin's README and implementation plan; they describe suite work owned by
-another task, not permission for Vectivium to execute that work. Generic suite
-issue/merge authority cannot expand this task beyond its approved private
-foundation destination/payload and read-only feasibility research.
+another task, not permission for Vectivium to execute that work. Current source,
+private publication, own-repository PR/eligible-merge and exhausted native-run
+authority are recorded in [AUTHORITY](AUTHORITY.md). Standards adoption alone
+grants no new payload, runtime, security, deployment or public-release effect.
 
 Only the token JSON and its complete upstream license are copied. Other adopted
 files are referenced and hashed, not copied or executed. `make standards-check`

@@ -62,3 +62,12 @@ The fixture entry under tests/native is future source, not a test to execute her
 The entry [EDD](docs/milestones/M2a/EDD.md) and [TDD](docs/milestones/M2a/TDD.md)
 bound these checks. Go 1.27.0 is a development pin, not a shipping security claim.
 Race/native/toolchain-security qualification and full product gates remain pending.
+
+## Subsequent one-run N1 outcome
+
+The separately approved [M2a-N1-v3 attempt](docs/milestones/M2a/N1/RESULTS.md)
+completed preparation/cross-compilation, then stopped on a RAMDISK bootstrap
+error before native product cases. Its approval is exhausted; no repair/retry or
+additional guest is implied by standing PR authority. Historical coordinator source
+has a known exiting-process cleanup defect and must not be reused as a launcher.
+Product/native gates remain pending.

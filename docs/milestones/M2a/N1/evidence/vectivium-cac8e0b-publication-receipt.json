@@ -1,0 +1,24 @@
+{
+  "at": "2026-10-18T22:07:30.463141+00:00",
+  "authorization": "User aproved both CLI source publication and exact v3 native packet; delegated transcript from 01a118a7-a822-702b-8f65-7b0c714a703f",
+  "repository": "gonz0w/vectivium",
+  "private": true,
+  "branch": "feat/offline-plan",
+  "commit": "cac8e0ba250f62bcfc34d873489a5d8d8f63e374",
+  "tree": "a00cff3e9d10b0988233906887e60a369192cb6c",
+  "remote_heads": [
+    "cac8e0ba250f62bcfc34d873489a5d8d8f63e374\trefs/heads/feat/offline-plan",
+    "4d282c5b90fc523755c8876669a160a0fb8337e1\trefs/heads/main"
+  ],
+  "verification": {
+    "verified": true,
+    "reason": "valid",
+    "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg0mN5iOrefeJxQ2OTiILlDNaKlT\nfr9u12q3o7vgsZQzEAAAADZ2l0AAAAAAAAAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5\nAAAAQJAhCs2ezWrB68S+O6kWMtSP2BijQ5OFDsE/7ZE6JGV+0qb1vAVfAudHm1YRpPOnRG\nJfwJm7hygy4IP1D04eJAM=\n-----END SSH SIGNATURE-----",
+    "payload": "tree a00cff3e9d10b0988233906887e60a369192cb6c\nparent 4d282c5b90fc523755c8876669a160a0fb8337e1\nauthor Cam <cameronjstone@icloud.com> 1792359155 -0600\ncommitter Cam <cameronjstone@icloud.com> 1792359155 -0600\n\nfeat: add offline route model compiler\n\nCheck strict bounded JSON and render deterministic HAProxy candidates without reading certificates or controlling services. Retain corrected protocol/TLS oracles, meaningful portable regressions and independent agent review.\n\nAll owned test jobs are cleaned up. Product/native gates remain unrun. This source branch is local-only; remote publication awaits explicit approval.\n\nSigned-off-by: Cam <cameronjstone@icloud.com>\n",
+    "verified_at": "2026-10-18T22:07:17Z"
+  },
+  "unchanged_signed_DCO_commit": true,
+  "main_unchanged": true,
+  "local_worktree_clean": true,
+  "PR_created": false
+}

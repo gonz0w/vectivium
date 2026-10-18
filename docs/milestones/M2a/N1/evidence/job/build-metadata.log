@@ -1,0 +1,10 @@
+/Users/cam/Documents/Codex/2026-10-18/task-2/probe-arm64-m2a-n1-v3/work/build/output/vectivium: go1.27.0
+	path	github.com/gonz0w/vectivium/cmd/vectivium
+	mod	github.com/gonz0w/vectivium	(devel)	
+	build	-buildmode=exe
+	build	-compiler=gc
+	build	-trimpath=true
+	build	CGO_ENABLED=0
+	build	GOARCH=arm64
+	build	GOOS=openbsd
+	build	GOARM64=v8.0

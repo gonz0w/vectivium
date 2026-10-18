@@ -1,0 +1,72 @@
+{
+  "id": "Vectivium-M2a-N1-v3",
+  "prepared_at": "2026-10-18T22:03:00.758163+00:00",
+  "state": "frozen reviewed executable-source approval proposal; not approved; all dynamic steps pending",
+  "source_commit": "cac8e0ba250f62bcfc34d873489a5d8d8f63e374",
+  "source_tree": "a00cff3e9d10b0988233906887e60a369192cb6c",
+  "branch": "feat/offline-plan",
+  "remote_publication": "separate pending approval; no push",
+  "standards_pin": "331e2c22027b3da414b7abfa9d2f4ef08925b883",
+  "limits": {
+    "new_guest_count": 1,
+    "wall_minutes_including_all_preparation_cleanup": 60,
+    "stop_new_tests_before_deadline_minutes": 15,
+    "vcpus": 1,
+    "guest_ram_mib": 1024,
+    "raw_disk_bytes": 8589934592,
+    "simultaneous_input_build_download_staging_bytes": 1073741824,
+    "evidence_bytes": 67108864,
+    "serial_bytes": 8388608,
+    "qemu_rss_abort_mib": 4096,
+    "hard_host_memory_isolation": false
+  },
+  "effects": {
+    "guest_network": false,
+    "host_forwarding": false,
+    "shared_filesystem": false,
+    "udp_quic": false,
+    "guest_synthetic_tls_keys": true,
+    "host_keys_credentials_trust_changes": false,
+    "host_software_install": false,
+    "host_read_only_official_https_acquisition_after_approval": true,
+    "cross_compile_after_approval": true,
+    "deployments": false,
+    "guest_package_install_count": 7,
+    "additional_guest_packages_beyond_list": []
+  },
+  "dispatch_gates": [
+    "explicit approval bound to this packet digest",
+    "fresh source/tool/input checks",
+    "compare pinned base/package/syspatch public records with installed native keys; mismatches fail closed",
+    "cross-built ELF size/hash and compatibility readback; no host product execution",
+    "materialized media/signatures/payload exact hashes and <=1GiB total",
+    "fresh trusted foreground capacity admission and unrelated VM birth identities",
+    "one absolute deadline and verified scoped cleanup guardian"
+  ],
+  "important_limits": [
+    "functional-only old HAProxy3.2.15 target, no current security/release claim",
+    "pristine generated config distinct from instrumented oracle config",
+    "native TLS message spellings unqualified; mismatch remains inconclusive",
+    "G01-G12 pending; O01 disabled/nonblocking; beta not pledged"
+  ],
+  "prepared_now_actions": [
+    "read immutable local Git blobs",
+    "rehash installed tools/firmware and cached opaque archives",
+    "write separate local proposal/source/package copies"
+  ],
+  "not_performed_now": [
+    "build",
+    "product execution",
+    "fixture execution",
+    "VM",
+    "listener",
+    "new network/download",
+    "remote publication"
+  ],
+  "supersedes": "v2 conditional proposal; now includes exact coordinator/bootstrap/Phase A source; product source and execution scope unchanged",
+  "review_scope": "independent agent static review complete for exact executor source/runbook hashes; no blocking static finding; not dynamic/native/security acceptance",
+  "independent_static_review": {
+    "path": "../native-packet-m2a-n1-v3-review.txt",
+    "sha256": "d802dfa7c404b78fcd998bfc62dde9e144767b072a020995ac0ee79ca069d61b"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "files": [
+    {
+      "path": "verification/7.9-arm64-SHA256",
+      "source": "cac8e0ba250f62bcfc34d873489a5d8d8f63e374:docs/milestones/M1a/evidence/verification-sources/7.9-arm64-SHA256",
+      "sha256": "aeaba5084da8b72c540f3b46cbcaf82bfa7b3ac4057392893c24d1e6e1b7ab84"
+    },
+    {
+      "path": "verification/7.9-arm64-SHA256.sig",
+      "source": "cac8e0ba250f62bcfc34d873489a5d8d8f63e374:docs/milestones/M1a/evidence/verification-sources/7.9-arm64-SHA256.sig",
+      "sha256": "a2c36265c14dcf35f16ca6df9f8529991c3e0cf8a0f49f6ec0ed46b102bc4ed0"
+    },
+    {
+      "path": "verification/openbsd-79-base-reference.pub",
+      "source": "cac8e0ba250f62bcfc34d873489a5d8d8f63e374:docs/milestones/M1a/evidence/verification-sources/openbsd-79-base-reference.pub",
+      "sha256": "b7ee8e7981549a1f707a4ed05115a99959a5f9e34b9bed9f9a098be17dd7e4b1"
+    },
+    {
+      "path": "verification/openbsd-79-pkg-reference.pub",
+      "source": "cac8e0ba250f62bcfc34d873489a5d8d8f63e374:docs/milestones/M1a/evidence/verification-sources/openbsd-79-pkg-reference.pub",
+      "sha256": "d130d7a56d927974194c71b0e25f5929c6e11dca73fb604cfccca64c6ae1d85c"
+    },
+    {
+      "path": "verification/verify_static_signatures.py",
+      "source": "cac8e0ba250f62bcfc34d873489a5d8d8f63e374:docs/milestones/M1a/evidence/verification-sources/verify_static_signatures.py",
+      "sha256": "1966a0f81ccaaaa7ada3fe6d2e0589ef63bc6d2b896198fe113516b65ed7217e"
+    },
+    {
+      "path": "verification/openbsd-79-syspatch-reference.pub",
+      "source": "cac8e0ba250f62bcfc34d873489a5d8d8f63e374:docs/milestones/M1a/host-source/probe_prepare.py literal syspubtext",
+      "sha256": "68aa67092732966f152fb832d2f34a256e4b0bc4759d5b74a79ead8eb8435fed",
+      "decoded_public_record_sha256": "4504dd69112ee9e0c65271096e7d9453154c7c594f51ec83004c97277191c78e"
+    }
+  ],
+  "existing_host_primitive": {
+    "path": "/opt/homebrew/Cellar/openssl@3/3.6.3/bin/openssl",
+    "sha256": "62d345e5c323fe6a0c3dcc154e5177e35b607f0d8c7aae7696821997f6a584a0",
+    "observed_prior_version": "OpenSSL 3.6.3; not executed for this packet"
+  },
+  "helper_use": "Historical Python helper is a source reference. Extract only verify_comment via AST as M1a; never run its top-level amd64 research flow or old-job preparer.",
+  "native_key_comparisons": {
+    "base": "/etc/signify/openbsd-79-base.pub",
+    "packages": "/etc/signify/openbsd-79-pkg.pub",
+    "syspatch": "/etc/signify/openbsd-79-syspatch.pub"
+  },
+  "trust": "Public reference bytes and prior cryptographic receipt reused; no fresh independent/offline trust anchor claimed. After authenticated installer boot, compare exact public records with installed native keys before patches/packages. Mismatch blocks dispatch/traffic; never replace trust state to make verification pass.",
+  "signature_inputs": "Base signed manifest/public key copied now; package signatures embedded in exact cached archives; patch signed manifest reacquired only by exact pinned URL/size/hash after approval.",
+  "now": "Only copied public bytes and hashed existing files; no signature/package/build/product/fixture command executed"
+}

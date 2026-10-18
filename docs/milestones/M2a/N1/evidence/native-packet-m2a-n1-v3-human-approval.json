@@ -1,0 +1,6 @@
+{
+  "approved": true,
+  "packet_manifest_sha256": "c7f08156b395cd824b647dc47296e96bbe4d28b7148c81bec3dfc79a5a4b716a",
+  "source_commit": "cac8e0ba250f62bcfc34d873489a5d8d8f63e374",
+  "authorization_reference": "Human user: aproved, and tell me the status of each project in the suite. Approved both exact CLI source publication and v3 offline fixture in delegation from source thread 01a118a7-a822-702b-8f65-7b0c714a703f; approval envelope SHA256 61aa26756f6854ad2525e693d9edb426dc236d49b1a2e6922cb59e4eedb37cdf"
+}

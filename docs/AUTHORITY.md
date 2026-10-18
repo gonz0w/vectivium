@@ -95,3 +95,30 @@ The M2a source branch is local-only. Earlier private publication approval covere
 foundation/probe evidence; publishing the new source payload needs explicit
 approval. Automatic approval review rejected the attempted source-branch push
 before that command executed. Do not retry publication without that approval.
+
+## Exact CLI publication, one v3 fixture and PR ownership — 2026-10-18
+
+The owner approved both pending requests with “aproved, and tell me the status
+of each project in the suite.” The preceding request disclosed publication of
+the reviewed CLI commit and one offline ARM64/HVF VM, 1 CPU/1 GiB/8 GiB,
+60 minutes including preparation/cleanup with the final 15 reserved, 1 GiB
+input/build/staging, seven exact official packages and 36 pinned missing download
+objects, synthetic guest-only TLS/TCP loopback, no guest network/forwarding/share/
+UDP/H3/host configuration change and no retry/fallback/extension. The exact v3
+approval envelope is 61aa26756f6854ad2525e693d9edb426dc236d49b1a2e6922cb59e4eedb37cdf.
+
+The unchanged signed/DCO CLI commit cac8e0ba250f62bcfc34d873489a5d8d8f63e374
+was published to private gonz0w/vectivium:feat/offline-plan, with exact remote
+head/tree and valid GitHub signature readback. This supersedes the earlier
+publication-pending restriction for that payload without rewriting its historical
+rejection or source commit. The v3 attempt stopped before native product cases;
+[results and teardown](milestones/M2a/N1/RESULTS.md) preserve failures. That one-run
+authority is exhausted, not general VM or effect permission.
+
+The owner subsequently stated: “approved all PR. I dont want to approve PR's,
+that is your job. you are here to move everything forward.” This authorizes
+coherent own-suite PR creation/update, review and eligible merges in accepted
+scope without individual confirmation. It does not waive applicable checks,
+independent review, native/product gates, signatures/DCO, canonical verification
+or protections, and grants no deployment, credential/security change, public
+release or third-party repository/contact authority. Only Vectivium is owned here.
