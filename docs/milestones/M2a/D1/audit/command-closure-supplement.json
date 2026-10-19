@@ -1,0 +1,117 @@
+{
+  "scope": "D1 newly used SMALL test and ls options; static source evidence only",
+  "revision": "d1c68a1e3f18d26699de3e99e0ae2a928434d823",
+  "records": [
+    {
+      "command": "test -L",
+      "availability": "test builtin in authenticated exact-image inventory",
+      "source": "/Users/cam/Documents/Codex/2026-10-18/task-2/ramdisk-audit/source/bin/ksh/c_test.c",
+      "sha256": "12d1d5a060091be0fd346c65ce7bcca929c4d70351d3f3d18a7358b5b084ff0a",
+      "evidence": "u_ops maps -L to TO_FILSYM; TO_FILSYM executes lstat and S_ISLNK; c_test.c has no SMALL guard omitting either branch."
+    },
+    {
+      "command": "test -e",
+      "availability": "test builtin in authenticated exact-image inventory",
+      "source": "/Users/cam/Documents/Codex/2026-10-18/task-2/ramdisk-audit/source/bin/ksh/c_test.c",
+      "sha256": "12d1d5a060091be0fd346c65ce7bcca929c4d70351d3f3d18a7358b5b084ff0a",
+      "evidence": "u_ops maps -e to TO_FILEXST; branch returns stat(opnd1,&b1)==0; c_test.c has no SMALL guard omitting branch. Missing and other stat failures both return false, so absence label is observational rather than proof of ENOENT."
+    },
+    {
+      "command": "ls -ldn",
+      "availability": "/bin/ls alias in authenticated exact-image inventory",
+      "source": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/bin/ls/ls.1",
+      "sha256": "9a7bd10a09d5047745c7b204148f8dfcdca3fef326d3690e52c71d510ae5314a",
+      "evidence": "Pinned ls.1 documents -d/-l/-n; pinned ls.c getopt includes d/l/n, -d sets f_listdir and disables recursion, -l sets longform, -n sets longform/numeric UID/GID. FTS_PHYSICAL stays enabled and -ldn prevents COMFOLLOW. These branches are outside SMALL guards. SMALL only excludes locale initialization here. Exact image confirms /bin/ls alias availability; exact next native output is unobserved.",
+      "implementation_source": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/bin/ls/ls.c",
+      "implementation_lines": "99-101;124-166;198-202;258-262;471-479",
+      "implementation_sha256": null,
+      "implementation_retention": "Read-only primary web source inspected at immutable revision; URL/line evidence retained here, full source body not locally downloaded or rehashed."
+    }
+  ],
+  "limitation": "Static command closure evidence only. No candidate/native execution or candidate test run by reviewer. Native SMALL semantics/output remain future observation; mocks do not qualify guest behavior.",
+  "revision_note": "Dated fixed source pin explains implementation; authenticated exact image establishes command/builtin availability. No exact release-build checkout claim.",
+  "reviewed_current_files": {
+    "tools/ramdisk_discovery/bootstrap_checks.sh": "2426dc121b24fdeb8713246f745c146f401d2f1f3af898ad3a6ad81893b14548",
+    "tools/ramdisk_discovery/diagnostics.py": "6e25f33603b2acef19f8318112f5f8fd71aa827022964f691e313e6c21d92839",
+    "tools/ramdisk_discovery/discover.sh": "fcebc080ac2ae4d02ad17b3241f13ca7bc496730d6926f86a7923e2797beb6db",
+    "tools/ramdisk_discovery/host.py": "fb372b050b94b85997edcaeebbd5a931554230dcc97814b5f84333c5e21f53e9",
+    "tools/ramdisk_discovery/lifecycle.py": "51d1ee9bcbf8a94e53dfe97a0aa51f199ffdfa44b7471fd0a199f9f344a6e993",
+    "tools/ramdisk_discovery/serial_driver.py": "d499e4f18ffffe37e3f5e14603355df258b27b829d12f9c754357a0517ee6e22",
+    "tools/ramdisk_discovery/verify_inputs.py": "e430760797929e02b09315f07dfac5e6dcedf83e68c43b960cfda7dd00c65dfe",
+    "tests/ramdisk_discovery/test_discovery.py": "e5d06f11ea9e614f7730dd5a39a41f70b6040a9fc99794f764256064e619a4e2",
+    "tests/ramdisk_discovery/test_host.py": "bd857d64cc23a9d65e54f992284669af0dfe348037c61ef1c8f542f465fa964a",
+    "tests/ramdisk_discovery/test_lifecycle.py": "40db6f93424acc7ad6508817d21df597f69cd37b98f21df3a473a80caf4ce396",
+    "tests/ramdisk_discovery/test_shell.py": "2173ea0ff1aec92a0b04aa729bea3818a736d122676e9df2a33f63140348e481",
+    "tests/ramdisk_discovery/test_stop.py": "2339d394bf86d16d5bedfb6ffb9728681804572dfcf7c5face6ad4f47e4c0aea"
+  },
+  "reachable_guest_externals": [
+    "sh",
+    "sysctl",
+    "rm",
+    "mknod",
+    "chgrp",
+    "ls",
+    "dd",
+    "mkdir",
+    "mount_cd9660",
+    "mount",
+    "sha256",
+    "cat",
+    "sed"
+  ],
+  "reachable_guest_builtins": [
+    "set",
+    "umask",
+    "export",
+    "print",
+    "exit",
+    "test",
+    ".",
+    "read",
+    "return",
+    "break",
+    ":",
+    "continue",
+    "cd",
+    "[",
+    "echo"
+  ],
+  "syntax_not_commands": [
+    "case",
+    "in",
+    "esac",
+    "if",
+    "then",
+    "elif",
+    "else",
+    "fi",
+    "do",
+    "done",
+    "for",
+    "while",
+    "functions",
+    "pipes",
+    "arrays",
+    "command/arithmetic/parameter substitutions",
+    "redirections"
+  ],
+  "actual_command_removals": {
+    "versus_prior_RAMDISK_bootstrap": [
+      "mv",
+      "sync",
+      "installed configuration file writes/staging/readback replacements",
+      "reboot serial response"
+    ],
+    "full_fixture_paths_unreachable": [
+      "Go build/toolchain",
+      "installed guest.sh patch/all entry",
+      "bootloader ls sd1a:/etc and boot sd1a:/bsd",
+      "installed-base command execution/chroot",
+      "syspatch and pkg_add",
+      "HAProxy/httpd/curl/product cases",
+      "guest TLS/private host keys or product listeners"
+    ],
+    "notes": "Old helper function definitions vx_bootstrap_files/vx_public_key_equal remain in copied bootstrap_checks.sh but are never invoked by D1; their sha256/sed commands are already in reachable closure. MAKEDEV dodisk let, finddisks/alph2d/h2d local and local/all/redodisks branches remain unreachable for fixed cd1. Standard installer effects/commands are separate from discovery script closure."
+  },
+  "status_precision": "Current discover.sh emits absent-or-unstatable on false -e. Optional status126 means symlink/nonregular; nonzero producer statuses are retained without treating them as verified key/file bytes."
+}

@@ -1,0 +1,423 @@
+{
+  "schema": 1,
+  "kind": "finite-static-D1-guest-command-closure",
+  "conclusion": "All enumerated reachable commands/builtins are in authenticated exact image inventories. Dated source supports flags/grammar. No candidate/native execution or fresh OpenBSD behavior qualification.",
+  "source_revision": "d1c68a1e3f18d26699de3e99e0ae2a928434d823",
+  "exact_bsd_rd_sha256": "ca9da7ec817f5a51dd75dd72a107022bc00290a42e968e205fb37765c1b0c55a",
+  "exact_instbin_sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c",
+  "source_bindings": {
+    "bootstrap_checks.sh": "2426dc121b24fdeb8713246f745c146f401d2f1f3af898ad3a6ad81893b14548",
+    "diagnostics.py": "6e25f33603b2acef19f8318112f5f8fd71aa827022964f691e313e6c21d92839",
+    "discover.sh": "fcebc080ac2ae4d02ad17b3241f13ca7bc496730d6926f86a7923e2797beb6db",
+    "host.py": "0f372440a13ea430fc3513d26a0431388087e6eae5356b15aa9302346d3bee3b",
+    "lifecycle.py": "51d1ee9bcbf8a94e53dfe97a0aa51f199ffdfa44b7471fd0a199f9f344a6e993",
+    "serial_driver.py": "d499e4f18ffffe37e3f5e14603355df258b27b829d12f9c754357a0517ee6e22",
+    "verify_inputs.py": "c1981cd39997184a630efafb17083676ef8315bee62a397e53231dba7886ef76"
+  },
+  "inventory_bindings": [
+    {
+      "path": "ramdisk-audit/actual-inventory.json",
+      "sha256": "9d943f04b7c6b69d4f0cd388cec0e6c6c8fed476df2189bf5a9c9a8d4d2f5970"
+    },
+    {
+      "path": "ramdisk-audit/actual-builtins.json",
+      "sha256": "fdd701dde9a4aeac1f4f9a18a7b6235fa76766eb1b7f642c72c291641b57a38d"
+    },
+    {
+      "path": "ramdisk-audit/MAKEDEV.image-script",
+      "sha256": "218c6d373c6a5f6e3e913425ed8b0d5b236d9be7399dc154308741b0ccdcf0aa"
+    }
+  ],
+  "supplement": {
+    "path": "d1-command-closure-supplement.json",
+    "sha256": "fb810a95ced960a17b0659a82dffafd0d818400f8cb0ab2df0550989b726a0a3"
+  },
+  "required_externals": [
+    "cat",
+    "chgrp",
+    "dd",
+    "ls",
+    "mkdir",
+    "mknod",
+    "mount",
+    "mount_cd9660",
+    "rm",
+    "sed",
+    "sh",
+    "sha256",
+    "sysctl"
+  ],
+  "required_builtins": [
+    ".",
+    ":",
+    "[",
+    "break",
+    "cd",
+    "continue",
+    "echo",
+    "exit",
+    "export",
+    "print",
+    "read",
+    "return",
+    "set",
+    "test",
+    "umask"
+  ],
+  "external_availability": {
+    "cat": "/bin/cat",
+    "chgrp": "/bin/chgrp",
+    "dd": "/bin/dd",
+    "ls": "/bin/ls",
+    "mkdir": "/bin/mkdir",
+    "mknod": "/sbin/mknod",
+    "mount": "/sbin/mount",
+    "mount_cd9660": "/sbin/mount_cd9660",
+    "rm": "/bin/rm",
+    "sed": "/usr/bin/sed",
+    "sh": "/bin/sh",
+    "sha256": "/bin/sha256",
+    "sysctl": "/sbin/sysctl"
+  },
+  "direct_external_names": [
+    "sh",
+    "ls",
+    "dd",
+    "mkdir",
+    "mount_cd9660",
+    "mount",
+    "sha256",
+    "cat",
+    "sed"
+  ],
+  "makedev_transitive_external_names": [
+    "sysctl",
+    "rm",
+    "mknod",
+    "chgrp",
+    "sh"
+  ],
+  "makedev_path": {
+    "argument": "cd1",
+    "functions": [
+      "R",
+      "unt",
+      "dodisk2",
+      "M",
+      "mkl"
+    ],
+    "nodes": [
+      {
+        "name": "cd1a",
+        "type": "b",
+        "major": 6,
+        "minor": 64
+      },
+      {
+        "name": "rcd1a",
+        "type": "c",
+        "major": 15,
+        "minor": 64
+      },
+      {
+        "name": "cd1c",
+        "type": "b",
+        "major": 6,
+        "minor": 66
+      },
+      {
+        "name": "rcd1c",
+        "type": "c",
+        "major": 15,
+        "minor": 66
+      }
+    ],
+    "unreachable": [
+      "all",
+      "local",
+      "redodisks",
+      "dodisk",
+      "finddisks",
+      "alph2d",
+      "h2d",
+      "_h2d"
+    ],
+    "not_required_unreachable_builtins": [
+      "let",
+      "local"
+    ]
+  },
+  "external_options": [
+    {
+      "name": "sh",
+      "actual_image_path": "/bin/sh",
+      "forms": [
+        "/bin/sh MAKEDEV cd1",
+        "/bin/sh /probe/discover.sh HEX64",
+        "sh emitted-MAKEDEV-commands"
+      ],
+      "option_source": {
+        "path": "bin/ksh/ksh.1",
+        "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/bin/ksh/ksh.1",
+        "bytes": 135857,
+        "sha256": "b121bd3bc53876205a5c0f37666e6a5234d899ad0632fdd429fb5d3f598a3fbe"
+      },
+      "interpretation": "Exact SMALL alias/builtins plus dated ksh grammar/arrays; no installed executable path."
+    },
+    {
+      "name": "ls",
+      "actual_image_path": "/bin/ls",
+      "forms": [
+        "ls -ln /dev/cd1c",
+        "ls -ldn FIXED_PUBLIC_PATH"
+      ],
+      "option_source": {
+        "path": "bin/ls/ls.1",
+        "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/bin/ls/ls.1",
+        "bytes": 12312,
+        "sha256": "9a7bd10a09d5047745c7b204148f8dfcdca3fef326d3690e52c71d510ae5314a"
+      },
+      "interpretation": "-l long; -n numeric UID/GID; -d directory metadata without recursion/symlink argument following. Pinned ls.c getopt and branches outside SMALL guards independently read; supplement retains URL/line evidence."
+    },
+    {
+      "name": "dd",
+      "actual_image_path": "/bin/dd",
+      "forms": [
+        "dd bs=1 count=1024",
+        "dd bs=1 count=2048",
+        "dd bs=1 count=4096",
+        "dd bs=1 count=512"
+      ],
+      "option_source": {
+        "path": "bin/dd/dd.1",
+        "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/bin/dd/dd.1",
+        "bytes": 10837,
+        "sha256": "691f9c18d280d166fca39867462b531b2f1ca1976822ca5a7fb8b08a52ef536f"
+      },
+      "interpretation": "stdin to stdout, explicit block/count, status checked. Transport bound is not a bound on command substitution allocation."
+    },
+    {
+      "name": "mkdir",
+      "actual_image_path": "/bin/mkdir",
+      "forms": [
+        "mkdir /probe"
+      ],
+      "option_source": {
+        "path": "bin/mkdir/mkdir.1",
+        "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/bin/mkdir/mkdir.1",
+        "bytes": 3683,
+        "sha256": "0a5e83cc1ba4f9f2e024de66178f7641d5e17e0f6bd107282fc687d541c39252"
+      },
+      "interpretation": "One fixed directory; collision/failure ends step."
+    },
+    {
+      "name": "mount_cd9660",
+      "actual_image_path": "/sbin/mount_cd9660",
+      "forms": [
+        "mount_cd9660 -o ro /dev/cd1c /probe"
+      ],
+      "option_source": {
+        "path": "sbin/mount_cd9660/mount_cd9660.8",
+        "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/sbin/mount_cd9660/mount_cd9660.8",
+        "bytes": 3935,
+        "sha256": "b651607568afa5d65a61121cbb2c2232b7f316fb61417c3a7143a8f05508110d"
+      },
+      "interpretation": "-o ro; later snapshot confirms exact local/read-only tokens and source/type/target."
+    },
+    {
+      "name": "mount",
+      "actual_image_path": "/sbin/mount",
+      "forms": [
+        "mount"
+      ],
+      "option_source": {
+        "path": "sbin/mount/mount.8",
+        "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/sbin/mount/mount.8",
+        "bytes": 11379,
+        "sha256": "210f95b28c61915c4aa744d0db747a63f44ed734dd74f3dd74edc178703de092"
+      },
+      "interpretation": "No operands lists mounts; status/raw snapshot before strict option-set checks."
+    },
+    {
+      "name": "sha256",
+      "actual_image_path": "/bin/sha256",
+      "forms": [
+        "sha256 -q /bin/sh",
+        "sha256 -q FIXED_PUBLIC_PATH"
+      ],
+      "option_source": {
+        "path": "bin/md5/md5.c",
+        "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/bin/md5/md5.c",
+        "bytes": 23417,
+        "sha256": "ac6b54e4dd18e9ac09fe1d631d6bc2c2e6c6bf120f87c41650c9cb50c3b20d8b"
+      },
+      "interpretation": "sha256 alias, -q quiet digest; every producer status checked/recorded."
+    },
+    {
+      "name": "cat",
+      "actual_image_path": "/bin/cat",
+      "forms": [
+        "cat /probe/context.txt",
+        "cat FIXED_PUBLIC_FILE"
+      ],
+      "option_source": {
+        "path": "bin/cat/cat.1",
+        "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/bin/cat/cat.1",
+        "bytes": 4848,
+        "sha256": "e97e1435864a1faf360100fdfaa36b3df4017b028c47ae5c2590a7de13ed7682"
+      },
+      "interpretation": "Fixed public paths only; context requires success, optional file statuses retained."
+    },
+    {
+      "name": "sed",
+      "actual_image_path": "/usr/bin/sed",
+      "forms": [
+        "sed -n '1,2p' FIXED_PUBLIC_KEY"
+      ],
+      "option_source": {
+        "path": "usr.bin/sed/sed.1",
+        "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/usr.bin/sed/sed.1",
+        "bytes": 16826,
+        "sha256": "59fde004f4b500155d35c6943e539a7150d50d75770cb6dbb9ea6152d8af92f6"
+      },
+      "interpretation": "-n suppresses default output; 1,2 address range and p print command. Whole-file SHA separately observed."
+    },
+    {
+      "name": "sysctl",
+      "actual_image_path": "/sbin/sysctl",
+      "forms": [
+        "sysctl -n kern.maxpartitions"
+      ],
+      "option_source": {
+        "path": "sbin/sysctl/sysctl.8",
+        "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/sbin/sysctl/sysctl.8",
+        "bytes": 5777,
+        "sha256": "3be1964a2c3c71f8c57d47905b37e52dedf65a1c3414df0a4df47ee48d9cddec"
+      },
+      "interpretation": "MAKEDEV initialization only; -n fixed OID."
+    },
+    {
+      "name": "rm",
+      "actual_image_path": "/bin/rm",
+      "forms": [
+        "rm -f cd1a rcd1a cd1c rcd1c"
+      ],
+      "option_source": {
+        "path": "bin/rm/rm.1",
+        "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/bin/rm/rm.1",
+        "bytes": 5355,
+        "sha256": "6a25d426c99c8355403a4d475861ec2cbdd47bde5d30b29ac9e8785d0da7ab68"
+      },
+      "interpretation": "Fixed MAKEDEV four nodes under /dev; -f."
+    },
+    {
+      "name": "mknod",
+      "actual_image_path": "/sbin/mknod",
+      "forms": [
+        "mknod -m 640 cd1a b 6 64",
+        "mknod -m 640 rcd1a c 15 64",
+        "mknod -m 640 cd1c b 6 66",
+        "mknod -m 640 rcd1c c 15 66"
+      ],
+      "option_source": {
+        "path": "sbin/mknod/mknod.8",
+        "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/sbin/mknod/mknod.8",
+        "bytes": 4227,
+        "sha256": "08f5fb171dd0d8ffa2fbc07e07ecd37d9a6d48c7edc6e0b05cb1d736e13377f9"
+      },
+      "interpretation": "Emitted numeric mode/type/major/minor; D1 requires block cd1c6/66."
+    },
+    {
+      "name": "chgrp",
+      "actual_image_path": "/bin/chgrp",
+      "forms": [
+        "chgrp operator cd1a rcd1a cd1c rcd1c"
+      ],
+      "option_source": {
+        "path": "bin/chmod/chgrp.1",
+        "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/bin/chmod/chgrp.1",
+        "bytes": 3795,
+        "sha256": "c5cb10d7a83fdd827c099ec93a1a3e03d1cd1a07d9e9ab44e49b443309c9530f"
+      },
+      "interpretation": "Fixed group; actual /etc/group record operator:*:5:root retained earlier."
+    }
+  ],
+  "builtin_option_evidence": {
+    "source": {
+      "path": "bin/ksh/ksh.1",
+      "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/bin/ksh/ksh.1",
+      "bytes": 135857,
+      "sha256": "b121bd3bc53876205a5c0f37666e6a5234d899ad0632fdd429fb5d3f598a3fbe"
+    },
+    "test_source": {
+      "path": "bin/ksh/c_test.c",
+      "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/bin/ksh/c_test.c",
+      "bytes": 12654,
+      "sha256": "12d1d5a060091be0fd346c65ce7bcca929c4d70351d3f3d18a7358b5b084ff0a"
+    },
+    "forms": [
+      "set -eu",
+      "set -- WORDS",
+      "umask 077",
+      "export PATH LC_ALL=C",
+      "print -r -- ARG",
+      "test -L/-e/-f/-d PATH",
+      "test -n VALUE",
+      "test STRING =/!= STRING",
+      "test INTEGER -le INTEGER",
+      "test INTEGER = INTEGER",
+      "[ STRING ]",
+      "[ NUMBER = NUMBER ]",
+      "[ STRING == STRING ]",
+      "echo -n WORDS",
+      "read -r VAR with IFS=",
+      "cd /dev",
+      "exit 1",
+      "return 1",
+      "return 0",
+      "break",
+      "continue",
+      ": PARAMETER_DEFAULT_ASSIGNMENT",
+      ". /probe/bootstrap_checks.sh"
+    ],
+    "precision": "-L uses lstat+S_ISLNK; -e uses stat==0 and does not distinguish missing from other stat failures. Current label absent-or-unstatable preserves this uncertainty."
+  },
+  "syntax_not_commands": [
+    "case/in/esac",
+    "if/then/elif/else/fi",
+    "for/while/do/done",
+    "functions",
+    "arrays",
+    "pipelines/groups",
+    "command/arithmetic/parameter substitutions",
+    "redirections",
+    "assignments"
+  ],
+  "removed_or_not_reachable": {
+    "versus_prior_RAMDISK_bootstrap": [
+      "mv",
+      "sync",
+      "installed configuration file writes/staging/readback replacements",
+      "reboot serial response"
+    ],
+    "full_fixture_paths_unreachable": [
+      "Go build/toolchain",
+      "installed guest.sh patch/all entry",
+      "bootloader ls sd1a:/etc and boot sd1a:/bsd",
+      "installed-base command execution/chroot",
+      "syspatch and pkg_add",
+      "HAProxy/httpd/curl/product cases",
+      "guest TLS/private host keys or product listeners"
+    ],
+    "notes": "Old helper function definitions vx_bootstrap_files/vx_public_key_equal remain in copied bootstrap_checks.sh but are never invoked by D1; their sha256/sed commands are already in reachable closure. MAKEDEV dodisk let, finddisks/alph2d/h2d local and local/all/redodisks branches remain unreachable for fixed cd1. Standard installer effects/commands are separate from discovery script closure."
+  },
+  "nonclosure_effects": "Standard fixed installer itself runs its own base-install commands and writes guest files/password hash/seeds/bootblocks. This manifest covers new post-installer D1 admission plus fixed MAKEDEV cd1. Host tools/QEMU/verification separately pinned/audited.",
+  "testing_requirement": "Remove each required external and builtin independently from copied inventories; admission must fail. Unknown source digest invalidates this finite manual audit. Reserved syntax is not a builtin.",
+  "remaining_limits": [
+    "Dated source is not asserted to be exact release-build checkout.",
+    "Availability and source grammar are not native output observation.",
+    "Mac shell/mock tests are distinct from OpenBSD behavior.",
+    "No installed boot/binary execution, patches/packages, product listeners/TLS keys, shared cache tooling or full fixture readiness."
+  ],
+  "binding_update": "Author refreshed exact source bindings after adding preparation/download failure timing retention; independent final review remains required."
+}

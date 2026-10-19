@@ -1,0 +1,50 @@
+D1 FINAL INDEPENDENT AGENT SOURCE REVIEW
+Verdict: ELIGIBLE FOR SOURCE-ONLY INTEGRATION. No remaining blocking source findings. No native approval, dispatch readiness or product acceptance.
+Base b5d07103f13814a7a8376e6cb16ccda5486bbc5c; tree 84c83746e348d52d5771ebc1aaf4ae1827f4137c
+Source/test manifest 247d830799f2e7e443bfa031f57dfe0e8c04698300ffddddd12cd74c0ab11633 binds14 runtime/test files; all match final36-test receipt.
+Reviewed delta snapshot 4825610f4aa34420a4e5489ef31d626d95119ab6977b555a65653efd2680c809 (47files; 388902bytes), excluding this report/later copies. Immutable base Git blob IDs used, not concurrent checkout bytes.
+Final receipt 14fe62cfad3d134881dafed55d090dc32442b607fd756d4835466f5396cc51ce; log 675cfe452cd697d4da2988d7909dd05e2170fbf4438d8fe471284a43698613b3
+Author-run evidence:36tests passed38.858s; envelope39.162175s exit0; remaining_group[]; cleanup_errors[]; cleanupconfirmed and run path absent. Reviewer inspected evidence and did not rerun tests.
+
+Scope/method: independent static source/design/assumption review and hash checks only. No candidate/native execution, build, guest, listener, signal or checkout mutation by reviewer. Read-only pinned primary ls.c text was consulted; complete retained source/hash/license inspected.
+
+Resolved findings:
+F01: Device/media bounded diagnostic export failures could still issue READY. All dd exports check producer status and prevent READY/COMPLETE on failure; mock regressions inject plausible output plus failure.
+F02: Late drained installed-boot output bypassed driver checking. Final collector scans the entire retained drained console for GENERIC/GENERIC.MP; split late-boot regression prevents complete collection.
+F03: Collection receipt could coexist with failed command envelope. Final collection requires no primary or cleanup error, accepted QEMU stop status, log bound, receipt observed and empty groups; failed-envelope regression retained.
+F04: False test -e was described as proven absence. Optional records now say absent-or-unstatable; nonzero producer/type/symlink statuses remain observations.
+F05: Failed download discarded timing/attempted bytes before scoped cleanup. Setup timing persisted before signature; signature/download/media timing persists in finally; interrupted-download prepare() mock verifies1024 attempted bytes and no launch/preparation-complete claim.
+
+Initial15-item ledger disposition:
+D01: Dedicated executor/packet interface physically omits full-fixture imports and build/patch/package/installed-boot paths.
+D02: Exact one-ISO signed checksum and existing host/firmware pins retained; final frozen packet/canonical binding remains a pre-dispatch gate.
+D03: Literal historical installer replay and guards; shell response and no reboot/halt; -no-reboot; future native prompt/output still observation.
+D04: Finite13-external/15-builtin closure tied to exact image availability, dated source options and removal negatives.
+D05: Exact SMALL shell hash/context before public observation admission; outer ISO authenticated before boot.
+D06: Fixed MAKEDEV cd1 transitive branch; raw status, block type6/66; no alias fallback.
+D07: Bounded actual mount output retained before exact source/type/target and option-set checks; N2 missing-raw diagnosis remains inference.
+D08: Allowlisted public /mnt reads only; no installed config staging/replacement; standard installer effects disclosed separately.
+D09: Optional preboot public key payload/hash observations; no equality/trust/persistence claim.
+D10: 27 fixed records with producer statuses, framing/count/export/bounds and unknown-inventory rejection.
+D11: COMPLETE plus fresh prompt and successful command/cleanup envelope means diagnostic collection only.
+D12: Owned stop, reaping and full EOF drain, all-finalizer custody and guardian recovery; future independent native teardown still required.
+D13: 1800total/900work/900cleanup;768MiBstaging/8MiBevidence/1MiBserial; watchdog limits disclosed; no shared cache implementation.
+D14: Disposable root password/hash, installer disk/seed/bootblock/kernel effects and unlink cleanup explicitly disclosed; no first-boot/private host-key effect requested.
+D15: Native output, postboot persistence/runtime identity, patch/package access/closure and all product acceptance remain open.
+
+Current design review: separate finite executor; one exact authenticated ISO; no full-fixture import/build/package/patch/installed-boot dispatch; no-NIC/-no-reboot; strict exact root/target/readonly checks; public-only bounded observations; host-owned receipt+prompt stop/drain; durable cancel and conservative ownership/reaping/handle cleanup. Effects disclose root password, installer writes/seeds/kernel state and unlink-only deletion. Documents retain N2 inference caveat and no dispatch/native/product claims.
+
+Closure:13external commands and15actual builtins. Actual image availability and dated source syntax are distinct tiers; let/local are unreachable in fixed MAKEDEV cd1; mv/sync/reboot and installed/full-fixture effects removed from discovery. Whole upstream ls.c15,955bytes SHA94b9da609323412573f7a04d3385b58fe6676937612886ecefa0b54ec4fae566 retained with license.
+
+Unchanged by independent comparison with immutable base Git blobs: cmd, internal, tests/native, tests/native_fixture, tests/oracles, tools/native_fixture, standards, docs/milestones/M1a, docs/milestones/M2a/N1, docs/milestones/M2a/N2, docs/milestones/M2a/N3, go.mod.
+
+Remaining limits/prerequisites:
+Final frozen packet must separately bind actual canonical source commit/tree, complete executor/public metadata/input/request bytes and reviewed effect envelope; fresh human authorization required before ISO acquisition/guest execution.
+No guest has run under D1. Exact next mount/device/public installed-state outputs remain unobserved; missing/unreadable records never count as trusted values.
+No installed boot, persistence across reboot, installed firmware mapping, _syspatch access, patch/package/native protocol/configuration/reload/rotation or product acceptance is established. Full fixture remains held.
+Future approved attempt must have fresh capacity/unrelated-VM baseline and independent read-only postreturn teardown observation; source/mock cleanup is not native cleanup proof.
+This is a trusted official-image functional proposal with sampled byte/RSS watchdogs, not hard quota/memory isolation or hostile-worker/general suite backend qualification.
+Shared caches/prepared-image contracts remain with suite coordinator; D1 implements none.
+No beta, pledge, security completeness, public release, publication expansion or visibility/license approval follows.
+
+Machine-readable report carries exact reviewed delta/document/file hashes, evidence/check hashes and per-item traceability. Final raw report is independent agent review, not independent human/native acceptance.

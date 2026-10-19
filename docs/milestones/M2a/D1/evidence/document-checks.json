@@ -1,0 +1,8 @@
+{
+  "method": "Execute unchanged trusted canonical document verifier against candidate data; compare tool bytes first",
+  "verifier_sha256": "a5a25488eb1c7f4ea19ea04cc092f858768b9c23c7330ab9a739ebb517e8fdcc",
+  "exit_code": 0,
+  "output": "PASS offline standards hashes: 13 immutable blobs\nPASS foundation consistency: 182 JSON files, local links, 12 required + 1 optional not-run gates\nNo product/native/security acceptance asserted.\n",
+  "standards_commit": "331e2c22027b3da414b7abfa9d2f4ef08925b883",
+  "native_product_execution": false
+}

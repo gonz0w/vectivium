@@ -1,0 +1,398 @@
+{
+  "schema": 1,
+  "reviewer": "Independent agent reviewer /root/independent_review; not author, human reviewer, native execution observer or beta/security assessor",
+  "scope": "Final adversarial static review of D1 dedicated source-only RAMDISK discovery delta against canonical PR6; finite closure/source/test/docs/evidence binding.",
+  "verdict": "ELIGIBLE_FOR_SOURCE_ONLY_INTEGRATION",
+  "blocking_source_findings": [],
+  "native_execution_authorized": false,
+  "dispatch_ready": false,
+  "product_acceptance": false,
+  "base_commit": "b5d07103f13814a7a8376e6cb16ccda5486bbc5c",
+  "base_tree": "84c83746e348d52d5771ebc1aaf4ae1827f4137c",
+  "method": [
+    "Read candidate executor/tests/design/effects/authority/results and retained primary source/image evidence; independently hash/read source/evidence. Final delta/unchanged comparison uses immutable base Git blob IDs, not concurrently updated checkout bytes.",
+    "No candidate/test/native binary execution, builds, listeners, VM, signals, downloads of binaries or repository/Git mutations by reviewer. Only own review data files written.",
+    "Read-only official pinned ls.c primary web text was consulted earlier; complete exact source text/provenance now independently read/hash-checked locally.",
+    "Author-run offline receipts are evidence inspected by reviewer; reviewer did not independently rerun tests or observe a native teardown."
+  ],
+  "source_test_manifest": {
+    "path": "docs/milestones/M2a/D1/audit/reviewed-sources.json",
+    "sha256": "247d830799f2e7e443bfa031f57dfe0e8c04698300ffddddd12cd74c0ab11633",
+    "files": {
+      "tests/ramdisk_discovery/test_closure.py": "fc405e9a95b6e27e33d47b919bd1ce19bf7cbbadd82cc98a8fd3b638146ed4c7",
+      "tests/ramdisk_discovery/test_discovery.py": "3f9066a70da729824e2981d51c251cf93c872cb6da9a7511a49bd89d946f2091",
+      "tests/ramdisk_discovery/test_host.py": "bd857d64cc23a9d65e54f992284669af0dfe348037c61ef1c8f542f465fa964a",
+      "tests/ramdisk_discovery/test_lifecycle.py": "40db6f93424acc7ad6508817d21df597f69cd37b98f21df3a473a80caf4ce396",
+      "tests/ramdisk_discovery/test_prepare.py": "8ed693764777c57673715d75bca429b157bccee129d6f27be9bf80f02423c817",
+      "tests/ramdisk_discovery/test_shell.py": "2173ea0ff1aec92a0b04aa729bea3818a736d122676e9df2a33f63140348e481",
+      "tests/ramdisk_discovery/test_stop.py": "2339d394bf86d16d5bedfb6ffb9728681804572dfcf7c5face6ad4f47e4c0aea",
+      "tools/ramdisk_discovery/bootstrap_checks.sh": "2426dc121b24fdeb8713246f745c146f401d2f1f3af898ad3a6ad81893b14548",
+      "tools/ramdisk_discovery/diagnostics.py": "6e25f33603b2acef19f8318112f5f8fd71aa827022964f691e313e6c21d92839",
+      "tools/ramdisk_discovery/discover.sh": "fcebc080ac2ae4d02ad17b3241f13ca7bc496730d6926f86a7923e2797beb6db",
+      "tools/ramdisk_discovery/host.py": "0f372440a13ea430fc3513d26a0431388087e6eae5356b15aa9302346d3bee3b",
+      "tools/ramdisk_discovery/lifecycle.py": "51d1ee9bcbf8a94e53dfe97a0aa51f199ffdfa44b7471fd0a199f9f344a6e993",
+      "tools/ramdisk_discovery/serial_driver.py": "d499e4f18ffffe37e3f5e14603355df258b27b829d12f9c754357a0517ee6e22",
+      "tools/ramdisk_discovery/verify_inputs.py": "e430760797929e02b09315f07dfac5e6dcedf83e68c43b960cfda7dd00c65dfe"
+    },
+    "all14_match_final_receipt": true
+  },
+  "reviewed_documents": {
+    "AGENTS.md": "db1a93d2059232226b26a2d66f33d0ed217e4f5ebecd4f6eb9b065a89085e41f",
+    "README.md": "0df9671e0852258d803c71a94aea10cf2be65c81a036c48d1d94ae4f2c02f8c8",
+    "TESTING.md": "6b50632e70d7e27ecc0d3fa380cdb1edfddef485d958e556e6b628ccc29d7783",
+    "docs/AUTHORITY.md": "4b91c647956f4aa979cddf58e33c78c903ad055cbdf29ef7f0af01ee2eef3055",
+    "tools/ramdisk_discovery/README.md": "7325209c98b685c9985296d2354c9306942b973bc8872a2930169a22b40c2447",
+    "docs/milestones/M2a/D1/EDD.md": "9e840446b29d96d2b28ca2b87b552e62f6c870525a581c65cc8389ab1353eb8d",
+    "docs/milestones/M2a/D1/EFFECTS.md": "c78146c9597376e271fcf1ce2fb158e772fbd082a19a8389ef9360f04682a820",
+    "docs/milestones/M2a/D1/README.md": "e9e035e587a2d8742511fd5a2c509a9598975caded21677a75247ecabaee2975",
+    "docs/milestones/M2a/D1/RESULTS.md": "6e8e5165f2c18249fe2ae9a2ccf68d3f2b244477c1d95560cb614c3c0fdfcc34",
+    "docs/milestones/M2a/D1/TDD.md": "4214346a906ecddfb9b6d686f3b055a2d1c9619f70da5d085042f16d6c193383",
+    "docs/ROADMAP.md": "96d177c6471e41fa13b414975ff0707cff22f69cec5410c1aace7ec733627741"
+  },
+  "reviewed_delta_snapshot": {
+    "algorithm": "sha256(JSON compact separators, sorted keys, object with files:[{path,bytes,sha256}] sorted by path and removed:[])",
+    "sha256": "4825610f4aa34420a4e5489ef31d626d95119ab6977b555a65653efd2680c809",
+    "file_count": 47,
+    "bytes": 388902,
+    "files": [
+      {
+        "path": "AGENTS.md",
+        "bytes": 4663,
+        "sha256": "db1a93d2059232226b26a2d66f33d0ed217e4f5ebecd4f6eb9b065a89085e41f"
+      },
+      {
+        "path": "README.md",
+        "bytes": 3932,
+        "sha256": "0df9671e0852258d803c71a94aea10cf2be65c81a036c48d1d94ae4f2c02f8c8"
+      },
+      {
+        "path": "TESTING.md",
+        "bytes": 6475,
+        "sha256": "6b50632e70d7e27ecc0d3fa380cdb1edfddef485d958e556e6b628ccc29d7783"
+      },
+      {
+        "path": "docs/AUTHORITY.md",
+        "bytes": 11304,
+        "sha256": "4b91c647956f4aa979cddf58e33c78c903ad055cbdf29ef7f0af01ee2eef3055"
+      },
+      {
+        "path": "docs/ROADMAP.md",
+        "bytes": 3646,
+        "sha256": "96d177c6471e41fa13b414975ff0707cff22f69cec5410c1aace7ec733627741"
+      },
+      {
+        "path": "docs/milestones/M2a/D1/EDD.md",
+        "bytes": 6515,
+        "sha256": "9e840446b29d96d2b28ca2b87b552e62f6c870525a581c65cc8389ab1353eb8d"
+      },
+      {
+        "path": "docs/milestones/M2a/D1/EFFECTS.md",
+        "bytes": 3852,
+        "sha256": "c78146c9597376e271fcf1ce2fb158e772fbd082a19a8389ef9360f04682a820"
+      },
+      {
+        "path": "docs/milestones/M2a/D1/README.md",
+        "bytes": 731,
+        "sha256": "e9e035e587a2d8742511fd5a2c509a9598975caded21677a75247ecabaee2975"
+      },
+      {
+        "path": "docs/milestones/M2a/D1/RESULTS.md",
+        "bytes": 4789,
+        "sha256": "6e8e5165f2c18249fe2ae9a2ccf68d3f2b244477c1d95560cb614c3c0fdfcc34"
+      },
+      {
+        "path": "docs/milestones/M2a/D1/TDD.md",
+        "bytes": 3809,
+        "sha256": "4214346a906ecddfb9b6d686f3b055a2d1c9619f70da5d085042f16d6c193383"
+      },
+      {
+        "path": "docs/milestones/M2a/D1/audit/command-closure-supplement.json",
+        "bytes": 5992,
+        "sha256": "fb810a95ced960a17b0659a82dffafd0d818400f8cb0ab2df0550989b726a0a3"
+      },
+      {
+        "path": "docs/milestones/M2a/D1/audit/command-closure.json",
+        "bytes": 14846,
+        "sha256": "11c507af05165beda0a08b883791488bb8a705b446f1f22191cff863c1c79fb1"
+      },
+      {
+        "path": "docs/milestones/M2a/D1/audit/initial-challenge-ledger.json",
+        "bytes": 11858,
+        "sha256": "2e2845294d5b8a20b3c770b07b7b3ff5880cd9936edc7134dc73fb192ddfa359"
+      },
+      {
+        "path": "docs/milestones/M2a/D1/audit/initial-challenge-ledger.txt",
+        "bytes": 8050,
+        "sha256": "e60d3df0a37f2d3081afeabd4a400dae1d10415b96985118422830e39bec61a3"
+      },
+      {
+        "path": "docs/milestones/M2a/D1/audit/references/bin/ls/ls.c",
+        "bytes": 15955,
+        "sha256": "94b9da609323412573f7a04d3385b58fe6676937612886ecefa0b54ec4fae566"
+      },
+      {
+        "path": "docs/milestones/M2a/D1/audit/references/ls-provenance.json",
+        "bytes": 397,
+        "sha256": "35d821c464390f75e518f0a7ba6bed7491fb63f8920d062f6a0df3c2689dbbe1"
+      },
+      {
+        "path": "docs/milestones/M2a/D1/audit/reviewed-sources.json",
+        "bytes": 1762,
+        "sha256": "247d830799f2e7e443bfa031f57dfe0e8c04698300ffddddd12cd74c0ab11633"
+      },
+      {
+        "path": "docs/milestones/M2a/D1/evidence/document-checks.json",
+        "bytes": 545,
+        "sha256": "77e1aa336d74f04cfc8ca90d776ee817bccc3e79353d4c3511227d14e1710548"
+      },
+      {
+        "path": "docs/milestones/M2a/D1/evidence/final/profile.sb",
+        "bytes": 1519,
+        "sha256": "4658c9da118e8e1e602e6475614feb699d20f4af3e4d36fbc4c13513b7b0bcb0"
+      },
+      {
+        "path": "docs/milestones/M2a/D1/evidence/final/receipt.json",
+        "bytes": 49887,
+        "sha256": "14fe62cfad3d134881dafed55d090dc32442b607fd756d4835466f5396cc51ce"
+      },
+      {
+        "path": "docs/milestones/M2a/D1/evidence/final/tests.log",
+        "bytes": 5362,
+        "sha256": "675cfe452cd697d4da2988d7909dd05e2170fbf4438d8fe471284a43698613b3"
+      },
+      {
+        "path": "docs/milestones/M2a/D1/evidence/first/profile.sb",
+        "bytes": 1519,
+        "sha256": "e00ff744d32854a3e5c24bd2e6303bbdec7a6be2150729628d120e5fef7b8865"
+      },
+      {
+        "path": "docs/milestones/M2a/D1/evidence/first/receipt.json",
+        "bytes": 48254,
+        "sha256": "9e4a40de0d72a7187b025f549624824e907f477e17b242f673dfe08b8f8dd200"
+      },
+      {
+        "path": "docs/milestones/M2a/D1/evidence/first/tests.log",
+        "bytes": 4583,
+        "sha256": "a38b2f14b9639e29218da7ca47fd88e2663103d525e51d1d21c74e8f5ed7a641"
+      },
+      {
+        "path": "docs/milestones/M2a/D1/evidence/offline-envelope.py",
+        "bytes": 8658,
+        "sha256": "12b362bef4fbda78351658dd6ba6b97f8a4f86fa43b8824a98bdf53f5e6963b6"
+      },
+      {
+        "path": "docs/milestones/M2a/D1/evidence/review1/profile.sb",
+        "bytes": 1527,
+        "sha256": "3f9557769b32205bee4b5cee04ac8cd97f324d56fb33211b6840a8510a08ecc9"
+      },
+      {
+        "path": "docs/milestones/M2a/D1/evidence/review1/receipt.json",
+        "bytes": 48757,
+        "sha256": "9784669acdd888a1e4e9dbb8af93bba69c99b10c06dcf6c4af07feaa7ee0adab"
+      },
+      {
+        "path": "docs/milestones/M2a/D1/evidence/review1/tests.log",
+        "bytes": 5954,
+        "sha256": "2985dc415512e4100600bbecdf8eb4a55e8ae01bb6b059c4f6025c43e962f9f7"
+      },
+      {
+        "path": "docs/milestones/M2a/D1/evidence/static-checks.json",
+        "bytes": 885,
+        "sha256": "209b077c78371b9c58449d86245e978b3ab787fc84d9af53961cb5aa23d5e7d3"
+      },
+      {
+        "path": "docs/milestones/M2a/D1/evidence/whitespace-check.json",
+        "bytes": 227,
+        "sha256": "6f8b459a34f22b8e48eae618a2037c65ff0a4bfc736d70d1bbd909238e83e49b"
+      },
+      {
+        "path": "docs/milestones/M2a/D1/input-pins.json",
+        "bytes": 3393,
+        "sha256": "0ac59ab195c625d373b0bf85ee9a193d8caf512a56ce7c84afaebfb3b54c465e"
+      },
+      {
+        "path": "docs/milestones/M2a/D1/verification.json",
+        "bytes": 1267,
+        "sha256": "2b1c429d17fe42e985bce8f3bce83f5fe5889fa0e39f0cba88e4e9b6722f4b9c"
+      },
+      {
+        "path": "tests/ramdisk_discovery/test_closure.py",
+        "bytes": 1799,
+        "sha256": "fc405e9a95b6e27e33d47b919bd1ce19bf7cbbadd82cc98a8fd3b638146ed4c7"
+      },
+      {
+        "path": "tests/ramdisk_discovery/test_discovery.py",
+        "bytes": 6415,
+        "sha256": "3f9066a70da729824e2981d51c251cf93c872cb6da9a7511a49bd89d946f2091"
+      },
+      {
+        "path": "tests/ramdisk_discovery/test_host.py",
+        "bytes": 7473,
+        "sha256": "bd857d64cc23a9d65e54f992284669af0dfe348037c61ef1c8f542f465fa964a"
+      },
+      {
+        "path": "tests/ramdisk_discovery/test_lifecycle.py",
+        "bytes": 6194,
+        "sha256": "40db6f93424acc7ad6508817d21df597f69cd37b98f21df3a473a80caf4ce396"
+      },
+      {
+        "path": "tests/ramdisk_discovery/test_prepare.py",
+        "bytes": 3330,
+        "sha256": "8ed693764777c57673715d75bca429b157bccee129d6f27be9bf80f02423c817"
+      },
+      {
+        "path": "tests/ramdisk_discovery/test_shell.py",
+        "bytes": 8007,
+        "sha256": "2173ea0ff1aec92a0b04aa729bea3818a736d122676e9df2a33f63140348e481"
+      },
+      {
+        "path": "tests/ramdisk_discovery/test_stop.py",
+        "bytes": 5278,
+        "sha256": "2339d394bf86d16d5bedfb6ffb9728681804572dfcf7c5face6ad4f47e4c0aea"
+      },
+      {
+        "path": "tools/ramdisk_discovery/README.md",
+        "bytes": 674,
+        "sha256": "7325209c98b685c9985296d2354c9306942b973bc8872a2930169a22b40c2447"
+      },
+      {
+        "path": "tools/ramdisk_discovery/bootstrap_checks.sh",
+        "bytes": 4259,
+        "sha256": "2426dc121b24fdeb8713246f745c146f401d2f1f3af898ad3a6ad81893b14548"
+      },
+      {
+        "path": "tools/ramdisk_discovery/diagnostics.py",
+        "bytes": 3107,
+        "sha256": "6e25f33603b2acef19f8318112f5f8fd71aa827022964f691e313e6c21d92839"
+      },
+      {
+        "path": "tools/ramdisk_discovery/discover.sh",
+        "bytes": 3615,
+        "sha256": "fcebc080ac2ae4d02ad17b3241f13ca7bc496730d6926f86a7923e2797beb6db"
+      },
+      {
+        "path": "tools/ramdisk_discovery/host.py",
+        "bytes": 35090,
+        "sha256": "0f372440a13ea430fc3513d26a0431388087e6eae5356b15aa9302346d3bee3b"
+      },
+      {
+        "path": "tools/ramdisk_discovery/lifecycle.py",
+        "bytes": 3489,
+        "sha256": "51d1ee9bcbf8a94e53dfe97a0aa51f199ffdfa44b7471fd0a199f9f344a6e993"
+      },
+      {
+        "path": "tools/ramdisk_discovery/serial_driver.py",
+        "bytes": 7662,
+        "sha256": "d499e4f18ffffe37e3f5e14603355df258b27b829d12f9c754357a0517ee6e22"
+      },
+      {
+        "path": "tools/ramdisk_discovery/verify_inputs.py",
+        "bytes": 1597,
+        "sha256": "e430760797929e02b09315f07dfac5e6dcedf83e68c43b960cfda7dd00c65dfe"
+      }
+    ],
+    "removed": [],
+    "exclusion": "This report and its later copied representation are outside snapshot; no self-hash cycle.",
+    "base_comparison": "Read-only git ls-tree immutable b5d0710 tree plus computed Git blob IDs; concurrent working-tree contents not used as baseline."
+  },
+  "tests": {
+    "execution": "Author retained bounded deny-network Mac mock run; no native/product execution",
+    "count": 36,
+    "test_seconds": 38.858,
+    "envelope_seconds": 39.16217541601509,
+    "exit_code": 0,
+    "remaining_group": [],
+    "cleanup_errors": [],
+    "cleanup_confirmed": true,
+    "run_path_absent": true,
+    "receipt_sha256": "14fe62cfad3d134881dafed55d090dc32442b607fd756d4835466f5396cc51ce",
+    "log_sha256": "675cfe452cd697d4da2988d7909dd05e2170fbf4438d8fe471284a43698613b3",
+    "profile_sha256": "4658c9da118e8e1e602e6475614feb699d20f4af3e4d36fbc4c13513b7b0bcb0",
+    "historical_first": "31pass before final fixes",
+    "historical_review1": "33tests/one constructed-frame failure; fixed mock command-echo/newline, kept strict production parser"
+  },
+  "other_retained_checks": {
+    "docs/milestones/M2a/D1/evidence/static-checks.json": "209b077c78371b9c58449d86245e978b3ab787fc84d9af53961cb5aa23d5e7d3",
+    "docs/milestones/M2a/D1/evidence/document-checks.json": "77e1aa336d74f04cfc8ca90d776ee817bccc3e79353d4c3511227d14e1710548",
+    "docs/milestones/M2a/D1/evidence/whitespace-check.json": "6f8b459a34f22b8e48eae618a2037c65ff0a4bfc736d70d1bbd909238e83e49b"
+  },
+  "check_interpretation": "Author receipts report static syntax pass, unchanged trusted document checker pass177JSON/13standards blobs, and no trailing-whitespace errors across46checked files with no normalization/new exceptions. These are source/document checks, not native/product gates. Final signed/DCO commit, applicable diff checks and canonical checks remain integration workflow.",
+  "command_closure": {
+    "path": "docs/milestones/M2a/D1/audit/command-closure.json",
+    "sha256": "11c507af05165beda0a08b883791488bb8a705b446f1f22191cff863c1c79fb1",
+    "required_externals": 13,
+    "required_builtins": 15,
+    "source_bindings_current": true,
+    "ls_c_sha256": "94b9da609323412573f7a04d3385b58fe6676937612886ecefa0b54ec4fae566",
+    "ls_c_bytes": 15955,
+    "tier": "Authenticated exact image proves availability; dated immutable source explains flags/grammar; neither establishes next native output. Complete upstream source/license preserved.",
+    "original_supplement": "Dated pre-final source bindings intentionally historical; final manifest/current closure reviewed independently."
+  },
+  "addressed_findings": [
+    {
+      "id": "F01",
+      "issue": "Device/media bounded diagnostic export failures could still issue READY.",
+      "resolution": "All dd exports check producer status and prevent READY/COMPLETE on failure; mock regressions inject plausible output plus failure."
+    },
+    {
+      "id": "F02",
+      "issue": "Late drained installed-boot output bypassed driver checking.",
+      "resolution": "Final collector scans the entire retained drained console for GENERIC/GENERIC.MP; split late-boot regression prevents complete collection."
+    },
+    {
+      "id": "F03",
+      "issue": "Collection receipt could coexist with failed command envelope.",
+      "resolution": "Final collection requires no primary or cleanup error, accepted QEMU stop status, log bound, receipt observed and empty groups; failed-envelope regression retained."
+    },
+    {
+      "id": "F04",
+      "issue": "False test -e was described as proven absence.",
+      "resolution": "Optional records now say absent-or-unstatable; nonzero producer/type/symlink statuses remain observations."
+    },
+    {
+      "id": "F05",
+      "issue": "Failed download discarded timing/attempted bytes before scoped cleanup.",
+      "resolution": "Setup timing persisted before signature; signature/download/media timing persists in finally; interrupted-download prepare() mock verifies1024 attempted bytes and no launch/preparation-complete claim."
+    }
+  ],
+  "initial_ledger_disposition": {
+    "D01": "Dedicated executor/packet interface physically omits full-fixture imports and build/patch/package/installed-boot paths.",
+    "D02": "Exact one-ISO signed checksum and existing host/firmware pins retained; final frozen packet/canonical binding remains a pre-dispatch gate.",
+    "D03": "Literal historical installer replay and guards; shell response and no reboot/halt; -no-reboot; future native prompt/output still observation.",
+    "D04": "Finite13-external/15-builtin closure tied to exact image availability, dated source options and removal negatives.",
+    "D05": "Exact SMALL shell hash/context before public observation admission; outer ISO authenticated before boot.",
+    "D06": "Fixed MAKEDEV cd1 transitive branch; raw status, block type6/66; no alias fallback.",
+    "D07": "Bounded actual mount output retained before exact source/type/target and option-set checks; N2 missing-raw diagnosis remains inference.",
+    "D08": "Allowlisted public /mnt reads only; no installed config staging/replacement; standard installer effects disclosed separately.",
+    "D09": "Optional preboot public key payload/hash observations; no equality/trust/persistence claim.",
+    "D10": "27 fixed records with producer statuses, framing/count/export/bounds and unknown-inventory rejection.",
+    "D11": "COMPLETE plus fresh prompt and successful command/cleanup envelope means diagnostic collection only.",
+    "D12": "Owned stop, reaping and full EOF drain, all-finalizer custody and guardian recovery; future independent native teardown still required.",
+    "D13": "1800total/900work/900cleanup;768MiBstaging/8MiBevidence/1MiBserial; watchdog limits disclosed; no shared cache implementation.",
+    "D14": "Disposable root password/hash, installer disk/seed/bootblock/kernel effects and unlink cleanup explicitly disclosed; no first-boot/private host-key effect requested.",
+    "D15": "Native output, postboot persistence/runtime identity, patch/package access/closure and all product acceptance remain open."
+  },
+  "unchanged_verified": [
+    "cmd",
+    "internal",
+    "tests/native",
+    "tests/native_fixture",
+    "tests/oracles",
+    "tools/native_fixture",
+    "standards",
+    "docs/milestones/M1a",
+    "docs/milestones/M2a/N1",
+    "docs/milestones/M2a/N2",
+    "docs/milestones/M2a/N3",
+    "go.mod"
+  ],
+  "residual_limits": [
+    "Final frozen packet must separately bind actual canonical source commit/tree, complete executor/public metadata/input/request bytes and reviewed effect envelope; fresh human authorization required before ISO acquisition/guest execution.",
+    "No guest has run under D1. Exact next mount/device/public installed-state outputs remain unobserved; missing/unreadable records never count as trusted values.",
+    "No installed boot, persistence across reboot, installed firmware mapping, _syspatch access, patch/package/native protocol/configuration/reload/rotation or product acceptance is established. Full fixture remains held.",
+    "Future approved attempt must have fresh capacity/unrelated-VM baseline and independent read-only postreturn teardown observation; source/mock cleanup is not native cleanup proof.",
+    "This is a trusted official-image functional proposal with sampled byte/RSS watchdogs, not hard quota/memory isolation or hostile-worker/general suite backend qualification.",
+    "Shared caches/prepared-image contracts remain with suite coordinator; D1 implements none.",
+    "No beta, pledge, security completeness, public release, publication expansion or visibility/license approval follows."
+  ]
+}

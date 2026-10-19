@@ -95,3 +95,11 @@ sandbox: 300 seconds total, 240 seconds work, 90 CPU seconds/process, fd64,
 Actual image/source audit and literal historical transcripts remain distinct
 from constructed controls. A new native packet and human approval are required;
 passing mocks do not close the remaining setup-discovery or product gates.
+
+## D1 dedicated source-only discovery checks
+
+The [D1 TDD](docs/milestones/M2a/D1/TDD.md) defines the affected offline mock suite
+and bounded envelope. D1-01–D1-08 support source review only; D1-09 is unrun and
+requires fresh exact-packet human approval. No Go/product code changed, and no
+extra native/VM test is authorized. Full-fixture source and frozen effects remain
+unchanged. See [results](docs/milestones/M2a/D1/RESULTS.md).

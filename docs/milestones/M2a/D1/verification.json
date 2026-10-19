@@ -1,0 +1,25 @@
+{
+  "existing_host_primitive": {
+    "path": "/opt/homebrew/Cellar/openssl@3/3.6.3/bin/openssl",
+    "sha256": "62d345e5c323fe6a0c3dcc154e5177e35b607f0d8c7aae7696821997f6a584a0",
+    "observed_prior_version": "OpenSSL 3.6.3; not executed for this packet"
+  },
+  "files": [
+    {
+      "path": "verification/7.9-arm64-SHA256",
+      "source": "cac8e0ba250f62bcfc34d873489a5d8d8f63e374:docs/milestones/M1a/evidence/verification-sources/7.9-arm64-SHA256",
+      "sha256": "aeaba5084da8b72c540f3b46cbcaf82bfa7b3ac4057392893c24d1e6e1b7ab84"
+    },
+    {
+      "path": "verification/7.9-arm64-SHA256.sig",
+      "source": "cac8e0ba250f62bcfc34d873489a5d8d8f63e374:docs/milestones/M1a/evidence/verification-sources/7.9-arm64-SHA256.sig",
+      "sha256": "a2c36265c14dcf35f16ca6df9f8529991c3e0cf8a0f49f6ec0ed46b102bc4ed0"
+    },
+    {
+      "path": "verification/openbsd-79-base-reference.pub",
+      "source": "cac8e0ba250f62bcfc34d873489a5d8d8f63e374:docs/milestones/M1a/evidence/verification-sources/openbsd-79-base-reference.pub",
+      "sha256": "b7ee8e7981549a1f707a4ed05115a99959a5f9e34b9bed9f9a098be17dd7e4b1"
+    }
+  ],
+  "trust": "Reused pinned public reference/signature receipt, not a fresh independent trust anchor; verify exact signed ISO digest before boot"
+}

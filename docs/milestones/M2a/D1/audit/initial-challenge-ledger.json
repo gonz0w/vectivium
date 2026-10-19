@@ -1,0 +1,170 @@
+{
+  "scope": "Independent agent initial challenge of minimal D1 RAMDISK discovery, not final candidate approval",
+  "canonical_head": "b5d07103f13814a7a8376e6cb16ccda5486bbc5c",
+  "method": "Read-only source/evidence inspection; no candidate/native code, tests, builds, guest, binary or network execution; only standalone review files written.",
+  "conclusion": "Narrowed RAMDISK-only design is a reasonable conditional proposal; exact frozen executable sources, meaningful bounded offline replay, effect/limit manifest and independent final review remain required. No native approval or dispatch readiness.",
+  "references": [
+    {
+      "path": "/Users/cam/DEV/Vectivium/AGENTS.md",
+      "sha256": "6d47791937e260320586425eabc99cd9ccd9febf3983e7fd84d49692c03e81b5"
+    },
+    {
+      "path": "/Users/cam/DEV/Vectivium/tools/native_fixture/host.py",
+      "sha256": "cf376fef55ed3cc71f59feea99b14459fc6c3a7acc2577021125d2cb9b4f2277"
+    },
+    {
+      "path": "/Users/cam/DEV/Vectivium/tools/native_fixture/serial_driver.py",
+      "sha256": "6a955e42f9771ebaab07a6e7efc08f806299641cbbfbfefdc0f049d0c0179141"
+    },
+    {
+      "path": "/Users/cam/DEV/Vectivium/tools/native_fixture/lifecycle.py",
+      "sha256": "51d1ee9bcbf8a94e53dfe97a0aa51f199ffdfa44b7471fd0a199f9f344a6e993"
+    },
+    {
+      "path": "/Users/cam/DEV/Vectivium/tools/native_fixture/bootstrap_checks.sh",
+      "sha256": "2426dc121b24fdeb8713246f745c146f401d2f1f3af898ad3a6ad81893b14548"
+    },
+    {
+      "path": "/Users/cam/DEV/Vectivium/docs/milestones/M2a/N3/DISCOVERY.md",
+      "sha256": "d863a4bf92141124582ac4f409c8a55a79414eb3449b0904895672114cfd9cdf"
+    },
+    {
+      "path": "/Users/cam/Documents/Codex/2026-10-18/task-2/native-packet-m2a-n2-v4/inputs.json",
+      "sha256": "c9f9c24ec7ba16ca4bf55b09c9f3346d58d2f840a3da7cf5c4d089d19dd4b3d9"
+    },
+    {
+      "path": "/Users/cam/Documents/Codex/2026-10-18/task-2/ramdisk-audit/actual-inventory.json",
+      "sha256": "9d943f04b7c6b69d4f0cd388cec0e6c6c8fed476df2189bf5a9c9a8d4d2f5970"
+    },
+    {
+      "path": "/Users/cam/Documents/Codex/2026-10-18/task-2/ramdisk-audit/actual-builtins.json",
+      "sha256": "fdd701dde9a4aeac1f4f9a18a7b6235fa76766eb1b7f642c72c291641b57a38d"
+    },
+    {
+      "path": "/Users/cam/Documents/Codex/2026-10-18/task-2/n3-challenge-references/distrib/miniroot/install.sub",
+      "sha256": "517ff57809632e8106c267483d766f3901d98b2e9ae06fa95949f7e21a824df7"
+    }
+  ],
+  "ledger": [
+    {
+      "id": "D01",
+      "state": "required",
+      "subject": "Scope and packet isolation",
+      "challenge": "Dedicated discovery executor and packet must contain no Go build, patches, package inventory/install, product case or installed-boot dispatch path. No import of full-fixture host; subprocess roles must reload the same dedicated constants.",
+      "evidence_tier": "Source-only boundary; canonical full-fixture code is historical reference.",
+      "required_disposition": "Static allowlist of packet files, child roles, argv, URLs and serial responses; reject unexpected inputs/effects."
+    },
+    {
+      "id": "D02",
+      "state": "required",
+      "subject": "Exact installation input",
+      "challenge": "Only the previously pinned install79.iso plus public manifest/signature, public verification references and pinned installed host tools/firmware. ISO:613474304 bytes SHA256 49786ab82868b6e508a0117c0c1567694a2f6b46caf8972c726868617b8c22fb. No shared cache implementation here.",
+      "evidence_tier": "N2 exact signed input contract; actual bytes currently removed.",
+      "required_disposition": "Freeze new pruned manifest, exact positive/tamper signature verification and downloaded-byte hash; record download/prep timings without implying cache qualification."
+    },
+    {
+      "id": "D03",
+      "state": "required",
+      "subject": "Installer and stop phase",
+      "challenge": "Same recorded 22 installer responses, audited disk/set/completion guards; answer shell at completion. No reboot, halt, reset, installed command or operator passthrough. QEMU -no-reboot supplements phase admission.",
+      "evidence_tier": "Actual retained N1/N2 installer transcript; offline replay cannot prove next native output.",
+      "required_disposition": "Replay actual normalized prompt frames split across chunks; unexpected disk/set/prompt/GENERIC boot, early EOF or duplicate receipt fails."
+    },
+    {
+      "id": "D04",
+      "state": "required",
+      "subject": "SMALL command closure",
+      "challenge": "Use audited RAMDISK executables and builtins only; printf/cmp/wc/sort/ps/awk/tr/uname/id/stat are absent. Public diagnostic code must never execute /mnt/bin or chroot.",
+      "evidence_tier": "Exact authenticated bsd.rd ELF/FFS executable and builtin inventories; dated source interprets options.",
+      "required_disposition": "Enumerate all new commands/flags/builtins including inline controller commands; exact source/image citations; negative removal test."
+    },
+    {
+      "id": "D05",
+      "state": "required",
+      "subject": "Shell/context admission",
+      "challenge": "Record exact /bin/sh SHA256 1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c and bound context to frozen packet before public payload execution.",
+      "evidence_tier": "Authenticated actual-image audit.",
+      "required_disposition": "Check command status as well as bytes; wrong hash/context or nonzero plausible output fails."
+    },
+    {
+      "id": "D06",
+      "state": "required",
+      "subject": "cd1 device creation",
+      "challenge": "RAMDISK initially has no cd1c; MAKEDEV cd1 is the only necessary diagnostic setup write and must be disclosed. Require block type and major6/minor66 with command status; no alternate-device fallback.",
+      "evidence_tier": "Exact MAKEDEV and actual device inventory; N2 N2_MEDIA receipt witnessed branch/mount success.",
+      "required_disposition": "Check cd1a/rcd1c confusion, missing utility, MAKEDEV failure, wrong type/major/minor, producer failure; preserve bounded raw metadata."
+    },
+    {
+      "id": "D07",
+      "state": "required",
+      "subject": "Mount records",
+      "challenge": "Capture one bounded mount snapshot/status before decisions. Require exact /dev/rd0a on / ffs local, /dev/sd0a on /mnt ffs writable local, /dev/cd1c on /probe cd9660 read-only local. Option matching is a set, not position. No alias resolution/fallback.",
+      "evidence_tier": "Actual M1a root/target records plus pinned mount.c. Exact native payload mount string still unknown; N2 cause remains inference.",
+      "required_disposition": "Retain raw output even if strict parser rejects it; test local/read-only permutations, duplicate target, DUID annotation, wrong source/type/readonly and nonzero plausible output."
+    },
+    {
+      "id": "D08",
+      "state": "required",
+      "subject": "Read-only installed diagnostics",
+      "challenge": "Collect only explicit public /mnt/etc files and metadata; do not stage/replace rc.conf.local/installurl or invoke native ramdisk.sh. Installer writes themselves are expected.",
+      "evidence_tier": "Pinned install.sub finish_up and actual installer evidence.",
+      "required_disposition": "Allowlist public fstab/myname/installurl/rc.conf.local and release public keys; classify absent/unreadable/nonregular separately. No master.passwd/random.seed/host.random/private keys/password hash export."
+    },
+    {
+      "id": "D09",
+      "state": "required",
+      "subject": "Public keys before first boot",
+      "challenge": "Unbooted /mnt/etc/signify public key files may resolve exact installed bytes before first boot. Record bounded public contents/hash/status. Postboot persistence/runtime identity remain unknown.",
+      "evidence_tier": "Base-set/source presence evidence; actual exact public file payloads pending D1.",
+      "required_disposition": "As-available records must not count missing key as verified key; compare payload only if exact reviewed public reference exists."
+    },
+    {
+      "id": "D10",
+      "state": "required",
+      "subject": "Bounded data and producer status",
+      "challenge": "Every capture/export must preserve producer exit status; dd truncation is transport bounding, not successful complete observation. Enforce maximum record and aggregate sizes and expected inventory.",
+      "evidence_tier": "Past N3 plausible-output/nonzero failures; draft D1 inline dd statuses currently ignored.",
+      "required_disposition": "Inject nonzero cat/sha256/ls/mount/dd with plausible output; oversized/missing/duplicated record or missing diagnostic end fails collection."
+    },
+    {
+      "id": "D11",
+      "state": "required",
+      "subject": "Completion semantics",
+      "challenge": "Context-bound COMPLETE plus fresh post-command RAMDISK prompt proves collection reached its end only. Per-observation pass/fail/unavailable must remain explicit. No native acceptance or full-fixture readiness.",
+      "evidence_tier": "Finite source protocol; actual D1 output pending.",
+      "required_disposition": "Require exact record inventory/statuses; reject stale/wrong/duplicate receipt, END-only or early prompt; reject output implying installed boot."
+    },
+    {
+      "id": "D12",
+      "state": "required",
+      "subject": "Host stop and evidence custody",
+      "challenge": "After complete receipt/prompt, terminate only the owned QEMU child/group; no guest reboot/halt command. Poll/reap own child before argv checks, strict live birth/comm, zombie wait-only, all finalizers, EOF drain and durable evidence.",
+      "evidence_tier": "N2 cleanup evidence and N3 independent lifecycle review; D1 completion path is newly reachable.",
+      "required_disposition": "Mock completed-discovery stop, split receipt/prompt, trailing pipe data, child-exit race, TERM/KILL/reap, guardian recovery, persistence failure and no deletion before handle/group absence."
+    },
+    {
+      "id": "D13",
+      "state": "required",
+      "subject": "Explicit limits",
+      "challenge": "Freeze D1 total/work/cleanup budget and staging/evidence/serial caps. Inherited deadline-900 must match actual D1 reserve. Count actual input/payload ISO duplication within staging; sparse guest disk separately disclosed.",
+      "evidence_tier": "Existing host custody design; D1 exact bounds pending.",
+      "required_disposition": "Time clock starts before initial verification/preparation; canceled/deadline state checked throughout; capacity/identity baseline and postreturn independent observer required."
+    },
+    {
+      "id": "D14",
+      "state": "required",
+      "subject": "Truthful installer effects",
+      "challenge": "Base/man install, disposable root password hash, seeds, bootblocks, kernel randomization and normal installer execution of installed utilities happen before shell diagnostics. No first installed boot/private host-key creation is planned.",
+      "evidence_tier": "Pinned install.sub finish_up; actual previous installer.",
+      "required_disposition": "Effect request must disclose normal disk installation and destruction; do not say no keys/credentials without qualifying root password/seeds and no new host credentials."
+    },
+    {
+      "id": "D15",
+      "state": "open-native",
+      "subject": "Remaining unknowns",
+      "challenge": "Exact payload mount listing and unbooted public file readbacks are discovery targets; first installed boot banner/firmware mapping, persistence, syspatch/package closure, installed process ownership and all product oracles remain open.",
+      "evidence_tier": "N3 28-assumption audit, historical M1a/N1/N2 evidence; mocks are not native evidence.",
+      "required_disposition": "One separately approved RAMDISK-only attempt, no repair/retry/extension. Review outcome before proposing any installed-boot/package/product run."
+    }
+  ]
+}

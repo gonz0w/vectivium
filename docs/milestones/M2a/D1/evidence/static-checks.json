@@ -1,0 +1,22 @@
+{
+  "python_ast_and_shell_syntax": "pass",
+  "files": [
+    "tests/ramdisk_discovery/test_closure.py",
+    "tests/ramdisk_discovery/test_discovery.py",
+    "tests/ramdisk_discovery/test_host.py",
+    "tests/ramdisk_discovery/test_lifecycle.py",
+    "tests/ramdisk_discovery/test_prepare.py",
+    "tests/ramdisk_discovery/test_shell.py",
+    "tests/ramdisk_discovery/test_stop.py",
+    "tools/ramdisk_discovery/bootstrap_checks.sh",
+    "tools/ramdisk_discovery/diagnostics.py",
+    "tools/ramdisk_discovery/discover.sh",
+    "tools/ramdisk_discovery/host.py",
+    "tools/ramdisk_discovery/lifecycle.py",
+    "tools/ramdisk_discovery/serial_driver.py",
+    "tools/ramdisk_discovery/verify_inputs.py"
+  ],
+  "no_execution": "Only syntax parsing; no native/product execution",
+  "historical_and_full_fixture_unchanged": true,
+  "base_commit": "b5d07103f13814a7a8376e6cb16ccda5486bbc5c"
+}

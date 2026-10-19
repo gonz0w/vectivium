@@ -1,0 +1,20 @@
+{
+  "base_commit": "b5d07103f13814a7a8376e6cb16ccda5486bbc5c",
+  "scope": "Runtime executor and affected offline tests; source-only qualification",
+  "files": {
+    "tests/ramdisk_discovery/test_closure.py": "fc405e9a95b6e27e33d47b919bd1ce19bf7cbbadd82cc98a8fd3b638146ed4c7",
+    "tests/ramdisk_discovery/test_discovery.py": "3f9066a70da729824e2981d51c251cf93c872cb6da9a7511a49bd89d946f2091",
+    "tests/ramdisk_discovery/test_host.py": "bd857d64cc23a9d65e54f992284669af0dfe348037c61ef1c8f542f465fa964a",
+    "tests/ramdisk_discovery/test_lifecycle.py": "40db6f93424acc7ad6508817d21df597f69cd37b98f21df3a473a80caf4ce396",
+    "tests/ramdisk_discovery/test_prepare.py": "8ed693764777c57673715d75bca429b157bccee129d6f27be9bf80f02423c817",
+    "tests/ramdisk_discovery/test_shell.py": "2173ea0ff1aec92a0b04aa729bea3818a736d122676e9df2a33f63140348e481",
+    "tests/ramdisk_discovery/test_stop.py": "2339d394bf86d16d5bedfb6ffb9728681804572dfcf7c5face6ad4f47e4c0aea",
+    "tools/ramdisk_discovery/bootstrap_checks.sh": "2426dc121b24fdeb8713246f745c146f401d2f1f3af898ad3a6ad81893b14548",
+    "tools/ramdisk_discovery/diagnostics.py": "6e25f33603b2acef19f8318112f5f8fd71aa827022964f691e313e6c21d92839",
+    "tools/ramdisk_discovery/discover.sh": "fcebc080ac2ae4d02ad17b3241f13ca7bc496730d6926f86a7923e2797beb6db",
+    "tools/ramdisk_discovery/host.py": "0f372440a13ea430fc3513d26a0431388087e6eae5356b15aa9302346d3bee3b",
+    "tools/ramdisk_discovery/lifecycle.py": "51d1ee9bcbf8a94e53dfe97a0aa51f199ffdfa44b7471fd0a199f9f344a6e993",
+    "tools/ramdisk_discovery/serial_driver.py": "d499e4f18ffffe37e3f5e14603355df258b27b829d12f9c754357a0517ee6e22",
+    "tools/ramdisk_discovery/verify_inputs.py": "c1981cd39997184a630efafb17083676ef8315bee62a397e53231dba7886ef76"
+  }
+}

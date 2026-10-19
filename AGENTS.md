@@ -61,3 +61,10 @@ The owner then authorized N3 source-only corrections, realistic offline replay
 and independent challenge of every bootstrap assumption. No new guest is
 authorized. Preserve the missing-raw-mount diagnosis caveat and the open native
 observations in docs/milestones/M2a/N3/. Do not call this fixture dispatch-ready.
+
+The owner subsequently authorized dedicated D1 RAMDISK discovery source, finite
+effect/approval packet and independent review only. Follow docs/milestones/M2a/D1/.
+No guest or download is approved. Stop before first installed boot in the proposed
+entry. Do not expand the held full fixture until native discovery is observed.
+Suite cache/prepared-image contracts belong to the suite coordinator; preserve
+old frozen effects and use reviewed shared contracts before future adoption.

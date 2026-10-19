@@ -25,3 +25,9 @@ The owner explicitly prioritized security and ease over HTTP/3 adoption. No M1â€
 exit depends on O01. A missing/experimental QUIC feature is not a baseline blocker
 or reason to add a second engine. HAProxy remains selected unless evidence shows
 a material required-baseline feasibility or secure-simplicity problem.
+
+The current finite [D1 preparation](milestones/M2a/D1/README.md) is source-only
+setup discovery for M2a. It stops before installed boot and carries no product
+acceptance. Do not expand or dispatch the full fixture before reviewing actual
+bounded discovery under a separately approved exact packet. Shared cache/image
+optimization contracts are owned by the suite coordinator.
