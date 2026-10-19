@@ -1,0 +1,40 @@
+{
+  "kind": "sanitized historical observation summary, not new native evidence",
+  "source_commit": "acd5c337230eab11cc65e15b812c9f334e72b49b",
+  "packet": {
+    "manifest_sha256": "0b2f21f957c609e0245955b8b74a875135f74dc982cc4d9b31ecc113889ae4fb",
+    "freeze_sha256": "4479443985211126f70975f2ef690bf98595ef5daf76d689c8aea0e114a63b37",
+    "plan_sha256": "159399adf7ca87a045b4fc567c117983c3729c2c10544db82dd189bc854e3ad6",
+    "source_commit": "acd5c337230eab11cc65e15b812c9f334e72b49b",
+    "payload_mismatches": []
+  },
+  "original_independent_observer_sha256": "eaa2e51d96eb64d394fcd9b854edf20d98c3b11bd8dc6f7884e5c9a5aabc08bf",
+  "discovery_sha256": "18f93be89398aa7e6e9df352b28ad8ff454ee77dd3ae80a7fa9d64178d94be57",
+  "started_utc": "2026-10-19T01:37:11.237109+00:00",
+  "finished_utc": "2026-10-19T01:38:09.334537+00:00",
+  "observed_from_utc": "2026-10-19T01:39:55.497916+00:00",
+  "observed_to_utc": "2026-10-19T01:39:56.321886+00:00",
+  "diagnostic_records": 27,
+  "collection_complete": true,
+  "safety_invariants_verified": true,
+  "installed_boot_observed": false,
+  "product_acceptance": false,
+  "elapsed_seconds": 58.0974280834198,
+  "evidence_bytes": 48696,
+  "serial_bytes": 28069,
+  "recorded_identity_count": 10,
+  "all_recorded_identities_absent": true,
+  "all_observed_groups_empty": true,
+  "cleanup_independently_confirmed": true,
+  "unrelated_identity_continuity": true,
+  "limits": [
+    "Fresh read-only ps/lsof/path/evidence queries after coordinator return. No candidate code imported/executed, guest command, signals, launch, repair, deletion, Git mutation, network or packet/source change.",
+    "Observer reads state/control and records actual PID/birth/PGID/command before launch where available; final checks every retained recorded identity and relevant group.",
+    "No secure erasure, final EFI/ESP/bootability, product/beta/pledge or broader fixture acceptance claim. Exact public record observations may support later scoped review only."
+  ],
+  "EFI_warning": [
+    "Creating a msdos partition and an OpenBSD partition for rest of sd0...newfs_msdos: /dev/r0000000000000000.i: No such file or directory"
+  ],
+  "final_ESP_health_known": false,
+  "approval_consumed": true
+}

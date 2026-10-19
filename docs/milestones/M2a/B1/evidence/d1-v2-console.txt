@@ -1,0 +1,323 @@
+UEFI firmware (version edk2-stable202408-prebuilt.qemu.org built at 16:28:50 on Sep 12 2024)
+ArmTrngLib could not be correctly initialized.
+Error: Image at 0007FDB6000 start failed: 00000001
+Error: Image at 0007FD6D000 start failed: Not Found
+Error: Image at 0007FCBA000 start failed: Unsupported
+Error: Image at 0007FC3F000 start failed: Not Found
+Error: Image at 0007FB65000 start failed: Aborted
+Tpm2SubmitCommand - Tcg2 - Not Found
+Tpm2GetCapabilityPcrs fail!
+Tpm2SubmitCommand - Tcg2 - Not Found
+BdsDxe: loading Boot0001 "UEFI QEMU QEMU CD-ROM " from PciRoot(0x0)/Pci(0x2,0x0)/Scsi(0x0,0x0)
+BdsDxe: starting Boot0001 "UEFI QEMU QEMU CD-ROM " from PciRoot(0x0)/Pci(0x2,0x0)/Scsi(0x0,0x0)
+disks: sd0* sd1 sd2
+>> OpenBSD/arm64 BOOTAA64 1.24
+|/-\|/-\|/-boot> 
+\|/-\cannot open sd0a:/etc/random.seed: No such file or directory
+booting sd0a:/7.9/arm64/bsd.rd: |/-\|/-\3201768|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\+1344104|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|+12714976/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/+652288-\ [294291|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|+91/+757440-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|+311692/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/]=0x140c928
+FACP APIC PPTT GTDT MCFG SPCR DBG2 IORT 
+Copyright (c) 1982, 1986, 1989, 1991, 1993
+	The Regents of the University of California.  All rights reserved.
+Copyright (c) 1995-2026 OpenBSD. All rights reserved.  https://www.OpenBSD.org
+
+OpenBSD 7.9 (RAMDISK) #211: Wed May  6 18:34:33 MDT 2026
+    deraadt@arm64.openbsd.org:/usr/src/sys/arch/arm64/compile/RAMDISK
+real mem  = 1066655744 (1017MB)
+avail mem = 993226752 (947MB)
+random: boothowto does not indicate good seed
+mainbus0 at root: ACPI
+psci0 at mainbus0: PSCI 1.1
+efi0 at mainbus0: UEFI 2.7
+efi0: EDK II rev 0x10000
+smbios0 at efi0: SMBIOS 3.0.0
+smbios0:
+smbios0: QEMU QEMU Virtual Machine
+cpu0 at mainbus0 mpidr 0: Unknown, MIDR 0x610f0000
+cpu0: 128KB 64b/line 4-way L1 PIPT I-cache, 64KB 64b/line 8-way L1 D-cache
+cpu0: 8192KB 128b/line 16-way L2 cache
+cpu0: TLBIOS+IRANGE,TS+AXFLAG,FHM,DP,SHA3,RDM,Atomic,CRC32,SHA2+SHA512,SHA1,AES+PMULL,I8MM,BF16+EBF,SPECRES,SB,FRINTTS,GPI,LRCPC+LDAPUR,FCMA,JSCVT,API+EPAC2+FPAC+COMBINED,DPB+DCCVADP,ASID16,AFP,SpecSEI,PAN+ATS1E1+EPAN,LO,HPDS,IDS,AT,CSV3,CSV2,DIT,RAS,AdvSIMD+HP,FP+HP,BT
+cpu0: SVE,I8MM,BF16+EBF
+agintc0 at mainbus0 shift 4:4 nirq 1024 nredist 1: "interrupt-controller"
+ampintcmsi0 at agintc0: nspi 64
+agtimer0 at mainbus0: 24000 kHz
+acpi0 at mainbus0: ACPI 6.3
+acpi0: tables DSDT FACP APIC PPTT GTDT MCFG SPCR DBG2 IORT
+acpimcfg0 at acpi0
+acpimcfg0: addr 0x4010000000, bus 0-255
+acpiiort0 at acpi0
+pluart0 at acpi0 COM0 addr 0x9000000/0x1000 irq 33
+pluart0: console
+"QEMU0002" at acpi0 not configured
+"LNRO0005" at acpi0 not configured
+"LNRO0005" at acpi0 not configured
+"LNRO0005" at acpi0 not configured
+"LNRO0005" at acpi0 not configured
+"LNRO0005" at acpi0 not configured
+"LNRO0005" at acpi0 not configured
+"LNRO0005" at acpi0 not configured
+"LNRO0005" at acpi0 not configured
+"LNRO0005" at acpi0 not configured
+"LNRO0005" at acpi0 not configured
+"LNRO0005" at acpi0 not configured
+"LNRO0005" at acpi0 not configured
+"LNRO0005" at acpi0 not configured
+"LNRO0005" at acpi0 not configured
+"LNRO0005" at acpi0 not configured
+"LNRO0005" at acpi0 not configured
+"LNRO0005" at acpi0 not configured
+"LNRO0005" at acpi0 not configured
+"LNRO0005" at acpi0 not configured
+"LNRO0005" at acpi0 not configured
+"LNRO0005" at acpi0 not configured
+"LNRO0005" at acpi0 not configured
+"LNRO0005" at acpi0 not configured
+"LNRO0005" at acpi0 not configured
+"LNRO0005" at acpi0 not configured
+"LNRO0005" at acpi0 not configured
+"LNRO0005" at acpi0 not configured
+"LNRO0005" at acpi0 not configured
+"LNRO0005" at acpi0 not configured
+"LNRO0005" at acpi0 not configured
+"LNRO0005" at acpi0 not configured
+"LNRO0005" at acpi0 not configured
+acpipci0 at acpi0 PCI0
+pci0 at acpipci0
+"Red Hat Host" rev 0x00 at pci0 dev 0 function 0 not configured
+virtio0 at pci0 dev 1 function 0 "Qumranet Virtio Storage" rev 0x00
+vioblk0 at virtio0
+virtio0: msix per-VQ
+scsibus0 at vioblk0: 1 targets
+sd0 at scsibus0 targ 0 lun 0: <VirtIO, Block Device, >
+sd0: 8192MB, 512 bytes/sector, 16777216 sectors
+virtio1 at pci0 dev 2 function 0 "Qumranet Virtio SCSI" rev 0x00
+vioscsi0 at virtio1: qsize 256
+virtio1: msix per-VQ
+scsibus1 at vioscsi0: 255 targets
+cd0 at scsibus1 targ 0 lun 0: <QEMU, QEMU CD-ROM, 2.5+> removable
+cd1 at scsibus1 targ 1 lun 0: <QEMU, QEMU CD-ROM, 2.5+> removable
+"ACPI0013" at acpi0 not configured
+"PNP0C0C" at acpi0 not configured
+"PNP0C33" at acpi0 not configured
+softraid0 at root
+scsibus2 at softraid0: 256 targets
+root on rd0a swap on rd0b dump on rd0b
+WARNING: CHECK AND RESET THE DATE!
+erase ^?, werase ^W, kill ^U, intr ^C, status ^T
+
+Welcome to the OpenBSD/arm64 7.9 installation program.
+(I)nstall, (U)pgrade, (A)utoinstall or (S)hell? i
+At any prompt except password prompts you can escape to a shell by
+typing '!'. Default answers are shown in []'s and are selected by
+pressing RETURN.  You can exit this program at any time by pressing
+Control-C, but this can leave your system in an inconsistent state.
+
+Terminal type? [vt220] 
+System hostname? (short form, e.g. 'foo') vectivium-n1.fixture.invalid
+
+DNS domain name? (e.g. 'example.com') [fixture.invalid] 
+DNS nameservers? (IP address list or 'none') [none] none
+
+Password for root account? (will not echo) 
+Password for root account? (again) 
+Start sshd(8) by default? [yes] no
+Setup a user? (enter a lower-case loginname, or 'no') [no] no
+
+Available disks are: sd0.
+Which disk is the root disk? ('?' for details) [sd0] sd0
+Encrypt the root disk with a (p)assphrase or (k)eydisk? [no] no
+MBR has invalid signature; not showing it.
+Use (W)hole disk or (E)dit the MBR? [whole] whole
+Creating a msdos partition and an OpenBSD partition for rest of sd0...newfs_msdos: /dev/r0000000000000000.i: No such file or directory
+done.
+The auto-allocated layout for sd0 is:
+#                size           offset  fstype [fsize bsize   cpg]
+  a:          1074.0M           565248  4.2BSD   2048 16384     1 # /
+  b:           256.0M          2764768    swap                    
+  c:          8192.0M                0  unused                    
+  d:          3072.0M          3289056  4.2BSD   2048 16384     1 # /usr
+  e:          2048.0M          9580512  4.2BSD   2048 16384     1 # /home
+  i:           260.0M            32768   MSDOS                    
+Use (A)uto layout, (E)dit auto layout, or create (C)ustom layout? [a] a
+/dev/rsd0a: 1074.0MB in 2199520 sectors of 512 bytes
+6 cylinder groups of 202.50MB, 12960 blocks, 25920 inodes each
+/dev/rsd0e: 2048.0MB in 4194304 sectors of 512 bytes
+11 cylinder groups of 202.50MB, 12960 blocks, 25920 inodes each
+/dev/rsd0d: 3072.0MB in 6291456 sectors of 512 bytes
+16 cylinder groups of 202.50MB, 12960 blocks, 25920 inodes each
+/dev/sd0a (956dcaa81ef62bdd.a) on /mnt type ffs (rw, asynchronous, local)
+/dev/sd0e (956dcaa81ef62bdd.e) on /mnt/home type ffs (rw, asynchronous, local, nodev, nosuid)
+/dev/sd0d (956dcaa81ef62bdd.d) on /mnt/usr type ffs (rw, asynchronous, local, nodev)
+
+Let's install the sets!
+Location of sets? (cd0 cd1 disk or 'done') [cd0] cd0
+Pathname to the sets? (or 'done') [7.9/arm64] 
+
+Select sets by entering a set name, a file name pattern or 'all'. De-select
+sets by prepending a '-', e.g.: '-game*'. Selected sets are labelled '[X]'.
+    [X] bsd           [X] comp79.tgz    [X] xbase79.tgz   [X] xserv79.tgz
+    [X] bsd.rd        [X] man79.tgz     [X] xshare79.tgz
+    [X] base79.tgz    [X] game79.tgz    [X] xfont79.tgz
+Set name(s)? (or 'abort' or 'done') [done] -comp* -game* -x*
+    [X] bsd           [ ] comp79.tgz    [ ] xbase79.tgz   [ ] xserv79.tgz
+    [X] bsd.rd        [X] man79.tgz     [ ] xshare79.tgz
+    [X] base79.tgz    [ ] game79.tgz    [ ] xfont79.tgz
+Set name(s)? (or 'abort' or 'done') [done] done
+Directory does not contain SHA256.sig. Continue without verification? [no] yes
+Installing bsd            0% |                          |     0       --:-- ETAInstalling bsd          100% |**************************| 19090 KB    00:00    
+Installing bsd.rd         0% |                          |     0       --:-- ETAInstalling bsd.rd       100% |**************************| 18293 KB    00:00    
+Installing base79.tgz     0% |                          |     0       --:-- ETAInstalling base79.tgz     7% |*                         | 27776 KB    00:12 ETAInstalling base79.tgz    14% |***                       | 54912 KB    00:11 ETAInstalling base79.tgz    22% |*****                     | 81920 KB    00:10 ETAInstalling base79.tgz    29% |*******                   |   106 MB    00:09 ETAInstalling base79.tgz    35% |*********                 |   127 MB    00:09 ETAInstalling base79.tgz    45% |***********               |   165 MB    00:07 ETAInstalling base79.tgz    58% |***************           |   212 MB    00:04 ETAInstalling base79.tgz    71% |******************        |   260 MB    00:03 ETAInstalling base79.tgz    84% |*********************     |   306 MB    00:01 ETAInstalling base79.tgz    97% |************************* |   352 MB    00:00 ETAInstalling base79.tgz   100% |**************************|   361 MB    00:10    
+Extracting etc.tgz        0% |                          |     0       --:-- ETAExtracting etc.tgz      100% |**************************|   269 KB    00:00    
+Installing man79.tgz      0% |                          |     0       --:-- ETAInstalling man79.tgz    100% |**************************|  8417 KB    00:00    
+Installing BUILDINFO      0% |                          |     0       --:-- ETAInstalling BUILDINFO    100% |**************************|    54       00:00    
+Location of sets? (cd0 cd1 disk or 'done') [done] done
+
+What timezone are you in? ('?' for list) [Canada/Mountain] UTC
+Saving configuration files... done.
+Making all device nodes... done.
+fw_update: add none; update none
+Relinking to create unique kernel... done.
+
+CONGRATULATIONS! Your OpenBSD install has been successfully completed!
+
+When you login to your new system the first time, please read your mail
+using the 'mail' command.
+
+Exit to (S)hell, (H)alt or (R)eboot? [reboot] s
+To boot the new system, enter 'reboot' at the command prompt.
+
+vectivium-n1# S=0; E=0; D=$( { cd /dev && /bin/sh MAKEDEV cd1 && ls -ln /dev/c/sh MAKEDEV cd1 && ls -ln /dev/c                                              <d1c; } 2>&1) || S=$?; print -r -- "D1_DEVICE_B2>&1) || S=$?; print -r -- "D1_DEVICE_B                                       <EGIN status=$S bytes=${#D}"; print -r -EGIN status=$S bytes=${#D}"; print -r -                                       <- "$D" | dd bs=1 count=1024 2>/dev/null- "$D" | dd bs=1 count=1024 2>/dev/null                                       < || E=1; print -r -- ""; print -r -- D1 || E=1; print -r -- ""; print -r -- D1                                       <_DEVICE_END; if test "$E" = 0 && test "_DEVICE_END; if test "$E" = 0 && test "                                       <$S" = 0 && test ${#D} -le 1024; then se$S" = 0 && test ${#D} -le 1024; then se                                       <t -- $D; test "${1#b}" != "$1" && test t -- $D; test "${1#b}" != "$1" && test                                        <"$5" = 6, && test "$6" = 66 && print -r"$5" = 6, && test "$6" = 66 && print -r                                       < -- D1_DEVICE_READY_0b2f21f957c609e0245 -- D1_DEVICE_READY_0b2f21f957c609e0245                                       <955b8b74a875135f74dc982cc4d9b31ecc11388955b8b74a875135f74dc982cc4d9b31ecc11388                                       <9ae4fb || print -r -- "D1_FAIL device-i9ae4fb || print -r -- "D1_FAIL device-i                                       <dentity"; else print -r -- "D1_FAIL devdentity"; else print -r -- "D1_FAIL dev                                       <ice-observation"; fi
+D1_DEVICE_BEGIN status=0 bytes=48
+brw-r-----  1 0  5  6, 66 Oct 19 01:38 /dev/cd1c
+
+D1_DEVICE_END
+D1_DEVICE_READY_0b2f21f957c609e0245955b8b74a875135f74dc982cc4d9b31ecc113889ae4fb
+vectivium-n1# S=0; E=0; D=$(mkdir /probe 2>&1 && mount_cd9660 -o ro /dev/cd1c && mount_cd9660 -o ro /dev/cd1c                                               </probe 2>&1) || S=$?; print -r -- "D1_MOUNT_CO2>&1) || S=$?; print -r -- "D1_MOUNT_CO                                       <MMAND_BEGIN status=$S bytes=${#D}"; priMMAND_BEGIN status=$S bytes=${#D}"; pri                                       <nt -r -- "$D" | dd bs=1 count=1024 2>/dnt -r -- "$D" | dd bs=1 count=1024 2>/d                                       <ev/null || E=1; print -r -- ""; print -ev/null || E=1; print -r -- ""; print -                                       <r -- D1_MOUNT_COMMAND_END; T=0; A=$(mour -- D1_MOUNT_COMMAND_END; T=0; A=$(mou                                       <nt 2>&1) || T=$?; print -r -- "D1_MOUNTnt 2>&1) || T=$?; print -r -- "D1_MOUNT                                       <_TABLE_BEGIN status=$T bytes=${#A}"; pr_TABLE_BEGIN status=$T bytes=${#A}"; pr                                       <int -r -- "$A" | dd bs=1 count=4096 2>/int -r -- "$A" | dd bs=1 count=4096 2>/                                       <dev/null || E=1; print -r -- ""; print dev/null || E=1; print -r -- ""; print                                        <-r -- D1_MOUNT_TABLE_END; if test "$E" -r -- D1_MOUNT_TABLE_END; if test "$E"                                        <= 0 && test "$S" = 0 && test "$T" = 0 &= 0 && test "$S" = 0 && test "$T" = 0 &                                       <& test -n "$A" && test ${#D} -le 1024 && test -n "$A" && test ${#D} -le 1024 &                                       <& test ${#A} -le 4096; then print -r --& test ${#A} -le 4096; then print -r --                                       < D1_MEDIA_READY_0b2f21f957c609e0245955b D1_MEDIA_READY_0b2f21f957c609e0245955b                                       <8b74a875135f74dc982cc4d9b31ecc113889ae48b74a875135f74dc982cc4d9b31ecc113889ae4                                       <fb; else print -r -- "D1_FAIL media-obsfb; else print -r -- "D1_FAIL media-obs                                       <ervation"; fi
+D1_MOUNT_COMMAND_BEGIN status=0 bytes=0
+
+
+D1_MOUNT_COMMAND_END
+D1_MOUNT_TABLE_BEGIN status=0 bytes=268
+/dev/rd0a on / type ffs (local)
+/dev/sd0a on /mnt type ffs (asynchronous, local)
+/dev/sd0e on /mnt/home type ffs (asynchronous, local, nodev, nosuid)
+/dev/sd0d on /mnt/usr type ffs (asynchronous, local, nodev)
+/dev/cd1c on /probe type cd9660 (local, read-only, norrip)
+
+D1_MOUNT_TABLE_END
+D1_MEDIA_READY_0b2f21f957c609e0245955b8b74a875135f74dc982cc4d9b31ecc113889ae4fb
+vectivium-n1# /bin/sh /probe/discover.sh 0b2f21f957c609e0245955b8b74a875135f741f957c609e0245955b8b74a875135f74                                              <dc982cc4d9b31ecc113889ae4fb
+D1_OBSERVATIONS_BEGIN 0b2f21f957c609e0245955b8b74a875135f74dc982cc4d9b31ecc113889ae4fb
+D1_SHELL_SHA256 1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c
+N3_MOUNT_DIAG_BEGIN status=0 bytes=268
+/dev/rd0a on / type ffs (local)
+/dev/sd0a on /mnt type ffs (asynchronous, local)
+/dev/sd0e on /mnt/home type ffs (asynchronous, local, nodev, nosuid)
+/dev/sd0d on /mnt/usr type ffs (asynchronous, local, nodev)
+/dev/cd1c on /probe type cd9660 (local, read-only, norrip)
+
+N3_MOUNT_DIAG_END
+D1_REQUIRED ramdisk-root=matched
+D1_REQUIRED installed-target=matched
+D1_REQUIRED payload-readonly=matched
+D1_METADATA_BEGIN path=/mnt status=0 bytes=42
+drwxr-xr-x  13 0  0  512 Oct 19 01:38 /mnt
+
+D1_METADATA_END
+D1_METADATA_BEGIN path=/mnt/etc status=0 bytes=47
+drwxr-xr-x  22 0  0  1536 Oct 19 01:38 /mnt/etc
+
+D1_METADATA_END
+D1_METADATA_BEGIN path=/mnt/etc/signify status=0 bytes=54
+drwxr-xr-x  2 0  0  1536 May  6 22:48 /mnt/etc/signify
+
+D1_METADATA_END
+D1_METADATA_BEGIN path=/mnt/bsd status=0 bytes=50
+-rwx------  1 0  0  19527656 Oct 19 01:38 /mnt/bsd
+
+D1_METADATA_END
+D1_METADATA_BEGIN path=/mnt/bsd.rd status=0 bytes=53
+-rw-------  1 0  0  18732300 Oct 19 01:37 /mnt/bsd.rd
+
+D1_METADATA_END
+D1_METADATA_BEGIN path=/mnt/etc/rc.conf.local status=0 bytes=58
+-rw-r--r--  1 0  0  14 Oct 19 01:37 /mnt/etc/rc.conf.local
+
+D1_METADATA_END
+D1_METADATA_BEGIN path=/mnt/etc/installurl status=0 bytes=55
+-rw-r--r--  1 0  0  36 Oct 19 01:37 /mnt/etc/installurl
+
+D1_METADATA_END
+D1_METADATA_BEGIN path=/mnt/etc/fstab status=0 bytes=51
+-rw-r--r--  1 0  0  164 Oct 19 01:37 /mnt/etc/fstab
+
+D1_METADATA_END
+D1_METADATA_BEGIN path=/mnt/etc/myname status=0 bytes=51
+-rw-r--r--  1 0  0  29 Oct 19 01:37 /mnt/etc/myname
+
+D1_METADATA_END
+D1_INSTALLED_SHAPE observed
+D1_PUBLIC_FILE_BEGIN path=/mnt/etc/rc.conf.local status=0 bytes=13
+sshd_flags=NO
+
+D1_PUBLIC_FILE_END
+D1_PUBLIC_FILE_BEGIN path=/mnt/etc/installurl status=0 bytes=35
+https://cdn.openbsd.org/pub/OpenBSD
+
+D1_PUBLIC_FILE_END
+D1_PUBLIC_FILE_BEGIN path=/mnt/etc/fstab status=0 bytes=163
+956dcaa81ef62bdd.b none swap sw
+956dcaa81ef62bdd.a / ffs rw 1 1
+956dcaa81ef62bdd.e /home ffs rw,nodev,nosuid 1 2
+956dcaa81ef62bdd.d /usr ffs rw,wxallowed,nodev 1 2
+
+D1_PUBLIC_FILE_END
+D1_PUBLIC_FILE_BEGIN path=/mnt/etc/myname status=0 bytes=28
+vectivium-n1.fixture.invalid
+
+D1_PUBLIC_FILE_END
+D1_PUBLIC_KEY_BEGIN kind=base status=0 bytes=103
+untrusted comment: openbsd 7.9 base public key
+RWTSdNN9A3yvWNn7mUjXwv9DOCOUnyfuV+mq1iGPIfD+NhN8EYnEQ1at
+
+D1_PUBLIC_KEY_END
+D1_PUBLIC_KEY_BEGIN kind=pkg status=0 bytes=107
+untrusted comment: OpenBSD 7.9 packages public key
+RWSw1kDLJJy6OYgnayEMReLV57z2rzx5jYNCghO+2ARwqd6KuwGFWSn7
+
+D1_PUBLIC_KEY_END
+D1_PUBLIC_KEY_BEGIN kind=syspatch status=0 bytes=107
+untrusted comment: OpenBSD 7.9 syspatch public key
+RWTJmz/ur68S9e26/JVRr7T88lAPZIF3YgZ3w2lDnf/frAxTerC/DrZ6
+
+D1_PUBLIC_KEY_END
+D1_PUBLIC_HASH_BEGIN path=/mnt/etc/rc.conf.local status=0 bytes=64
+ff3e93e7b55da6f22b40ce2c647feeba9b2db9de9cb6bc08a939fef1679e61c4
+
+D1_PUBLIC_HASH_END
+D1_PUBLIC_HASH_BEGIN path=/mnt/etc/installurl status=0 bytes=64
+93d86ed33d7143fd8a21caee8fb910ce958dd0da1a2060f116545e7adc764a01
+
+D1_PUBLIC_HASH_END
+D1_PUBLIC_HASH_BEGIN path=/mnt/etc/fstab status=0 bytes=64
+c7e79a76a2e9824d29afb3da41d7573cdd34ca06fb2ee243e1bfcbd6be26d985
+
+D1_PUBLIC_HASH_END
+D1_PUBLIC_HASH_BEGIN path=/mnt/etc/myname status=0 bytes=64
+814ba44a39b0c76df2eb5f08850db4bc52ad3c7ed713c4d56e3f30166c8f1834
+
+D1_PUBLIC_HASH_END
+D1_PUBLIC_HASH_BEGIN path=/mnt/etc/signify/openbsd-79-base.pub status=0 bytes=64
+b7ee8e7981549a1f707a4ed05115a99959a5f9e34b9bed9f9a098be17dd7e4b1
+
+D1_PUBLIC_HASH_END
+D1_PUBLIC_HASH_BEGIN path=/mnt/etc/signify/openbsd-79-pkg.pub status=0 bytes=64
+d130d7a56d927974194c71b0e25f5929c6e11dca73fb604cfccca64c6ae1d85c
+
+D1_PUBLIC_HASH_END
+D1_PUBLIC_HASH_BEGIN path=/mnt/etc/signify/openbsd-79-syspatch.pub status=0 bytes=64
+68aa67092732966f152fb832d2f34a256e4b0bc4759d5b74a79ead8eb8435fed
+
+D1_PUBLIC_HASH_END
+D1_OBSERVATIONS_END
+D1_COMPLETE 0b2f21f957c609e0245955b8b74a875135f74dc982cc4d9b31ecc113889ae4fb
+vectivium-n1# qemu-system-aarch64: terminating on signal 15 from pid 89783 (<unknown process>)

@@ -2,8 +2,8 @@
 import re
 from pathlib import PurePosixPath
 
-SCRIPT_SHA256 = '50799f090c087d77e6d15c987bc8a3b781ba0e07e214613c82d7e9f61504d0ba'
-SHARED_SHA256 = '2426dc121b24fdeb8713246f745c146f401d2f1f3af898ad3a6ad81893b14548'
+SCRIPT_SHA256 = '17090bb6334dbc422a4e3ee86e6a417971b18fe25b30522307e39a0ce0d3f084'
+SHARED_SHA256 = '1bb976d5f11e699970a67f61d31ac60caca96bc1b0025e1cb9c0ca664c3cddd2'
 
 # Includes the reachable controller cd/MAKEDEV cd1 path, not unrelated dodisk().
 BUILTIN_REQUIRED = {'set','umask','export','print','exit','test','case','.','read','return','break',':','continue','cd','[','echo'}

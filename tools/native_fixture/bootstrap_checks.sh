@@ -50,6 +50,7 @@ vx_mount_require() {
             case $VX_FLAG in ' '*) VX_FLAG=${VX_FLAG#' '};; esac
             case $VX_FLAG in
             read-only) VX_RO=1;; rw) VX_RW=1;; local) VX_LOCAL=1;;
+            norrip) test "$VX_TYPE" = cd9660 || return 1;;
             asynchronous|synchronous|nodev|nosuid|noexec|noatime|wxallowed|softdep) ;;
             *) return 1;;
             esac
@@ -90,4 +91,39 @@ vx_public_key_equal() {
     VX_KEY_TAIL_LEFT=$(sed -n '3,$p' "$1") || return 1
     VX_KEY_TAIL_RIGHT=$(sed -n '3,$p' "$2") || return 1
     test "$VX_KEY_TAIL_LEFT" = '' && test "$VX_KEY_TAIL_RIGHT" = ''
+}
+
+# Before persistent bootstrap effects, validate the fixed directory ancestry and
+# every permitted installed submount; no optional diagnostic interpretation here.
+vx_bootstrap_target() {
+    for VX_PATH in /mnt /mnt/etc /mnt/etc/signify; do
+        test -d "$VX_PATH" && test ! -L "$VX_PATH" || return 1
+    done
+    print -r -- "$VX_MOUNTS" | {
+    while IFS= read -r VX_ROW; do
+        case $VX_ROW in
+        *' on /mnt type '*) ;;
+        *' on /mnt/usr type '*) ;;
+        *' on /mnt/home type '*) ;;
+        *' on /mnt/'*) return 1;;
+        esac
+    done
+    } || return 1
+    vx_mount_require /dev/sd0d /mnt/usr ffs rw || return 1
+    vx_mount_require /dev/sd0e /mnt/home ffs rw || return 1
+}
+
+vx_bootstrap_keys() {
+    for VX_KIND in base pkg syspatch; do
+        VX_KEY=/mnt/etc/signify/openbsd-79-$VX_KIND.pub
+        test -f "$VX_KEY" && test ! -L "$VX_KEY" || return 1
+        VX_HASH=$(sha256 -q "$VX_KEY") || return 1
+        case $VX_KIND in
+        base) VX_EXPECTED=b7ee8e7981549a1f707a4ed05115a99959a5f9e34b9bed9f9a098be17dd7e4b1;;
+        pkg) VX_EXPECTED=d130d7a56d927974194c71b0e25f5929c6e11dca73fb604cfccca64c6ae1d85c;;
+        syspatch) VX_EXPECTED=68aa67092732966f152fb832d2f34a256e4b0bc4759d5b74a79ead8eb8435fed;;
+        esac
+        print -r -- "B1_RAMDISK_KEY $VX_KIND $VX_HASH"
+        test "$VX_HASH" = "$VX_EXPECTED" || return 1
+    done
 }
