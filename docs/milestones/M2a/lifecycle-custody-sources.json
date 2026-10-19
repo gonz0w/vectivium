@@ -21,9 +21,15 @@
       "lineage": "newly-covered-current-source"
     },
     {
+      "path": "docs/milestones/M2a/D1/correction/command-closure.json",
+      "lineage": "newly-covered-current-source",
+      "bytes": 15086,
+      "sha256": "2a3a87cccbd43af53420b15ab54afeef2e2f06ce2e4b37e75e35064787909a34"
+    },
+    {
       "path": "docs/milestones/M2a/lifecycle-custody.md",
-      "bytes": 6378,
-      "sha256": "badd7b327aab657c3b9178073b5e85895669127ce8730597fa8182de72a6e249",
+      "bytes": 6928,
+      "sha256": "660cf014f02a8a47c0ef972abecb9b57098b30c9e421d26b967f3382b27db1af",
       "lineage": "newly-covered-current-source"
     },
     {
@@ -94,8 +100,8 @@
     },
     {
       "path": "tests/native_fixture/test_phase.py",
-      "bytes": 5168,
-      "sha256": "29c0b7e5b824915194c3202130060d43913112c5631c5fa2411af78aca191795",
+      "bytes": 5668,
+      "sha256": "482df78358e58a0d63599bd05d30901ccd4cf9ab0a14e03d723f021d9f40aa2d",
       "lineage": "superseding-current-source"
     },
     {
@@ -130,8 +136,8 @@
     },
     {
       "path": "tests/ramdisk_discovery/test_closure.py",
-      "bytes": 1804,
-      "sha256": "4fdcec57d3141b84d0ea98c2ad71128f31e371857b771f8a33335bafc4e402f4",
+      "bytes": 2941,
+      "sha256": "1d2aa17a1df77402afbeb1b3c6c73496d16eb77781d9684c69ff03bce5ac45c1",
       "lineage": "newly-covered-current-source"
     },
     {
@@ -276,19 +282,25 @@
       "path": "tools/ramdisk_discovery/bootstrap_checks.sh",
       "bytes": 4746,
       "sha256": "b6709a4f70923b459ba06ab0c90402bd04b500ead5beef1bbb8e8bfce0b401f2",
-      "lineage": "newly-covered-current-source"
+      "lineage": "newly-covered-current-source",
+      "historical_discovery_sha256": "b6709a4f70923b459ba06ab0c90402bd04b500ead5beef1bbb8e8bfce0b401f2",
+      "discovery_lineage": "unchanged-historical-source"
     },
     {
       "path": "tools/ramdisk_discovery/diagnostics.py",
       "bytes": 7380,
       "sha256": "33755a7e36d6f5e1fc72e86859c7dde7dc4457cdd270a5f85a69efbd60611dfe",
-      "lineage": "newly-covered-current-source"
+      "lineage": "newly-covered-current-source",
+      "historical_discovery_sha256": "33755a7e36d6f5e1fc72e86859c7dde7dc4457cdd270a5f85a69efbd60611dfe",
+      "discovery_lineage": "unchanged-historical-source"
     },
     {
       "path": "tools/ramdisk_discovery/discover.sh",
       "bytes": 4865,
       "sha256": "6325d238805d39186398c8b44744c72b365d55c21b066cb404d8f1969fbe2f75",
-      "lineage": "newly-covered-current-source"
+      "lineage": "newly-covered-current-source",
+      "historical_discovery_sha256": "6325d238805d39186398c8b44744c72b365d55c21b066cb404d8f1969fbe2f75",
+      "discovery_lineage": "unchanged-historical-source"
     },
     {
       "path": "tools/ramdisk_discovery/handles.py",
@@ -300,13 +312,17 @@
       "path": "tools/ramdisk_discovery/host.py",
       "bytes": 40784,
       "sha256": "94cbf9c4c88318d1b0ed01a655250e87fb2d803272e1dca25a3ac27d82405be9",
-      "lineage": "newly-covered-current-source"
+      "lineage": "newly-covered-current-source",
+      "historical_discovery_sha256": "0e8fb35117170f0e8c45764401c5488a035801d59d58030856d149259b248080",
+      "discovery_lineage": "superseding-current-source"
     },
     {
       "path": "tools/ramdisk_discovery/lifecycle.py",
       "bytes": 10242,
       "sha256": "271fd9ffc6027ddf1f00c47811e3cb8ad6b3a9445c932021c06f6c6d2796f072",
-      "lineage": "newly-covered-current-source"
+      "lineage": "newly-covered-current-source",
+      "historical_discovery_sha256": "51d1ee9bcbf8a94e53dfe97a0aa51f199ffdfa44b7471fd0a199f9f344a6e993",
+      "discovery_lineage": "superseding-current-source"
     },
     {
       "path": "tools/ramdisk_discovery/observation.py",
@@ -318,13 +334,26 @@
       "path": "tools/ramdisk_discovery/serial_driver.py",
       "bytes": 7662,
       "sha256": "d499e4f18ffffe37e3f5e14603355df258b27b829d12f9c754357a0517ee6e22",
-      "lineage": "newly-covered-current-source"
+      "lineage": "newly-covered-current-source",
+      "historical_discovery_sha256": "d499e4f18ffffe37e3f5e14603355df258b27b829d12f9c754357a0517ee6e22",
+      "discovery_lineage": "unchanged-historical-source"
     },
     {
       "path": "tools/ramdisk_discovery/verify_inputs.py",
       "bytes": 1596,
       "sha256": "c1981cd39997184a630efafb17083676ef8315bee62a397e53231dba7886ef76",
-      "lineage": "newly-covered-current-source"
+      "lineage": "newly-covered-current-source",
+      "historical_discovery_sha256": "c1981cd39997184a630efafb17083676ef8315bee62a397e53231dba7886ef76",
+      "discovery_lineage": "unchanged-historical-source"
     }
+  ],
+  "historical_discovery_review": {
+    "path": "docs/milestones/M2a/D1/correction/command-closure.json",
+    "bytes": 15086,
+    "sha256": "2a3a87cccbd43af53420b15ab54afeef2e2f06ce2e4b37e75e35064787909a34"
+  },
+  "superseded_discovery_bindings": [
+    "host.py",
+    "lifecycle.py"
   ]
 }

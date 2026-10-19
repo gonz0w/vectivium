@@ -93,3 +93,10 @@ This is source-review metadata, not a native packet or execution authority.
 Unchanged historical records retain their original byte/hash values; the five
 superseded host/lifecycle/test records are explicitly labeled current revisions.
 Historical B1 qualification does not carry forward to this corrected source.
+The discovery audit likewise preserves its exact historical command-closure
+record and unchanged guest script/command bindings. Its two corrected host-side
+bindings use the current source review and carry no native qualification. The
+second replay exposed this stale discovery binding and an unnecessarily short
+per-suite timeout; both failed outputs remain retained. The outer 240-second work
+and 300-second total cooperative bounds are the sole replay wall-clock owner;
+per-process CPU90, fd64, file8MiB and aggregate64MiB bounds remain unchanged.

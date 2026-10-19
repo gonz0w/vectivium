@@ -25,6 +25,12 @@ class PhaseTests(unittest.TestCase):
         raw=(ROOT/historical['path']).read_bytes()
         self.assertEqual(len(raw),historical['bytes'])
         self.assertEqual(hashlib.sha256(raw).hexdigest(),historical['sha256'])
+        discovery=record['historical_discovery_review']
+        self.assertEqual(discovery['path'],'docs/milestones/M2a/D1/correction/command-closure.json')
+        self.assertEqual(discovery['sha256'],'2a3a87cccbd43af53420b15ab54afeef2e2f06ce2e4b37e75e35064787909a34')
+        discovery_raw=(ROOT/discovery['path']).read_bytes()
+        self.assertEqual(len(discovery_raw),discovery['bytes'])
+        self.assertEqual(hashlib.sha256(discovery_raw).hexdigest(),discovery['sha256'])
         previous=json.loads(raw)
         expected={item['path'] for item in previous['files']}
         for name in ['tools/native_fixture','tools/ramdisk_discovery',
@@ -33,7 +39,7 @@ class PhaseTests(unittest.TestCase):
                 self.assertFalse(path.is_symlink())
                 if path.is_file() and '__pycache__' not in path.parts:
                     expected.add(str(path.relative_to(ROOT)))
-        expected.update(['TESTING.md','docs/milestones/M2a/lifecycle-custody.md'])
+        expected.update(['TESTING.md','docs/milestones/M2a/lifecycle-custody.md',discovery['path']])
         self.assertEqual({item['path'] for item in record['files']},expected)
         self.assertEqual(len(record['files']),len(expected))
         prior={item['path']:item for item in previous['files']}
