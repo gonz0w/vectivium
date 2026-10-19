@@ -24,7 +24,7 @@ sys.dont_write_bytecode = True
 from verify_inputs import checksum_manifest, sha, signed_message
 from lifecycle import CustodyError, drain_group, known, recover_job, run_finalizers
 from serial_driver import ConsoleFilter, Driver, PASSWORD
-from diagnostics import observations, preflight
+from diagnostics import observations, preflight, partial_records, interpretation
 
 PACKET = Path(__file__).resolve().parent.parent
 BASE = Path('/Users/cam/Documents/Codex/2026-10-18/task-2')
@@ -481,9 +481,12 @@ def collect_serial():
     complete=(len(re.findall(r'^D1_COMPLETE '+context+r'\n',text,re.M))==1 and
               text.count('D1_OBSERVATIONS_END\n')==1 and not re.search(r'^D1_FAIL ',text,re.M))
     assert PASSWORD not in text and 'PRIVATE KEY-----' not in text
-    records=[];error=None
-    try:records=preflight(text,'device')+preflight(text,'media')+observations(text,context)
+    records,record_errors=partial_records(text);error=None;assessment=None
+    try:
+        preflight(text,'device');preflight(text,'media');observations(text,context)
+        assessment=interpretation(text)
     except ValueError as failure:error=str(failure);complete=False
+    if record_errors:complete=False
     command_receipt=load(JOB/'evidence/qemu.result.json')
     forbidden_boot=bool(re.search(r'OpenBSD[^\n]*\(GENERIC(?:\.MP)?\)',text))
     envelope_ok=(command_receipt['primary_error'] is None and command_receipt['log_bound_met']
@@ -492,7 +495,7 @@ def collect_serial():
     complete=bool(complete and envelope_ok and not forbidden_boot and command_receipt['discovery_receipt_observed'] and command_receipt['group_absent'])
     put(JOB/'evidence/discovery.json',{'diagnostic_collection_complete':complete,
         'console_sha256':sha(path),'console_bytes':len(raw),'installed_boot_permitted':False,
-        'product_acceptance':False,'optional_records_may_be_missing_or_unreadable':True,'records':records,'diagnostic_error':error,'forbidden_installed_boot_observed':forbidden_boot,'command_envelope_ok':envelope_ok})
+        'product_acceptance':False,'optional_records_may_be_missing_or_unreadable':True,'records':records,'record_errors':record_errors,'interpretation':assessment,'diagnostic_error':error,'forbidden_installed_boot_observed':forbidden_boot,'command_envelope_ok':envelope_ok})
     assert complete,'Discovery failed/incomplete; no repair/retry'
 
 

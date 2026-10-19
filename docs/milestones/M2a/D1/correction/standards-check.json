@@ -1,0 +1,71 @@
+{
+  "revision": "331e2c22027b3da414b7abfa9d2f4ef08925b883",
+  "method": "read-only Git blob hashing; advisory pin unchanged",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "bcad5de7010877a3392ed0dbc6c2ebfb134acb3c7ba757a8f7801d2c77cf2270",
+      "matched": true
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "bcb4cac09b3dcb81a786e8c01027290cbe16815040615a39d97eb6819368b7a4",
+      "matched": true
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "sha256": "7fea2577c7b7a405492e5d4581d4cadab35098548c7b86e43de2021c95e84545",
+      "matched": true
+    },
+    {
+      "path": "GOVERNANCE.md",
+      "sha256": "4e9393ce5ddce1fc87a5dac7e0d12bbc8686f63fc4f96370d1e2afe2f77d4219",
+      "matched": true
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "6930e77961c0cf17e5aae43bb6cffd37cff8d1071dd7ee7978e2f32eac8e52fe",
+      "matched": true
+    },
+    {
+      "path": "docs/implementation-plan.md",
+      "sha256": "b6e67e1170113ef0cd639f62ddbc3083176f087a9f3bb043ce4191bc4fcb6134",
+      "matched": true
+    },
+    {
+      "path": "docs/standards.md",
+      "sha256": "07703134182b284753be762b1cd041458557aabe13c087fb5dfb20ee972b3777",
+      "matched": true
+    },
+    {
+      "path": "docs/ci-architecture.md",
+      "sha256": "a0982ffe8bd0f8cb7f4c6f5016a9ef09e63e02f810923702af582207e172f9fa",
+      "matched": true
+    },
+    {
+      "path": "docs/automation-policy.md",
+      "sha256": "e1cb50223848532da9147f1d53b557f09603deaae6a5dde2f917e57996dd9516",
+      "matched": true
+    },
+    {
+      "path": "docs/local-capacity.md",
+      "sha256": "ee4779168601460544b3edf1053150a12d0b846afd3d208bd1fe43c3261222ea",
+      "matched": true
+    },
+    {
+      "path": "docs/merge-packet.md",
+      "sha256": "38e0f9a05e95ada5ce3cead7a4c71e45b27b267016d525509dc487284e6e1110",
+      "matched": true
+    },
+    {
+      "path": "schemas/adoption-v1.json",
+      "sha256": "670303579b359c153f8c5e1cb191c76afec7882967e621a3829c56470bcbdd50",
+      "matched": true
+    },
+    {
+      "path": "design/bsd-classic-v1.json",
+      "sha256": "e9f1bb755feb7c335dc8ce6850c27fc2d969afbda0459d29fed5f1f2e815384b",
+      "matched": true
+    }
+  ]
+}

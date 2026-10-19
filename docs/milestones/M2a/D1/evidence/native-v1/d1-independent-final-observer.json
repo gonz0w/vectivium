@@ -1,0 +1,501 @@
+{
+  "schema": 1,
+  "kind": "independent-agent-fresh-read-only-D1-post-return-observation",
+  "observed_from_UTC": "2026-10-19T00:25:11.765760+00:00",
+  "observed_to_UTC": "2026-10-19T00:25:12.282549+00:00",
+  "authority": "Explicit one-attempt D1 human approval plus delegated read-only final observer; no retry/repair authority",
+  "packet_manifest_sha256": "0fa7f14cb07b9d1a28ac29fd61230c15613f689206a67dae3a085cff4cfb5f35",
+  "frozen_manifest_unchanged": true,
+  "source_commit": "ac9c0fddd396170b60efec90e95d1a51398a286e",
+  "job": "/Users/cam/Documents/Codex/2026-10-18/task-2/probe-arm64-d1-v1",
+  "sandbox_note": "Initial ordinary ps probe was blocked by outer sandbox; fresh host metadata queries require only the separately authorized read-only observation boundary.",
+  "process_query": {
+    "argv": [
+      "/bin/ps",
+      "-axo",
+      "pid=,lstart=,pgid=,rss=,stat=,command="
+    ],
+    "started_unix": 1792369511.767529,
+    "ended_unix": 1792369511.8153532,
+    "returncode": 0,
+    "stdout_sha256": "aa6b189905ba0dcd9c2b33ab7b586435a5173468c3f3c8d0e2d4081ee3efa818",
+    "stderr": "",
+    "stdout_bytes": 286592
+  },
+  "process_observation_available": true,
+  "recorded_identities": [
+    {
+      "pid": 176,
+      "birth": "Sun Oct 18 18:22:39 2026",
+      "record_sources": [
+        "control/payload-media.json:pid",
+        "evidence/payload-media.result.json/owner:pid"
+      ],
+      "observation_available": true,
+      "PID_absent": true,
+      "exact_identity_absent": true,
+      "current_row": null
+    },
+    {
+      "pid": 179,
+      "birth": "Sun Oct 18 18:22:39 2026",
+      "record_sources": [
+        "control/payload-media.json:guardian_pid",
+        "evidence/payload-media.result.json/owner:guardian_pid"
+      ],
+      "observation_available": true,
+      "PID_absent": true,
+      "exact_identity_absent": true,
+      "current_row": null
+    },
+    {
+      "pid": 220,
+      "birth": "Sun Oct 18 18:22:41 2026",
+      "record_sources": [
+        "control/qemu.json:pid",
+        "evidence/qemu.result.json/owner:pid"
+      ],
+      "observation_available": true,
+      "PID_absent": true,
+      "exact_identity_absent": true,
+      "current_row": null
+    },
+    {
+      "pid": 223,
+      "birth": "Sun Oct 18 18:22:41 2026",
+      "record_sources": [
+        "control/qemu.json:guardian_pid",
+        "evidence/qemu.result.json/owner:guardian_pid"
+      ],
+      "observation_available": true,
+      "PID_absent": true,
+      "exact_identity_absent": true,
+      "current_row": null
+    },
+    {
+      "pid": 99753,
+      "birth": "Sun Oct 18 18:22:23 2026",
+      "record_sources": [
+        "control/base-signature.json:supervisor_pid",
+        "control/base-tamper.json:supervisor_pid",
+        "control/payload-media.json:supervisor_pid",
+        "control/qemu.json:supervisor_pid",
+        "evidence/base-signature.result.json/owner:supervisor_pid",
+        "evidence/base-tamper.result.json/owner:supervisor_pid",
+        "evidence/payload-media.result.json/owner:supervisor_pid",
+        "evidence/prepared.json:coordinator_pid",
+        "evidence/qemu.result.json/owner:supervisor_pid",
+        "state.json:coordinator_pid"
+      ],
+      "observation_available": true,
+      "PID_absent": true,
+      "exact_identity_absent": true,
+      "current_row": null
+    },
+    {
+      "pid": 99758,
+      "birth": "Sun Oct 18 18:22:23 2026",
+      "record_sources": [
+        "evidence/prepared.json:job_guardian_pid",
+        "state.json:job_guardian_pid"
+      ],
+      "observation_available": true,
+      "PID_absent": true,
+      "exact_identity_absent": true,
+      "current_row": null
+    },
+    {
+      "pid": 99773,
+      "birth": "Sun Oct 18 18:22:24 2026",
+      "record_sources": [
+        "control/base-signature.json:pid",
+        "evidence/base-signature.result.json/owner:pid"
+      ],
+      "observation_available": true,
+      "PID_absent": true,
+      "exact_identity_absent": true,
+      "current_row": null
+    },
+    {
+      "pid": 99777,
+      "birth": "Sun Oct 18 18:22:24 2026",
+      "record_sources": [
+        "control/base-signature.json:guardian_pid",
+        "evidence/base-signature.result.json/owner:guardian_pid"
+      ],
+      "observation_available": true,
+      "PID_absent": true,
+      "exact_identity_absent": true,
+      "current_row": null
+    },
+    {
+      "pid": 99799,
+      "birth": "Sun Oct 18 18:22:24 2026",
+      "record_sources": [
+        "control/base-tamper.json:pid",
+        "evidence/base-tamper.result.json/owner:pid"
+      ],
+      "observation_available": true,
+      "PID_absent": true,
+      "exact_identity_absent": true,
+      "current_row": null
+    },
+    {
+      "pid": 99802,
+      "birth": "Sun Oct 18 18:22:24 2026",
+      "record_sources": [
+        "control/base-tamper.json:guardian_pid",
+        "evidence/base-tamper.result.json/owner:guardian_pid"
+      ],
+      "observation_available": true,
+      "PID_absent": true,
+      "exact_identity_absent": true,
+      "current_row": null
+    }
+  ],
+  "identity_count": 10,
+  "all_recorded_identities_absent": true,
+  "group_observations": [
+    {
+      "pgid": 176,
+      "observation_available": true,
+      "members": []
+    },
+    {
+      "pgid": 179,
+      "observation_available": true,
+      "members": []
+    },
+    {
+      "pgid": 220,
+      "observation_available": true,
+      "members": []
+    },
+    {
+      "pgid": 223,
+      "observation_available": true,
+      "members": []
+    },
+    {
+      "pgid": 99753,
+      "observation_available": true,
+      "members": []
+    },
+    {
+      "pgid": 99758,
+      "observation_available": true,
+      "members": []
+    },
+    {
+      "pgid": 99773,
+      "observation_available": true,
+      "members": []
+    },
+    {
+      "pgid": 99777,
+      "observation_available": true,
+      "members": []
+    },
+    {
+      "pgid": 99799,
+      "observation_available": true,
+      "members": []
+    },
+    {
+      "pgid": 99802,
+      "observation_available": true,
+      "members": []
+    }
+  ],
+  "all_observed_groups_empty": true,
+  "group_scope": "PID-equal PGIDs for all recorded coordinator/worker/watcher/jobwatch identities; workers/watchers/jobwatch own sessions. Coordinator actual PGID not separately recorded; no unrecorded PGID custody inferred.",
+  "job_handles_existing_tree": {
+    "argv": [
+      "/usr/sbin/lsof",
+      "-nP",
+      "+D",
+      "/Users/cam/Documents/Codex/2026-10-18/task-2/probe-arm64-d1-v1"
+    ],
+    "started_unix": 1792369511.831553,
+    "ended_unix": 1792369512.020848,
+    "returncode": 1,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": "",
+    "stdout_bytes": 0,
+    "no_handles": true,
+    "matching_output": ""
+  },
+  "job_handles_all_reported_names": {
+    "argv": [
+      "/usr/sbin/lsof",
+      "-nP",
+      "-F",
+      "pfn"
+    ],
+    "started_unix": 1792369512.02088,
+    "ended_unix": 1792369512.265992,
+    "returncode": 0,
+    "stdout_sha256": "c7fb47cae7d78e3a1c0cad10259fb89ad229d31d31d9c0ce0b55d2a617cf1855",
+    "stderr": "",
+    "stdout_bytes": 3524946,
+    "observation_available": true,
+    "matching_job_names": []
+  },
+  "disposable_paths": [
+    {
+      "path": "/Users/cam/Documents/Codex/2026-10-18/task-2/probe-arm64-d1-v1/inputs",
+      "absent": true
+    },
+    {
+      "path": "/Users/cam/Documents/Codex/2026-10-18/task-2/probe-arm64-d1-v1/work",
+      "absent": true
+    },
+    {
+      "path": "/Users/cam/Documents/Codex/2026-10-18/task-2/probe-arm64-d1-v1/run",
+      "absent": true
+    }
+  ],
+  "unrelated_VM_baseline_sha256": "4dfae960f8627b475418d4297eee86b0d8ad5b518101406bc3efeb282fd701d3",
+  "unrelated_VMs": [
+    {
+      "pid": 25341,
+      "initial_birth": "Fri Oct 16 07:03:06 2026",
+      "initial_pgid": 25341,
+      "initial_comm": "qemu-system-x86_64",
+      "fresh_row": {
+        "pid": 25341,
+        "birth": "Fri Oct 16 07:03:06 2026",
+        "pgid": 25341,
+        "rss_kib": 3470496,
+        "state": "Ss",
+        "command_sha256": "b4b97fb35d1c0926a476a492bdd8281f4422f4e155bfc695c017b3d38db3369d"
+      },
+      "fresh_comm": "qemu-system-x86_64",
+      "birth_pgid_comm_unchanged": true,
+      "comm_query": {
+        "argv": [
+          "/bin/ps",
+          "-p",
+          "25341",
+          "-o",
+          "comm="
+        ],
+        "started_unix": 1792369511.817385,
+        "ended_unix": 1792369511.820887,
+        "returncode": 0,
+        "stdout_sha256": "0323a9d4b87824b99b7595d85730f2afd46d7a635225db803d2e039e195be134",
+        "stderr": "",
+        "stdout_bytes": 19
+      }
+    },
+    {
+      "pid": 44720,
+      "initial_birth": "Tue Oct 13 08:28:32 2026",
+      "initial_pgid": 44720,
+      "initial_comm": "qemu-system-aarch64",
+      "fresh_row": {
+        "pid": 44720,
+        "birth": "Tue Oct 13 08:28:32 2026",
+        "pgid": 44720,
+        "rss_kib": 3765872,
+        "state": "Ss",
+        "command_sha256": "0435d64622ba1588e39414d24ff6c6614224f31330db7a34acda97f4eaa49f7e"
+      },
+      "fresh_comm": "qemu-system-aarch64",
+      "birth_pgid_comm_unchanged": true,
+      "comm_query": {
+        "argv": [
+          "/bin/ps",
+          "-p",
+          "44720",
+          "-o",
+          "comm="
+        ],
+        "started_unix": 1792369511.8209128,
+        "ended_unix": 1792369511.823858,
+        "returncode": 0,
+        "stdout_sha256": "a2e4a1983f95f978a6dbf81c5280d966cb0cbb48d47d9e181e6fb0bad0353aaf",
+        "stderr": "",
+        "stdout_bytes": 20
+      }
+    },
+    {
+      "pid": 44722,
+      "initial_birth": "Tue Oct 13 08:28:32 2026",
+      "initial_pgid": 44722,
+      "initial_comm": "qemu-system-aarch64",
+      "fresh_row": {
+        "pid": 44722,
+        "birth": "Tue Oct 13 08:28:32 2026",
+        "pgid": 44722,
+        "rss_kib": 2546416,
+        "state": "Ss",
+        "command_sha256": "e875e4d40ab08a19d390cfe1144ad0b676f73428e2893a91cbea8476ed0b8f47"
+      },
+      "fresh_comm": "qemu-system-aarch64",
+      "birth_pgid_comm_unchanged": true,
+      "comm_query": {
+        "argv": [
+          "/bin/ps",
+          "-p",
+          "44722",
+          "-o",
+          "comm="
+        ],
+        "started_unix": 1792369511.823879,
+        "ended_unix": 1792369511.826729,
+        "returncode": 0,
+        "stdout_sha256": "a2e4a1983f95f978a6dbf81c5280d966cb0cbb48d47d9e181e6fb0bad0353aaf",
+        "stderr": "",
+        "stdout_bytes": 20
+      }
+    },
+    {
+      "pid": 55197,
+      "initial_birth": "Fri Oct 16 07:13:53 2026",
+      "initial_pgid": 55197,
+      "initial_comm": "qemu-system-x86_64",
+      "fresh_row": {
+        "pid": 55197,
+        "birth": "Fri Oct 16 07:13:53 2026",
+        "pgid": 55197,
+        "rss_kib": 4335824,
+        "state": "Ss",
+        "command_sha256": "3d891976aa99a8a99c885ed5883c05915f3642083b1bdf57623efb49c139085d"
+      },
+      "fresh_comm": "qemu-system-x86_64",
+      "birth_pgid_comm_unchanged": true,
+      "comm_query": {
+        "argv": [
+          "/bin/ps",
+          "-p",
+          "55197",
+          "-o",
+          "comm="
+        ],
+        "started_unix": 1792369511.826752,
+        "ended_unix": 1792369511.829133,
+        "returncode": 0,
+        "stdout_sha256": "0323a9d4b87824b99b7595d85730f2afd46d7a635225db803d2e039e195be134",
+        "stderr": "",
+        "stdout_bytes": 19
+      }
+    },
+    {
+      "pid": 88355,
+      "initial_birth": "Fri Oct 16 18:56:40 2026",
+      "initial_pgid": 88355,
+      "initial_comm": "qemu-system-x86_64",
+      "fresh_row": {
+        "pid": 88355,
+        "birth": "Fri Oct 16 18:56:40 2026",
+        "pgid": 88355,
+        "rss_kib": 5526448,
+        "state": "Ss",
+        "command_sha256": "a9370113c58763dddaf990fbbc4431039521de033ebf7f638420f66d3604f8c2"
+      },
+      "fresh_comm": "qemu-system-x86_64",
+      "birth_pgid_comm_unchanged": true,
+      "comm_query": {
+        "argv": [
+          "/bin/ps",
+          "-p",
+          "88355",
+          "-o",
+          "comm="
+        ],
+        "started_unix": 1792369511.829155,
+        "ended_unix": 1792369511.831529,
+        "returncode": 0,
+        "stdout_sha256": "0323a9d4b87824b99b7595d85730f2afd46d7a635225db803d2e039e195be134",
+        "stderr": "",
+        "stdout_bytes": 19
+      }
+    }
+  ],
+  "unrelated_identity_continuity": true,
+  "unrelated_limit": "Baseline supplies birth/PGID/comm, not full argv; no full-argv continuity claim.",
+  "timing": {
+    "started_unix": 1792369343.7675898,
+    "work_cutoff_unix": 1792370243.7675898,
+    "deadline_unix": 1792371143.7675898,
+    "finished_unix": 1792369388.150358,
+    "retained_elapsed_seconds": 44.38276815414429,
+    "finished_before_deadline": true,
+    "finished_before_work_cutoff": true,
+    "observation_before_deadline": true
+  },
+  "retained_files": {
+    "regular_nodes_only": true,
+    "file_count": 37,
+    "evidence_bytes": 39393,
+    "evidence_limit": 8388608,
+    "serial_bytes": 24108,
+    "serial_limit": 1048576,
+    "control_bytes_separate": 7135,
+    "all_retained_job_bytes": 48179,
+    "evidence_within_cap": true,
+    "serial_within_cap": true
+  },
+  "outcome": {
+    "classification": "FAILED_DISCOVERY_NOT_NATIVE_ACCEPTANCE",
+    "installer_completed_marker_observed": true,
+    "terminal_failure_lines": [
+      "D1_FAIL payload-source"
+    ],
+    "actual_payload_mount_lines": [
+      "/dev/cd1c on /probe type cd9660 (local, read-only, norrip)",
+      "/dev/cd1c on /probe type cd9660 (local, read-only, norrip)"
+    ],
+    "required_check_lines_observed": [
+      "D1_REQUIRED ramdisk-root=matched",
+      "D1_REQUIRED installed-target=matched"
+    ],
+    "whole_generic_banner_observed": false,
+    "diagnostic_collection_complete": false,
+    "forbidden_installed_boot_observed_by_collector": false,
+    "public_record_headers_observed": 0,
+    "qemu_primary_error": {
+      "type": "SerialError",
+      "error": "Discovery failure or forbidden installed boot"
+    },
+    "qemu_reap_status": 0,
+    "qemu_guard_status": 0,
+    "qemu_cleanup_errors": [],
+    "console_sha256": "06b3fbf9077eeac3023d8f838ce3c57346884f26f5c44eace6dc6a164a54475f",
+    "retained_installer_warning_lines": [
+      "Creating a msdos partition and an OpenBSD partition for rest of sd0...newfs_msdos: /dev/r0000000000000000.i: No such file or directory"
+    ],
+    "install_completion_limit": "Installer reported completion after a retained newfs_msdos warning. No installed boot or bootability verification occurred; completion marker is not proof of complete/bootable installed state."
+  },
+  "cleanup_independently_confirmed": true,
+  "input_record_hashes": {
+    "cancel.json": "58f7e11f3ab3261b11dd55ae0ea74bf4d62b8302aea5e2ff840807dee8170d55",
+    "control/base-signature.json": "f78b8a3a86e41a75d82883acea16338a8d694a9b44943da6368a879268fffd59",
+    "control/base-signature.watch.json": "5f0f096730a7c6b918e9d4d762876363c9be2514d2a32410fc0a3822867b2e61",
+    "control/base-tamper.json": "d74d9fb4fdd1317d411e069056512164a45b34e503347ef775961ee1bb6b283a",
+    "control/base-tamper.watch.json": "5d7fe377437ffcf2845ed431549895dd067e5cfa4ce86f9f31cb5b16651871a7",
+    "control/payload-media.json": "c57079a56583b66d9da1b15646fca588deed583df2c73c6118ca66f508b77656",
+    "control/payload-media.watch.json": "6bd66651d48e550f3fa74700929ae7660644ad3b1580b6ddc4e6fa6052bb3b21",
+    "control/qemu.json": "362e7b106839f711fc2e5009124b293766d2cce2b06dd3212fe24086a12ba01b",
+    "control/qemu.watch.json": "52c25bd31b5ef0c1eee551ce4567197a3d515e2b136e181781c093a7af4e37de",
+    "evidence/base-signature.result.json": "fda194d8b99c9863c2974b5e0f0ecd56ade0020bc670d82ce0123f4c7e466b7f",
+    "evidence/base-tamper.result.json": "cdc790312ad59ae3b0070a201e8a53fa2dfd0efbca641f5e2969aeaef94835c5",
+    "evidence/capacity-initial.json": "2bfa4800a4e29716467311ecd73096d4bb23b5ea6fba2c4ddf5505875d6c3e66",
+    "evidence/capacity-launch.json": "602806882ccafa7c97df6896272ae15c45d6607d774274d2e799d789200ae643",
+    "evidence/cleanup-attempt.json": "7a6ab93632870a7ecc89a7607ce9480421b498f6a2a1cabf011dc4d7a13033a6",
+    "evidence/cleanup.json": "257c639b0cacfe25a786b0ee43cf9cfb4898ee5eed2cd73348b8496f21538a29",
+    "evidence/discovery.json": "042bf2126f047ed9604c35225b9b5d949bd471706e03750390079811f7955931",
+    "evidence/native-finalizers.json": "58f174f2346522f67237f7b2e1cb7ef58bac68a6123f30f86d0e3222e9a7c0ef",
+    "evidence/payload-media.result.json": "b9ab27014873087c7c0e8934859c78e86c5dde814f8b4cb8d6f8f7cdbc589b44",
+    "evidence/prepared.json": "ad41706a3629c28e5e4b3434b145db7841852e53dc5343a758872797f71ffc83",
+    "evidence/qemu.result.json": "6f41295362ed61742ca48f055ed673726b754d28cc5b52557ca4de31c7dc62fd",
+    "evidence/timings.json": "999692ab3d607f526ec385dddfd271ff34408c9f9c4d28ce91fde8c936566510",
+    "state.json": "5d97461256f8e43c9e32726a208a7cd6840360e38db07ca8e6a876ac9bf7a1fd"
+  },
+  "method_limits": [
+    "Fresh read-only ps/lsof/path/evidence checks after coordinator return; no candidate code imported or executed.",
+    "No signals, stops, launches, retries, repair, deletion, guest commands, Git mutations or packet modifications.",
+    "No secure-erasure, native acceptance, product/beta/security claim. No credential values emitted."
+  ]
+}

@@ -1,5 +1,7 @@
 # D1 behavior and acceptance plan
 
+Historical v1 preparation record. See [native outcome and source correction](correction/README.md) for current state.
+
 This finite source-only plan precedes a separately approved native observation.
 Passing source tests qualifies only review of the proposed entry. No native pass,
 full-fixture dispatch, beta, pledge or product acceptance follows.

@@ -1,0 +1,58 @@
+{
+  "at": "2026-10-19T00:20:49.788692+00:00",
+  "cpus": 18,
+  "load": [
+    3.80322265625,
+    3.51904296875,
+    4.24169921875
+  ],
+  "available_bytes": 69605310464,
+  "disk_free_bytes": 637545639936,
+  "unrelated_vms": [
+    {
+      "pid": 25341,
+      "birth": "Fri Oct 16 07:03:06 2026",
+      "pgid": 25341,
+      "rss_kib": 3470512,
+      "state": "Ss",
+      "comm": "qemu-system-x86_64"
+    },
+    {
+      "pid": 44720,
+      "birth": "Tue Oct 13 08:28:32 2026",
+      "pgid": 44720,
+      "rss_kib": 3765872,
+      "state": "Ss",
+      "comm": "qemu-system-aarch64"
+    },
+    {
+      "pid": 44722,
+      "birth": "Tue Oct 13 08:28:32 2026",
+      "pgid": 44722,
+      "rss_kib": 2546416,
+      "state": "Ss",
+      "comm": "qemu-system-aarch64"
+    },
+    {
+      "pid": 55197,
+      "birth": "Fri Oct 16 07:13:53 2026",
+      "pgid": 55197,
+      "rss_kib": 4335824,
+      "state": "Ss",
+      "comm": "qemu-system-x86_64"
+    },
+    {
+      "pid": 88355,
+      "birth": "Fri Oct 16 18:56:40 2026",
+      "pgid": 88355,
+      "rss_kib": 5526448,
+      "state": "Ss",
+      "comm": "qemu-system-x86_64"
+    }
+  ],
+  "hash_checks_passed": true,
+  "packet_manifest_sha256": "0fa7f14cb07b9d1a28ac29fd61230c15613f689206a67dae3a085cff4cfb5f35",
+  "source_commit": "ac9c0fddd396170b60efec90e95d1a51398a286e",
+  "independent_observer": "/root/independent_review ready before launch",
+  "read_only_preflight": true
+}

@@ -1,0 +1,62 @@
+{
+  "exit_code": 1,
+  "post_stop_bytes": null,
+  "discovery_receipt_observed": false,
+  "owner": {
+    "pid": 99799,
+    "birth": "Sun Oct 18 18:22:24 2026",
+    "supervisor_pid": 99753,
+    "supervisor_birth": "Sun Oct 18 18:22:23 2026",
+    "argv": [
+      "/opt/homebrew/Cellar/openssl@3/3.6.3/bin/openssl",
+      "pkeyutl",
+      "-verify",
+      "-pubin",
+      "-keyform",
+      "DER",
+      "-inkey",
+      "/Users/cam/Documents/Codex/2026-10-18/task-2/probe-arm64-d1-v1/work/verification/base.der",
+      "-rawin",
+      "-in",
+      "/Users/cam/Documents/Codex/2026-10-18/task-2/probe-arm64-d1-v1/work/verification/base.message",
+      "-sigfile",
+      "/Users/cam/Documents/Codex/2026-10-18/task-2/probe-arm64-d1-v1/work/verification/base.sig"
+    ],
+    "environment": {
+      "PATH": "/usr/bin:/bin:/usr/sbin:/sbin",
+      "HOME": "/Users/cam/Documents/Codex/2026-10-18/task-2/probe-arm64-d1-v1/work",
+      "TMPDIR": "/Users/cam/Documents/Codex/2026-10-18/task-2/probe-arm64-d1-v1/work",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "OPENSSL_CONF": "/dev/null",
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "cwd": "/Users/cam/Documents/Codex/2026-10-18/task-2/probe-arm64-d1-v1/work",
+    "marker": "/Users/cam/Documents/Codex/2026-10-18/task-2/probe-arm64-d1-v1",
+    "stop_unix": 1792370243.7675898,
+    "stop_monotonic": 2762322.977158833,
+    "guardian_pid": 99802,
+    "guardian_birth": "Sun Oct 18 18:22:24 2026"
+  },
+  "group_absent": true,
+  "primary_error": null,
+  "cleanup": {
+    "results": {
+      "stop": {
+        "group_absent": true,
+        "live_members_absent": true,
+        "pending_reap": []
+      },
+      "reap": 1,
+      "guard": 0,
+      "close": null,
+      "group": [],
+      "guard_group": [],
+      "log_hash": "2dda295a0aeb4883ae87e270836803b5d2d70125e736990572df6a85b0479646",
+      "log_bytes": 182
+    },
+    "errors": []
+  },
+  "log_sha256": "2dda295a0aeb4883ae87e270836803b5d2d70125e736990572df6a85b0479646",
+  "log_bound_met": true
+}

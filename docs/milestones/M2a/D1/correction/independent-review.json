@@ -1,0 +1,604 @@
+{
+  "schema": 1,
+  "reviewer": "Independent agent /root/independent_review; not the implementation author; not independent human/native acceptance",
+  "reviewed_at": "2026-10-19T00:49:03.750885+00:00",
+  "scope": "D1 discovery-only captured-output interpretation correction and retained failed native outcome, compared with immutable canonical ac9c0f. Read/hash-only source/design/tests/evidence review; no candidate execution, new VM, binary/image acquisition, frozen-packet edits, repository edits, Git mutation or remote action by reviewer.",
+  "base_commit": "ac9c0fddd396170b60efec90e95d1a51398a286e",
+  "base_tree": "f0ec929ae5b45fb05f02010e29030d27d7dd3328",
+  "disposition": {
+    "source_only_integration_eligible": true,
+    "blocking_findings": [],
+    "native_dispatch_approved": false,
+    "native_or_product_acceptance": false,
+    "qualification": "Eligible for the authorized own-repository source-only workflow, subject to its final documentation/whitespace, signed/DCO, exact-commit/provider and merge gates. This review supplies no new native authority."
+  },
+  "source_manifest": {
+    "path": "docs/milestones/M2a/D1/correction/reviewed-sources.json",
+    "sha256": "de25f907ffb48b298d01285a48f204ecf9a3079462cc3f39f4029e748da85b69",
+    "entries": 18,
+    "all_current_and_final_worker_bindings_match": true,
+    "files": {
+      "tests/ramdisk_discovery/captured-d1.json": "a4c80c9e4fe6d862ffa44ee16a8912e42b5958b40f446ab13b7e7f309843ab50",
+      "tests/ramdisk_discovery/mount-variants.json": "33df02e4e295285d0e434f6c672c2d28868b01fe4b884b93a4d63d40ff905da7",
+      "tests/ramdisk_discovery/test_closure.py": "4fdcec57d3141b84d0ea98c2ad71128f31e371857b771f8a33335bafc4e402f4",
+      "tests/ramdisk_discovery/test_discovery.py": "c18d7233a06312d87da75dadd8f6551fe2cb93014f823571ae5f262a09542492",
+      "tests/ramdisk_discovery/test_evidence.py": "e8bfdd6adbe91237964cd9ce25c6251ffbd0de982b234d48996b34d4da0846a1",
+      "tests/ramdisk_discovery/test_host.py": "bd857d64cc23a9d65e54f992284669af0dfe348037c61ef1c8f542f465fa964a",
+      "tests/ramdisk_discovery/test_lifecycle.py": "40db6f93424acc7ad6508817d21df597f69cd37b98f21df3a473a80caf4ce396",
+      "tests/ramdisk_discovery/test_prepare.py": "8ed693764777c57673715d75bca429b157bccee129d6f27be9bf80f02423c817",
+      "tests/ramdisk_discovery/test_shell.py": "cdea1217130a506cacb3666047bcd803f2b005938738a33861bba20b966a1eaa",
+      "tests/ramdisk_discovery/test_stop.py": "2339d394bf86d16d5bedfb6ffb9728681804572dfcf7c5face6ad4f47e4c0aea",
+      "tools/ramdisk_discovery/README.md": "9b923c6ff7edadbac0951e79fa94c78b7c455a76d4bd7e3dd5d0c839e2d66a2e",
+      "tools/ramdisk_discovery/bootstrap_checks.sh": "b6709a4f70923b459ba06ab0c90402bd04b500ead5beef1bbb8e8bfce0b401f2",
+      "tools/ramdisk_discovery/diagnostics.py": "33755a7e36d6f5e1fc72e86859c7dde7dc4457cdd270a5f85a69efbd60611dfe",
+      "tools/ramdisk_discovery/discover.sh": "6325d238805d39186398c8b44744c72b365d55c21b066cb404d8f1969fbe2f75",
+      "tools/ramdisk_discovery/host.py": "0e8fb35117170f0e8c45764401c5488a035801d59d58030856d149259b248080",
+      "tools/ramdisk_discovery/lifecycle.py": "51d1ee9bcbf8a94e53dfe97a0aa51f199ffdfa44b7471fd0a199f9f344a6e993",
+      "tools/ramdisk_discovery/serial_driver.py": "d499e4f18ffffe37e3f5e14603355df258b27b829d12f9c754357a0517ee6e22",
+      "tools/ramdisk_discovery/verify_inputs.py": "c1981cd39997184a630efafb17083676ef8315bee62a397e53231dba7886ef76"
+    }
+  },
+  "candidate_delta": {
+    "files_excluding_git_and_before_raw_review_copies": 102,
+    "changed_existing": 17,
+    "added": 85,
+    "bytes": 784362,
+    "missing_base_files": [],
+    "symlink_or_nonregular_files": [],
+    "snapshot_method": "SHA256 of UTF-8 json.dumps(delta_files,sort_keys=True,separators=(comma,colon)); each value is bytes and SHA256. Excludes .git and later copies of this raw report.",
+    "snapshot_sha256": "5c47f55b6b6b3f55a877587d820fd132e8c2175e54fdcf7d4e3731050c3d7707",
+    "delta_files": {
+      ".gitattributes": {
+        "bytes": 1208,
+        "sha256": "922992ab567be73a5f212c83d17cdb21a311bb3c3b599b78e148e6d742c9fac1"
+      },
+      "AGENTS.md": {
+        "bytes": 5056,
+        "sha256": "142ea3c1a606fd399d418e052026d9738546119dd2cd8048ae1f6f824ee058da"
+      },
+      "README.md": {
+        "bytes": 3932,
+        "sha256": "5f5edf2d517549955a4175f9e6b90a9668e1f4e1166785d9690046851a3e799a"
+      },
+      "TESTING.md": {
+        "bytes": 6917,
+        "sha256": "2c0cd9f8edd387704eb5cc1c39956f715e20f27121b55d6c9bcb88f0104823aa"
+      },
+      "docs/AUTHORITY.md": {
+        "bytes": 12299,
+        "sha256": "d73bde3497939f8ea74d816e1f51e2b5aec1c4b42f5d510606313a230708a70e"
+      },
+      "docs/milestones/M2a/D1/EDD.md": {
+        "bytes": 6634,
+        "sha256": "7e00b5aeafc717351e08dc020ceb96852c9414a8737f34859456dda12cbeedeb"
+      },
+      "docs/milestones/M2a/D1/README.md": {
+        "bytes": 850,
+        "sha256": "228d7f16b3c3424c247b7ae6b8fb31811b62f3f2e95340a5d17ca09242dfa9aa"
+      },
+      "docs/milestones/M2a/D1/RESULTS.md": {
+        "bytes": 5237,
+        "sha256": "75c010e0e88308e04bf48cdd4e6d26a01c496c0f401623a7cc94edafce437f51"
+      },
+      "docs/milestones/M2a/D1/TDD.md": {
+        "bytes": 3928,
+        "sha256": "ebe0f4a626a89f921513ec5ab5000921e91ae20678e59d98fb20ecd5fafb6f1d"
+      },
+      "docs/milestones/M2a/D1/correction/EDD.md": {
+        "bytes": 1757,
+        "sha256": "344379097a090314ad3c1368d898bf0b77808d5a62cac66f4f44498080239ec3"
+      },
+      "docs/milestones/M2a/D1/correction/README.md": {
+        "bytes": 4129,
+        "sha256": "5d571963616432344fc7d550e1e09a8f6a12b0c7809f0d7e97f1e35635cd3b1a"
+      },
+      "docs/milestones/M2a/D1/correction/RESULTS.md": {
+        "bytes": 5321,
+        "sha256": "8a6eed3c2963a9c590d0986a45b0d2bb95038575b62e3484795046e02c37c56c"
+      },
+      "docs/milestones/M2a/D1/correction/TDD.md": {
+        "bytes": 1398,
+        "sha256": "87a611e8309f215c8e4a9ad332a07d764aeab1ed96a9919a29d62ec6037c29d2"
+      },
+      "docs/milestones/M2a/D1/correction/command-closure.json": {
+        "bytes": 15086,
+        "sha256": "2a3a87cccbd43af53420b15ab54afeef2e2f06ce2e4b37e75e35064787909a34"
+      },
+      "docs/milestones/M2a/D1/correction/d1-correction-source-research.json": {
+        "bytes": 15885,
+        "sha256": "7f084120abad7cc5fe5ce045e46a0eb2723776bb02e54b9769c1c954ef83941e"
+      },
+      "docs/milestones/M2a/D1/correction/d1-correction-source-research.txt": {
+        "bytes": 8065,
+        "sha256": "4351d3f795097eb9b2cddc4f01e1945de18293e63bbf50cd3493190281fde7e1"
+      },
+      "docs/milestones/M2a/D1/correction/d1-diagnosis-references/distrib/arm64/ramdisk/install.md": {
+        "bytes": 7104,
+        "sha256": "27313bbc10acb3ee0a5a208259e9619bdcecee045e655982bfdcd11589a0d7a3"
+      },
+      "docs/milestones/M2a/D1/correction/d1-diagnosis-references/lib/libutil/opendev.3": {
+        "bytes": 3049,
+        "sha256": "4e61fe58d1491b5bda4cee19ce993c3e4c0cb6a38cff1247ab1a760e934e39f8"
+      },
+      "docs/milestones/M2a/D1/correction/d1-diagnosis-references/lib/libutil/opendev.c": {
+        "bytes": 3339,
+        "sha256": "2800401eb3ef277feab57890bce9183909bf57e6e4269e93f834addfa51c5146"
+      },
+      "docs/milestones/M2a/D1/correction/d1-diagnosis-references/provenance.json": {
+        "bytes": 6187,
+        "sha256": "d54d604a1d69503c9e8ca36862d6bbb31b09ee25bc7d35b75ef6246b4844f7b9"
+      },
+      "docs/milestones/M2a/D1/correction/d1-diagnosis-references/sbin/mount/mount.c": {
+        "bytes": 20550,
+        "sha256": "8955d8007b9c19222a7c44d824b9dd70922ad5d95a304eb3168d0d903fcff0a5"
+      },
+      "docs/milestones/M2a/D1/correction/d1-diagnosis-references/sbin/mount_cd9660/mount_cd9660.8": {
+        "bytes": 3935,
+        "sha256": "b651607568afa5d65a61121cbb2c2232b7f316fb61417c3a7143a8f05508110d"
+      },
+      "docs/milestones/M2a/D1/correction/d1-diagnosis-references/sbin/mount_cd9660/mount_cd9660.c": {
+        "bytes": 3774,
+        "sha256": "a1a10fe84ca08d4eecdf61f1496a1a164d969dbb82a7cf2c8516f78d6052391e"
+      },
+      "docs/milestones/M2a/D1/correction/d1-diagnosis-references/sbin/newfs_msdos/newfs_msdos.c": {
+        "bytes": 25206,
+        "sha256": "159e12ce69b3b9f7afeccf603cfcc26aa7418576e90030bb9ae1f420d132e4bd"
+      },
+      "docs/milestones/M2a/D1/correction/d1-diagnosis-references/sys/isofs/cd9660/cd9660_vfsops.c": {
+        "bytes": 23085,
+        "sha256": "1ac71b25fb890b43e3c1506977715787464cde2ff47ac3e0aad318d4b3775422"
+      },
+      "docs/milestones/M2a/D1/correction/d1-diagnosis-references/sys/sys/mount.h": {
+        "bytes": 23609,
+        "sha256": "1b7b54af74f683ebde14ae63db88dfd2718c81b853baab76bd0f0aa484a63714"
+      },
+      "docs/milestones/M2a/D1/correction/d1-diagnosis-references/usr.sbin/installboot/efi_installboot.c": {
+        "bytes": 15737,
+        "sha256": "50a700baf9d6832fd4de3444c912ae1078b930092103dd5e7ca095c750d7b4c4"
+      },
+      "docs/milestones/M2a/D1/correction/d1-diagnosis-references/usr.sbin/installboot/installboot.8": {
+        "bytes": 2900,
+        "sha256": "922658bd219a99598ac397d1a68e078e279d36ca7611f07a010aa498c3a5dbd0"
+      },
+      "docs/milestones/M2a/D1/correction/d1-diagnosis-references/usr.sbin/installboot/installboot.c": {
+        "bytes": 3373,
+        "sha256": "3bc8d2121425932cdddf36f8a76b10ec4ed421e37db37736a1c72167874957db"
+      },
+      "docs/milestones/M2a/D1/correction/d1-diagnosis-references/usr.sbin/installboot/util.c": {
+        "bytes": 4257,
+        "sha256": "1cc807cd9d0705ee832877ca4a46044c2a5bc8f8f0263564d57c7c1e8a0a5176"
+      },
+      "docs/milestones/M2a/D1/correction/evidence/final/profile.sb": {
+        "bytes": 1563,
+        "sha256": "630702435bbdddaa69bb200b36942cee3f723e7208e740af0a5b0343570a2b69"
+      },
+      "docs/milestones/M2a/D1/correction/evidence/final/receipt.json": {
+        "bytes": 63569,
+        "sha256": "5b4b06f9e00c5e73d263197372a8e936b3423e34d5ee7e9d792ad77500522f1b"
+      },
+      "docs/milestones/M2a/D1/correction/evidence/final/tests.log": {
+        "bytes": 6710,
+        "sha256": "14a6beb8b92d38263a7136a1779889d0c0c2db542158851ba74d5020e4a3b962"
+      },
+      "docs/milestones/M2a/D1/correction/evidence/final2/profile.sb": {
+        "bytes": 1567,
+        "sha256": "8b5ee5f46462cf17dbfef70454b91961e25b9fa6b1c22a0f0412db83c1f504bd"
+      },
+      "docs/milestones/M2a/D1/correction/evidence/final2/receipt.json": {
+        "bytes": 64111,
+        "sha256": "53ba45de75d706971ae9e70bd1d6c53aee01d7c3c5bbd9d64aa5501d4ac8ab13"
+      },
+      "docs/milestones/M2a/D1/correction/evidence/final2/tests.log": {
+        "bytes": 7056,
+        "sha256": "0419212734bdc3d88c91e74db3a94ded7686b28508d73110121ff0b4eb734f52"
+      },
+      "docs/milestones/M2a/D1/correction/evidence/final3/profile.sb": {
+        "bytes": 1567,
+        "sha256": "139d92eaae466ec042532522199f9165819b798a83b95f31dd97f95ffe447a75"
+      },
+      "docs/milestones/M2a/D1/correction/evidence/final3/receipt.json": {
+        "bytes": 64520,
+        "sha256": "b526bdc0cca655f0e695daae28299730a98754107418ca37c3f2fc0eed5187e4"
+      },
+      "docs/milestones/M2a/D1/correction/evidence/final3/tests.log": {
+        "bytes": 7217,
+        "sha256": "c7f787cb5e8eaa0ca3ad0f4878df3a44d3ec86c07041a71ec80e0c9210c0da2b"
+      },
+      "docs/milestones/M2a/D1/correction/evidence/first/profile.sb": {
+        "bytes": 1563,
+        "sha256": "b78e2754ccbd68395bd3705d6e0b73ec7a77721e4fe217c58ba8767fb8262bc3"
+      },
+      "docs/milestones/M2a/D1/correction/evidence/first/receipt.json": {
+        "bytes": 59700,
+        "sha256": "eb9b1d49ed2de3a3b89018ca9fa5fc972529ee8a11289e5bfb979592b54ded54"
+      },
+      "docs/milestones/M2a/D1/correction/evidence/first/tests.log": {
+        "bytes": 6306,
+        "sha256": "2e1d999c5b2e7827256927f7066ff68318046381f6a4aebf663d10ba7746b5cc"
+      },
+      "docs/milestones/M2a/D1/correction/evidence/offline-envelope.py": {
+        "bytes": 9131,
+        "sha256": "e3019d82126168121448972db67727c071abdef57a2950c0079aa3bcd733ef3b"
+      },
+      "docs/milestones/M2a/D1/correction/evidence/review1/profile.sb": {
+        "bytes": 1571,
+        "sha256": "04f5fae3dc403266f92f26cbac84135179b1badae88f2ba8201775c7fa70fe99"
+      },
+      "docs/milestones/M2a/D1/correction/evidence/review1/receipt.json": {
+        "bytes": 63164,
+        "sha256": "6c8a5a06c36e8191bb7e68b29493b1ab34a55a5dce79e8730e77f6a5950250c8"
+      },
+      "docs/milestones/M2a/D1/correction/evidence/review1/tests.log": {
+        "bytes": 801,
+        "sha256": "723b0eb43d532313c8bff35153836142e1802ee21789d34be9e42706fb25f91c"
+      },
+      "docs/milestones/M2a/D1/correction/reviewed-sources.json": {
+        "bytes": 2130,
+        "sha256": "de25f907ffb48b298d01285a48f204ecf9a3079462cc3f39f4029e748da85b69"
+      },
+      "docs/milestones/M2a/D1/correction/standards-check.json": {
+        "bytes": 2162,
+        "sha256": "6ace1f77d8c78832f81f48d24de8cbdf88992f1ba97af1a182936ced8a36633d"
+      },
+      "docs/milestones/M2a/D1/evidence/native-v1/cancel.json": {
+        "bytes": 71,
+        "sha256": "58f7e11f3ab3261b11dd55ae0ea74bf4d62b8302aea5e2ff840807dee8170d55"
+      },
+      "docs/milestones/M2a/D1/evidence/native-v1/control/base-signature.gate": {
+        "bytes": 6,
+        "sha256": "46210dddc66714c3d8d226711510cf8421774214016c508c72a833a05370f6b5"
+      },
+      "docs/milestones/M2a/D1/evidence/native-v1/control/base-signature.json": {
+        "bytes": 1295,
+        "sha256": "f78b8a3a86e41a75d82883acea16338a8d694a9b44943da6368a879268fffd59"
+      },
+      "docs/milestones/M2a/D1/evidence/native-v1/control/base-signature.ready": {
+        "bytes": 6,
+        "sha256": "ed1a545bb85e55816bbf9566b028b2a0bc456b88f49f6f266c0401048824194b"
+      },
+      "docs/milestones/M2a/D1/evidence/native-v1/control/base-signature.watch.json": {
+        "bytes": 338,
+        "sha256": "5f0f096730a7c6b918e9d4d762876363c9be2514d2a32410fc0a3822867b2e61"
+      },
+      "docs/milestones/M2a/D1/evidence/native-v1/control/base-tamper.gate": {
+        "bytes": 6,
+        "sha256": "46210dddc66714c3d8d226711510cf8421774214016c508c72a833a05370f6b5"
+      },
+      "docs/milestones/M2a/D1/evidence/native-v1/control/base-tamper.json": {
+        "bytes": 1295,
+        "sha256": "d74d9fb4fdd1317d411e069056512164a45b34e503347ef775961ee1bb6b283a"
+      },
+      "docs/milestones/M2a/D1/evidence/native-v1/control/base-tamper.ready": {
+        "bytes": 6,
+        "sha256": "ed1a545bb85e55816bbf9566b028b2a0bc456b88f49f6f266c0401048824194b"
+      },
+      "docs/milestones/M2a/D1/evidence/native-v1/control/base-tamper.watch.json": {
+        "bytes": 315,
+        "sha256": "5d7fe377437ffcf2845ed431549895dd067e5cfa4ce86f9f31cb5b16651871a7"
+      },
+      "docs/milestones/M2a/D1/evidence/native-v1/control/cleanup.lock": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "docs/milestones/M2a/D1/evidence/native-v1/control/jobwatch.ready": {
+        "bytes": 6,
+        "sha256": "ed1a545bb85e55816bbf9566b028b2a0bc456b88f49f6f266c0401048824194b"
+      },
+      "docs/milestones/M2a/D1/evidence/native-v1/control/one-guest.lock": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "docs/milestones/M2a/D1/evidence/native-v1/control/payload-media.gate": {
+        "bytes": 6,
+        "sha256": "46210dddc66714c3d8d226711510cf8421774214016c508c72a833a05370f6b5"
+      },
+      "docs/milestones/M2a/D1/evidence/native-v1/control/payload-media.json": {
+        "bytes": 1067,
+        "sha256": "c57079a56583b66d9da1b15646fca588deed583df2c73c6118ca66f508b77656"
+      },
+      "docs/milestones/M2a/D1/evidence/native-v1/control/payload-media.ready": {
+        "bytes": 6,
+        "sha256": "ed1a545bb85e55816bbf9566b028b2a0bc456b88f49f6f266c0401048824194b"
+      },
+      "docs/milestones/M2a/D1/evidence/native-v1/control/payload-media.watch.json": {
+        "bytes": 311,
+        "sha256": "6bd66651d48e550f3fa74700929ae7660644ad3b1580b6ddc4e6fa6052bb3b21"
+      },
+      "docs/milestones/M2a/D1/evidence/native-v1/control/qemu.gate": {
+        "bytes": 6,
+        "sha256": "46210dddc66714c3d8d226711510cf8421774214016c508c72a833a05370f6b5"
+      },
+      "docs/milestones/M2a/D1/evidence/native-v1/control/qemu.json": {
+        "bytes": 2147,
+        "sha256": "362e7b106839f711fc2e5009124b293766d2cce2b06dd3212fe24086a12ba01b"
+      },
+      "docs/milestones/M2a/D1/evidence/native-v1/control/qemu.ready": {
+        "bytes": 6,
+        "sha256": "ed1a545bb85e55816bbf9566b028b2a0bc456b88f49f6f266c0401048824194b"
+      },
+      "docs/milestones/M2a/D1/evidence/native-v1/control/qemu.watch.json": {
+        "bytes": 313,
+        "sha256": "52c25bd31b5ef0c1eee551ce4567197a3d515e2b136e181781c093a7af4e37de"
+      },
+      "docs/milestones/M2a/D1/evidence/native-v1/d1-independent-final-observer.json": {
+        "bytes": 17127,
+        "sha256": "49f9ee1050a17dfd9bab3d1d802bcc73e4c779d264f30bc4874b3ec96a48dc15"
+      },
+      "docs/milestones/M2a/D1/evidence/native-v1/d1-independent-final-observer.txt": {
+        "bytes": 1270,
+        "sha256": "dad96f6c3d40af68ec250762e6ee2a425c2ce51bb3725345dca277d82c24c4da"
+      },
+      "docs/milestones/M2a/D1/evidence/native-v1/d1-native-outcome.json": {
+        "bytes": 7414,
+        "sha256": "58840b5710edd02f7c7f456f58e26b0de214b9ae118c0e4a7f8fcb1cb26f9301"
+      },
+      "docs/milestones/M2a/D1/evidence/native-v1/d1-native-preflight.json": {
+        "bytes": 1419,
+        "sha256": "4dfae960f8627b475418d4297eee86b0d8ad5b518101406bc3efeb282fd701d3"
+      },
+      "docs/milestones/M2a/D1/evidence/native-v1/d1-v1-human-approval.json": {
+        "bytes": 761,
+        "sha256": "8d4064e7c6972f6bf8e5c0b833a458146c9c6774f9c659d21c91cce9f3578e90"
+      },
+      "docs/milestones/M2a/D1/evidence/native-v1/evidence/base-signature.log": {
+        "bytes": 32,
+        "sha256": "0fd23954193f64e60f5b4b5f381cd1ea9d580aece00a6bbbc98e664302ce6b79"
+      },
+      "docs/milestones/M2a/D1/evidence/native-v1/evidence/base-signature.result.json": {
+        "bytes": 1989,
+        "sha256": "fda194d8b99c9863c2974b5e0f0ecd56ade0020bc670d82ce0123f4c7e466b7f"
+      },
+      "docs/milestones/M2a/D1/evidence/native-v1/evidence/base-tamper.log": {
+        "bytes": 182,
+        "sha256": "2dda295a0aeb4883ae87e270836803b5d2d70125e736990572df6a85b0479646"
+      },
+      "docs/milestones/M2a/D1/evidence/native-v1/evidence/base-tamper.result.json": {
+        "bytes": 1990,
+        "sha256": "cdc790312ad59ae3b0070a201e8a53fa2dfd0efbca641f5e2969aeaef94835c5"
+      },
+      "docs/milestones/M2a/D1/evidence/native-v1/evidence/capacity-initial.json": {
+        "bytes": 870,
+        "sha256": "2bfa4800a4e29716467311ecd73096d4bb23b5ea6fba2c4ddf5505875d6c3e66"
+      },
+      "docs/milestones/M2a/D1/evidence/native-v1/evidence/capacity-launch.json": {
+        "bytes": 869,
+        "sha256": "602806882ccafa7c97df6896272ae15c45d6607d774274d2e799d789200ae643"
+      },
+      "docs/milestones/M2a/D1/evidence/native-v1/evidence/cleanup-attempt.json": {
+        "bytes": 324,
+        "sha256": "7a6ab93632870a7ecc89a7607ce9480421b498f6a2a1cabf011dc4d7a13033a6"
+      },
+      "docs/milestones/M2a/D1/evidence/native-v1/evidence/cleanup.json": {
+        "bytes": 1458,
+        "sha256": "257c639b0cacfe25a786b0ee43cf9cfb4898ee5eed2cd73348b8496f21538a29"
+      },
+      "docs/milestones/M2a/D1/evidence/native-v1/evidence/discovery.json": {
+        "bytes": 439,
+        "sha256": "042bf2126f047ed9604c35225b9b5d949bd471706e03750390079811f7955931"
+      },
+      "docs/milestones/M2a/D1/evidence/native-v1/evidence/native-finalizers.json": {
+        "bytes": 300,
+        "sha256": "58f174f2346522f67237f7b2e1cb7ef58bac68a6123f30f86d0e3222e9a7c0ef"
+      },
+      "docs/milestones/M2a/D1/evidence/native-v1/evidence/payload-media.log": {
+        "bytes": 26,
+        "sha256": "acbda05770a9d2523ce896b9f246cc2cf7e6622c2473d7ddcf7ec77bad5f1227"
+      },
+      "docs/milestones/M2a/D1/evidence/native-v1/evidence/payload-media.result.json": {
+        "bytes": 1749,
+        "sha256": "b9ab27014873087c7c0e8934859c78e86c5dde814f8b4cb8d6f8f7cdbc589b44"
+      },
+      "docs/milestones/M2a/D1/evidence/native-v1/evidence/prepared.json": {
+        "bytes": 1546,
+        "sha256": "ad41706a3629c28e5e4b3434b145db7841852e53dc5343a758872797f71ffc83"
+      },
+      "docs/milestones/M2a/D1/evidence/native-v1/evidence/qemu.log": {
+        "bytes": 24108,
+        "sha256": "06b3fbf9077eeac3023d8f838ce3c57346884f26f5c44eace6dc6a164a54475f"
+      },
+      "docs/milestones/M2a/D1/evidence/native-v1/evidence/qemu.result.json": {
+        "bytes": 2991,
+        "sha256": "6f41295362ed61742ca48f055ed673726b754d28cc5b52557ca4de31c7dc62fd"
+      },
+      "docs/milestones/M2a/D1/evidence/native-v1/evidence/timings.json": {
+        "bytes": 520,
+        "sha256": "999692ab3d607f526ec385dddfd271ff34408c9f9c4d28ce91fde8c936566510"
+      },
+      "docs/milestones/M2a/D1/evidence/native-v1/frozen-manifest.json": {
+        "bytes": 10253,
+        "sha256": "0fa7f14cb07b9d1a28ac29fd61230c15613f689206a67dae3a085cff4cfb5f35"
+      },
+      "docs/milestones/M2a/D1/evidence/native-v1/state.json": {
+        "bytes": 1580,
+        "sha256": "5d97461256f8e43c9e32726a208a7cd6840360e38db07ca8e6a876ac9bf7a1fd"
+      },
+      "tests/ramdisk_discovery/captured-d1.json": {
+        "bytes": 580,
+        "sha256": "a4c80c9e4fe6d862ffa44ee16a8912e42b5958b40f446ab13b7e7f309843ab50"
+      },
+      "tests/ramdisk_discovery/mount-variants.json": {
+        "bytes": 9181,
+        "sha256": "33df02e4e295285d0e434f6c672c2d28868b01fe4b884b93a4d63d40ff905da7"
+      },
+      "tests/ramdisk_discovery/test_closure.py": {
+        "bytes": 1804,
+        "sha256": "4fdcec57d3141b84d0ea98c2ad71128f31e371857b771f8a33335bafc4e402f4"
+      },
+      "tests/ramdisk_discovery/test_discovery.py": {
+        "bytes": 6483,
+        "sha256": "c18d7233a06312d87da75dadd8f6551fe2cb93014f823571ae5f262a09542492"
+      },
+      "tests/ramdisk_discovery/test_evidence.py": {
+        "bytes": 6021,
+        "sha256": "e8bfdd6adbe91237964cd9ce25c6251ffbd0de982b234d48996b34d4da0846a1"
+      },
+      "tests/ramdisk_discovery/test_shell.py": {
+        "bytes": 12183,
+        "sha256": "cdea1217130a506cacb3666047bcd803f2b005938738a33861bba20b966a1eaa"
+      },
+      "tools/ramdisk_discovery/README.md": {
+        "bytes": 1174,
+        "sha256": "9b923c6ff7edadbac0951e79fa94c78b7c455a76d4bd7e3dd5d0c839e2d66a2e"
+      },
+      "tools/ramdisk_discovery/bootstrap_checks.sh": {
+        "bytes": 4746,
+        "sha256": "b6709a4f70923b459ba06ab0c90402bd04b500ead5beef1bbb8e8bfce0b401f2"
+      },
+      "tools/ramdisk_discovery/diagnostics.py": {
+        "bytes": 7380,
+        "sha256": "33755a7e36d6f5e1fc72e86859c7dde7dc4457cdd270a5f85a69efbd60611dfe"
+      },
+      "tools/ramdisk_discovery/discover.sh": {
+        "bytes": 4865,
+        "sha256": "6325d238805d39186398c8b44744c72b365d55c21b066cb404d8f1969fbe2f75"
+      },
+      "tools/ramdisk_discovery/host.py": {
+        "bytes": 35307,
+        "sha256": "0e8fb35117170f0e8c45764401c5488a035801d59d58030856d149259b248080"
+      }
+    }
+  },
+  "reviewed_document_bindings": {
+    "EDD.md": "344379097a090314ad3c1368d898bf0b77808d5a62cac66f4f44498080239ec3",
+    "TDD.md": "87a611e8309f215c8e4a9ad332a07d764aeab1ed96a9919a29d62ec6037c29d2",
+    "README.md": "5d571963616432344fc7d550e1e09a8f6a12b0c7809f0d7e97f1e35635cd3b1a",
+    "RESULTS.md": "8a6eed3c2963a9c590d0986a45b0d2bb95038575b62e3484795046e02c37c56c",
+    "command-closure.json": "2a3a87cccbd43af53420b15ab54afeef2e2f06ce2e4b37e75e35064787909a34",
+    "standards-check.json": "6ace1f77d8c78832f81f48d24de8cbdf88992f1ba97af1a182936ced8a36633d",
+    "d1-correction-source-research.json": "7f084120abad7cc5fe5ce045e46a0eb2723776bb02e54b9769c1c954ef83941e",
+    "d1-correction-source-research.txt": "4351d3f795097eb9b2cddc4f01e1945de18293e63bbf50cd3493190281fde7e1",
+    "d1-diagnosis-references/provenance.json": "d54d604a1d69503c9e8ca36862d6bbb31b09ee25bc7d35b75ef6246b4844f7b9",
+    "evidence/offline-envelope.py": "e3019d82126168121448972db67727c071abdef57a2950c0079aa3bcd733ef3b"
+  },
+  "final_offline_evidence": {
+    "receipt_path": "docs/milestones/M2a/D1/correction/evidence/final3/receipt.json",
+    "receipt_sha256": "b526bdc0cca655f0e695daae28299730a98754107418ca37c3f2fc0eed5187e4",
+    "log_sha256": "c7f787cb5e8eaa0ca3ad0f4878df3a44d3ec86c07041a71ec80e0c9210c0da2b",
+    "profile_sha256": "139d92eaae466ec042532522199f9165819b798a83b95f31dd97f95ffe447a75",
+    "all_three_retained_copies_match_original_run": true,
+    "tests": 47,
+    "tests_seconds": 140.194,
+    "envelope_seconds": 140.53883591713384,
+    "exit_code": 0,
+    "remaining_group": [],
+    "cleanup_errors": [],
+    "run_path_absent": true,
+    "reviewer_did_not_run_or_repeat_tests": true,
+    "observation_limit": "Independent reading/hash-binding of the author-executed bounded mock receipt/log, not a new live process teardown observation. The retained envelope runs refusal canaries before static checks and tests; no claim of hostile-worker qualification or hard memory isolation.",
+    "bounds": {
+      "wall_seconds": 300,
+      "work_seconds": 240,
+      "cpu_seconds_per_process": 90,
+      "fd_limit": 64,
+      "file_bytes": 8388608,
+      "sampled_aggregate_temp_bytes": 67108864,
+      "network": false,
+      "native_or_product_execution": false,
+      "hard_memory_isolation": false
+    }
+  },
+  "historical_runs": [
+    {
+      "run": "first",
+      "tests": 41,
+      "receipt_sha256": "eb9b1d49ed2de3a3b89018ca9fa5fc972529ee8a11289e5bfb979592b54ded54",
+      "result": "pass; superseded source"
+    },
+    {
+      "run": "review1",
+      "receipt_sha256": "6c8a5a06c36e8191bb7e68b29493b1ab34a55a5dce79e8730e77f6a5950250c8",
+      "result": "static syntax failure before tests; retained, corrected in later source"
+    },
+    {
+      "run": "final",
+      "tests": 44,
+      "receipt_sha256": "5b4b06f9e00c5e73d263197372a8e936b3423e34d5ee7e9d792ad77500522f1b",
+      "result": "pass; superseded source"
+    },
+    {
+      "run": "final2",
+      "tests": 46,
+      "receipt_sha256": "53ba45de75d706971ae9e70bd1d6c53aee01d7c3c5bbd9d64aa5501d4ac8ab13",
+      "result": "pass; superseded diagnostics.py/test_evidence.py"
+    }
+  ],
+  "addressed_findings": [
+    {
+      "id": "DR-01",
+      "finding": "Greedy mount flag prefix removal could discard an earlier writable clause.",
+      "resolution": "Remove exact verified prefix once; reject embedded/nested parentheses. Same-line earlier-rw/later-ro regression rejects."
+    },
+    {
+      "id": "DR-02",
+      "finding": "A broad nested-/mnt/etc check suppressed unrelated independent public observations.",
+      "resolution": "Match overlay against each fixed target and its ancestors. Symlink/non-directory ancestry blocks dependent reads; signify-only, unrelated firmware, leaf installurl and unsafe etc-parent regressions retained."
+    },
+    {
+      "id": "DR-03",
+      "finding": "Malformed duplicate and unknown/orphan control frames could evade complete-match counting.",
+      "resolution": "Raw prefix uniqueness and explicit reserved-frame errors, including digit/lowercase labels. Failed producer statuses and valid later independent blocks remain preserved."
+    },
+    {
+      "id": "DR-04",
+      "finding": "A correctly sized enclosing body containing another nested/orphan frame could be retained as an individually valid partial record.",
+      "resolution": "Reject nested/mismatched reserved control frames inside a block; retain independent later valid blocks. Meaningful byte-count-correct negative cases retained."
+    },
+    {
+      "id": "DR-05",
+      "finding": "Duplicate/malformed outer envelopes and wrong envelope order/phase placement were not fully checked.",
+      "resolution": "Require exact raw context-bound outer inventory, ordered receipt, observation markers/records inside envelope and preflight outside. Wrong-context, extra/malformed begin/end, swapped order, early receipt and out-of-envelope record regressions retained."
+    },
+    {
+      "id": "DR-06",
+      "finding": "README incorrectly called the now-modified bootstrap helper an unchanged PR6 copy.",
+      "resolution": "README identifies lifecycle.py as unchanged and bootstrap_checks.sh as the separately hash-bound discovery-only fork."
+    }
+  ],
+  "behavior_assessed": [
+    "Exact unique required source/target/filesystem/local invariants remain mandatory. Payload requires positive read-only and no rw/read-write conflict; wrong identity, ambiguous/malformed mount or failed producer blocks required reads.",
+    "norrip is understood only for cd9660. Other well-formed incidental flags yield explicit inconclusive interpretation after required invariants hold; they cannot supply a missing readonly invariant. Complete transport is distinct from complete interpretation and product acceptance.",
+    "Readonly installed public observations need neither a writable target nor an existing kernel. Fixed public paths only; unsafe optional ancestry/overlay affects only dependent records. Leaf symlinks/nonregular and absent-or-unstatable statuses remain explicit.",
+    "Collector retains independent bounded records/errors on failure and preserves original raw failure. Complete transport remains gated by context, exact inventory, producer/command/cleanup success and no installed boot.",
+    "No execution path, bounds, installation recipe, runtime dependency, full-fixture code or product behavior is expanded by the correction."
+  ],
+  "preservation_checks": {
+    "protected_immutable_base_blobs_checked": 285,
+    "protected_mismatches": [],
+    "protected_scope": [
+      "cmd",
+      "internal",
+      "tests/native",
+      "tests/native_fixture",
+      "tools/native_fixture",
+      "standards",
+      "M1a",
+      "M2a/N1",
+      "M2a/N2",
+      "M2a/N3"
+    ],
+    "frozen_v1_manifest_sha256": "0fa7f14cb07b9d1a28ac29fd61230c15613f689206a67dae3a085cff4cfb5f35",
+    "all_61_frozen_payload_entries_hash_size_match": true,
+    "all_43_copied_native_v1_files_byte_identical_to_originals": true,
+    "standards": "13 retained pinned standards matches reported; adoption/standards sources unchanged against immutable base. No standards repin or license/visibility change."
+  },
+  "official_source_research": {
+    "json_sha256": "7f084120abad7cc5fe5ce045e46a0eb2723776bb02e54b9769c1c954ef83941e",
+    "text_sha256": "4351d3f795097eb9b2cddc4f01e1945de18293e63bbf50cd3493190281fde7e1",
+    "provenance_sha256": "d54d604a1d69503c9e8ca36862d6bbb31b09ee25bc7d35b75ef6246b4844f7b9",
+    "revision": "d1c68a1e3f18d26699de3e99e0ae2a928434d823",
+    "tier": "Immutable dated official source, not asserted exact OpenBSD7.9 release-build checkout; actual D1 transcript and 7.9 cd9660 manual provide separate observed/release evidence.",
+    "retained_texts": 13,
+    "full_upstream_licenses_preserved": true,
+    "conclusions": [
+      "norrip controls Rock Ridge interpretation separately from MNT_RDONLY and can be set automatically when RRIP detection fails. The captured local/read-only/norrip mount is consistent with safe readonly cd9660.",
+      "Actual early all-zero-DUID newfs_msdos failure is retained. Dated prepare code does not propagate every child failure; later write_filesystem may retry after disklabel setup. The exact initial resolver/ioctl path and later EFI outcome were not traced; no permanent ESP-corruption or bootability conclusion follows."
+    ]
+  },
+  "native_limits_and_remaining_gaps": [
+    "The consumed D1-v1 attempt remains failed at payload-source after 44.382768 seconds, before optional public records and before installed boot. Recovered four valid replay records do not change its original failed collection/outcome.",
+    "Corrected SMALL-shell/native behavior and actual optional installed public records are unobserved. The Mac mocks test source logic, not OpenBSD runtime compatibility.",
+    "Final EFI state, persistence across reboot, installed boot/bootability, patches/packages, daemon ownership and all product protocol/TLS/reload/rotation gates remain open.",
+    "Historical independent native teardown retains its original observation limits; this review does not strengthen those process claims.",
+    "No new dispatch packet, VM, retry, image acquisition, package installation, listener, private-key read or full-fixture experiment is authorized. If missing public-state observations are needed, a separately frozen minimal RAMDISK packet, independent review and fresh human approval are required. Such a run would not establish bootability."
+  ]
+}

@@ -1,0 +1,13 @@
+D1 independent fresh read-only post-return observation
+Cleanup independently confirmed: True
+10 recorded identities absent: True; PID-equal observed groups empty: True
+No reported job handles: True; disposable inputs/work/run absent: True
+Five unrelated VM birth/PGID/comm identities unchanged: True
+Retained elapsed: 44.38276815414429 seconds; before work cutoff and absolute deadline: True
+Evidence 39393/8388608 bytes; serial 24108/1048576 bytes.
+Outcome: failed discovery; terminal markers ['D1_FAIL payload-source'].
+Actual public payload mount lines: ['/dev/cd1c on /probe type cd9660 (local, read-only, norrip)', '/dev/cd1c on /probe type cd9660 (local, read-only, norrip)'].
+Collection complete: False; public record headers: 0.
+No installed GENERIC banner observed; no native acceptance follows.
+Only read-only observations; no signals/launches/repair/deletion. Coordinator actual PGID and unrelated full argv were not retained in baseline; no stronger continuity/custody claim.
+Retained installer warning: ['Creating a msdos partition and an OpenBSD partition for rest of sd0...newfs_msdos: /dev/r0000000000000000.i: No such file or directory']. Installer completion marker is not installed-state completeness or bootability proof; no installed boot occurred.

@@ -1,0 +1,56 @@
+{
+  "exit_code": 0,
+  "post_stop_bytes": null,
+  "discovery_receipt_observed": false,
+  "owner": {
+    "pid": 176,
+    "birth": "Sun Oct 18 18:22:39 2026",
+    "supervisor_pid": 99753,
+    "supervisor_birth": "Sun Oct 18 18:22:23 2026",
+    "argv": [
+      "/usr/bin/hdiutil",
+      "makehybrid",
+      "-iso",
+      "-joliet",
+      "-o",
+      "/Users/cam/Documents/Codex/2026-10-18/task-2/probe-arm64-d1-v1/inputs/payload.iso",
+      "/Users/cam/Documents/Codex/2026-10-18/task-2/probe-arm64-d1-v1/inputs/payload"
+    ],
+    "environment": {
+      "PATH": "/usr/bin:/bin:/usr/sbin:/sbin",
+      "HOME": "/Users/cam/Documents/Codex/2026-10-18/task-2/probe-arm64-d1-v1/work",
+      "TMPDIR": "/Users/cam/Documents/Codex/2026-10-18/task-2/probe-arm64-d1-v1/work",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "OPENSSL_CONF": "/dev/null",
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "cwd": "/Users/cam/Documents/Codex/2026-10-18/task-2/probe-arm64-d1-v1/work",
+    "marker": "/Users/cam/Documents/Codex/2026-10-18/task-2/probe-arm64-d1-v1",
+    "stop_unix": 1792370243.7675898,
+    "stop_monotonic": 2762322.977158833,
+    "guardian_pid": 179,
+    "guardian_birth": "Sun Oct 18 18:22:39 2026"
+  },
+  "group_absent": true,
+  "primary_error": null,
+  "cleanup": {
+    "results": {
+      "stop": {
+        "group_absent": true,
+        "live_members_absent": true,
+        "pending_reap": []
+      },
+      "reap": 0,
+      "guard": 0,
+      "close": null,
+      "group": [],
+      "guard_group": [],
+      "log_hash": "acbda05770a9d2523ce896b9f246cc2cf7e6622c2473d7ddcf7ec77bad5f1227",
+      "log_bytes": 26
+    },
+    "errors": []
+  },
+  "log_sha256": "acbda05770a9d2523ce896b9f246cc2cf7e6622c2473d7ddcf7ec77bad5f1227",
+  "log_bound_met": true
+}

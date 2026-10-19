@@ -1,5 +1,7 @@
 # D1 finite RAMDISK discovery
 
+Historical v1 preparation record. See [native outcome and source correction](correction/README.md) for current state.
+
 A dedicated source-only entry is prepared to resolve the remaining native
 mount/device/install-state observations. No guest launch is approved.
 

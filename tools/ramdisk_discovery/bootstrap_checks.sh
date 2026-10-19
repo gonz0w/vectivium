@@ -1,4 +1,4 @@
-# Shared RAMDISK/installed-base checks. Only audited SMALL-ksh/base commands.
+# Discovery-only checks. Full-fixture and frozen-v1 copies remain unchanged.
 # No mount operation, repair, alias resolution or discovery fallback occurs here.
 
 vx_mount_snapshot() {
@@ -20,14 +20,15 @@ vx_mount_require() {
     # source; a DUID alone, raw device, different source or duplicate target
     # never substitutes for that source. No symlink/alias is followed.
     VX_SOURCE=$1 VX_TARGET=$2 VX_TYPE=$3 VX_MODE=$4
-    VX_COUNT=0
+    VX_COUNT=0 VX_UNKNOWN=0
     print -r -- "$VX_MOUNTS" | {
     while IFS= read -r VX_LINE; do
         case $VX_LINE in *" on $VX_TARGET type "*) ;; *) continue;; esac
         VX_COUNT=$((VX_COUNT + 1))
         test "$VX_COUNT" = 1 || return 1
         case $VX_LINE in
-        "$VX_SOURCE on $VX_TARGET type $VX_TYPE ("*")") ;;
+        "$VX_SOURCE on $VX_TARGET type $VX_TYPE ("*")")
+            VX_PREFIX="$VX_SOURCE on $VX_TARGET type $VX_TYPE (";;
         "$VX_SOURCE ("*") on $VX_TARGET type $VX_TYPE ("*")")
             test "$VX_SOURCE" = /dev/sd0a || return 1
             VX_ALIAS=${VX_LINE#"$VX_SOURCE ("}
@@ -35,12 +36,13 @@ vx_mount_require() {
             case $VX_ALIAS in *.a) ;; *) return 1;; esac
             VX_ALIAS=${VX_ALIAS%.a}
             test ${#VX_ALIAS} = 16 || return 1
-            case $VX_ALIAS in *[!a-f0-9]*) return 1;; esac;;
+            case $VX_ALIAS in *[!a-f0-9]*) return 1;; esac
+            VX_PREFIX="$VX_SOURCE ($VX_ALIAS.a) on $VX_TARGET type $VX_TYPE (";;
         *) return 1;;
         esac
-        VX_FLAGS=${VX_LINE##*" type $VX_TYPE ("}
+        VX_FLAGS=${VX_LINE#"$VX_PREFIX"}
         VX_FLAGS=${VX_FLAGS%")"}
-        case $VX_FLAGS in ''|,*|*,|*,,*) return 1;; esac
+        case $VX_FLAGS in ''|,*|*,|*,,*|*'('*|*')'*) return 1;; esac
         VX_SEEN=' ' VX_RO=0 VX_RW=0 VX_LOCAL=0
         VX_REST=$VX_FLAGS
         while :; do
@@ -49,22 +51,29 @@ vx_mount_require() {
             # whitespace/substrings that could turn "not-read-only" into ro.
             case $VX_FLAG in ' '*) VX_FLAG=${VX_FLAG#' '};; esac
             case $VX_FLAG in
-            read-only) VX_RO=1;; rw) VX_RW=1;; local) VX_LOCAL=1;;
+            read-only) VX_RO=1;; rw|read-write) VX_RW=1;; local) VX_LOCAL=1;;
             asynchronous|synchronous|nodev|nosuid|noexec|noatime|wxallowed|softdep) ;;
-            *) return 1;;
+            norrip)
+                test "$VX_TYPE" = cd9660 || VX_UNKNOWN=1;;
+            ''|*[!a-z0-9-]*) return 1;;
+            *) VX_UNKNOWN=1;;
             esac
             case $VX_SEEN in *" $VX_FLAG "*) return 1;; esac
             VX_SEEN="$VX_SEEN$VX_FLAG "
             case $VX_REST in *,*) VX_REST=${VX_REST#*,};; *) break;; esac
         done
         test "$VX_LOCAL" = 1 || return 1
+        test "$VX_RO$VX_RW" != 11 || return 1
         case $VX_MODE in
         ro) test "$VX_RO" = 1 && test "$VX_RW" = 0 || return 1;;
         rw) test "$VX_RO" = 0 || return 1;;
+        read) ;;
         *) return 1;;
         esac
     done
-    test "$VX_COUNT" = 1
+    test "$VX_COUNT" = 1 || return 1
+    # 2 means required invariants verified, incidental flag meaning unresolved.
+    test "$VX_UNKNOWN" = 0 || return 2
     }
 }
 

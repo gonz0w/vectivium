@@ -1,0 +1,18 @@
+{
+  "pid": 99777,
+  "owner_pid": 99773,
+  "max_rss_kib": 29792,
+  "reason": "worker-exited-awaiting-parent-reap",
+  "group_absent": true,
+  "cleanup": {
+    "results": {
+      "drain": {
+        "group_absent": true,
+        "live_members_absent": true,
+        "pending_reap": []
+      },
+      "group": []
+    },
+    "errors": []
+  }
+}
