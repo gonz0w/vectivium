@@ -1,0 +1,186 @@
+{
+  "diagnostic_collection_complete": true,
+  "console_sha256": "27b27a5b082d013bda289e613a45bc6ae96ae5c6a3d4ba6f67d0df5ebc3b4a6e",
+  "console_bytes": 28069,
+  "installed_boot_permitted": false,
+  "product_acceptance": false,
+  "optional_records_may_be_missing_or_unreadable": true,
+  "records": [
+    {
+      "record": "D1_DEVICE_BEGIN",
+      "status": 0,
+      "bytes": 48,
+      "data": "brw-r-----  1 0  5  6, 66 Oct 19 01:38 /dev/cd1c"
+    },
+    {
+      "record": "D1_MOUNT_COMMAND_BEGIN",
+      "status": 0,
+      "bytes": 0,
+      "data": ""
+    },
+    {
+      "record": "D1_MOUNT_TABLE_BEGIN",
+      "status": 0,
+      "bytes": 268,
+      "data": "/dev/rd0a on / type ffs (local)\n/dev/sd0a on /mnt type ffs (asynchronous, local)\n/dev/sd0e on /mnt/home type ffs (asynchronous, local, nodev, nosuid)\n/dev/sd0d on /mnt/usr type ffs (asynchronous, local, nodev)\n/dev/cd1c on /probe type cd9660 (local, read-only, norrip)"
+    },
+    {
+      "record": "N3_MOUNT_DIAG_BEGIN",
+      "status": 0,
+      "bytes": 268,
+      "data": "/dev/rd0a on / type ffs (local)\n/dev/sd0a on /mnt type ffs (asynchronous, local)\n/dev/sd0e on /mnt/home type ffs (asynchronous, local, nodev, nosuid)\n/dev/sd0d on /mnt/usr type ffs (asynchronous, local, nodev)\n/dev/cd1c on /probe type cd9660 (local, read-only, norrip)"
+    },
+    {
+      "record": "D1_METADATA_BEGIN path=/mnt",
+      "status": 0,
+      "bytes": 42,
+      "data": "drwxr-xr-x  13 0  0  512 Oct 19 01:38 /mnt"
+    },
+    {
+      "record": "D1_METADATA_BEGIN path=/mnt/etc",
+      "status": 0,
+      "bytes": 47,
+      "data": "drwxr-xr-x  22 0  0  1536 Oct 19 01:38 /mnt/etc"
+    },
+    {
+      "record": "D1_METADATA_BEGIN path=/mnt/etc/signify",
+      "status": 0,
+      "bytes": 54,
+      "data": "drwxr-xr-x  2 0  0  1536 May  6 22:48 /mnt/etc/signify"
+    },
+    {
+      "record": "D1_METADATA_BEGIN path=/mnt/bsd",
+      "status": 0,
+      "bytes": 50,
+      "data": "-rwx------  1 0  0  19527656 Oct 19 01:38 /mnt/bsd"
+    },
+    {
+      "record": "D1_METADATA_BEGIN path=/mnt/bsd.rd",
+      "status": 0,
+      "bytes": 53,
+      "data": "-rw-------  1 0  0  18732300 Oct 19 01:37 /mnt/bsd.rd"
+    },
+    {
+      "record": "D1_METADATA_BEGIN path=/mnt/etc/rc.conf.local",
+      "status": 0,
+      "bytes": 58,
+      "data": "-rw-r--r--  1 0  0  14 Oct 19 01:37 /mnt/etc/rc.conf.local"
+    },
+    {
+      "record": "D1_METADATA_BEGIN path=/mnt/etc/installurl",
+      "status": 0,
+      "bytes": 55,
+      "data": "-rw-r--r--  1 0  0  36 Oct 19 01:37 /mnt/etc/installurl"
+    },
+    {
+      "record": "D1_METADATA_BEGIN path=/mnt/etc/fstab",
+      "status": 0,
+      "bytes": 51,
+      "data": "-rw-r--r--  1 0  0  164 Oct 19 01:37 /mnt/etc/fstab"
+    },
+    {
+      "record": "D1_METADATA_BEGIN path=/mnt/etc/myname",
+      "status": 0,
+      "bytes": 51,
+      "data": "-rw-r--r--  1 0  0  29 Oct 19 01:37 /mnt/etc/myname"
+    },
+    {
+      "record": "D1_PUBLIC_FILE_BEGIN path=/mnt/etc/rc.conf.local",
+      "status": 0,
+      "bytes": 13,
+      "data": "sshd_flags=NO"
+    },
+    {
+      "record": "D1_PUBLIC_FILE_BEGIN path=/mnt/etc/installurl",
+      "status": 0,
+      "bytes": 35,
+      "data": "https://cdn.openbsd.org/pub/OpenBSD"
+    },
+    {
+      "record": "D1_PUBLIC_FILE_BEGIN path=/mnt/etc/fstab",
+      "status": 0,
+      "bytes": 163,
+      "data": "956dcaa81ef62bdd.b none swap sw\n956dcaa81ef62bdd.a / ffs rw 1 1\n956dcaa81ef62bdd.e /home ffs rw,nodev,nosuid 1 2\n956dcaa81ef62bdd.d /usr ffs rw,wxallowed,nodev 1 2"
+    },
+    {
+      "record": "D1_PUBLIC_FILE_BEGIN path=/mnt/etc/myname",
+      "status": 0,
+      "bytes": 28,
+      "data": "vectivium-n1.fixture.invalid"
+    },
+    {
+      "record": "D1_PUBLIC_KEY_BEGIN kind=base",
+      "status": 0,
+      "bytes": 103,
+      "data": "untrusted comment: openbsd 7.9 base public key\nRWTSdNN9A3yvWNn7mUjXwv9DOCOUnyfuV+mq1iGPIfD+NhN8EYnEQ1at"
+    },
+    {
+      "record": "D1_PUBLIC_KEY_BEGIN kind=pkg",
+      "status": 0,
+      "bytes": 107,
+      "data": "untrusted comment: OpenBSD 7.9 packages public key\nRWSw1kDLJJy6OYgnayEMReLV57z2rzx5jYNCghO+2ARwqd6KuwGFWSn7"
+    },
+    {
+      "record": "D1_PUBLIC_KEY_BEGIN kind=syspatch",
+      "status": 0,
+      "bytes": 107,
+      "data": "untrusted comment: OpenBSD 7.9 syspatch public key\nRWTJmz/ur68S9e26/JVRr7T88lAPZIF3YgZ3w2lDnf/frAxTerC/DrZ6"
+    },
+    {
+      "record": "D1_PUBLIC_HASH_BEGIN path=/mnt/etc/rc.conf.local",
+      "status": 0,
+      "bytes": 64,
+      "data": "ff3e93e7b55da6f22b40ce2c647feeba9b2db9de9cb6bc08a939fef1679e61c4"
+    },
+    {
+      "record": "D1_PUBLIC_HASH_BEGIN path=/mnt/etc/installurl",
+      "status": 0,
+      "bytes": 64,
+      "data": "93d86ed33d7143fd8a21caee8fb910ce958dd0da1a2060f116545e7adc764a01"
+    },
+    {
+      "record": "D1_PUBLIC_HASH_BEGIN path=/mnt/etc/fstab",
+      "status": 0,
+      "bytes": 64,
+      "data": "c7e79a76a2e9824d29afb3da41d7573cdd34ca06fb2ee243e1bfcbd6be26d985"
+    },
+    {
+      "record": "D1_PUBLIC_HASH_BEGIN path=/mnt/etc/myname",
+      "status": 0,
+      "bytes": 64,
+      "data": "814ba44a39b0c76df2eb5f08850db4bc52ad3c7ed713c4d56e3f30166c8f1834"
+    },
+    {
+      "record": "D1_PUBLIC_HASH_BEGIN path=/mnt/etc/signify/openbsd-79-base.pub",
+      "status": 0,
+      "bytes": 64,
+      "data": "b7ee8e7981549a1f707a4ed05115a99959a5f9e34b9bed9f9a098be17dd7e4b1"
+    },
+    {
+      "record": "D1_PUBLIC_HASH_BEGIN path=/mnt/etc/signify/openbsd-79-pkg.pub",
+      "status": 0,
+      "bytes": 64,
+      "data": "d130d7a56d927974194c71b0e25f5929c6e11dca73fb604cfccca64c6ae1d85c"
+    },
+    {
+      "record": "D1_PUBLIC_HASH_BEGIN path=/mnt/etc/signify/openbsd-79-syspatch.pub",
+      "status": 0,
+      "bytes": 64,
+      "data": "68aa67092732966f152fb832d2f34a256e4b0bc4759d5b74a79ead8eb8435fed"
+    }
+  ],
+  "record_errors": [],
+  "interpretation": {
+    "safety_invariants_verified": true,
+    "mount_checks": {
+      "ramdisk-root": "matched",
+      "installed-target": "matched",
+      "payload-readonly": "matched"
+    },
+    "mount_interpretation_complete": true,
+    "installed_shape": "observed"
+  },
+  "diagnostic_error": null,
+  "forbidden_installed_boot_observed": false,
+  "command_envelope_ok": true
+}

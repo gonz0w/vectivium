@@ -185,3 +185,16 @@ workflow. It explicitly prohibits native retry, new acquisition and changes to
 the frozen packet. Official technical text research is permitted; no new binary,
 image, package or tool is acquired. Full-fixture and product code remain held.
 See the [bounded correction](milestones/M2a/D1/correction/README.md).
+
+## Post-D1v2 proposal preparation — 2026-10-19
+
+The owner requested review of retained D1v2 evidence and a fresh exact installed-boot/
+H1/H2/TLS qualification proposal, without execution. This authorizes the
+[B1 proposal](milestones/M2a/B1/README.md), bounded document checks and own-private-
+repository review/PR work. It does not approve source executor dispatch, acquisition,
+Go/native builds, guest/listener/key creation or cleanup. D1v2 completed its 27 public
+diagnostic records and independently observed teardown; its exact approval is
+consumed and supplied no installed-boot or product qualification. WAF contracts
+remain with the network owner; integration dependencies are returned to the
+coordinator without overlapping edits. A final source/artifact-bound packet and
+fresh explicit human approval are prerequisites to B1 execution.

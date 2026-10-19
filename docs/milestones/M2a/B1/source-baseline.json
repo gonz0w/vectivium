@@ -1,0 +1,70 @@
+{
+  "repository": "gonz0w/vectivium",
+  "commit": "acd5c337230eab11cc65e15b812c9f334e72b49b",
+  "tree": "fe845b40566b09e616f1bda0f49eeb76388709a7",
+  "role": "Audit baseline, not approval of the held full-fixture executor",
+  "files": [
+    {
+      "path": "go.mod",
+      "sha256": "ae74fea4208befb4af7becde5ed9583d2b20de71e0b0bca801d2fdfb506fdb04"
+    },
+    {
+      "path": "cmd/vectivium/main.go",
+      "sha256": "3515826f4f90d8249451a264848d05974fb325d8341bb6535683a46a7c6cffef"
+    },
+    {
+      "path": "internal/plan/plan.go",
+      "sha256": "8c4c3540ed4216b5714d56f05c307595f347ea137752cdd4ab589f4f7d4e9c2b"
+    },
+    {
+      "path": "examples/model.json",
+      "sha256": "427b1458135a8b5960a0bf13dd275bcfee74d0eaeefa4dc00e11681171a4bff7"
+    },
+    {
+      "path": "tests/native/probe_oracles.sh",
+      "sha256": "79ac5c69eed3d49c32e212fbd368e8de242ab611e9b35e58a7d132fb7d832bac"
+    },
+    {
+      "path": "tests/native/protocol_tls_cases.sh",
+      "sha256": "9e26a6ccea7e07962bc1ecb7028bd3a22e6dae0e58e2e9b71bfb05715cec8880"
+    },
+    {
+      "path": "tools/native_fixture/host.py",
+      "sha256": "cf376fef55ed3cc71f59feea99b14459fc6c3a7acc2577021125d2cb9b4f2277"
+    },
+    {
+      "path": "tools/native_fixture/guest.sh",
+      "sha256": "3f7454fdb74c1e66b77d5a474cbae3c0158ed774f596d119306dc038875dfaca"
+    },
+    {
+      "path": "tools/native_fixture/ramdisk.sh",
+      "sha256": "50799f090c087d77e6d15c987bc8a3b781ba0e07e214613c82d7e9f61504d0ba"
+    },
+    {
+      "path": "tools/native_fixture/bootstrap_checks.sh",
+      "sha256": "2426dc121b24fdeb8713246f745c146f401d2f1f3af898ad3a6ad81893b14548"
+    },
+    {
+      "path": "tools/native_fixture/installed_checks.sh",
+      "sha256": "9338661851bd5583ee85a58ae2bab7279ab610c5ff321089cf9fd3b10b95f817"
+    },
+    {
+      "path": "tools/native_fixture/guest_lifecycle.sh",
+      "sha256": "ebaae79e5ffdbd28bc730840a21dd834f493859d17df7a78584ad2308148ad9a"
+    },
+    {
+      "path": "tools/ramdisk_discovery/bootstrap_checks.sh",
+      "sha256": "b6709a4f70923b459ba06ab0c90402bd04b500ead5beef1bbb8e8bfce0b401f2"
+    },
+    {
+      "path": "tools/ramdisk_discovery/discover.sh",
+      "sha256": "6325d238805d39186398c8b44744c72b365d55c21b066cb404d8f1969fbe2f75"
+    }
+  ],
+  "dispatch_ready": false,
+  "required_before_execution": [
+    "Reviewed finite B1 executor fixes and replay, including D1v2 mount interpretation and installed bootstrap.",
+    "Freeze final source commit/tree, complete file inventory and exact build/media recipes; record and independently verify generated output hashes during approved preparation before guest launch.",
+    "Independent whole-packet review, separate human approval bound to final manifest, and fresh capacity/ownership admission."
+  ]
+}

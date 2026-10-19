@@ -29,6 +29,7 @@ Initial 0-RTT remains disabled in any future HTTP/3 lane.
 - [N2 native failure and N3 source correction; no dispatch readiness](docs/milestones/M2a/N3/RESULTS.md)
 
 - [D1 native failure and source-only discovery correction](docs/milestones/M2a/D1/correction/README.md)
+- [Post-D1v2 installed-boot and H1/H2/TLS proposal](docs/milestones/M2a/B1/README.md) (unapproved)
 
 Run `make verify` using the existing Python 3 interpreter for offline documentation
 consistency only. It starts no listener, VM, daemon or external connection. There

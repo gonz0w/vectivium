@@ -1,0 +1,89 @@
+{
+  "id": "Vectivium-M2a-B1",
+  "status": "REVIEW_PROPOSAL_NOT_APPROVAL_READY_NOT_EXECUTABLE",
+  "approved": false,
+  "source_baseline": "acd5c337230eab11cc65e15b812c9f334e72b49b",
+  "purpose": "One installed-boot and required frontend H1/H2 plus TLS functional qualification attempt, gated after observed bootstrap; no WAF integration.",
+  "guest": {
+    "count": 1,
+    "os": "OpenBSD 7.9",
+    "arch": "arm64",
+    "accel": "HVF",
+    "vcpus": 1,
+    "ram_bytes": 1073741824,
+    "raw_disk_bytes": 8589934592,
+    "qemu_rss_abort_bytes": 4294967296,
+    "rss_hard_isolation": false,
+    "cold_launches": 1,
+    "planned_reboots_max": 2
+  },
+  "limits": {
+    "total_seconds_from_preparation": 3600,
+    "work_seconds": 2700,
+    "cleanup_reserve_seconds": 900,
+    "input_packet_work_bytes": 1073741824,
+    "evidence_bytes": 67108864,
+    "serial_bytes": 8388608,
+    "guest_probe_tree_bytes": 134217728,
+    "host_open_fds_per_child": 64,
+    "host_child_cpu_seconds": 90,
+    "host_child_file_bytes": 134217728,
+    "max_owned_guest_daemons": 2,
+    "max_inflight_client_cases": 1,
+    "max_client_seconds": 10,
+    "retry": 0,
+    "fallback": false,
+    "extension": false,
+    "host_child_limits_scope": "Non-QEMU build/helper children only; coordinator/guardian/QEMU use whole runtime, custody and RSS bounds",
+    "max_owned_guest_processes": 16,
+    "max_owned_guest_daemons_scope": "Two daemon instances, bounded by 16 owned guest processes total; no persistent rc service"
+  },
+  "approval_timing": {
+    "proposal_expires_at": null,
+    "proposed_launch_window_seconds_after_explicit_approval": 604800,
+    "runtime_clock_starts": "Before verification/acquisition/build/preparation; not when proposal is written or approved.",
+    "fresh_admission": "Exact unchanged final source/tools/objects, unused approval, absent fresh job paths, independent observer and sufficient capacity immediately before preparation and launch; changes invalidate authority."
+  },
+  "network": {
+    "guest_nic": false,
+    "host_forwarding": false,
+    "shared_directory": false,
+    "guest_tcp_loopback": [
+      {
+        "address": "127.0.0.1",
+        "port": 8443,
+        "owner": "one HAProxy instance"
+      },
+      {
+        "address": "127.0.0.1",
+        "port": 8444,
+        "owner": "one base httpd origin"
+      }
+    ],
+    "udp": false,
+    "http3": false,
+    "host_https": "At most one exact GET per unavailable listed object after approval; no redirect/retry/proxy inheritance. No external submission or account."
+  },
+  "inputs_sha256": "d5cba3321af57e6cbbc467b8a1809341fb82d54958493340becfb7d89c0cfa95",
+  "source_baseline_sha256": "20fd185d623dc2eebae440d23232a72618248ea46c513ca812687c003eaf9b38",
+  "D1v2_summary_sha256": "8f1bb78029185a700518a3801cd8e5b81d28b211e6d53e24e000b7d2d479a55d",
+  "native_now": false,
+  "launch_command_present": false,
+  "disposable_job": "/Users/cam/Documents/Codex/2026-10-19/task-2/probe-arm64-b1-v1",
+  "delete_only_after_separate_approval": [
+    "/Users/cam/Documents/Codex/2026-10-19/task-2/probe-arm64-b1-v1/inputs",
+    "/Users/cam/Documents/Codex/2026-10-19/task-2/probe-arm64-b1-v1/work",
+    "/Users/cam/Documents/Codex/2026-10-19/task-2/probe-arm64-b1-v1/run"
+  ],
+  "preserve": "Packet/source, bounded redacted public results/control/state, all earlier evidence, primary worktrees, shared tools/caches and unrelated fixtures.",
+  "rejected_scope": [
+    "deployment",
+    "host security/trust/service/firewall changes",
+    "guest external network",
+    "real credentials or CA account",
+    "WAF forwarding or inspector contract changes",
+    "helper/apply/recover implementation",
+    "backend h2/gRPC/WebSocket qualification",
+    "current shipping security or beta acceptance"
+  ]
+}

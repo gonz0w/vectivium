@@ -1,0 +1,296 @@
+{
+  "status": "PROPOSED_FIXED_IDENTITIES_NO_ACQUISITION",
+  "source_inventory": "../N1/approved-packet/inputs.json",
+  "source_inventory_sha256": "c9f9c24ec7ba16ca4bf55b09c9f3346d58d2f840a3da7cf5c4d089d19dd4b3d9",
+  "objects": [
+    {
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/7.9/arm64/install79.iso",
+      "bytes": 613474304,
+      "sha256": "49786ab82868b6e508a0117c0c1567694a2f6b46caf8972c726868617b8c22fb"
+    },
+    {
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/syspatch/7.9/arm64/SHA256.sig",
+      "bytes": 3617,
+      "sha256": "81e18751f4b468a7964a9f2c3dbef73aea72f4d1826b70400f89dc73a5812487"
+    },
+    {
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/syspatch/7.9/arm64/syspatch79-001_xserver.tgz",
+      "bytes": 4631418,
+      "sha256": "f8d76961e83ec2a8877efd548f8d70a6f742df80a8fd48b3b541160f5eca1372"
+    },
+    {
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/syspatch/7.9/arm64/syspatch79-002_smtpd.tgz",
+      "bytes": 306631,
+      "sha256": "ca00d152d2e77fd2d2698c1765000c36c9dd26e24e55477114a92ab2b1d5a7b1"
+    },
+    {
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/syspatch/7.9/arm64/syspatch79-003_vmd.tgz",
+      "bytes": 92157,
+      "sha256": "63ff5f6ae18842825dd846611e672dc42aa33b953272663447c1a8fe83fd7552"
+    },
+    {
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/syspatch/7.9/arm64/syspatch79-004_elf.tgz",
+      "bytes": 161914,
+      "sha256": "41368e926318c242d4c70770e3d9a09dde05188d2914a457fa940e97887ffdd7"
+    },
+    {
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/syspatch/7.9/arm64/syspatch79-005_sysv.tgz",
+      "bytes": 361977,
+      "sha256": "e87d243ee9f5621373aab7135057ed13b7a22254bf7f5f7f807b352f2a1ba874"
+    },
+    {
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/syspatch/7.9/arm64/syspatch79-006_nfs.tgz",
+      "bytes": 640395,
+      "sha256": "1ae0f11c3d62ce6dc86aaf2436c12b33be9906fa7267694df6179af56c33d366"
+    },
+    {
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/syspatch/7.9/arm64/syspatch79-007_ipsec.tgz",
+      "bytes": 178242,
+      "sha256": "4ccbea33009104eb56b1a959d88d27a74c8695c39511c22f83f2a1371284e963"
+    },
+    {
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/syspatch/7.9/arm64/syspatch79-008_npppd.tgz",
+      "bytes": 130727,
+      "sha256": "84e579228b973f200c7889fbb01d9f9d086847bfb450f8ad0ce31e02bd2e33c5"
+    },
+    {
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/syspatch/7.9/arm64/syspatch79-009_iked.tgz",
+      "bytes": 230089,
+      "sha256": "212dc48f71ce9776a5352d01abc9c6d73f09dcb018c6ca88223b789b40ecbf07"
+    },
+    {
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/syspatch/7.9/arm64/syspatch79-010_ifioctl.tgz",
+      "bytes": 167269,
+      "sha256": "6a1b6de2fcb807303f0473d46b4e0de3872c4b278476f331ccf45e5bd1121bd9"
+    },
+    {
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/syspatch/7.9/arm64/syspatch79-011_nipledge.tgz",
+      "bytes": 87597,
+      "sha256": "e712c8c601aaeae9aa2bfe8e2988e4bdc114710dc4c1b3a6354f6139164a4905"
+    },
+    {
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/syspatch/7.9/arm64/syspatch79-012_kernproc.tgz",
+      "bytes": 16980,
+      "sha256": "63eb5d09d0c321d0acab2df2ca8b40aeb72b3d39a6a15b1849c3c6ffce64a936"
+    },
+    {
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/syspatch/7.9/arm64/syspatch79-013_ttyioctl.tgz",
+      "bytes": 113351,
+      "sha256": "ec06d7fb4fbc23df7b0f613263e8e26fd5f26bafd0c03cf672550ec2fb361da5"
+    },
+    {
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/syspatch/7.9/arm64/syspatch79-014_expat.tgz",
+      "bytes": 733867,
+      "sha256": "5610d0b2aef1597defcc01296a1b59b50434b809cd2828b2c95d67ae1be809eb"
+    },
+    {
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/syspatch/7.9/arm64/syspatch79-015_smtpd.tgz",
+      "bytes": 307337,
+      "sha256": "ed90bf7d319747d5b7ae6654d960fa130991f9aa416f3e8b3ec3206a835dbb7c"
+    },
+    {
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/syspatch/7.9/arm64/syspatch79-016_nfs.tgz",
+      "bytes": 85110,
+      "sha256": "313e3cc3fca01eb621ec1022a3ce55f93670ce6d6ac62a06f8ff64604bd58dbc"
+    },
+    {
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/syspatch/7.9/arm64/syspatch79-017_wscons.tgz",
+      "bytes": 90501,
+      "sha256": "9437f4aab4964c3d888db0286bc8b0f159c2c02c157bac218515a865dc6fa4a8"
+    },
+    {
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/syspatch/7.9/arm64/syspatch79-018_shmat.tgz",
+      "bytes": 49329,
+      "sha256": "176fc97220c551c9c29d241f855eeda2ca99fe84e9ae1d9ed54116ee5815ef50"
+    },
+    {
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/syspatch/7.9/arm64/syspatch79-019_expat.tgz",
+      "bytes": 706637,
+      "sha256": "9f32eda8a7c6c4144b4606b6e9ce2352593bb12339cd0121e897945df91301cd"
+    },
+    {
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/syspatch/7.9/arm64/syspatch79-020_xserver.tgz",
+      "bytes": 4904021,
+      "sha256": "dc4f40b2e5eba849ce331ea7f102d82a035934722f4afdfbe29a29290de6b6b6"
+    },
+    {
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/syspatch/7.9/arm64/syspatch79-021_ldapd.tgz",
+      "bytes": 81612,
+      "sha256": "351931d02faf1792f84fe6ae5759f1385290a730722bbdd5f14e6954e956c12d"
+    },
+    {
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/syspatch/7.9/arm64/syspatch79-022_nsd.tgz",
+      "bytes": 1469154,
+      "sha256": "806d43bbe5e5f3fb81d52e6b707731fe294a2ec7d86033e464791a5200b344c5"
+    },
+    {
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/syspatch/7.9/arm64/syspatch79-023_unbound.tgz",
+      "bytes": 3597961,
+      "sha256": "80675a7c3a4274c812a78edd086de7c5fed1de5a8b91b2401fd9e85166154f80"
+    },
+    {
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/syspatch/7.9/arm64/syspatch79-024_libressl.tgz",
+      "bytes": 17205493,
+      "sha256": "8338c1a00f2c1d76327bb66f86447653d186fdd1a3bb3ac2f88aa206fe5f2c2c"
+    },
+    {
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/syspatch/7.9/arm64/syspatch79-025_procargs.tgz",
+      "bytes": 195091,
+      "sha256": "5d1cbd713599c385d5dec66ac0ac34141533c94e378a1b70fd78b9934f86b5a6"
+    },
+    {
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/syspatch/7.9/arm64/syspatch79-026_sysvipc.tgz",
+      "bytes": 252768,
+      "sha256": "ef5d95a446804708e71d2e10e2268893e19ad018ff6201adf49ba4c599eefe62"
+    },
+    {
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/syspatch/7.9/arm64/syspatch79-027_iked.tgz",
+      "bytes": 232400,
+      "sha256": "8d486762675f4c0b2ad6e90e3d4bf4b94f754cf8f16cc04b6822be3298a4b34e"
+    },
+    {
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/syspatch/7.9/arm64/syspatch79-028_wgbind.tgz",
+      "bytes": 145224,
+      "sha256": "edb72f570e93fac233b8498c74c708990153fbb3ab85c9a4de461bf3d61a52d0"
+    },
+    {
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/syspatch/7.9/arm64/syspatch79-029_sysvsem.tgz",
+      "bytes": 59060,
+      "sha256": "e0d978b5b5d289fe687629ce508e02cf156716389d4dcfa616faa7e3421b7ea8"
+    },
+    {
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/syspatch/7.9/arm64/syspatch79-030_uidrange.tgz",
+      "bytes": 10771633,
+      "sha256": "00bad7af1b3de51eb80a7b65b26147023fb35352375c5bf109bea7a40b14bec9"
+    },
+    {
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/syspatch/7.9/arm64/syspatch79-031_isakmpd.tgz",
+      "bytes": 205682,
+      "sha256": "3658ea9177d732470c546ca862f97a3fb9b6148cd71bced3e464958c0f123d03"
+    },
+    {
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/syspatch/7.9/arm64/syspatch79-032_xserver.tgz",
+      "bytes": 4744050,
+      "sha256": "f6b8c1989ea6a93704b07ee9647dedc93a6f679c466a713ffac97bdcd298fae4"
+    },
+    {
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/syspatch/7.9/arm64/syspatch79-033_expat.tgz",
+      "bytes": 713818,
+      "sha256": "b2787871f547f861054f4147392da82d6a83af480bc6ba5ef88201174f9b726c"
+    },
+    {
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/syspatch/7.9/arm64/syspatch79-034_wsdisplay.tgz",
+      "bytes": 136385,
+      "sha256": "3b3d736f6b5f0a7f4d5b4a9f2beac80b537219ed74572330255f5822ce05cebe"
+    },
+    {
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/7.9/packages/aarch64/haproxy-3.2.15.tgz",
+      "bytes": 2615849,
+      "sha256": "ff47a4bed0ff23801fddce8b54a358da9b615bee6e6d12ecf8a968b162b454de",
+      "packet_path": "packages/haproxy-3.2.15.tgz"
+    },
+    {
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/7.9/packages/aarch64/pcre2-10.44.tgz",
+      "bytes": 1310950,
+      "sha256": "bfede14f9d4528dbec53802321ef337617976dc39abda5de81637b76e4b93282",
+      "packet_path": "packages/pcre2-10.44.tgz"
+    },
+    {
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/7.9/packages/aarch64/bzip2-1.0.8p0.tgz",
+      "bytes": 214898,
+      "sha256": "dc173cfe3e254711f140d53d316eea32544ebdb176d1f8366a89f20f5e0735e5",
+      "packet_path": "packages/bzip2-1.0.8p0.tgz"
+    },
+    {
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/7.9/packages/aarch64/curl-8.19.0.tgz",
+      "bytes": 4674148,
+      "sha256": "9c3c81bcc58e3ce0aaf0ef741120056c6611efe4dd01c9553764bef264302a9a",
+      "packet_path": "packages/curl-8.19.0.tgz"
+    },
+    {
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/7.9/packages/aarch64/ngtcp2-1.22.1.tgz",
+      "bytes": 991707,
+      "sha256": "972d70ed75597852ac58cc344a5e78548d710d7009e12d2c352e9be1ecdea340",
+      "packet_path": "packages/ngtcp2-1.22.1.tgz"
+    },
+    {
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/7.9/packages/aarch64/nghttp2-1.68.1.tgz",
+      "bytes": 519464,
+      "sha256": "71585168cd0e45a3744bf0db39c1ab7f3e907fba1f74315df13a5f3c3c25b874",
+      "packet_path": "packages/nghttp2-1.68.1.tgz"
+    },
+    {
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/7.9/packages/aarch64/nghttp3-1.15.0.tgz",
+      "bytes": 434528,
+      "sha256": "bbfc74d06d1e25aba122509ff74d13b63ec8a3fcfc1db73cc794a47f12a09763",
+      "packet_path": "packages/nghttp3-1.15.0.tgz"
+    }
+  ],
+  "object_count": 43,
+  "object_bytes": 678045345,
+  "tools": {
+    "qemu": {
+      "path": "/opt/homebrew/Cellar/qemu/11.1.1/bin/qemu-system-aarch64",
+      "sha256": "45d74da57beb9be259ca3d6996e5c70d4ab14326ea59c3db3e80308859d91a3e",
+      "version": "QEMU emulator version 11.1.1",
+      "state": "existing installed input rehashed; not copied or executed"
+    },
+    "edk2-aarch64-code.fd": {
+      "source": "/opt/homebrew/Cellar/qemu/11.1.1/share/qemu/edk2-aarch64-code.fd",
+      "bytes": 67108864,
+      "sha256": "47765fe344818cbc464b1c14ae658fb4b854f5c2ceffa982411731eb4865594d",
+      "state": "existing installed input rehashed; not copied or executed"
+    },
+    "edk2-arm-vars.fd": {
+      "source": "/opt/homebrew/Cellar/qemu/11.1.1/share/qemu/edk2-arm-vars.fd",
+      "bytes": 67108864,
+      "sha256": "b3b855c5a80310168051164986855692d1bdb06e67619856177965cd87c6774f",
+      "state": "existing installed input rehashed; not copied or executed"
+    },
+    "go": {
+      "path": "/opt/homebrew/Cellar/go/1.27.0/libexec/bin/go",
+      "sha256": "71c4991041d8e44975c882e4f72005719c958013d3340dc665a3808b72ddf702",
+      "version": "1.27.0 darwin/arm64",
+      "role": "offline cross-compile only after native preparation approval; no toolchain downloads"
+    },
+    "python": {
+      "path": "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/bin/python3.14",
+      "sha256": "87d4df53fd91304be5bac391fb204643c36b7df2023c04a0953bcbc7d4fdf634",
+      "role": "existing host coordinator/tool; hash only now; execution after approval"
+    },
+    "hdiutil": {
+      "path": "/usr/bin/hdiutil",
+      "sha256": "16f46bc5eb68f04d2ec9ac995a8ba93df954681ffc07c55185c20057acbe87b5",
+      "role": "existing host coordinator/tool; hash only now; execution after approval"
+    },
+    "sandbox-exec": {
+      "path": "/usr/bin/sandbox-exec",
+      "sha256": "7c887195eafb5bcadcd87a68df40b0fc32b8d4faa017ba934936ac18ba0be28f",
+      "role": "existing host coordinator/tool; hash only now; execution after approval"
+    },
+    "ps": {
+      "path": "/bin/ps",
+      "sha256": "a0c9826ad1c016ee23ad64023678656092ee176a711a08551d29d16b25d3c564",
+      "role": "existing read-only host ownership/capacity observer; rehash after approval"
+    },
+    "lsof": {
+      "path": "/usr/sbin/lsof",
+      "sha256": "1659c3fd2ab6a786e4e994999bcc6dcdd571a92094b831f569ffea41b433c38a",
+      "role": "existing read-only host ownership/capacity observer; rehash after approval"
+    },
+    "sysctl": {
+      "path": "/usr/sbin/sysctl",
+      "sha256": "fb0e150b801b731679f1d01245106a385c21c8da69d88327b886bd85de6af6ef",
+      "role": "existing read-only host ownership/capacity observer; rehash after approval"
+    },
+    "vm_stat": {
+      "path": "/usr/bin/vm_stat",
+      "sha256": "f70d27a6463938201e86b43b6b6f8566a88b0840a12164356cd873fc3588f9df",
+      "role": "existing read-only host ownership/capacity observer; rehash after approval"
+    }
+  },
+  "availability": "Not probed or acquired here. Only exact bytes may be used; unavailable or changed objects stop preparation, with no rolling manifest update, mirror, redirect or alternate package. Existing opaque archives may be read/copied only after exact rehash and scoped approval; no shared-cache mutation.",
+  "verification_inventory": "../N1/approved-packet/verification.json",
+  "verification_inventory_sha256": "a1a77d02d14aed4c047bfadc6edcfa5b3126872a29ffacd737a8dd10cfd57cb0",
+  "security_scope": "Historical release functional fixture only; not a current secure shipping package decision."
+}
