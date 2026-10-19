@@ -1,0 +1,7 @@
+{
+  "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/bin/ls/ls.c",
+  "bytes": 15955,
+  "sha256": "94b9da609323412573f7a04d3385b58fe6676937612886ecefa0b54ec4fae566",
+  "license": "Retained complete upstream source including its license; see file header.",
+  "tier": "Dated immutable source reference, not exact release build checkout; no execution."
+}

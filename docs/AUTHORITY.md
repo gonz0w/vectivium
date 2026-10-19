@@ -150,3 +150,22 @@ This authorizes the finite [N3 correction](milestones/M2a/N3/RESULTS.md) and
 existing private own-repository PR workflow. It does not approve native discovery
 or call the full fixture dispatch-ready. Preserve the source-based diagnosis
 caveat: the exact failing N2 mount listing was not retained.
+
+## D1 minimal discovery preparation — source only
+
+After accepting PR6, the owner directed a dedicated finite RAMDISK discovery
+entry and independent review now, source-only. Prepare actual bounded mount,
+device and install-state diagnostics and stop before first installed boot; omit
+Go builds, patches, packages, listeners and TLS keys. Reuse pinned inputs and
+minimal bounded resources with owned disk cleanup, without a new framework.
+Return the exact manifest/source/effect request; no guest launch until approval.
+The existing own-private-repository review/eligible-merge authority continues.
+No additional native approval or publication/visibility/security expansion follows.
+
+The suite optimization direction permits verified shared caches and immutable
+prepared inputs with disposable state, plus targeted development checks and full
+merge gates. The suite coordinator owns those shared contracts. D1 records
+setup/download/preparation timing and uses readonly copied public inputs; it does
+not implement shared cache tooling or alter existing frozen fixture effects.
+Later adoption requires a reviewed contract and any applicable scoped native,
+credential or security approval. See [D1 effects](milestones/M2a/D1/EFFECTS.md).

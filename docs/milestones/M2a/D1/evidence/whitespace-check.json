@@ -1,0 +1,12 @@
+{
+  "source_base": "b5d07103f13814a7a8376e6cb16ccda5486bbc5c",
+  "checked_files": 46,
+  "trailing_whitespace_errors": [],
+  "normalization": false,
+  "upstream_and_logs": "Preserved exact bytes; no new whitespace exceptions",
+  "prior_git_check": {
+    "status": "failed",
+    "finding": "tools/ramdisk_discovery/verify_inputs.py:37: new blank line at EOF"
+  },
+  "resolution": "Remove one final LF only; final2 source audit/regressions refreshed. Full git check is required before amended commit."
+}

@@ -1,0 +1,54 @@
+D1 FINAL2 INDEPENDENT AGENT SOURCE REVIEW
+Verdict: ELIGIBLE FOR SOURCE-ONLY INTEGRATION. No remaining blocking source findings. No native approval, dispatch readiness or product acceptance.
+Base b5d07103f13814a7a8376e6cb16ccda5486bbc5c; tree 84c83746e348d52d5771ebc1aaf4ae1827f4137c
+Current source/test manifest 1b047dcc29d4f7f41001857f6f9fb32f4de90c71f9b80c9786f40638d494d420 binds14 runtime/test files, all match final2 receipt.
+Current delta snapshot 0bd35432ae14c03ff1d34bba9e868143d9239e49cc261b4d639617f8dd7f01b6 (52files; 476508bytes), immutable base Git blobs; current raw-review copies excluded, historical prior copies included.
+Final2 receipt 0a37b08dcd364df1acd0884afa6faf958d51215a42ee8c4a840ace55cc715e1d; log 723aa18d2dd20a34878599d987f5eb06cdece33eeb55bb2eb287774d0312a770
+Author-run evidence:36tests passed29.322s; envelope29.5764055s exit0; remaining_group[]; cleanup_errors[]; cleanupconfirmed/runabsent. Reviewer inspected evidence and did not execute candidate/tests/native code.
+Prior report preserved byte-exact as d1-independent-review-prior.json ea9c30bc18e3d67a82cdd4909a7004ee88bd1a6fc462ec624bf3d6783c411ca9 and .txt 78594642725a23c0a5d494fe04b5c868bd0e6a1a60a4863a26fbc49a3f67700a; historical only for original bytes.
+
+Scope/method: independent static source/design/assumption review and hash checks. No candidate/native execution, build, guest, listener, signal or checkout mutation by reviewer. Complete retained pinned upstream ls.c/license/hash inspected.
+
+Resolved findings:
+F01: Device/media bounded diagnostic export failures could still issue READY. All dd exports check producer status and prevent READY/COMPLETE on failure; mock regressions inject plausible output plus failure.
+F02: Late drained installed-boot output bypassed driver checking. Final collector scans the entire retained drained console for GENERIC/GENERIC.MP; split late-boot regression prevents complete collection.
+F03: Collection receipt could coexist with failed command envelope. Final collection requires no primary or cleanup error, accepted QEMU stop status, log bound, receipt observed and empty groups; failed-envelope regression retained.
+F04: False test -e was described as proven absence. Optional records now say absent-or-unstatable; nonzero producer/type/symlink statuses remain observations.
+F05: Failed download discarded timing/attempted bytes before scoped cleanup. Setup timing persisted before signature; signature/download/media timing persists in finally; interrupted-download prepare() mock verifies1024 attempted bytes and no launch/preparation-complete claim.
+F06: Final Git diff check found an extra blank line at EOF in verify_inputs.py after prior review. Compared against18ea28c blob: exactly one final LF removed1597→1596bytes, no other source/test byte change. Refreshed14-file manifest/current closure; all36 affected mock tests rerun as final2 with retained cleanup. Prior report/evidence preserved as historical.
+
+Initial15-item challenge disposition:
+D01: Dedicated executor/packet interface physically omits full-fixture imports and build/patch/package/installed-boot paths.
+D02: Exact one-ISO signed checksum and existing host/firmware pins retained; final frozen packet/canonical binding remains a pre-dispatch gate.
+D03: Literal historical installer replay and guards; shell response and no reboot/halt; -no-reboot; future native prompt/output still observation.
+D04: Finite13-external/15-builtin closure tied to exact image availability, dated source options and removal negatives.
+D05: Exact SMALL shell hash/context before public observation admission; outer ISO authenticated before boot.
+D06: Fixed MAKEDEV cd1 transitive branch; raw status, block type6/66; no alias fallback.
+D07: Bounded actual mount output retained before exact source/type/target and option-set checks; N2 missing-raw diagnosis remains inference.
+D08: Allowlisted public /mnt reads only; no installed config staging/replacement; standard installer effects disclosed separately.
+D09: Optional preboot public key payload/hash observations; no equality/trust/persistence claim.
+D10: 27 fixed records with producer statuses, framing/count/export/bounds and unknown-inventory rejection.
+D11: COMPLETE plus fresh prompt and successful command/cleanup envelope means diagnostic collection only.
+D12: Owned stop, reaping and full EOF drain, all-finalizer custody and guardian recovery; future independent native teardown still required.
+D13: 1800total/900work/900cleanup;768MiBstaging/8MiBevidence/1MiBserial; watchdog limits disclosed; no shared cache implementation.
+D14: Disposable root password/hash, installer disk/seed/bootblock/kernel effects and unlink cleanup explicitly disclosed; no first-boot/private host-key effect requested.
+D15: Native output, postboot persistence/runtime identity, patch/package access/closure and all product acceptance remain open.
+
+Design: one exact authenticated ISO, dedicated pruned dispatch, no first installed boot, no-NIC/-no-reboot, exact readonly/source/target mount checks, public-only bounded observations, context-bound receipt+fresh prompt followed by owned host stop/reap/full EOF drain, conservative guardian/finalizer/handle custody. Root password, standard installer writes/seeds/kernel state, bounds and unlink cleanup disclosed. No shared-cache tooling or historical/full-fixture effect expansion.
+
+Closure:13external commands/15actual builtins; exact-image availability distinct from dated source semantics and future native observations. Full upstream ls.c15,955bytes SHA94b9da609323412573f7a04d3385b58fe6676937612886ecefa0b54ec4fae566 preserved with license.
+
+Verified unchanged against immutable base: cmd, internal, tests/native, tests/native_fixture, tests/oracles, tools/native_fixture, standards, docs/milestones/M1a, docs/milestones/M2a/N1, docs/milestones/M2a/N2, docs/milestones/M2a/N3, go.mod.
+
+Author receipts report static syntax pass and unchanged trusted document checker pass182JSON/13standards blobs. Prior git diff EOF failure is retained and fixed by exactly one terminal LF deletion; candidate whitespace receipt requires full Git diff check before amended signed/DCO commit. No native/product gates follow; final commit/diff/canonical checks remain workflow.
+
+Remaining limits/prerequisites:
+Final frozen packet must separately bind actual canonical source commit/tree, complete executor/public metadata/input/request bytes and reviewed effect envelope; fresh human authorization required before ISO acquisition/guest execution.
+No guest has run under D1. Exact next mount/device/public installed-state outputs remain unobserved; missing/unreadable records never count as trusted values.
+No installed boot, persistence across reboot, installed firmware mapping, _syspatch access, patch/package/native protocol/configuration/reload/rotation or product acceptance is established. Full fixture remains held.
+Future approved attempt must have fresh capacity/unrelated-VM baseline and independent read-only postreturn teardown observation; source/mock cleanup is not native cleanup proof.
+This is a trusted official-image functional proposal with sampled byte/RSS watchdogs, not hard quota/memory isolation or hostile-worker/general suite backend qualification.
+Shared caches/prepared-image contracts remain with suite coordinator; D1 implements none.
+No beta, pledge, security completeness, public release, publication expansion or visibility/license approval follows.
+
+Exact document/source/test/delta hashes are retained in JSON. Independent agent source review is not human approval or independent native acceptance.

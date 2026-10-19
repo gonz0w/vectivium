@@ -1,0 +1,71 @@
+{
+  "objects": [
+    {
+      "url": "https://cdn.openbsd.org/pub/OpenBSD/7.9/arm64/install79.iso",
+      "bytes": 613474304,
+      "sha256": "49786ab82868b6e508a0117c0c1567694a2f6b46caf8972c726868617b8c22fb",
+      "state": "removed by prior approved cleanup; reacquire exact bytes after approval"
+    }
+  ],
+  "tools": {
+    "qemu": {
+      "path": "/opt/homebrew/Cellar/qemu/11.1.1/bin/qemu-system-aarch64",
+      "sha256": "45d74da57beb9be259ca3d6996e5c70d4ab14326ea59c3db3e80308859d91a3e",
+      "version": "QEMU emulator version 11.1.1",
+      "state": "existing installed input rehashed; not copied or executed"
+    },
+    "edk2-aarch64-code.fd": {
+      "source": "/opt/homebrew/Cellar/qemu/11.1.1/share/qemu/edk2-aarch64-code.fd",
+      "bytes": 67108864,
+      "sha256": "47765fe344818cbc464b1c14ae658fb4b854f5c2ceffa982411731eb4865594d",
+      "state": "existing installed input rehashed; not copied or executed"
+    },
+    "edk2-arm-vars.fd": {
+      "source": "/opt/homebrew/Cellar/qemu/11.1.1/share/qemu/edk2-arm-vars.fd",
+      "bytes": 67108864,
+      "sha256": "b3b855c5a80310168051164986855692d1bdb06e67619856177965cd87c6774f",
+      "state": "existing installed input rehashed; not copied or executed"
+    },
+    "python": {
+      "path": "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/bin/python3.14",
+      "sha256": "87d4df53fd91304be5bac391fb204643c36b7df2023c04a0953bcbc7d4fdf634",
+      "role": "existing host coordinator/tool; hash only now; execution after approval"
+    },
+    "hdiutil": {
+      "path": "/usr/bin/hdiutil",
+      "sha256": "16f46bc5eb68f04d2ec9ac995a8ba93df954681ffc07c55185c20057acbe87b5",
+      "role": "existing host coordinator/tool; hash only now; execution after approval"
+    },
+    "ps": {
+      "path": "/bin/ps",
+      "sha256": "a0c9826ad1c016ee23ad64023678656092ee176a711a08551d29d16b25d3c564",
+      "role": "existing read-only host ownership/capacity observer; rehash after approval"
+    },
+    "lsof": {
+      "path": "/usr/sbin/lsof",
+      "sha256": "1659c3fd2ab6a786e4e994999bcc6dcdd571a92094b831f569ffea41b433c38a",
+      "role": "existing read-only host ownership/capacity observer; rehash after approval"
+    },
+    "sysctl": {
+      "path": "/usr/sbin/sysctl",
+      "sha256": "fb0e150b801b731679f1d01245106a385c21c8da69d88327b886bd85de6af6ef",
+      "role": "existing read-only host ownership/capacity observer; rehash after approval"
+    },
+    "vm_stat": {
+      "path": "/usr/bin/vm_stat",
+      "sha256": "f70d27a6463938201e86b43b6b6f8566a88b0840a12164356cd873fc3588f9df",
+      "role": "existing read-only host ownership/capacity observer; rehash after approval"
+    },
+    "openssl": {
+      "path": "/opt/homebrew/Cellar/openssl@3/3.6.3/bin/openssl",
+      "sha256": "62d345e5c323fe6a0c3dcc154e5177e35b607f0d8c7aae7696821997f6a584a0",
+      "observed_prior_version": "OpenSSL 3.6.3; not executed for this packet"
+    }
+  },
+  "missing_bytes": 613474304,
+  "host_network_now": false,
+  "later_host_network": "One exact official HTTPS GET after approval; no retry,redirect or guest NIC",
+  "shared_cache_used": false,
+  "shared_cache_adoption": "Deferred to suite coordinator reviewed contract; no shared tool implementation in D1",
+  "basis": "Canonical prior signed input record; binaries removed after prior runs; exact bytes must be reacquired and verified after fresh approval"
+}
