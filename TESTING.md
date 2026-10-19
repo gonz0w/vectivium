@@ -111,3 +111,11 @@ Mac mock envelope adds no native execution. Literal v1 output is hash-bound;
 constructed variants exercise invariant/interpretation separation and independent
 partial records. Native failure evidence, the full fixture and frozen entry stay
 unchanged. A passing source suite grants no native retry or product acceptance.
+
+## Lifecycle custody correction
+
+Follow [LC-01–LC-07, OB-01–OB-02 and FH-01](docs/milestones/M2a/lifecycle-custody.md)
+for the source-only issue #11 correction. Start with injected wait/signal and
+receipt-alias regressions, then replay both fixture suites in the existing bounded
+deny-network Mac mock boundary. No native entry or historical packet is executed
+or modified. Observation cannot renew consumed/lost signal authority.

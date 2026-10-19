@@ -7,14 +7,20 @@ import unittest
 from unittest.mock import patch
 import host
 from test_discovery import CONTEXT, frames
+from test_host import Binding
 
 
 class Pipe:
     def fileno(self):return 90
+    def close(self):pass
+
+class Input(io.BytesIO):
+    def close(self):pass
+
 
 class Child:
     def __init__(self,pid):
-        self.pid=pid;self.returncode=None;self.stdout=Pipe();self.stdin=io.BytesIO()
+        self.pid=pid;self.returncode=None;self.stdout=Pipe();self.stdin=Input()
     def poll(self):return self.returncode
     def wait(self,timeout):
         if self.returncode is None:self.returncode=0
@@ -41,7 +47,8 @@ class StopTests(unittest.TestCase):
             data.append(b'');chunks=iter(data);original_put=host.put
             def put(path,value):
                 original_put(path,value)
-                if path.name=='qemu.json':path.with_suffix('.ready').write_text('ready\n')
+                if path.name=='qemu.json' and 'guardian_pid' in value:
+                    original_put(path.with_suffix('.ready'), dict(pid=43,birth='birth',pgid=42,owner_pid=42,owner_birth='birth',session_id=7,term_ignored=True))
             def stop(owner,owned):
                 events.append(('stop',owned.pid,len(child.stdin.getvalue().splitlines())))
                 child.returncode=-15
@@ -51,7 +58,9 @@ class StopTests(unittest.TestCase):
             original_put(root/'state.json',state)
             with patch.object(host,'JOB',root),patch.object(host,'limits_ok'),\
                  patch.object(host.subprocess,'Popen',side_effect=lambda *a,**kw:next(children)),\
-                 patch.object(host,'process',return_value=row),patch.object(host,'put',side_effect=put),\
+                 patch.object(host,'process',side_effect=lambda pid:{**row,'pid':pid}),patch.object(host,'put',side_effect=put),\
+                 patch.object(host,'BornChild',Binding),patch.object(host.os,'getsid',return_value=7),\
+                 patch.object(host.os,'getpgid',return_value=42),\
                  patch.object(host,'terminate',side_effect=stop),patch.object(host,'group',return_value=[]),\
                  patch.object(host.selectors,'DefaultSelector',Select),\
                  patch.object(host.os,'read',side_effect=lambda *a:next(chunks)),\
