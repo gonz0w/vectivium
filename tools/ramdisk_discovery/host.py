@@ -22,8 +22,11 @@ import urllib.request
 
 sys.dont_write_bytecode = True
 from verify_inputs import checksum_manifest, sha, signed_message
-from lifecycle import CustodyError, drain_group, known, recover_job, run_finalizers
+from lifecycle import (BornChild, CustodyError, GroupKeeper, drain_group, known,
+                       recover_job, require_wait_support, run_finalizers)
 from serial_driver import ConsoleFilter, Driver, PASSWORD
+from observation import validate_ready
+from handles import handle_receipt, process_identities, raw_record
 from diagnostics import observations, preflight, partial_records, interpretation
 
 PACKET = Path(__file__).resolve().parent.parent
@@ -70,7 +73,7 @@ def parse_process(text):
 def process(pid):
     r = subprocess.run(['/bin/ps', '-p', str(pid), '-o',
                         'pid=,lstart=,pgid=,rss=,stat=,command='],
-                       capture_output=True, text=True, timeout=5)
+                       capture_output=True, text=True, timeout=5, start_new_session=True)
     if r.returncode == 1 and not r.stdout and not r.stderr:
         return None
     if r.returncode != 0 or r.stderr or len(r.stdout.splitlines()) != 1:
@@ -83,7 +86,7 @@ def process(pid):
 
 def group(pid):
     r = subprocess.run(['/bin/ps', '-axo', 'pid=,lstart=,pgid=,rss=,stat=,command='],
-                       capture_output=True, text=True, timeout=5)
+                       capture_output=True, text=True, timeout=5, start_new_session=True)
     if r.returncode or r.stderr or not r.stdout.strip():
         raise CustodyError('Group observation unavailable')
     return [row for row in map(parse_process, r.stdout.splitlines()) if row['pgid'] == pid]
@@ -99,6 +102,9 @@ class ProcessOps:
     signal_group = staticmethod(os.killpg)
     now = staticmethod(time.monotonic)
     sleep = staticmethod(time.sleep)
+    self_pid = staticmethod(os.getpid)
+    self_pgid = staticmethod(os.getpgrp)
+    self_sid = staticmethod(lambda: os.getsid(0))
 
 
 def terminate(owner, child=None):
@@ -171,6 +177,7 @@ def worker(owner_path):
         raise SystemExit(2)
     owner = load(owner_path)
     assert os.getpid() == owner['pid'] and os.getpgrp() == owner['pid']
+    assert os.getsid(0) == owner['session_id']
     resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
     resource.setrlimit(resource.RLIMIT_NOFILE, (256, 256))
     bound = 8589934592 if owner_path.stem == 'qemu' else 134217728
@@ -180,15 +187,27 @@ def worker(owner_path):
 
 
 def watchdog(owner_path):
-    owner_path = Path(owner_path); owner = load(owner_path)
-    result = {'pid': os.getpid(), 'owner_pid': owner['pid'], 'max_rss_kib': 0}
-    owner_path.with_suffix('.ready').write_text('ready\n')
+    owner_path = Path(owner_path)
+    signal.signal(signal.SIGTERM, signal.SIG_IGN)
+    owner = load(owner_path)
+    keeper = GroupKeeper(os.getpid(), os.getpgrp(), os.getsid(0))
+    keeper.authorize(owner['pid'], ProcessOps())
+    assert keeper.sid == owner['session_id'], 'Guardian session changed'
+    end = time.monotonic() + 5
+    while owner.get('guardian_pid') != os.getpid() and time.monotonic() < end:
+        time.sleep(.05); owner = load(owner_path)
+    assert owner['guardian_pid'] == os.getpid(), 'Guardian born binding missing'
+    own_row = process(os.getpid())
+    assert own_row and own_row['birth'] == owner['guardian_birth']
+    result = {'pid': os.getpid(), 'birth': own_row['birth'], 'pgid': keeper.pgid,
+              'owner_pid': owner['pid'], 'owner_birth': owner['birth'],
+              'session_id': keeper.sid, 'max_rss_kib': 0}
+    put(owner_path.with_suffix('.ready'), {**result, 'term_ignored': True})
     reason = 'worker-exit'
     try:
         while True:
             row = process(owner['pid'])
-            if not row:
-                break
+            if not row: break
             if not same(owner, row):
                 reason = 'ownership-changed'; break
             if row['state'].startswith('Z'):
@@ -201,18 +220,26 @@ def watchdog(owner_path):
                 reason = 'deadline'; break
             if row['rss'] > 4194304:
                 reason = 'rss-watchdog'; break
-            try:
-                limits_ok(load(JOB/'state.json'))
+            try: limits_ok(load(JOB/'state.json'))
             except BaseException:
                 reason = 'resource-or-deadline'; break
             time.sleep(.25)
     except BaseException as error:
-        reason='observation-failed'
-        result['observation_error']={'type':type(error).__name__,'error':str(error)}
-    observed = run_finalizers([('drain', lambda: terminate(owner)),
-                               ('group', lambda: group(owner['pid']))])
-    result.update(reason=reason, group_absent=observed['results'].get('group') == [],
-                  cleanup=observed)
+        reason = 'observation-failed'
+        result['observation_error'] = {'type': type(error).__name__, 'error': str(error)}
+    result.update(reason=reason, group_absent=False,
+                  terminal_proof='pending-parent-or-external-observation')
+    ops = ProcessOps()
+    ops.kill_intent = lambda: put(owner_path.with_suffix('.watch.json'),
+        {**result, 'self_inclusive_kill_intent': True})
+    observed = run_finalizers([('drain', lambda: drain_group(owner, ops, keeper, 10, 5))])
+    result['cleanup'] = observed
+    if observed['errors'] and not keeper.terminal.final_stop_attempted:
+        result['fallback'] = run_finalizers([
+            ('final_owned_stop', lambda: keeper.stop_group(signal.SIGKILL, ops))])
+    result['final_stop_attempted'] = keeper.terminal.final_stop_attempted
+    # A live keeper cannot observe its own group's absence. Self-inclusive KILL
+    # cannot emit any success receipt after the signal. The parent audits later.
     put(owner_path.with_suffix('.watch.json'), result)
 
 
@@ -223,33 +250,43 @@ def command(state, label, argv, env=None, cwd=None, expected=0, interactive=Fals
     env, cwd = env or environment(JOB/'work'), cwd or JOB/'work'
     log_path = JOB/'evidence'/(label+'.log')
     log = log_path.open('xb')
-    child = guard = owner = None
+    child = guard = owner = born = guard_born = None
     code = None
     primary = None
     cleanup = {'results': {}, 'errors': []}
     try:
+        require_wait_support()
         child = subprocess.Popen([sys.executable, str(Path(__file__).resolve()), '_worker', str(owner_path)],
             stdin=subprocess.PIPE if interactive else subprocess.DEVNULL,
             stdout=subprocess.PIPE if interactive else log, stderr=subprocess.STDOUT,
-            env=environment(BASE), close_fds=True, start_new_session=True, cwd=BASE)
+            env=environment(BASE), close_fds=True, process_group=0, cwd=BASE)
+        born = BornChild(child, child.pid)
         row = process(child.pid)
         assert row and row['pgid'] == child.pid
-        owner = {'pid': child.pid, 'birth': row['birth'], 'supervisor_pid': os.getpid(),
+        owner = {'pid': child.pid, 'birth': row['birth'], 'session_id': os.getsid(0),
+                 'supervisor_pid': os.getpid(),
                  'supervisor_birth': process(os.getpid())['birth'], 'argv': argv, 'environment': env,
                  'cwd': str(cwd), 'marker': str(JOB), 'stop_unix': state['deadline_unix']-CLEANUP_RESERVE_SECONDS,
                  'stop_monotonic': state['deadline_monotonic']-CLEANUP_RESERVE_SECONDS}
         put(owner_path, owner)
         guard = subprocess.Popen([sys.executable, str(Path(__file__).resolve()), '_watch', str(owner_path)],
             env=environment(BASE), stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL, close_fds=True, start_new_session=True, cwd=BASE)
+            stderr=subprocess.DEVNULL, close_fds=True, process_group=child.pid, cwd=BASE)
+        guard_born = BornChild(guard, guard.pid)
         guard_row = process(guard.pid)
-        assert guard_row
+        assert guard_row and guard_row['pgid'] == child.pid
         owner.update(guardian_pid=guard.pid, guardian_birth=guard_row['birth'])
         put(owner_path, owner)
         end = time.monotonic()+5
         while not owner_path.with_suffix('.ready').exists() and time.monotonic()<end:
             time.sleep(.05)
-        assert owner_path.with_suffix('.ready').exists() and guard.poll() is None
+        assert owner_path.with_suffix('.ready').exists() and not guard_born.exited()
+        ready = load(owner_path.with_suffix('.ready'))
+        validate_ready(owner, ready, [row, guard_row])
+        assert (ready['pid'] == guard.pid and ready['birth'] == owner['guardian_birth']
+                and ready['pgid'] == child.pid and ready['session_id'] == owner['session_id']
+                and ready['term_ignored'] is True), 'Guardian readiness identity'
+        assert os.getpgid(guard.pid) == child.pid and os.getsid(guard.pid) == owner['session_id']
         owner_path.with_suffix('.gate').write_text('start\n')
         if interactive:
             driver = Driver(state['packet_manifest_sha256'], time.monotonic, outer_verified=True)
@@ -261,10 +298,10 @@ def command(state, label, argv, env=None, cwd=None, expected=0, interactive=Fals
                 while output_open:
                     if driver.done and not stop_requested:
                         stop_requested=True
-                        terminate(owner, child)
+                        terminate(owner, born)
                     limits_ok(state, test_work=not stop_requested)
                     if not stop_requested:driver.check()
-                    if child.poll() is not None:
+                    if born.exited():
                         if exited_at is None: exited_at=time.monotonic()
                         assert time.monotonic()-exited_at < 5, 'Serial pipe did not reach EOF'
                     for key, mask in sel.select(.25):
@@ -284,47 +321,49 @@ def command(state, label, argv, env=None, cwd=None, expected=0, interactive=Fals
                             response=None
                         else:response=driver.feed(data.decode('ascii'))
                         if response is not None:
-                            assert child.poll() is None
+                            assert not born.exited()
                             child.stdin.write(response); child.stdin.flush()
                 if pending: raise RuntimeError('Truncated serial redaction boundary')
             assert driver.done and stop_requested, 'No diagnostic completion/owned stop'
         else:
-            while child.poll() is None:
+            while not born.exited():
                 limits_ok(state)
                 assert log_path.stat().st_size <= 2097152, 'Tool log bound'
                 time.sleep(.25)
-        code = child.wait(timeout=5)
-        if interactive:
-            assert driver.done and code in [0,-signal.SIGTERM,-signal.SIGKILL], 'Discovery stop failed'
-        else:
-            assert code != 0 if expected == 'nonzero' else code == expected, 'Tool failure; no retry'
     except BaseException as error:
         primary = error
     finally:
         def stop_child():
-            if child is None: return None
-            if owner is not None: return terminate(owner, child)
-            # Before gate creation this exact unreaped child can only await the gate.
-            # No descendant/PGID assertion is inferred from unavailable ps output.
-            if child.poll() is None: child.terminate()
+            if born is None: return None
+            if owner is not None: return terminate(owner, born)
             return {'setup_incomplete': True}
+        def final_stop():
+            if born is not None: born.stop_group(signal.SIGKILL, ProcessOps())
         def reap_child():
-            return None if child is None else child.wait(timeout=10)
+            return None if born is None else born.reap(seconds=5)
         def reap_guard():
-            if guard is None: return None
-            try: return guard.wait(timeout=5)
-            except subprocess.TimeoutExpired:
-                if guard.poll() is None: guard.terminate()
-                return guard.wait(timeout=5)
-        cleanup = run_finalizers([('stop', stop_child), ('reap', reap_child), ('guard', reap_guard),
+            return None if guard_born is None else guard_born.reap(seconds=5, exact_stop=True)
+        cleanup = run_finalizers([('stop', stop_child), ('final_stop', final_stop),
+                                  ('reap', reap_child), ('guard', reap_guard),
+                                  ('stdin_close', lambda: child.stdin.close() if child is not None and child.stdin is not None else None),
+                                  ('stdout_close', lambda: child.stdout.close() if child is not None and child.stdout is not None else None),
                                   ('close', log.close),
                                   ('group', lambda: [] if child is None else group(child.pid)),
-                                  ('guard_group', lambda: [] if guard is None else group(guard.pid)),
                                   ('log_hash', lambda: sha(log_path)),
                                   ('log_bytes', lambda: log_path.stat().st_size)])
-        clean = (not cleanup['errors'] and cleanup['results'].get('group') == []
-                 and cleanup['results'].get('guard_group') == [])
-        receipt = {'exit_code': code, 'post_stop_bytes': post_stop_bytes if interactive and 'post_stop_bytes' in locals() else None, 'discovery_receipt_observed': bool(interactive and driver.done) if interactive and 'driver' in locals() else False, 'owner': owner, 'group_absent': clean,
+        for binding in (born, guard_born):
+            if binding is not None: binding.retain_unresolved()
+        code = cleanup['results'].get('reap')
+        clean = (not cleanup['errors'] and cleanup['results'].get('group') == [])
+        expectation_met = code is not None and (code != 0 if expected == 'nonzero' else code == expected)
+        expected_status = expected
+        if interactive:
+            expected_status = 'completed diagnostic followed by owned stop'
+            expectation_met = ('driver' in locals() and driver.done
+                               and code in (0, -signal.SIGTERM, -signal.SIGKILL))
+        if primary is None and not expectation_met:
+            primary = AssertionError('Tool failure; no retry')
+        receipt = {'exit_code': code, 'expected_status': expected_status, 'expectation_met': expectation_met, 'post_stop_bytes': post_stop_bytes if interactive and 'post_stop_bytes' in locals() else None, 'discovery_receipt_observed': bool(interactive and driver.done) if interactive and 'driver' in locals() else False, 'owner': owner, 'group_absent': clean,
                    'primary_error': None if primary is None else {'type':type(primary).__name__,'error':str(primary)},
                    'cleanup': cleanup, 'log_sha256': cleanup['results'].get('log_hash'),
                    'log_bound_met': cleanup['results'].get('log_bytes', 8388609) <= (1048576 if interactive else 2097152)}
@@ -333,6 +372,7 @@ def command(state, label, argv, env=None, cwd=None, expected=0, interactive=Fals
         cleanup['errors'].extend(persisted['errors'])
         if owner is not None and clean and not persisted['errors']:
             owner['completed']=True
+            owner['expectation_met']=expectation_met
             persisted = run_finalizers([('owner_completed', lambda: put(owner_path,owner))])
             cleanup['errors'].extend(persisted['errors'])
         clean = clean and not cleanup['errors']
@@ -538,25 +578,18 @@ def jobwatch():
     except BaseException:
         reason='job-observation-failed'
     def quiesce():
-        state=load(JOB/'state.json');pid=state['coordinator_pid']
-        for sig,seconds in [(signal.SIGTERM,10),(signal.SIGKILL,5)]:
-            row=process(pid)
+        state = load(JOB/'state.json'); pid = state['coordinator_pid']
+        end = min(time.monotonic() + 15, state['deadline_monotonic'])
+        while True:
+            row = process(pid)
             if row is None: return
             if row['birth'] != state['coordinator_birth']:
-                raise CustodyError('Coordinator PID reused; quarantine')
-            if not row['state'].startswith('Z'):
-                if str(Path(__file__).resolve()) not in row['command']:
-                    raise CustodyError('Coordinator command changed')
-                try: os.kill(pid,sig)
-                except ProcessLookupError: pass  # reconciled by fresh observation below
-            end=time.monotonic()+seconds
-            while time.monotonic()<end:
-                row=process(pid)
-                if row is None: return
-                if row['birth'] != state['coordinator_birth']:
-                    raise CustodyError('Coordinator identity changed while quiescing')
-                time.sleep(.1)
-        raise CustodyError('Coordinator not absent; quarantine')
+                raise CustodyError('Coordinator identity changed; quarantine')
+            if time.monotonic() >= end:
+                raise CustodyError('Coordinator not absent; no born signal authority; quarantine')
+            # Durable cancellation wakes the coordinator and in-group guardian.
+            # A sampled birth/argv match does not authorize os.kill/killpg.
+            time.sleep(.1)
     try:
         recover_job(lambda: request_cancel(reason), quiesce, lambda: finish(reason))
     except BaseException as error:
@@ -589,6 +622,59 @@ def finish(reason='operator-finish'):
         finish_locked(reason)
 
 
+def observe_handles(state, iteration):
+    """Retain finite raw selector/identity evidence before any logical removal."""
+    receipt = {'iteration': iteration, 'queries': [], 'selectors': [],
+               'errors': [], 'global_coverage_claimed': False}
+    def query(argv):
+        remaining = min(state['deadline_monotonic'] - time.monotonic(),
+                        state['deadline_unix'] - time.time(), 10)
+        if remaining <= 0: raise CustodyError('Original cleanup deadline')
+        started = time.time()
+        try:
+            result = subprocess.run(argv, capture_output=True, timeout=remaining,
+                env=environment(BASE), close_fds=True, start_new_session=True)
+        except subprocess.TimeoutExpired as error:
+            from types import SimpleNamespace
+            result = SimpleNamespace(returncode=None, stdout=error.stdout or b'', stderr=error.stderr or b'')
+            receipt['queries'].append({**raw_record(result, argv), 'started_unix': started,
+                'finished_unix': time.time(), 'timed_out': True})
+            raise CustodyError('Handle observer query timed out') from error
+        except OSError as error:
+            receipt['queries'].append({'argv': argv, 'started_unix': started,
+                'finished_unix': time.time(), 'exit_code': None, 'raw_complete': False,
+                'launch_error': {'type': type(error).__name__, 'errno': error.errno}})
+            raise CustodyError('Handle observer query failed') from error
+        receipt['queries'].append({**raw_record(result, argv), 'started_unix': started,
+            'finished_unix': time.time(), 'timed_out': False})
+        return result
+    try:
+        argv = ['/bin/ps', '-axo', 'pid=,lstart=,pgid=']
+        before_result = query(argv)
+        if before_result.returncode or before_result.stderr: raise CustodyError('Pre-handle identity query failed')
+        before = process_identities(before_result.stdout)
+        pending = []
+        for name in ('inputs', 'work', 'run'):
+            target = JOB/name
+            if not target.exists(): continue
+            assert target.parent == JOB and not target.is_symlink()
+            argv = ['/usr/sbin/lsof', '-nP', '-F', 'pftDin', '+D', str(target)]
+            pending.append((query(argv), argv))
+        after_result = query(['/bin/ps', '-axo', 'pid=,lstart=,pgid='])
+        if after_result.returncode or after_result.stderr: raise CustodyError('Post-handle identity query failed')
+        after = process_identities(after_result.stdout)
+        receipt['selectors'] = [handle_receipt(result, argv, before, after) for result, argv in pending]
+        receipt['available_subtree_no_match'] = bool(pending) and all(
+            item['available_no_match'] for item in receipt['selectors'])
+    except BaseException as error:
+        receipt['errors'].append({'type': type(error).__name__, 'error': str(error)})
+        receipt['available_subtree_no_match'] = False
+    # Persistence is a gate: failure leaves all disposable paths quarantined.
+    put(JOB/'evidence'/('handles-'+str(iteration)+'.json'), receipt)
+    if receipt['errors']: raise CustodyError('Handle evidence incomplete; quarantine')
+    return receipt['available_subtree_no_match']
+
+
 def finish_locked(reason):
     state=load(JOB/'state.json')
     if state['finished']:return
@@ -615,13 +701,12 @@ def finish_locked(reason):
         for old in load(initial)['unrelated_vms']:
             row=process(old['pid'])
             unrelated.append({**old,'same_birth_present':bool(row and row['birth']==old['birth'])})
-    handles=None
-    for _ in range(20):
-        observations=[subprocess.run(['/usr/sbin/lsof','-nP','+D',str(JOB/name)],capture_output=True,text=True,timeout=10)
-                      for name in ['inputs','work','run'] if (JOB/name).exists()]
-        if all(h.returncode==1 and not h.stdout and not h.stderr for h in observations):break
+    handles=False
+    for iteration in range(20):
+        handles=observe_handles(state, iteration)
+        if handles:break
         time.sleep(.1)
-    assert all(h.returncode==1 and not h.stdout and not h.stderr for h in observations),'Open disposable handles or incomplete observation; quarantine'
+    assert handles,'Open disposable handles or incomplete observation; quarantine'
     # The caller has closed its streams; guardian observers run from the packet,
     # keep no job file open, and exit when this durable finished state appears.
     removed=[]
@@ -631,7 +716,8 @@ def finish_locked(reason):
         if target.exists():shutil.rmtree(target)
         assert not target.exists();removed.append(str(target))
     state.update(finished=True,phase='finished',finished_at=time.time());put(JOB/'state.json',state)
-    put(JOB/'evidence/cleanup.json',{'reason':reason,'workers':records,'open_handles_before_removal':False,
+    put(JOB/'evidence/cleanup.json',{'reason':reason,'workers':records,'available_subtree_no_match_before_removal':True,
+        'global_handle_absence_claimed':False,'handle_receipt':'handles-'+str(iteration)+'.json',
         'removed_paths':removed,'observed_absent':True,'guest_keys':'Unlinked with owned guest disk; no secure-erasure claim',
         'unrelated_vms':unrelated,'deadline_met':time.time()<state['deadline_unix'],
         'observer':'Fresh host checks within trusted coordinator/job guardian; no independent human attestation',

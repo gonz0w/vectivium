@@ -1,0 +1,359 @@
+{
+  "scope": "source-only review; no native packet or authority",
+  "base_commit": "434e60ab3f1c05b0de26bf6ef98052c949da5e71",
+  "historical_review": {
+    "path": "docs/milestones/M2a/B1/reviewed-sources.json",
+    "bytes": 4125,
+    "sha256": "356e562df0d14a3479015461e65abbf36d281e165dd74db43ab46de93fce8868"
+  },
+  "superseded_historical_sources": [
+    "tests/native_fixture/test_host.py",
+    "tests/native_fixture/test_lifecycle.py",
+    "tests/native_fixture/test_phase.py",
+    "tools/native_fixture/host.py",
+    "tools/native_fixture/lifecycle.py"
+  ],
+  "files": [
+    {
+      "path": "TESTING.md",
+      "bytes": 7353,
+      "sha256": "54d0aed300d365cf064b52d5f8c28886a91060479c9363ee3f18e009ccb43cba",
+      "lineage": "newly-covered-current-source"
+    },
+    {
+      "path": "docs/milestones/M2a/D1/correction/command-closure.json",
+      "lineage": "newly-covered-current-source",
+      "bytes": 15086,
+      "sha256": "2a3a87cccbd43af53420b15ab54afeef2e2f06ce2e4b37e75e35064787909a34"
+    },
+    {
+      "path": "docs/milestones/M2a/lifecycle-custody.md",
+      "bytes": 6928,
+      "sha256": "660cf014f02a8a47c0ef972abecb9b57098b30c9e421d26b967f3382b27db1af",
+      "lineage": "newly-covered-current-source"
+    },
+    {
+      "path": "tests/native/probe_oracles.sh",
+      "bytes": 7368,
+      "sha256": "54a5067d81ff47eb4f30a0148c848497816b4ed9701e0e0ebbefdbdc4494dda9",
+      "lineage": "unchanged-historical-source"
+    },
+    {
+      "path": "tests/native/protocol_tls_cases.sh",
+      "bytes": 2507,
+      "sha256": "150d8f570df57b2b8abdecec4833cb6f6b4a05e55a7a1d6ece4cfa6bc161dc6f",
+      "lineage": "unchanged-historical-source"
+    },
+    {
+      "path": "tests/native_fixture/recorded-installer.json",
+      "bytes": 21859,
+      "sha256": "13b42b5b0143dc6a44dabe6e59c1d39a7976f8f110269c8f640cb6bc399b9ff6",
+      "lineage": "unchanged-historical-source"
+    },
+    {
+      "path": "tests/native_fixture/release-output.json",
+      "bytes": 13479,
+      "sha256": "12a4c72120b2953605d8aef0a7e45ad055a4554e84ca1b92cbcc189dec8159a3",
+      "lineage": "unchanged-historical-source"
+    },
+    {
+      "path": "tests/native_fixture/test_b1.py",
+      "bytes": 7590,
+      "sha256": "4425cd7229c020546193ccf0935afc5fa271f84f819ca73399aa6c5d88c0e0c1",
+      "lineage": "unchanged-historical-source"
+    },
+    {
+      "path": "tests/native_fixture/test_bootstrap_checks.py",
+      "bytes": 10816,
+      "sha256": "c49370f93735dcc9678652757080758228c72c7a80066970b4759065358a8017",
+      "lineage": "unchanged-historical-source"
+    },
+    {
+      "path": "tests/native_fixture/test_guest_lifecycle.py",
+      "bytes": 3555,
+      "sha256": "e2588b9d950d4772c031d917a3d94d2107c95f2ac2fae4a97fc95e80fbe3ba7d",
+      "lineage": "unchanged-historical-source"
+    },
+    {
+      "path": "tests/native_fixture/test_handles.py",
+      "bytes": 3296,
+      "sha256": "bab4a432aa0313fb720a4c7c2c9bb8d3874f4e513bc7784b32719258cdd34eff",
+      "lineage": "newly-covered-current-source"
+    },
+    {
+      "path": "tests/native_fixture/test_host.py",
+      "bytes": 17968,
+      "sha256": "4fb1d590c6e92cb449bf31bc4d0cac0cc80fca18730128cadff5153abd511fb7",
+      "lineage": "superseding-current-source"
+    },
+    {
+      "path": "tests/native_fixture/test_lifecycle.py",
+      "bytes": 10489,
+      "sha256": "dbe50996825e93fece9d6e055a349b469ccb9b8dd537733e953d141704e1aabd",
+      "lineage": "superseding-current-source"
+    },
+    {
+      "path": "tests/native_fixture/test_observation.py",
+      "bytes": 2302,
+      "sha256": "d4fbceed16f7ffc585f4746e42666bdca8030a235972c181fe5f2ef7d875473a",
+      "lineage": "newly-covered-current-source"
+    },
+    {
+      "path": "tests/native_fixture/test_phase.py",
+      "bytes": 5668,
+      "sha256": "482df78358e58a0d63599bd05d30901ccd4cf9ab0a14e03d723f021d9f40aa2d",
+      "lineage": "superseding-current-source"
+    },
+    {
+      "path": "tests/native_fixture/test_preflight.py",
+      "bytes": 2235,
+      "sha256": "b43fa63bfce625ffa1c1b97ceac3fdc95d1fdef61423c2868552fb3f7116446c",
+      "lineage": "unchanged-historical-source"
+    },
+    {
+      "path": "tests/native_fixture/test_ramdisk.py",
+      "bytes": 7598,
+      "sha256": "5bac94a48095bbcbe559da4eed7853fc56b35ec7f287a23449c071e6b02e4c0e",
+      "lineage": "unchanged-historical-source"
+    },
+    {
+      "path": "tests/native_fixture/test_serial.py",
+      "bytes": 5941,
+      "sha256": "8ec1c924a59a49723a7a3ee67449aa66a9aa42207148d8e712d205cb262f25c0",
+      "lineage": "unchanged-historical-source"
+    },
+    {
+      "path": "tests/ramdisk_discovery/captured-d1.json",
+      "bytes": 580,
+      "sha256": "a4c80c9e4fe6d862ffa44ee16a8912e42b5958b40f446ab13b7e7f309843ab50",
+      "lineage": "newly-covered-current-source"
+    },
+    {
+      "path": "tests/ramdisk_discovery/mount-variants.json",
+      "bytes": 9181,
+      "sha256": "33df02e4e295285d0e434f6c672c2d28868b01fe4b884b93a4d63d40ff905da7",
+      "lineage": "newly-covered-current-source"
+    },
+    {
+      "path": "tests/ramdisk_discovery/test_closure.py",
+      "bytes": 2941,
+      "sha256": "1d2aa17a1df77402afbeb1b3c6c73496d16eb77781d9684c69ff03bce5ac45c1",
+      "lineage": "newly-covered-current-source"
+    },
+    {
+      "path": "tests/ramdisk_discovery/test_discovery.py",
+      "bytes": 6483,
+      "sha256": "c18d7233a06312d87da75dadd8f6551fe2cb93014f823571ae5f262a09542492",
+      "lineage": "newly-covered-current-source"
+    },
+    {
+      "path": "tests/ramdisk_discovery/test_evidence.py",
+      "bytes": 6021,
+      "sha256": "e8bfdd6adbe91237964cd9ce25c6251ffbd0de982b234d48996b34d4da0846a1",
+      "lineage": "newly-covered-current-source"
+    },
+    {
+      "path": "tests/ramdisk_discovery/test_handles.py",
+      "bytes": 3296,
+      "sha256": "bab4a432aa0313fb720a4c7c2c9bb8d3874f4e513bc7784b32719258cdd34eff",
+      "lineage": "newly-covered-current-source"
+    },
+    {
+      "path": "tests/ramdisk_discovery/test_host.py",
+      "bytes": 17973,
+      "sha256": "203e630e2a43c7d099aa304c3f33d7bb96b82e89e9e52be13c1120c42bd79327",
+      "lineage": "newly-covered-current-source"
+    },
+    {
+      "path": "tests/ramdisk_discovery/test_lifecycle.py",
+      "bytes": 10489,
+      "sha256": "dbe50996825e93fece9d6e055a349b469ccb9b8dd537733e953d141704e1aabd",
+      "lineage": "newly-covered-current-source"
+    },
+    {
+      "path": "tests/ramdisk_discovery/test_observation.py",
+      "bytes": 2302,
+      "sha256": "d4fbceed16f7ffc585f4746e42666bdca8030a235972c181fe5f2ef7d875473a",
+      "lineage": "newly-covered-current-source"
+    },
+    {
+      "path": "tests/ramdisk_discovery/test_prepare.py",
+      "bytes": 3330,
+      "sha256": "8ed693764777c57673715d75bca429b157bccee129d6f27be9bf80f02423c817",
+      "lineage": "newly-covered-current-source"
+    },
+    {
+      "path": "tests/ramdisk_discovery/test_shell.py",
+      "bytes": 12183,
+      "sha256": "cdea1217130a506cacb3666047bcd803f2b005938738a33861bba20b966a1eaa",
+      "lineage": "newly-covered-current-source"
+    },
+    {
+      "path": "tests/ramdisk_discovery/test_stop.py",
+      "bytes": 5716,
+      "sha256": "348f9c02959fef85c97f273a2457aa318754e2a73389d1010cc1e59e378dcf5e",
+      "lineage": "newly-covered-current-source"
+    },
+    {
+      "path": "tools/native_fixture/README.md",
+      "bytes": 1391,
+      "sha256": "abac6dc551b138052328dd272cb07d6378658a3f0cb45327b8d6a313de3b90d9",
+      "lineage": "unchanged-historical-source"
+    },
+    {
+      "path": "tools/native_fixture/bootstrap_checks.sh",
+      "bytes": 5691,
+      "sha256": "1bb976d5f11e699970a67f61d31ac60caca96bc1b0025e1cb9c0ca664c3cddd2",
+      "lineage": "unchanged-historical-source"
+    },
+    {
+      "path": "tools/native_fixture/guest.sh",
+      "bytes": 11337,
+      "sha256": "eadce35fcf45e87f6aeb3105c97407868552ec1d71a79907bcd87dd56099c3f6",
+      "lineage": "unchanged-historical-source"
+    },
+    {
+      "path": "tools/native_fixture/guest_lifecycle.sh",
+      "bytes": 5281,
+      "sha256": "e1b0f25b87e5984e01afc75c5a1b33f506189a6951dc78c6a0cf86e1a51d6585",
+      "lineage": "unchanged-historical-source"
+    },
+    {
+      "path": "tools/native_fixture/handles.py",
+      "bytes": 3806,
+      "sha256": "4cbca73465b84f58a1dcf709a0a92c6b76314b788c1840cb62582995b09070fe",
+      "lineage": "newly-covered-current-source"
+    },
+    {
+      "path": "tools/native_fixture/host.py",
+      "bytes": 48305,
+      "sha256": "b2cbb2fe612408312eb47f2a84347823ac24910bbcc483519a5db774e81e9b3b",
+      "lineage": "superseding-current-source"
+    },
+    {
+      "path": "tools/native_fixture/installed_checks.sh",
+      "bytes": 4043,
+      "sha256": "15141b18ef4d5712f7823935fa7d78fae59171ee8f9f876b9db35f7554767652",
+      "lineage": "unchanged-historical-source"
+    },
+    {
+      "path": "tools/native_fixture/lifecycle.py",
+      "bytes": 10242,
+      "sha256": "271fd9ffc6027ddf1f00c47811e3cb8ad6b3a9445c932021c06f6c6d2796f072",
+      "lineage": "superseding-current-source"
+    },
+    {
+      "path": "tools/native_fixture/observation.py",
+      "bytes": 3760,
+      "sha256": "67eb7da759b37d547cd72e8f9ee7786566bf0a9f266b4f0cc776462ff20e51c0",
+      "lineage": "newly-covered-current-source"
+    },
+    {
+      "path": "tools/native_fixture/phase_audit.py",
+      "bytes": 1782,
+      "sha256": "2d8fe011f5f23a5c5d604083db5dec73f43cf30c6073d3643a66226487b61a4f",
+      "lineage": "unchanged-historical-source"
+    },
+    {
+      "path": "tools/native_fixture/ramdisk.sh",
+      "bytes": 1940,
+      "sha256": "17090bb6334dbc422a4e3ee86e6a417971b18fe25b30522307e39a0ce0d3f084",
+      "lineage": "unchanged-historical-source"
+    },
+    {
+      "path": "tools/native_fixture/serial_driver.py",
+      "bytes": 8416,
+      "sha256": "6a955e42f9771ebaab07a6e7efc08f806299641cbbfbfefdc0f049d0c0179141",
+      "lineage": "unchanged-historical-source"
+    },
+    {
+      "path": "tools/native_fixture/verify_inputs.py",
+      "bytes": 2511,
+      "sha256": "a33a26be9c6448645f5d71f6efc9780809bc6fb1f23017ede2bce325a046fffb",
+      "lineage": "unchanged-historical-source"
+    },
+    {
+      "path": "tools/ramdisk_discovery/README.md",
+      "bytes": 1174,
+      "sha256": "9b923c6ff7edadbac0951e79fa94c78b7c455a76d4bd7e3dd5d0c839e2d66a2e",
+      "lineage": "newly-covered-current-source"
+    },
+    {
+      "path": "tools/ramdisk_discovery/bootstrap_checks.sh",
+      "bytes": 4746,
+      "sha256": "b6709a4f70923b459ba06ab0c90402bd04b500ead5beef1bbb8e8bfce0b401f2",
+      "lineage": "newly-covered-current-source",
+      "historical_discovery_sha256": "b6709a4f70923b459ba06ab0c90402bd04b500ead5beef1bbb8e8bfce0b401f2",
+      "discovery_lineage": "unchanged-historical-source"
+    },
+    {
+      "path": "tools/ramdisk_discovery/diagnostics.py",
+      "bytes": 7380,
+      "sha256": "33755a7e36d6f5e1fc72e86859c7dde7dc4457cdd270a5f85a69efbd60611dfe",
+      "lineage": "newly-covered-current-source",
+      "historical_discovery_sha256": "33755a7e36d6f5e1fc72e86859c7dde7dc4457cdd270a5f85a69efbd60611dfe",
+      "discovery_lineage": "unchanged-historical-source"
+    },
+    {
+      "path": "tools/ramdisk_discovery/discover.sh",
+      "bytes": 4865,
+      "sha256": "6325d238805d39186398c8b44744c72b365d55c21b066cb404d8f1969fbe2f75",
+      "lineage": "newly-covered-current-source",
+      "historical_discovery_sha256": "6325d238805d39186398c8b44744c72b365d55c21b066cb404d8f1969fbe2f75",
+      "discovery_lineage": "unchanged-historical-source"
+    },
+    {
+      "path": "tools/ramdisk_discovery/handles.py",
+      "bytes": 3806,
+      "sha256": "4cbca73465b84f58a1dcf709a0a92c6b76314b788c1840cb62582995b09070fe",
+      "lineage": "newly-covered-current-source"
+    },
+    {
+      "path": "tools/ramdisk_discovery/host.py",
+      "bytes": 40784,
+      "sha256": "94cbf9c4c88318d1b0ed01a655250e87fb2d803272e1dca25a3ac27d82405be9",
+      "lineage": "newly-covered-current-source",
+      "historical_discovery_sha256": "0e8fb35117170f0e8c45764401c5488a035801d59d58030856d149259b248080",
+      "discovery_lineage": "superseding-current-source"
+    },
+    {
+      "path": "tools/ramdisk_discovery/lifecycle.py",
+      "bytes": 10242,
+      "sha256": "271fd9ffc6027ddf1f00c47811e3cb8ad6b3a9445c932021c06f6c6d2796f072",
+      "lineage": "newly-covered-current-source",
+      "historical_discovery_sha256": "51d1ee9bcbf8a94e53dfe97a0aa51f199ffdfa44b7471fd0a199f9f344a6e993",
+      "discovery_lineage": "superseding-current-source"
+    },
+    {
+      "path": "tools/ramdisk_discovery/observation.py",
+      "bytes": 3760,
+      "sha256": "67eb7da759b37d547cd72e8f9ee7786566bf0a9f266b4f0cc776462ff20e51c0",
+      "lineage": "newly-covered-current-source"
+    },
+    {
+      "path": "tools/ramdisk_discovery/serial_driver.py",
+      "bytes": 7662,
+      "sha256": "d499e4f18ffffe37e3f5e14603355df258b27b829d12f9c754357a0517ee6e22",
+      "lineage": "newly-covered-current-source",
+      "historical_discovery_sha256": "d499e4f18ffffe37e3f5e14603355df258b27b829d12f9c754357a0517ee6e22",
+      "discovery_lineage": "unchanged-historical-source"
+    },
+    {
+      "path": "tools/ramdisk_discovery/verify_inputs.py",
+      "bytes": 1596,
+      "sha256": "c1981cd39997184a630efafb17083676ef8315bee62a397e53231dba7886ef76",
+      "lineage": "newly-covered-current-source",
+      "historical_discovery_sha256": "c1981cd39997184a630efafb17083676ef8315bee62a397e53231dba7886ef76",
+      "discovery_lineage": "unchanged-historical-source"
+    }
+  ],
+  "historical_discovery_review": {
+    "path": "docs/milestones/M2a/D1/correction/command-closure.json",
+    "bytes": 15086,
+    "sha256": "2a3a87cccbd43af53420b15ab54afeef2e2f06ce2e4b37e75e35064787909a34"
+  },
+  "superseded_discovery_bindings": [
+    "host.py",
+    "lifecycle.py"
+  ]
+}
