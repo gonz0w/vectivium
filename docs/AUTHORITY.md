@@ -169,3 +169,19 @@ setup/download/preparation timing and uses readonly copied public inputs; it doe
 not implement shared cache tooling or alter existing frozen fixture effects.
 Later adoption requires a reviewed contract and any applicable scoped native,
 credential or security approval. See [D1 effects](milestones/M2a/D1/EFFECTS.md).
+
+## D1 v1 outcome and source-only interpretation correction — 2026-10-19
+
+The owner approved exactly one D1 v1 attempt, manifest
+`0fa7f14cb07b9d1a28ac29fd61230c15613f689206a67dae3a085cff4cfb5f35`, source
+`ac9c0fddd396170b60efec90e95d1a51398a286e`. It stopped at payload-source and was
+removed with independently observed teardown. Its authority is exhausted.
+
+The next owner request authorizes source-only diagnosis of the captured output,
+discovery safety/interpretation separation, independent optional public records,
+exact-output regressions, official-source investigation of the installer warning,
+independent review and the existing own-private-repository source PR/check/merge
+workflow. It explicitly prohibits native retry, new acquisition and changes to
+the frozen packet. Official technical text research is permitted; no new binary,
+image, package or tool is acquired. Full-fixture and product code remain held.
+See the [bounded correction](milestones/M2a/D1/correction/README.md).

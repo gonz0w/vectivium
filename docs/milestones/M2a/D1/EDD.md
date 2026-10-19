@@ -1,5 +1,7 @@
 # D1 RAMDISK discovery entry design
 
+Historical v1 preparation record. See [native outcome and source correction](correction/README.md) for current state.
+
 Status: source-only implementation; a fresh exact-packet human approval is
 required before execution. Canonical entry base is
 `b5d07103f13814a7a8376e6cb16ccda5486bbc5c` (PR6). No historical N1/N2/N3 evidence

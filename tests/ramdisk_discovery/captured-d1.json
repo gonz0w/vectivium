@@ -1,0 +1,7 @@
+{
+  "kind": "literal captured D1 v1 mount body; CR transport normalization only",
+  "raw_path": "docs/milestones/M2a/D1/evidence/native-v1/evidence/qemu.log",
+  "raw_sha256": "06b3fbf9077eeac3023d8f838ce3c57346884f26f5c44eace6dc6a164a54475f",
+  "mounts": "/dev/rd0a on / type ffs (local)\n/dev/sd0a on /mnt type ffs (asynchronous, local)\n/dev/sd0e on /mnt/home type ffs (asynchronous, local, nodev, nosuid)\n/dev/sd0d on /mnt/usr type ffs (asynchronous, local, nodev)\n/dev/cd1c on /probe type cd9660 (local, read-only, norrip)",
+  "terminal_failure": "D1_FAIL payload-source"
+}

@@ -1,0 +1,18 @@
+{
+  "pid": 99802,
+  "owner_pid": 99799,
+  "max_rss_kib": 29632,
+  "reason": "worker-exit",
+  "group_absent": true,
+  "cleanup": {
+    "results": {
+      "drain": {
+        "group_absent": true,
+        "live_members_absent": true,
+        "pending_reap": []
+      },
+      "group": []
+    },
+    "errors": []
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "base": "ac9c0fddd396170b60efec90e95d1a51398a286e",
+  "files": {
+    "tests/ramdisk_discovery/captured-d1.json": "a4c80c9e4fe6d862ffa44ee16a8912e42b5958b40f446ab13b7e7f309843ab50",
+    "tests/ramdisk_discovery/mount-variants.json": "33df02e4e295285d0e434f6c672c2d28868b01fe4b884b93a4d63d40ff905da7",
+    "tests/ramdisk_discovery/test_closure.py": "4fdcec57d3141b84d0ea98c2ad71128f31e371857b771f8a33335bafc4e402f4",
+    "tests/ramdisk_discovery/test_discovery.py": "c18d7233a06312d87da75dadd8f6551fe2cb93014f823571ae5f262a09542492",
+    "tests/ramdisk_discovery/test_evidence.py": "e8bfdd6adbe91237964cd9ce25c6251ffbd0de982b234d48996b34d4da0846a1",
+    "tests/ramdisk_discovery/test_host.py": "bd857d64cc23a9d65e54f992284669af0dfe348037c61ef1c8f542f465fa964a",
+    "tests/ramdisk_discovery/test_lifecycle.py": "40db6f93424acc7ad6508817d21df597f69cd37b98f21df3a473a80caf4ce396",
+    "tests/ramdisk_discovery/test_prepare.py": "8ed693764777c57673715d75bca429b157bccee129d6f27be9bf80f02423c817",
+    "tests/ramdisk_discovery/test_shell.py": "cdea1217130a506cacb3666047bcd803f2b005938738a33861bba20b966a1eaa",
+    "tests/ramdisk_discovery/test_stop.py": "2339d394bf86d16d5bedfb6ffb9728681804572dfcf7c5face6ad4f47e4c0aea",
+    "tools/ramdisk_discovery/README.md": "9b923c6ff7edadbac0951e79fa94c78b7c455a76d4bd7e3dd5d0c839e2d66a2e",
+    "tools/ramdisk_discovery/bootstrap_checks.sh": "b6709a4f70923b459ba06ab0c90402bd04b500ead5beef1bbb8e8bfce0b401f2",
+    "tools/ramdisk_discovery/diagnostics.py": "33755a7e36d6f5e1fc72e86859c7dde7dc4457cdd270a5f85a69efbd60611dfe",
+    "tools/ramdisk_discovery/discover.sh": "6325d238805d39186398c8b44744c72b365d55c21b066cb404d8f1969fbe2f75",
+    "tools/ramdisk_discovery/host.py": "0e8fb35117170f0e8c45764401c5488a035801d59d58030856d149259b248080",
+    "tools/ramdisk_discovery/lifecycle.py": "51d1ee9bcbf8a94e53dfe97a0aa51f199ffdfa44b7471fd0a199f9f344a6e993",
+    "tools/ramdisk_discovery/serial_driver.py": "d499e4f18ffffe37e3f5e14603355df258b27b829d12f9c754357a0517ee6e22",
+    "tools/ramdisk_discovery/verify_inputs.py": "c1981cd39997184a630efafb17083676ef8315bee62a397e53231dba7886ef76"
+  }
+}

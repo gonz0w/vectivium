@@ -1,0 +1,12 @@
+{
+  "diagnostic_collection_complete": false,
+  "console_sha256": "06b3fbf9077eeac3023d8f838ce3c57346884f26f5c44eace6dc6a164a54475f",
+  "console_bytes": 24108,
+  "installed_boot_permitted": false,
+  "product_acceptance": false,
+  "optional_records_may_be_missing_or_unreadable": true,
+  "records": [],
+  "diagnostic_error": "Missing/duplicate observation end",
+  "forbidden_installed_boot_observed": false,
+  "command_envelope_ok": false
+}

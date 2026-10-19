@@ -103,3 +103,11 @@ and bounded envelope. D1-01–D1-08 support source review only; D1-09 is unrun a
 requires fresh exact-packet human approval. No Go/product code changed, and no
 extra native/VM test is authorized. Full-fixture source and frozen effects remain
 unchanged. See [results](docs/milestones/M2a/D1/RESULTS.md).
+
+## D1 captured-output correction
+
+Follow [DC-01–DC-07](docs/milestones/M2a/D1/correction/TDD.md). The existing bounded
+Mac mock envelope adds no native execution. Literal v1 output is hash-bound;
+constructed variants exercise invariant/interpretation separation and independent
+partial records. Native failure evidence, the full fixture and frozen entry stay
+unchanged. A passing source suite grants no native retry or product acceptance.

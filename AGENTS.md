@@ -68,3 +68,9 @@ No guest or download is approved. Stop before first installed boot in the propos
 entry. Do not expand the held full fixture until native discovery is observed.
 Suite cache/prepared-image contracts belong to the suite coordinator; preserve
 old frozen effects and use reviewed shared contracts before future adoption.
+
+D1 v1 was subsequently approved once, failed and cleaned up. That authority is
+exhausted. The [D1 correction](docs/milestones/M2a/D1/correction/README.md)
+authorizes captured-evidence source fixes, bounded offline regressions, independent
+review and eligible own-repository source merge. No native retry, binary/image
+acquisition, changed frozen packet or full-fixture rewrite is authorized.

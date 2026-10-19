@@ -1,0 +1,343 @@
+{
+  "schema": 1,
+  "scope": "Independent source-only official OpenBSD diagnosis of actual D1 norrip and early newfs_msdos warning; no implementation/frozen-packet edits or candidate/native execution",
+  "source_revision": "d1c68a1e3f18d26699de3e99e0ae2a928434d823",
+  "source_commit_date": "2026-05-06T16:51:30Z",
+  "source_provenance_sha256": "d54d604a1d69503c9e8ca36862d6bbb31b09ee25bc7d35b75ef6246b4844f7b9",
+  "source_tier_limit": "Dated immutable official source reference (2026-05-06), not asserted exact OpenBSD7.9 release-build checkout. Actual D1 transcript supplies observed output; OpenBSD7.9 release manual independently confirms cd9660 semantics.",
+  "source_text_retention": "13 complete source/manual text files,139918bytes, full upstream licenses retained; only texts/public commit metadata acquired, no binary/image.",
+  "actual_evidence": {
+    "qemu_log_sha256": "06b3fbf9077eeac3023d8f838ce3c57346884f26f5c44eace6dc6a164a54475f",
+    "mount": "/dev/cd1c on /probe type cd9660 (local, read-only, norrip)",
+    "failure": "D1_FAIL payload-source",
+    "warning": "newfs_msdos: /dev/r0000000000000000.i: No such file or directory",
+    "warning_line": 130,
+    "mount_lines": [
+      204,
+      216
+    ],
+    "optional_public_records": 0,
+    "installed_boot": false,
+    "interpretation": "Frozen allowlist rejected a real cd9660 presentation flag. One failed early EFI-format attempt is observed; later installer completion marker is not installed-state completeness/bootability proof."
+  },
+  "findings": [
+    {
+      "id": "R01",
+      "finding": "norrip denotes disabled/unavailable Rock Ridge extensions, separately from read-only mount state.",
+      "evidence": [
+        {
+          "path": "d1-diagnosis-references/sys/sys/mount.h",
+          "immutable_url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/sys/sys/mount.h",
+          "sha256": "1b7b54af74f683ebde14ae63db88dfd2718c81b853baab76bd0f0aa484a63714",
+          "CVS_header": "/*\t$OpenBSD: mount.h,v 1.153 2025/01/02 01:19:22 dlg Exp $\t*/",
+          "line_references": {
+            "ISOFSMNT_NORRIP": [
+              100
+            ],
+            "MNT_RDONLY": [
+              354
+            ]
+          }
+        },
+        {
+          "path": "d1-diagnosis-references/sbin/mount/mount.c",
+          "immutable_url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/sbin/mount/mount.c",
+          "sha256": "8955d8007b9c19222a7c44d824b9dd70922ad5d95a304eb3168d0d903fcff0a5",
+          "CVS_header": "/*\t$OpenBSD: mount.c,v 1.78 2024/05/09 08:35:40 florian Exp $\t*/",
+          "line_references": {
+            "ISOFSMNT_NORRIP": [
+              597
+            ],
+            "MNT_RDONLY": [
+              94,
+              488
+            ],
+            "Filesystem-specific options": [
+              513
+            ]
+          }
+        }
+      ],
+      "tier": "Immutable official reference source plus actual D1 norrip mount output."
+    },
+    {
+      "id": "R02",
+      "finding": "cd9660 rejects writable mounts and automatically sets NORRIP if Rock Ridge detection fails; Joliet may still be selected. norrip does not indicate mount/readonly failure.",
+      "evidence": [
+        {
+          "path": "d1-diagnosis-references/sys/isofs/cd9660/cd9660_vfsops.c",
+          "immutable_url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/sys/isofs/cd9660/cd9660_vfsops.c",
+          "sha256": "1ac71b25fb890b43e3c1506977715787464cde2ff47ac3e0aad318d4b3775422",
+          "CVS_header": "/*\t$OpenBSD: cd9660_vfsops.c,v 1.99 2025/09/20 13:53:36 mpi Exp $\t*/",
+          "line_references": {
+            "(mp->mnt_flag & MNT_RDONLY) == 0": [
+              138
+            ],
+            "if (!ronly)": [
+              224
+            ],
+            "cd9660_rrip_offset": [
+              377
+            ],
+            "argp->flags  |= ISOFSMNT_NORRIP": [
+              378
+            ],
+            "joliet_level": [
+              216,
+              266,
+              295,
+              297,
+              299,
+              302,
+              346,
+              406,
+              412
+            ]
+          }
+        }
+      ],
+      "tier": "Dated official kernel source semantics; no exact release-binary-to-source match claimed."
+    },
+    {
+      "id": "R03",
+      "finding": "OpenBSD7.9 mount_cd9660 manual documents readonly filesystem and -R disabling Rock Ridge; -j disables Joliet independently.",
+      "release_manual_url": "https://man.openbsd.org/OpenBSD-7.9/mount_cd9660.8",
+      "evidence": [
+        {
+          "path": "d1-diagnosis-references/sbin/mount_cd9660/mount_cd9660.8",
+          "immutable_url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/sbin/mount_cd9660/mount_cd9660.8",
+          "sha256": "b651607568afa5d65a61121cbb2c2232b7f316fb61417c3a7143a8f05508110d",
+          "CVS_header": ".\\\"\t$OpenBSD: mount_cd9660.8,v 1.25 2020/04/23 21:28:09 jmc Exp $",
+          "line_references": {
+            "always mounted readonly": [
+              55
+            ],
+            "Rockridge": [
+              85,
+              112,
+              113
+            ],
+            "Joliet": [
+              76
+            ]
+          }
+        }
+      ],
+      "tier": "Official release-specific manual plus matching immutable dated manual source."
+    },
+    {
+      "id": "R04",
+      "finding": "arm64 whole-disk preparation invokes installboot -p before disklabel autolayout. EFI prepare formats a disklabel UID plus partition and invokes newfs -t msdos.",
+      "evidence": [
+        {
+          "path": "d1-diagnosis-references/distrib/arm64/ramdisk/install.md",
+          "immutable_url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/distrib/arm64/ramdisk/install.md",
+          "sha256": "27313bbc10acb3ee0a5a208259e9619bdcecee045e655982bfdcd11589a0d7a3",
+          "CVS_header": "#\t$OpenBSD: install.md,v 1.52 2025/09/01 18:56:04 mglocker Exp $",
+          "line_references": {
+            "Creating a ${bootfstype}": [
+              119
+            ],
+            "installboot -p $_disk": [
+              141,
+              151
+            ],
+            "disklabel_autolayout": [
+              207
+            ]
+          }
+        },
+        {
+          "path": "d1-diagnosis-references/usr.sbin/installboot/efi_installboot.c",
+          "immutable_url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/usr.sbin/installboot/efi_installboot.c",
+          "sha256": "50a700baf9d6832fd4de3444c912ae1078b930092103dd5e7ca095c750d7b4c4",
+          "CVS_header": "/*\t$OpenBSD: efi_installboot.c,v 1.15 2025/09/17 16:12:10 deraadt Exp $\t*/",
+          "line_references": {
+            "md_prepareboot": [
+              92
+            ],
+            "create_filesystem": [
+              71,
+              109,
+              115,
+              151,
+              246
+            ],
+            "dl->d_uid[0]": [
+              162,
+              219
+            ],
+            "newfsfmt": [
+              153,
+              170
+            ]
+          }
+        }
+      ],
+      "tier": "Source-consistent explanation of observed zero-UID path, not direct runtime disklabel ioctl trace."
+    },
+    {
+      "id": "R05",
+      "finding": "opendev can try /dev/diskmap for DUID then fall back to /dev/r plus argument after ENOENT. newfs_msdos reports that resolved/fallback filename on open failure. This matches the observed /dev/r0000000000000000.i error.",
+      "evidence": [
+        {
+          "path": "d1-diagnosis-references/lib/libutil/opendev.c",
+          "immutable_url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/lib/libutil/opendev.c",
+          "sha256": "2800401eb3ef277feab57890bce9183909bf57e6e4269e93f834addfa51c5146",
+          "CVS_header": "/*\t$OpenBSD: opendev.c,v 1.18 2025/08/25 14:59:13 claudio Exp $\t*/",
+          "line_references": {
+            "isduid(path": [
+              68
+            ],
+            "DIOCMAP": [
+              79
+            ],
+            "prefix = \"r\"": [
+              63
+            ],
+            "errno == ENOENT": [
+              86,
+              98
+            ],
+            "*realpath = namebuf": [
+              108
+            ]
+          }
+        },
+        {
+          "path": "d1-diagnosis-references/sbin/newfs_msdos/newfs_msdos.c",
+          "immutable_url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/sbin/newfs_msdos/newfs_msdos.c",
+          "sha256": "159e12ce69b3b9f7afeccf603cfcc26aa7418576e90030bb9ae1f420d132e4bd",
+          "CVS_header": "/*\t$OpenBSD: newfs_msdos.c,v 1.30 2025/09/17 16:07:57 deraadt Exp $\t*/",
+          "line_references": {
+            "opendev(sname": [
+              346
+            ],
+            "err(1, \"%s\", fname)": [
+              348,
+              658
+            ]
+          }
+        }
+      ],
+      "tier": "Observed error and reference source chain; exact all-zero label origin/resolver branch was not separately retained."
+    },
+    {
+      "id": "R06",
+      "finding": "EFI create_filesystem checks system()==-1, not a child nonzero exit status, then returns0; prepare path ignores return and ends successfully. That explains a diagnostic followed by done without requiring newfs success.",
+      "evidence": [
+        {
+          "path": "d1-diagnosis-references/usr.sbin/installboot/efi_installboot.c",
+          "immutable_url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/usr.sbin/installboot/efi_installboot.c",
+          "sha256": "50a700baf9d6832fd4de3444c912ae1078b930092103dd5e7ca095c750d7b4c4",
+          "CVS_header": "/*\t$OpenBSD: efi_installboot.c,v 1.15 2025/09/17 16:12:10 deraadt Exp $\t*/",
+          "line_references": {
+            "rslt = system(cmd)": [
+              182,
+              239
+            ],
+            "if (rslt == -1)": [
+              165,
+              183,
+              222,
+              240,
+              247,
+              250,
+              297,
+              313,
+              353,
+              365,
+              381,
+              429
+            ],
+            "create_filesystem(&dl": [
+              109,
+              115
+            ],
+            "return 0;": [
+              191,
+              403
+            ]
+          }
+        },
+        {
+          "path": "d1-diagnosis-references/usr.sbin/installboot/installboot.c",
+          "immutable_url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/usr.sbin/installboot/installboot.c",
+          "sha256": "3bc8d2121425932cdddf36f8a76b10ec4ed421e37db37736a1c72167874957db",
+          "CVS_header": "/*\t$OpenBSD: installboot.c,v 1.18 2025/11/19 15:05:04 deraadt Exp $\t*/",
+          "line_references": {
+            "if (prepare)": [
+              108
+            ],
+            "md_prepareboot(devfd": [
+              112
+            ],
+            "return 0;": [
+              114,
+              153
+            ]
+          }
+        }
+      ],
+      "tier": "Reference source control flow; actual exit status of internal newfs child not separately recorded."
+    },
+    {
+      "id": "R07",
+      "finding": "Later EFI write_filesystem attempts mount, fsck, remount, then newfs/remount if needed. It may recover after disklabel autolayout supplies a usable DUID. Therefore the early warning does not prove final ESP corruption or unbootability, and completion does not prove bootability.",
+      "evidence": [
+        {
+          "path": "d1-diagnosis-references/usr.sbin/installboot/efi_installboot.c",
+          "immutable_url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/usr.sbin/installboot/efi_installboot.c",
+          "sha256": "50a700baf9d6832fd4de3444c912ae1078b930092103dd5e7ca095c750d7b4c4",
+          "CVS_header": "/*\t$OpenBSD: efi_installboot.c,v 1.15 2025/09/17 16:12:10 deraadt Exp $\t*/",
+          "line_references": {
+            "write_filesystem(struct": [
+              72,
+              195
+            ],
+            "Try fsck": [
+              232
+            ],
+            "Try newfs": [
+              245
+            ],
+            "create_filesystem(dl, part)": [
+              246
+            ],
+            "unable to mount EFI System partition": [
+              251
+            ]
+          }
+        }
+      ],
+      "tier": "Recovery possibility established statically, not an observed D1 repair/EFI success. No installed boot performed."
+    }
+  ],
+  "read_safety_policy": {
+    "must_block_or_skip_dependent_reads": [
+      "Missing/failed/truncated/oversized/unparseable mount observation, duplicate/ambiguous target or inconsistent framing.",
+      "Wrong fixed source device/target/filesystem/local identity; wrong cd1c block device identity.",
+      "Payload missing positive read-only or containing explicit rw/read-write contradiction; malformed flag grammar cannot become incidental unknown.",
+      "Wrong/failed/oversized packet context or failed required producer; no fallback device/path.",
+      "Symlink/absent/non-directory public path ancestry blocks only dependent fixed public records; final symlink/nonregular object must not be read through.",
+      "Unknown/unsafe frame, malformed status/count/export cannot be promoted to verified data or full completion."
+    ],
+    "safe_diagnostic_observations": [
+      "norrip is recognized for cd9660 only; readonly/local/source/type/target remain mandatory.",
+      "Root and installed-target mounts need readable known identity, not writable state for read-only public diagnostics.",
+      "Well-formed incidental unknown flags can produce explicit inconclusive status and bounded diagnostic preservation when all independently established mandatory safety invariants still hold. They must not count as verified flags/native acceptance.",
+      "Absent installed shape, failed optional producer or early EFI formatting warning is separately reported/inconclusive; it need not suppress unrelated otherwise-safe public records.",
+      "Unknown flags that contradict a required invariant or malformed/ambiguous output stay unsafe rather than incidental."
+    ],
+    "partial_records": "Validate each known block identity, exact framing/byte count/bounds and status independently; retain valid prefix blocks when later collection fails. Preserve missing/duplicate/unknown/malformed evidence explicitly. Do not turn partial data into full verified completion.",
+    "scope_limit": "This is diagnostic collection only, not application/mutation admission. Full fixture and bootstrap-write semantics remain held and unchanged."
+  },
+  "future_review_test_requirements": [
+    "Literal actual D1 mount/installer-warning replay with norrip accepted only cd9660 and existing non-native tests unchanged.",
+    "Unknown presentation flag \u2192 inconclusive with valid data preserved; explicit writable conflicts, missing readonly/local, wrong source/type/target and duplicate/malformed records unsafe.",
+    "Path ancestry: parent symlink to other public/private target, nondirectory/missing parent and final symlink all skip only affected fixed reads; unrelated safe records continue.",
+    "Partial parser: valid blocks before later failure survive; unterminated/duplicate/unknown/spoofed markers/size mismatch/status malformed blocks never gain validity; full completion remains separately gated.",
+    "No new runtime/VM/installer repair; no inference of final ESP failure or success; retain warning and untested bootability."
+  ],
+  "current_authority": "Source-only diagnosis/fix/review. Prior D1 native approval consumed; no new run authorized."
+}

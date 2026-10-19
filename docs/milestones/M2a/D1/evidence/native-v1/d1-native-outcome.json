@@ -1,0 +1,138 @@
+{
+  "status": "ONE_APPROVED_ATTEMPT_STOPPED_DISCOVERY_INCOMPLETE",
+  "source_commit": "ac9c0fddd396170b60efec90e95d1a51398a286e",
+  "packet_manifest_sha256": "0fa7f14cb07b9d1a28ac29fd61230c15613f689206a67dae3a085cff4cfb5f35",
+  "job_path": "/Users/cam/Documents/Codex/2026-10-18/task-2/probe-arm64-d1-v1",
+  "launcher_exit_code": 1,
+  "attempts": 1,
+  "retries": 0,
+  "extensions": 0,
+  "started_utc": "2026-10-19T00:22:23.767590+00:00",
+  "coordinator_finished_utc": "2026-10-19T00:23:08.150358+00:00",
+  "coordinator_elapsed_seconds": 44.38276815414429,
+  "configured_work_seconds": 900,
+  "configured_cleanup_reserve_seconds": 900,
+  "configured_total_seconds": 1800,
+  "observations": {
+    "installer_reported_completion": true,
+    "device_command_status": 0,
+    "device_reported_bytes": 48,
+    "device_identity": "/dev/cd1c block major 6 minor 66",
+    "payload_mount_command_status": 0,
+    "payload_mount_command_reported_bytes": 0,
+    "mount_table_status": 0,
+    "mount_table_reported_bytes": 268,
+    "mount_lines": [
+      "/dev/rd0a on / type ffs (local)",
+      "/dev/sd0a on /mnt type ffs (asynchronous, local)",
+      "/dev/sd0e on /mnt/home type ffs (asynchronous, local, nodev, nosuid)",
+      "/dev/sd0d on /mnt/usr type ffs (asynchronous, local, nodev)",
+      "/dev/cd1c on /probe type cd9660 (local, read-only, norrip)"
+    ],
+    "ramdisk_shell_sha256": "1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c",
+    "ramdisk_root_guard": "matched",
+    "installed_target_guard": "matched",
+    "failure_marker": "D1_FAIL payload-source",
+    "failure_explanation": "The actual payload mount succeeded and reports read-only with norrip. The frozen bootstrap_checks.sh flag allowlist excludes norrip and returns failure before optional install-state reads.",
+    "diagnostic_collection_complete": false,
+    "optional_install_state_records_collected": 0,
+    "installed_boot_observed": false,
+    "product_acceptance": false,
+    "additional_warning": "Installer emitted newfs_msdos: /dev/r0000000000000000.i: No such file or directory before later reporting installation completion. Installed boot and disk bootability were not tested."
+  },
+  "bounds": {
+    "staging_bytes": 749221899,
+    "staging_limit_bytes": 805306368,
+    "runtime_evidence_bytes": 39393,
+    "runtime_evidence_limit_bytes": 8388608,
+    "serial_bytes": 24108,
+    "serial_limit_bytes": 1048576
+  },
+  "coordinator_cleanup": {
+    "reason": "discovery-completed-or-stopped",
+    "workers": [],
+    "open_handles_before_removal": false,
+    "removed_paths": [
+      "/Users/cam/Documents/Codex/2026-10-18/task-2/probe-arm64-d1-v1/inputs",
+      "/Users/cam/Documents/Codex/2026-10-18/task-2/probe-arm64-d1-v1/work",
+      "/Users/cam/Documents/Codex/2026-10-18/task-2/probe-arm64-d1-v1/run"
+    ],
+    "observed_absent": true,
+    "guest_keys": "Unlinked with owned guest disk; no secure-erasure claim",
+    "unrelated_vms": [
+      {
+        "pid": 25341,
+        "birth": "Fri Oct 16 07:03:06 2026",
+        "comm": "qemu-system-x86_64",
+        "same_birth_present": true
+      },
+      {
+        "pid": 44720,
+        "birth": "Tue Oct 13 08:28:32 2026",
+        "comm": "qemu-system-aarch64",
+        "same_birth_present": true
+      },
+      {
+        "pid": 44722,
+        "birth": "Tue Oct 13 08:28:32 2026",
+        "comm": "qemu-system-aarch64",
+        "same_birth_present": true
+      },
+      {
+        "pid": 55197,
+        "birth": "Fri Oct 16 07:13:53 2026",
+        "comm": "qemu-system-x86_64",
+        "same_birth_present": true
+      },
+      {
+        "pid": 88355,
+        "birth": "Fri Oct 16 18:56:40 2026",
+        "comm": "qemu-system-x86_64",
+        "same_birth_present": true
+      }
+    ],
+    "deadline_met": true,
+    "observer": "Fresh host checks within trusted coordinator/job guardian; no independent human attestation",
+    "remaining_guardian": "Job guardian observes finished and exits; caller must observe its absence after return"
+  },
+  "independent_final_observer": {
+    "receipt": "/Users/cam/Documents/Codex/2026-10-18/task-2/d1-independent-final-observer.json",
+    "sha256": "49f9ee1050a17dfd9bab3d1d802bcc73e4c779d264f30bc4874b3ec96a48dc15",
+    "observed_from_utc": "2026-10-19T00:25:11.765760+00:00",
+    "observed_to_utc": "2026-10-19T00:25:12.282549+00:00",
+    "cleanup_independently_confirmed": true,
+    "all_10_recorded_identities_absent": true,
+    "all_observed_groups_empty": true,
+    "group_scope": "PID-equal PGIDs for all recorded coordinator/worker/watcher/jobwatch identities; workers/watchers/jobwatch own sessions. Coordinator actual PGID not separately recorded; no unrecorded PGID custody inferred.",
+    "no_job_handles_reported": true,
+    "all_disposable_paths_absent": true,
+    "all_five_unrelated_vm_birth_pgid_comm_unchanged": true,
+    "unrelated_scope_limit": "Baseline supplies birth/PGID/comm, not full argv; no full-argv continuity claim."
+  },
+  "canonical_repository_clean_after_attempt": true,
+  "remaining_gaps": [
+    "Guard correction would require subsequent source work; no fix or new packet was made here.",
+    "Full optional public install-state observation remains incomplete.",
+    "Postboot persistence, syspatch/package behavior and product/native acceptance remain untested.",
+    "The exact one-run execution approval is consumed; no retry or additional native effects are authorized."
+  ],
+  "evidence_sha256": {
+    "probe-arm64-d1-v1/evidence/base-signature.log": "0fd23954193f64e60f5b4b5f381cd1ea9d580aece00a6bbbc98e664302ce6b79",
+    "probe-arm64-d1-v1/evidence/base-signature.result.json": "fda194d8b99c9863c2974b5e0f0ecd56ade0020bc670d82ce0123f4c7e466b7f",
+    "probe-arm64-d1-v1/evidence/base-tamper.log": "2dda295a0aeb4883ae87e270836803b5d2d70125e736990572df6a85b0479646",
+    "probe-arm64-d1-v1/evidence/base-tamper.result.json": "cdc790312ad59ae3b0070a201e8a53fa2dfd0efbca641f5e2969aeaef94835c5",
+    "probe-arm64-d1-v1/evidence/capacity-initial.json": "2bfa4800a4e29716467311ecd73096d4bb23b5ea6fba2c4ddf5505875d6c3e66",
+    "probe-arm64-d1-v1/evidence/capacity-launch.json": "602806882ccafa7c97df6896272ae15c45d6607d774274d2e799d789200ae643",
+    "probe-arm64-d1-v1/evidence/cleanup-attempt.json": "7a6ab93632870a7ecc89a7607ce9480421b498f6a2a1cabf011dc4d7a13033a6",
+    "probe-arm64-d1-v1/evidence/cleanup.json": "257c639b0cacfe25a786b0ee43cf9cfb4898ee5eed2cd73348b8496f21538a29",
+    "probe-arm64-d1-v1/evidence/discovery.json": "042bf2126f047ed9604c35225b9b5d949bd471706e03750390079811f7955931",
+    "probe-arm64-d1-v1/evidence/native-finalizers.json": "58f174f2346522f67237f7b2e1cb7ef58bac68a6123f30f86d0e3222e9a7c0ef",
+    "probe-arm64-d1-v1/evidence/payload-media.log": "acbda05770a9d2523ce896b9f246cc2cf7e6622c2473d7ddcf7ec77bad5f1227",
+    "probe-arm64-d1-v1/evidence/payload-media.result.json": "b9ab27014873087c7c0e8934859c78e86c5dde814f8b4cb8d6f8f7cdbc589b44",
+    "probe-arm64-d1-v1/evidence/prepared.json": "ad41706a3629c28e5e4b3434b145db7841852e53dc5343a758872797f71ffc83",
+    "probe-arm64-d1-v1/evidence/qemu.log": "06b3fbf9077eeac3023d8f838ce3c57346884f26f5c44eace6dc6a164a54475f",
+    "probe-arm64-d1-v1/evidence/qemu.result.json": "6f41295362ed61742ca48f055ed673726b754d28cc5b52557ca4de31c7dc62fd",
+    "probe-arm64-d1-v1/evidence/timings.json": "999692ab3d607f526ec385dddfd271ff34408c9f9c4d28ce91fde8c936566510"
+  },
+  "packet_payload_hashes_unchanged_after_attempt": true
+}

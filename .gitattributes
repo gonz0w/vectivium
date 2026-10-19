@@ -11,3 +11,9 @@ docs/milestones/M2a/N1/evidence/job/payload-media.log whitespace=-blank-at-eof
 
 # Preserve exact source-only failure/replay logs.
 docs/milestones/M2a/N2/evidence/*/tests.log -text -diff
+
+# Preserve the literal failed D1 serial bytes and original tool output.
+docs/milestones/M2a/D1/evidence/native-v1/evidence/qemu.log -text -diff
+docs/milestones/M2a/D1/evidence/native-v1/evidence/payload-media.log whitespace=-blank-at-eof
+# Upstream source reference text is hash-bound and retained without whitespace edits.
+docs/milestones/M2a/D1/correction/d1-diagnosis-references/** whitespace=-blank-at-eol,-blank-at-eof

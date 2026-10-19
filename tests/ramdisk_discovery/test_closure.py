@@ -5,7 +5,7 @@ from pathlib import Path
 import unittest
 
 ROOT=Path(__file__).resolve().parents[2]
-AUDIT=ROOT/'docs/milestones/M2a/D1/audit'
+AUDIT=ROOT/'docs/milestones/M2a/D1/correction'
 CLOSURE=json.loads((AUDIT/'command-closure.json').read_text())
 IMAGE=json.loads((ROOT/'docs/milestones/M2a/N2/audit/actual-inventory.json').read_text())
 BUILTINS=json.loads((ROOT/'docs/milestones/M2a/N2/audit/actual-builtins.json').read_text())

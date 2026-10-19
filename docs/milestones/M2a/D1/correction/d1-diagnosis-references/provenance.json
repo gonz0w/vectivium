@@ -1,0 +1,123 @@
+{
+  "revision": "d1c68a1e3f18d26699de3e99e0ae2a928434d823",
+  "read_at_UTC": "2026-10-19T00:29:07.471025+00:00",
+  "commit_metadata": {
+    "sha": "d1c68a1e3f18d26699de3e99e0ae2a928434d823",
+    "author": {
+      "name": "sthen",
+      "email": "sthen@openbsd.org",
+      "date": "2026-05-06T16:51:30Z"
+    },
+    "committer": {
+      "name": "sthen",
+      "email": "sthen@openbsd.org",
+      "date": "2026-05-06T16:51:30Z"
+    },
+    "message": "sync",
+    "tree": {
+      "sha": "c55ef09d285d6f79576b8d0edbd0d71507cb58df",
+      "url": "https://api.github.com/repos/openbsd/src/git/trees/c55ef09d285d6f79576b8d0edbd0d71507cb58df"
+    },
+    "parents": [
+      {
+        "sha": "eea3785ced434cdf45d768d8ab2d544d7b2c45ea",
+        "url": "https://api.github.com/repos/openbsd/src/git/commits/eea3785ced434cdf45d768d8ab2d544d7b2c45ea",
+        "html_url": "https://github.com/openbsd/src/commit/eea3785ced434cdf45d768d8ab2d544d7b2c45ea"
+      }
+    ]
+  },
+  "tier": "Dated immutable official source reference, not asserted exact release-build checkout. OpenBSD7.9 release manpage independently consulted. Source text only, no code execution/binary/image acquisition.",
+  "sources": [
+    {
+      "path": "distrib/arm64/ramdisk/install.md",
+      "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/distrib/arm64/ramdisk/install.md",
+      "bytes": 7104,
+      "sha256": "27313bbc10acb3ee0a5a208259e9619bdcecee045e655982bfdcd11589a0d7a3",
+      "header": "#\t$OpenBSD: install.md,v 1.52 2025/09/01 18:56:04 mglocker Exp $"
+    },
+    {
+      "path": "sbin/mount/mount.c",
+      "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/sbin/mount/mount.c",
+      "bytes": 20550,
+      "sha256": "8955d8007b9c19222a7c44d824b9dd70922ad5d95a304eb3168d0d903fcff0a5",
+      "header": "/*\t$OpenBSD: mount.c,v 1.78 2024/05/09 08:35:40 florian Exp $\t*/"
+    },
+    {
+      "path": "sbin/mount_cd9660/mount_cd9660.c",
+      "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/sbin/mount_cd9660/mount_cd9660.c",
+      "bytes": 3774,
+      "sha256": "a1a10fe84ca08d4eecdf61f1496a1a164d969dbb82a7cf2c8516f78d6052391e",
+      "header": "/*\t$OpenBSD: mount_cd9660.c,v 1.23 2022/12/04 23:50:46 cheloha Exp $\t*/"
+    },
+    {
+      "path": "sbin/mount_cd9660/mount_cd9660.8",
+      "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/sbin/mount_cd9660/mount_cd9660.8",
+      "bytes": 3935,
+      "sha256": "b651607568afa5d65a61121cbb2c2232b7f316fb61417c3a7143a8f05508110d",
+      "header": ".\\\"\t$OpenBSD: mount_cd9660.8,v 1.25 2020/04/23 21:28:09 jmc Exp $"
+    },
+    {
+      "path": "sys/isofs/cd9660/cd9660_vfsops.c",
+      "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/sys/isofs/cd9660/cd9660_vfsops.c",
+      "bytes": 23085,
+      "sha256": "1ac71b25fb890b43e3c1506977715787464cde2ff47ac3e0aad318d4b3775422",
+      "header": "/*\t$OpenBSD: cd9660_vfsops.c,v 1.99 2025/09/20 13:53:36 mpi Exp $\t*/"
+    },
+    {
+      "path": "sys/sys/mount.h",
+      "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/sys/sys/mount.h",
+      "bytes": 23609,
+      "sha256": "1b7b54af74f683ebde14ae63db88dfd2718c81b853baab76bd0f0aa484a63714",
+      "header": "/*\t$OpenBSD: mount.h,v 1.153 2025/01/02 01:19:22 dlg Exp $\t*/"
+    },
+    {
+      "path": "usr.sbin/installboot/efi_installboot.c",
+      "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/usr.sbin/installboot/efi_installboot.c",
+      "bytes": 15737,
+      "sha256": "50a700baf9d6832fd4de3444c912ae1078b930092103dd5e7ca095c750d7b4c4",
+      "header": "/*\t$OpenBSD: efi_installboot.c,v 1.15 2025/09/17 16:12:10 deraadt Exp $\t*/"
+    },
+    {
+      "path": "usr.sbin/installboot/installboot.c",
+      "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/usr.sbin/installboot/installboot.c",
+      "bytes": 3373,
+      "sha256": "3bc8d2121425932cdddf36f8a76b10ec4ed421e37db37736a1c72167874957db",
+      "header": "/*\t$OpenBSD: installboot.c,v 1.18 2025/11/19 15:05:04 deraadt Exp $\t*/"
+    },
+    {
+      "path": "usr.sbin/installboot/util.c",
+      "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/usr.sbin/installboot/util.c",
+      "bytes": 4257,
+      "sha256": "1cc807cd9d0705ee832877ca4a46044c2a5bc8f8f0263564d57c7c1e8a0a5176",
+      "header": "/*\t$OpenBSD: util.c,v 1.16 2022/02/03 10:25:14 visa Exp $\t*/"
+    },
+    {
+      "path": "usr.sbin/installboot/installboot.8",
+      "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/usr.sbin/installboot/installboot.8",
+      "bytes": 2900,
+      "sha256": "922658bd219a99598ac397d1a68e078e279d36ca7611f07a010aa498c3a5dbd0",
+      "header": ".\\\"\t$OpenBSD: installboot.8,v 1.7 2025/02/19 21:40:38 kettenis Exp $"
+    },
+    {
+      "path": "sbin/newfs_msdos/newfs_msdos.c",
+      "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/sbin/newfs_msdos/newfs_msdos.c",
+      "bytes": 25206,
+      "sha256": "159e12ce69b3b9f7afeccf603cfcc26aa7418576e90030bb9ae1f420d132e4bd",
+      "header": "/*\t$OpenBSD: newfs_msdos.c,v 1.30 2025/09/17 16:07:57 deraadt Exp $\t*/"
+    },
+    {
+      "path": "lib/libutil/opendev.c",
+      "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/lib/libutil/opendev.c",
+      "bytes": 3339,
+      "sha256": "2800401eb3ef277feab57890bce9183909bf57e6e4269e93f834addfa51c5146",
+      "header": "/*\t$OpenBSD: opendev.c,v 1.18 2025/08/25 14:59:13 claudio Exp $\t*/"
+    },
+    {
+      "path": "lib/libutil/opendev.3",
+      "url": "https://raw.githubusercontent.com/openbsd/src/d1c68a1e3f18d26699de3e99e0ae2a928434d823/lib/libutil/opendev.3",
+      "bytes": 3049,
+      "sha256": "4e61fe58d1491b5bda4cee19ce993c3e4c0cb6a38cff1247ab1a760e934e39f8",
+      "header": ".\\\"\t$OpenBSD: opendev.3,v 1.25 2025/06/06 22:01:40 schwarze Exp $"
+    }
+  ]
+}

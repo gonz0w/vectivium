@@ -1,0 +1,16 @@
+{
+  "started_at": 1792369343.7675898,
+  "setup_seconds": 0.22755333315581083,
+  "shared_cache_used": false,
+  "prepared_shared_image_used": false,
+  "build_seconds": 0,
+  "guest_package_count": 0,
+  "signature_seconds": 1.106518791988492,
+  "download_seconds": 14.574040584266186,
+  "download_bytes": 613474304,
+  "preparation_elapsed_seconds": 16.71046695811674,
+  "media_seconds": 0.5697210831567645,
+  "preparation_seconds": 17.005238292273134,
+  "preparation_complete": true,
+  "guest_seconds": 26.221979457885027
+}

@@ -1,5 +1,7 @@
 # D1 source-only preparation results
 
+Historical v1 preparation record. See [native outcome and source correction](correction/README.md) for current state.
+
 The finite discovery entry passes **36 offline tests**. A fresh exact-packet
 human approval is still required before ISO acquisition or guest launch. No guest,
 firmware copy, disk, package, key or live listener was created during this work.

@@ -9,7 +9,8 @@ ROOT=Path(__file__).resolve().parents[2]
 CONTEXT='a'*64
 RECORDED=json.loads((ROOT/'tests/native_fixture/recorded-installer.json').read_text())['frames']
 RELEASE=json.loads((ROOT/'tests/native_fixture/release-output.json').read_text())
-MOUNTS=RELEASE['ramdisk_mounts']+'/dev/cd1c on /probe type cd9660 (local, read-only)\n'
+CAPTURED=json.loads((ROOT/'tests/ramdisk_discovery/captured-d1.json').read_text())
+MOUNTS=CAPTURED['mounts']+'\n'
 
 
 def record(marker,data='',identity='',status=0):
@@ -22,6 +23,7 @@ def observe():
     text+='D1_SHELL_SHA256 1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eace3c6c\n'
     text+=record('N3_MOUNT_DIAG',MOUNTS)
     text+='D1_REQUIRED ramdisk-root=matched\nD1_REQUIRED installed-target=matched\nD1_REQUIRED payload-readonly=matched\n'
+    text+='D1_INSTALLED_SHAPE observed\n'
     for path in METADATA:text+=record('D1_METADATA','public metadata','path='+path)
     for path in PUBLIC_FILES:text+=record('D1_PUBLIC_FILE','absent-or-unstatable','path='+path,status=127)
     for kind in ['base','pkg','syspatch']:text+=record('D1_PUBLIC_KEY','synthetic public comment\n'+'RWR'+'A'*53,'kind='+kind)

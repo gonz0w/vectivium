@@ -1,0 +1,134 @@
+[
+  {
+    "name": "captured",
+    "kind": "literal captured output",
+    "expected": "verified",
+    "mounts": "/dev/rd0a on / type ffs (local)\n/dev/sd0a on /mnt type ffs (asynchronous, local)\n/dev/sd0e on /mnt/home type ffs (asynchronous, local, nodev, nosuid)\n/dev/sd0d on /mnt/usr type ffs (asynchronous, local, nodev)\n/dev/cd1c on /probe type cd9660 (local, read-only, norrip)\n"
+  },
+  {
+    "name": "reordered",
+    "kind": "constructed variant of literal captured mount body",
+    "expected": "verified",
+    "mounts": "/dev/rd0a on / type ffs (local)\n/dev/sd0a on /mnt type ffs (asynchronous, local)\n/dev/sd0e on /mnt/home type ffs (asynchronous, local, nodev, nosuid)\n/dev/sd0d on /mnt/usr type ffs (asynchronous, local, nodev)\n/dev/cd1c on /probe type cd9660 (norrip, read-only, local)\n"
+  },
+  {
+    "name": "unknown-positive-readonly",
+    "kind": "constructed variant of literal captured mount body",
+    "expected": "inconclusive",
+    "mounts": "/dev/rd0a on / type ffs (local)\n/dev/sd0a on /mnt type ffs (asynchronous, local)\n/dev/sd0e on /mnt/home type ffs (asynchronous, local, nodev, nosuid)\n/dev/sd0d on /mnt/usr type ffs (asynchronous, local, nodev)\n/dev/cd1c on /probe type cd9660 (local, read-only, future-option)\n"
+  },
+  {
+    "name": "unknown-without-readonly",
+    "kind": "constructed variant of literal captured mount body",
+    "expected": "unsafe",
+    "mounts": "/dev/rd0a on / type ffs (local)\n/dev/sd0a on /mnt type ffs (asynchronous, local)\n/dev/sd0e on /mnt/home type ffs (asynchronous, local, nodev, nosuid)\n/dev/sd0d on /mnt/usr type ffs (asynchronous, local, nodev)\n/dev/cd1c on /probe type cd9660 (local, future-option)\n"
+  },
+  {
+    "name": "readonly-substring",
+    "kind": "constructed variant of literal captured mount body",
+    "expected": "unsafe",
+    "mounts": "/dev/rd0a on / type ffs (local)\n/dev/sd0a on /mnt type ffs (asynchronous, local)\n/dev/sd0e on /mnt/home type ffs (asynchronous, local, nodev, nosuid)\n/dev/sd0d on /mnt/usr type ffs (asynchronous, local, nodev)\n/dev/cd1c on /probe type cd9660 (local, not-read-only)\n"
+  },
+  {
+    "name": "conflicting-rw",
+    "kind": "constructed variant of literal captured mount body",
+    "expected": "unsafe",
+    "mounts": "/dev/rd0a on / type ffs (local)\n/dev/sd0a on /mnt type ffs (asynchronous, local)\n/dev/sd0e on /mnt/home type ffs (asynchronous, local, nodev, nosuid)\n/dev/sd0d on /mnt/usr type ffs (asynchronous, local, nodev)\n/dev/cd1c on /probe type cd9660 (local, read-only, rw)\n"
+  },
+  {
+    "name": "conflicting-read-write",
+    "kind": "constructed variant of literal captured mount body",
+    "expected": "unsafe",
+    "mounts": "/dev/rd0a on / type ffs (local)\n/dev/sd0a on /mnt type ffs (asynchronous, local)\n/dev/sd0e on /mnt/home type ffs (asynchronous, local, nodev, nosuid)\n/dev/sd0d on /mnt/usr type ffs (asynchronous, local, nodev)\n/dev/cd1c on /probe type cd9660 (local, read-only, read-write)\n"
+  },
+  {
+    "name": "duplicate-flag",
+    "kind": "constructed variant of literal captured mount body",
+    "expected": "unsafe",
+    "mounts": "/dev/rd0a on / type ffs (local)\n/dev/sd0a on /mnt type ffs (asynchronous, local)\n/dev/sd0e on /mnt/home type ffs (asynchronous, local, nodev, nosuid)\n/dev/sd0d on /mnt/usr type ffs (asynchronous, local, nodev)\n/dev/cd1c on /probe type cd9660 (local, read-only, read-only)\n"
+  },
+  {
+    "name": "missing-local",
+    "kind": "constructed variant of literal captured mount body",
+    "expected": "unsafe",
+    "mounts": "/dev/rd0a on / type ffs (local)\n/dev/sd0a on /mnt type ffs (asynchronous, local)\n/dev/sd0e on /mnt/home type ffs (asynchronous, local, nodev, nosuid)\n/dev/sd0d on /mnt/usr type ffs (asynchronous, local, nodev)\n/dev/cd1c on /probe type cd9660 (read-only, norrip)\n"
+  },
+  {
+    "name": "empty-flag",
+    "kind": "constructed variant of literal captured mount body",
+    "expected": "unsafe",
+    "mounts": "/dev/rd0a on / type ffs (local)\n/dev/sd0a on /mnt type ffs (asynchronous, local)\n/dev/sd0e on /mnt/home type ffs (asynchronous, local, nodev, nosuid)\n/dev/sd0d on /mnt/usr type ffs (asynchronous, local, nodev)\n/dev/cd1c on /probe type cd9660 (local,, read-only)\n"
+  },
+  {
+    "name": "malformed-flag",
+    "kind": "constructed variant of literal captured mount body",
+    "expected": "unsafe",
+    "mounts": "/dev/rd0a on / type ffs (local)\n/dev/sd0a on /mnt type ffs (asynchronous, local)\n/dev/sd0e on /mnt/home type ffs (asynchronous, local, nodev, nosuid)\n/dev/sd0d on /mnt/usr type ffs (asynchronous, local, nodev)\n/dev/cd1c on /probe type cd9660 (local, read-only, future option)\n"
+  },
+  {
+    "name": "wrong-device",
+    "kind": "constructed variant of literal captured mount body",
+    "expected": "unsafe",
+    "mounts": "/dev/rd0a on / type ffs (local)\n/dev/sd0a on /mnt type ffs (asynchronous, local)\n/dev/sd0e on /mnt/home type ffs (asynchronous, local, nodev, nosuid)\n/dev/sd0d on /mnt/usr type ffs (asynchronous, local, nodev)\n/dev/cd0c on /probe type cd9660 (local, read-only, norrip)\n"
+  },
+  {
+    "name": "wrong-path",
+    "kind": "constructed variant of literal captured mount body",
+    "expected": "unsafe",
+    "mounts": "/dev/rd0a on / type ffs (local)\n/dev/sd0a on /mnt type ffs (asynchronous, local)\n/dev/sd0e on /mnt/home type ffs (asynchronous, local, nodev, nosuid)\n/dev/sd0d on /mnt/usr type ffs (asynchronous, local, nodev)\n/dev/cd1c on /other type cd9660 (local, read-only, norrip)\n"
+  },
+  {
+    "name": "wrong-type",
+    "kind": "constructed variant of literal captured mount body",
+    "expected": "unsafe",
+    "mounts": "/dev/rd0a on / type ffs (local)\n/dev/sd0a on /mnt type ffs (asynchronous, local)\n/dev/sd0e on /mnt/home type ffs (asynchronous, local, nodev, nosuid)\n/dev/sd0d on /mnt/usr type ffs (asynchronous, local, nodev)\n/dev/cd1c on /probe type ffs (local, read-only, norrip)\n"
+  },
+  {
+    "name": "duplicate-target",
+    "kind": "constructed variant of literal captured mount body",
+    "expected": "unsafe",
+    "mounts": "/dev/rd0a on / type ffs (local)\n/dev/sd0a on /mnt type ffs (asynchronous, local)\n/dev/sd0e on /mnt/home type ffs (asynchronous, local, nodev, nosuid)\n/dev/sd0d on /mnt/usr type ffs (asynchronous, local, nodev)\n/dev/cd1c on /probe type cd9660 (local, read-only, norrip)\n/dev/cd1c on /probe type cd9660 (local, read-only, norrip)\n"
+  },
+  {
+    "name": "unknown-target-flag",
+    "kind": "constructed",
+    "expected": "inconclusive",
+    "mounts": "/dev/rd0a on / type ffs (local)\n/dev/sd0a on /mnt type ffs (asynchronous, local, future-option)\n/dev/sd0e on /mnt/home type ffs (asynchronous, local, nodev, nosuid)\n/dev/sd0d on /mnt/usr type ffs (asynchronous, local, nodev)\n/dev/cd1c on /probe type cd9660 (local, read-only, norrip)\n"
+  },
+  {
+    "name": "readonly-target",
+    "kind": "constructed",
+    "expected": "verified",
+    "mounts": "/dev/rd0a on / type ffs (local)\n/dev/sd0a on /mnt type ffs (read-only, local)\n/dev/sd0e on /mnt/home type ffs (asynchronous, local, nodev, nosuid)\n/dev/sd0d on /mnt/usr type ffs (asynchronous, local, nodev)\n/dev/cd1c on /probe type cd9660 (local, read-only, norrip)\n"
+  },
+  {
+    "name": "wrong-root",
+    "kind": "constructed",
+    "expected": "unsafe",
+    "mounts": "/dev/sd0a on / type ffs (local)\n/dev/sd0a on /mnt type ffs (asynchronous, local)\n/dev/sd0e on /mnt/home type ffs (asynchronous, local, nodev, nosuid)\n/dev/sd0d on /mnt/usr type ffs (asynchronous, local, nodev)\n/dev/cd1c on /probe type cd9660 (local, read-only, norrip)\n"
+  },
+  {
+    "name": "wrong-installed",
+    "kind": "constructed",
+    "expected": "unsafe",
+    "mounts": "/dev/rd0a on / type ffs (local)\n/dev/sd9a on /mnt type ffs (asynchronous, local)\n/dev/sd0e on /mnt/home type ffs (asynchronous, local, nodev, nosuid)\n/dev/sd0d on /mnt/usr type ffs (asynchronous, local, nodev)\n/dev/cd1c on /probe type cd9660 (local, read-only, norrip)\n"
+  },
+  {
+    "name": "annotated-installed",
+    "kind": "constructed",
+    "expected": "verified",
+    "mounts": "/dev/rd0a on / type ffs (local)\n/dev/sd0a (0123456789abcdef.a) on /mnt type ffs (asynchronous, local)\n/dev/sd0e on /mnt/home type ffs (asynchronous, local, nodev, nosuid)\n/dev/sd0d on /mnt/usr type ffs (asynchronous, local, nodev)\n/dev/cd1c on /probe type cd9660 (local, read-only, norrip)\n"
+  },
+  {
+    "name": "duid-alone",
+    "kind": "constructed",
+    "expected": "unsafe",
+    "mounts": "/dev/rd0a on / type ffs (local)\n0123456789abcdef.a on /mnt type ffs (asynchronous, local)\n/dev/sd0e on /mnt/home type ffs (asynchronous, local, nodev, nosuid)\n/dev/sd0d on /mnt/usr type ffs (asynchronous, local, nodev)\n/dev/cd1c on /probe type cd9660 (local, read-only, norrip)\n"
+  },
+  {
+    "name": "same-line-earlier-rw-later-ro",
+    "kind": "constructed adversarial concatenation",
+    "expected": "unsafe",
+    "mounts": "/dev/rd0a on / type ffs (local)\n/dev/sd0a on /mnt type ffs (asynchronous, local)\n/dev/sd0e on /mnt/home type ffs (asynchronous, local, nodev, nosuid)\n/dev/sd0d on /mnt/usr type ffs (asynchronous, local, nodev)\n/dev/cd1c on /probe type cd9660 (local, rw) on /probe type cd9660 (local, read-only)\n"
+  }
+]

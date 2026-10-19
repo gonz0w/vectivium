@@ -1,0 +1,47 @@
+{
+  "reason": "discovery-completed-or-stopped",
+  "workers": [],
+  "open_handles_before_removal": false,
+  "removed_paths": [
+    "/Users/cam/Documents/Codex/2026-10-18/task-2/probe-arm64-d1-v1/inputs",
+    "/Users/cam/Documents/Codex/2026-10-18/task-2/probe-arm64-d1-v1/work",
+    "/Users/cam/Documents/Codex/2026-10-18/task-2/probe-arm64-d1-v1/run"
+  ],
+  "observed_absent": true,
+  "guest_keys": "Unlinked with owned guest disk; no secure-erasure claim",
+  "unrelated_vms": [
+    {
+      "pid": 25341,
+      "birth": "Fri Oct 16 07:03:06 2026",
+      "comm": "qemu-system-x86_64",
+      "same_birth_present": true
+    },
+    {
+      "pid": 44720,
+      "birth": "Tue Oct 13 08:28:32 2026",
+      "comm": "qemu-system-aarch64",
+      "same_birth_present": true
+    },
+    {
+      "pid": 44722,
+      "birth": "Tue Oct 13 08:28:32 2026",
+      "comm": "qemu-system-aarch64",
+      "same_birth_present": true
+    },
+    {
+      "pid": 55197,
+      "birth": "Fri Oct 16 07:13:53 2026",
+      "comm": "qemu-system-x86_64",
+      "same_birth_present": true
+    },
+    {
+      "pid": 88355,
+      "birth": "Fri Oct 16 18:56:40 2026",
+      "comm": "qemu-system-x86_64",
+      "same_birth_present": true
+    }
+  ],
+  "deadline_met": true,
+  "observer": "Fresh host checks within trusted coordinator/job guardian; no independent human attestation",
+  "remaining_guardian": "Job guardian observes finished and exits; caller must observe its absence after return"
+}

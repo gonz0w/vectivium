@@ -1,0 +1,26 @@
+{
+  "packet_manifest_sha256": "0fa7f14cb07b9d1a28ac29fd61230c15613f689206a67dae3a085cff4cfb5f35",
+  "authorization_reference": "Human approval relayed by source thread 01a118a7-a822-702b-8f65-7b0c714a703f: approved exact Vectivium one-run discovery packet after disclosed resources, disposable installer credentials and owned deletion scope. User response: approved, for vectivium and the policy decision.",
+  "source_commit": "ac9c0fddd396170b60efec90e95d1a51398a286e",
+  "started_at": 1792369343.7675898,
+  "deadline_unix": 1792371143.7675898,
+  "deadline_monotonic": 2763222.977158833,
+  "prepared": true,
+  "launched": false,
+  "finished": false,
+  "phase": "prepared",
+  "coordinator_pid": 99753,
+  "coordinator_birth": "Sun Oct 18 18:22:23 2026",
+  "job_guardian_pid": 99758,
+  "job_guardian_birth": "Sun Oct 18 18:22:23 2026",
+  "input_hashes": {
+    "edk2-aarch64-code.fd": "47765fe344818cbc464b1c14ae658fb4b854f5c2ceffa982411731eb4865594d",
+    "edk2-arm-vars.fd": "b3b855c5a80310168051164986855692d1bdb06e67619856177965cd87c6774f",
+    "payload.iso": "cce5ff3a1211cac3fed69c9a0e37f403b42b1db9ed5ceca264682ed69be3d4c7",
+    "install79.iso": "49786ab82868b6e508a0117c0c1567694a2f6b46caf8972c726868617b8c22fb",
+    "payload/bootstrap_checks.sh": "2426dc121b24fdeb8713246f745c146f401d2f1f3af898ad3a6ad81893b14548",
+    "payload/discover.sh": "fcebc080ac2ae4d02ad17b3241f13ca7bc496730d6926f86a7923e2797beb6db",
+    "payload/context.txt": "ebda117ee9c5d9464e94be03298cfacd6febbd3caec60203c741da45d378711c"
+  },
+  "staging_bytes": 749221899
+}

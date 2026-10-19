@@ -1,0 +1,14 @@
+{
+  "approved": true,
+  "packet_manifest_sha256": "0fa7f14cb07b9d1a28ac29fd61230c15613f689206a67dae3a085cff4cfb5f35",
+  "source_commit": "ac9c0fddd396170b60efec90e95d1a51398a286e",
+  "authorization_reference": "Human approval relayed by source thread 01a118a7-a822-702b-8f65-7b0c714a703f: approved exact Vectivium one-run discovery packet after disclosed resources, disposable installer credentials and owned deletion scope. User response: approved, for vectivium and the policy decision.",
+  "at": "2026-10-19T00:20:49.788692+00:00",
+  "one_attempt": true,
+  "total_seconds": 1800,
+  "cleanup_reserved_seconds": 900,
+  "retries": 0,
+  "extensions": 0,
+  "installed_boot": false,
+  "independent_final_observer": "/root/independent_review ready before launch"
+}

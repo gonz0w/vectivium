@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/Users/cam/Documents/Codex/2026-10-18/task-2/d1-correction-offline/review1/run/worker.py", line 21, in <module>
+    ast.parse(path.read_text(),filename=str(path))
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/ast.py", line 46, in parse
+    return compile(source, filename, mode, flags,
+                   _feature_version=feature_version, optimize=optimize)
+  File "/Users/cam/Documents/Codex/2026-10-18/task-2/d1-correction-offline/review1/run/source/tests/ramdisk_discovery/test_shell.py", line 127
+    (root/'installed/etc').rename(root/'public-etc-elsewhere')
+    ^
+IndentationError: expected an indented block after 'if' statement on line 126
