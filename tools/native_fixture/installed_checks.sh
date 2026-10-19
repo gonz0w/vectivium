@@ -74,3 +74,11 @@ vx_inventory() {
     sort "$VX_ACTUAL.raw" > "$VX_ACTUAL" || return 1
     cmp -s "$VX_ACTUAL" "$VX_EXPECTED"
 }
+
+# Exercise the actual fixed file:// consumer identity before any patch mutation.
+# The argument is checked, never interpolated into the fixed trusted command.
+vx_syspatch_access() {
+    test "$1" = /mnt/probe || return 1
+    su -m _syspatch -c 'for archive in /mnt/probe/syspatch/7.9/arm64/*.tgz; do test -r "$archive" || exit 1; done; /usr/bin/ftp -V -o /dev/null file:///mnt/probe/syspatch/7.9/arm64/SHA256.sig' || return 1
+    print -r -- 'B1_SYSPATCH_CONSUMER_READABLE'
+}

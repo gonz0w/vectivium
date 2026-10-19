@@ -16,6 +16,7 @@ patch)
     for archive in "$M"/packages/*.tgz; do
         signify -Vz -p /etc/signify/openbsd-79-pkg.pub -x "$archive" -m /dev/null || fail package-signature
     done
+    vx_syspatch_access "$M" || fail syspatch-consumer
     syspatch || fail syspatch
     vx_inventory patches /root/n1-patches.txt "$M/expected-patches.txt" || fail patch-set
     PATCH_HASH=$(sha256 -q /root/n1-patches.txt) || fail patch-hash
@@ -41,7 +42,7 @@ export VX_TARGET VX_CONTEXT VX_EVIDENCE
 . "$M/guest_lifecycle.sh"
 export_results() {
     typeset file bytes digest
-    for file in generated.cfg instrumented.cfg mtls.cfg model.json readback.txt status.txt httpd.log generated.log instrumented.log mtls.log check.stdout check.stderr render.stderr validate-generated.cfg.log validate-instrumented.cfg.log validate-mtls.cfg.log httpd-check.log; do
+    for file in generated.cfg instrumented.cfg mtls.cfg model.json readback.txt status.txt httpd.log generated.log instrumented.log mtls.log check.stdout check.stderr render.stderr validate-generated.cfg.log validate-instrumented.cfg.log validate-mtls.cfg.log httpd-check.log uname.log patches.log packages.log haproxy-build.log curl-build.log linkage.log interfaces.log final-sockets.log; do
         if test -f "$file" && test ! -L "$file"; then
             bytes=$(wc -c < "$file" | tr -d ' ');test "$bytes" -le 65536 || continue
             digest=$(sha256 -q "$file")
@@ -67,6 +68,7 @@ on_exit() {
     owned_stop "$HAP" "$HB" "$HC" || rc=1
     owned_stop "$WEB" "$WB" "$WC" || rc=1
     print -r -- "script_exit=$rc" >> status.txt
+    vx_daemons_absent || rc=1
     export_results || rc=1
     if test "$rc" = 0; then print N1_NATIVE_CASES_COMPLETE; else print N1_NATIVE_CASES_FAILED_OR_INCONCLUSIVE; fi
     print -r -- "N1_SCRIPT_EXIT=$rc"
@@ -75,10 +77,7 @@ on_exit() {
 }
 trap 'on_exit $?' EXIT
 trap 'exit 1' HUP INT TERM
-{
-    uname -a; syspatch -l; pkg_info -q; haproxy -vv; curl -V; ldd /usr/local/sbin/haproxy
-    ifconfig -a
-} > readback.txt 2>&1
+vx_native_readback || fail native-readback
 grep -q 'HAProxy version 3.2.15-' readback.txt || fail haproxy-version
 grep -q 'curl 8.19.0' readback.txt || fail curl-version
 ifconfig -a | awk '/^[a-zA-Z0-9]+:/{print $1}' | sort > interfaces.txt
@@ -137,8 +136,7 @@ start_proxy() {
     HAP=$!
     capture_owner "$HAP" haproxy || return 1
     HB=$OWNER_BIRTH;HC=$OWNER_COMM
-    sleep 2
-    kill -0 "$HAP" 2>/dev/null || return 1
+    vx_proxy_ready "$HAP" && vx_guest_budget "$P" || return 1
 }
 start_proxy generated.cfg generated.log || fail generated-start
 VX_CONTEXT=$CTX-pristine;VX_EVIDENCE=$P/cases/pristine
@@ -154,6 +152,7 @@ pristine_positive() {
     fi
     print -r -- "N1_INCONCLUSIVE $name";return 1
 }
+vx_guest_budget "$P" || fail guest-budget
 pristine_positive pristine_h11 1.1 --http1.1 "h11_${CTX}" || fail pristine-h11
 pristine_positive pristine_h2 2 --http2 "h2_${CTX}" || fail pristine-h2
 ACCESS=/var/www/logs/vectivium-n1-access.log
@@ -187,6 +186,7 @@ if grep -Fq "n1=deny_${CTX}" "$D/origin.delta";then fail deny-forwarded;fi
 print N1_PASS default_deny_with_sentinel_bounded_origin_observation
 owned_stop "$HAP" "$HB" "$HC" || fail pristine-stop
 HAP= HB= HC=
+vx_proxy_absent || fail surviving-proxy
 awk '{print; if ($1=="bind") print "    http-response set-header X-Vectivium-ALPN %[ssl_fc_alpn]"}' generated.cfg > instrumented.cfg
 cmp -s instrumented.cfg "$M/expected-instrumented.cfg" || fail instrumentation-diff
 start_proxy instrumented.cfg instrumented.log || fail instrumentation-start
@@ -195,6 +195,7 @@ export VX_CONTEXT VX_EVIDENCE
 /bin/ksh "$M/protocol_tls_cases.sh" baseline || fail corrected-baseline
 owned_stop "$HAP" "$HB" "$HC" || fail baseline-stop
 HAP= HB= HC=
+vx_proxy_absent || fail surviving-proxy
 awk '{if ($1=="bind") print $0 " ca-file /root/vectivium-probe/ca.pem verify required";else print}' instrumented.cfg > mtls.cfg
 cmp -s mtls.cfg "$M/expected-mtls.cfg" || fail mtls-diff
 start_proxy mtls.cfg mtls.log || fail mtls-start
@@ -205,6 +206,7 @@ owned_stop "$HAP" "$HB" "$HC" || fail mtls-stop
 HAP= HB= HC=
 owned_stop "$WEB" "$WB" "$WC" || fail origin-stop
 WEB= WB= WC=
-if netstat -an -p tcp | grep LISTEN | grep -Eq '\.(8443|8444)[[:space:]]';then fail remaining-listener;fi
+vx_listeners_absent || fail remaining-or-unknown-listener
+vx_guest_budget "$P" && vx_daemons_absent || fail final-guest-observation
 print 'native_cases=passed; product_gates=not-run; beta_pledged=false' > status.txt
 exit 0

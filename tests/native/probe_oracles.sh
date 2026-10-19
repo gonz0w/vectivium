@@ -98,3 +98,39 @@ vx_negative() (
         return 1
     fi
 )
+
+# Finite native fixture wrapper. A successful TLS rejection alone is not proof
+# of no forwarding: retain a bounded origin window closed by a fresh positive.
+vx_negative_origin() (
+    vx_case=$1; shift
+    vx_name "$vx_case" || return 1
+    test -f "${VX_ORIGIN_LOG-}" && test ! -L "$VX_ORIGIN_LOG" || return 1
+    vx_before=$(wc -c < "$VX_ORIGIN_LOG" | tr -d ' ') || return 1
+    case $vx_before in ''|*[!0-9]*) return 1;; esac
+    test "$vx_before" -le 65536 || return 1
+    vx_negative "$vx_case" "$@" || return 1
+    vx_nonce=$VX_CONTEXT-$vx_case
+    vx_sentinel=$VX_CONTEXT-$vx_case-sentinel
+    if test "${VX_MTLS-no}" = yes; then
+        vx_positive "${vx_case}_sentinel" 2 --http2 --cacert "$P/ca.pem" --cert "$P/client.pem" --key "$P/client.key" --resolve proxy.test:8443:127.0.0.1 "https://proxy.test:8443/index.txt?n1=$vx_sentinel" || return 1
+    else
+        vx_positive "${vx_case}_sentinel" 2 --http2 --cacert "$P/ca.pem" --resolve proxy.test:8443:127.0.0.1 "https://proxy.test:8443/index.txt?n1=$vx_sentinel" || return 1
+    fi
+    vx_n=0
+    while ! grep -Fq "n1=$vx_sentinel" "$VX_ORIGIN_LOG"; do
+        test "$vx_n" -lt 20 || return 1
+        sleep .1; vx_n=$((vx_n+1))
+    done
+    vx_after=$(wc -c < "$VX_ORIGIN_LOG" | tr -d ' ') || return 1
+    case $vx_after in ''|*[!0-9]*) return 1;; esac
+    test "$vx_after" -ge "$vx_before" && test "$vx_after" -le 65536 || return 1
+    vx_dir=$VX_EVIDENCE/$vx_case
+    printf '%s\n' "$vx_before" > "$vx_dir/origin.before" || return 1
+    printf '%s\n' "$vx_after" > "$vx_dir/origin.after" || return 1
+    printf '%s\n' "$vx_nonce" > "$vx_dir/nonce.txt" || return 1
+    dd if="$VX_ORIGIN_LOG" of="$vx_dir/origin.delta" bs=1 skip="$vx_before" count=$((vx_after-vx_before)) 2>/dev/null || return 1
+    grep -Fq "n1=$vx_sentinel" "$vx_dir/origin.delta" || return 1
+    vx_grep=0
+    grep -Fq "n1=$vx_nonce HTTP/" "$vx_dir/origin.delta" || vx_grep=$?
+    test "$vx_grep" = 1 || return 1
+)

@@ -30,13 +30,16 @@
     "host_child_file_bytes": 134217728,
     "max_owned_guest_daemons": 2,
     "max_inflight_client_cases": 1,
-    "max_client_seconds": 10,
+    "max_client_seconds": 5,
     "retry": 0,
     "fallback": false,
     "extension": false,
     "host_child_limits_scope": "Non-QEMU build/helper children only; coordinator/guardian/QEMU use whole runtime, custody and RSS bounds",
     "max_owned_guest_processes": 16,
-    "max_owned_guest_daemons_scope": "Two daemon instances, bounded by 16 owned guest processes total; no persistent rc service"
+    "max_owned_guest_daemons_scope": "Two daemon instances; sampled16 selected command entries as separately scoped, not a hard total guest process quota",
+    "guest_probe_tree_scope": "Sampled /root/vectivium-probe only; public httpd/key files elsewhere excluded; not hard total-guest quota",
+    "max_owned_guest_processes_scope": "Sampled comm entries httpd/haproxy/curl/openssl/vectivium, excluding shell/observer processes; refusal only, no name-based signals",
+    "readiness": "20 polls with0.1s delays within600-second serial command/2700-second work clock; no separate hard5s guarantee"
   },
   "approval_timing": {
     "proposal_expires_at": null,
@@ -85,5 +88,7 @@
     "helper/apply/recover implementation",
     "backend h2/gRPC/WebSocket qualification",
     "current shipping security or beta acceptance"
-  ]
+  ],
+  "reviewed_sources_sha256": "356e562df0d14a3479015461e65abbf36d281e165dd74db43ab46de93fce8868",
+  "source_status": "Finite corrections/60 offline tests and Go regressions complete; canonical and final whole-packet review pending; no native approval"
 }

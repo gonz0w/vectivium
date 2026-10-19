@@ -16,7 +16,7 @@ class PhaseTests(unittest.TestCase):
         self.shared=(ROOT/'tools/native_fixture/bootstrap_checks.sh').read_text()
 
     def test_finite_audit_is_bound_to_all_executor_sources(self):
-        record=json.loads((ROOT/'docs/milestones/M2a/N3/audit/reviewed-sources.json').read_text())
+        record=json.loads((ROOT/'docs/milestones/M2a/B1/reviewed-sources.json').read_text())
         for item in record['files']:
             raw=(ROOT/item['path']).read_bytes()
             self.assertEqual(len(raw),item['bytes'])

@@ -74,3 +74,8 @@ exhausted. The [D1 correction](docs/milestones/M2a/D1/correction/README.md)
 authorizes captured-evidence source fixes, bounded offline regressions, independent
 review and eligible own-repository source merge. No native retry, binary/image
 acquisition, changed frozen packet or full-fixture rewrite is authorized.
+
+The subsequent B1 continuation authorizes finite full-fixture source corrections,
+bounded offline replay and an exact unexecuted packet with independent review.
+See docs/milestones/M2a/B1/. No native run, acquisition, real credential, deployment,
+security-setting change or historical/native artifact deletion is approved.

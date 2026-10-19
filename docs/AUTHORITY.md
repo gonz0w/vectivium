@@ -198,3 +198,16 @@ consumed and supplied no installed-boot or product qualification. WAF contracts
 remain with the network owner; integration dependencies are returned to the
 coordinator without overlapping edits. A final source/artifact-bound packet and
 fresh explicit human approval are prerequisites to B1 execution.
+
+
+## B1 source-only correction and exact-packet continuation — 2026-10-19
+
+The owner subsequently requested independent reviews, eligible source/design
+merges, finite executor corrections and safe offline replay to prepare a final
+exact B1 execution packet. This supersedes the prior proposal-only/full-fixture
+source hold for that finite work. It authorizes no native execution, acquisition,
+credential creation, deployment, security-setting change or artifact deletion.
+The seven-day launch window is a proposal evaluated against the pinned policy;
+it is not a human approval receipt. Retained source replay uses synthetic mock
+files/native interfaces, not a product listener or real credentials. Actual WAF
+interfaces remain owned by the network lane; proposed #122 is not adopted here.

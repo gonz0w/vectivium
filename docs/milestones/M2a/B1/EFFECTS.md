@@ -12,7 +12,7 @@ limits and [inputs.json](inputs.json) for all 43 official object identities.
 | Staging | 1,073,741,824 bytes aggregate packet/input/work, including generated payload media, Go build/cache and copied firmware; raw disk separate. Sum sizes before launch; watchdog during preparation |
 | Retention | 64 MiB bounded redacted evidence, including at most 8 MiB serial; bounded ownership/control metadata recorded separately |
 | Host runtime | Existing pinned tools only; QEMU RSS abort at 4 GiB, sampled, not hard isolation. Non-QEMU build/helper children: fd64, CPU90s, individual-file128MiB; coordinator/guardian and QEMU governed by whole runtime/custody clocks |
-| Guest work | 128 MiB probe/public-fixture/output tree; two owned foreground daemon instances/16 owned guest processes maximum, one client request at a time, client timeout10s/readiness5s. No general hostile-code isolation claim |
+| Guest work | Sampled 128 MiB /root/vectivium-probe tree and <=16 httpd/haproxy/curl/openssl/vectivium command entries; shells/observers and public httpd/key files outside that tree are excluded. These are refusal watchdogs, not hard total-guest quotas. Two daemon instances; one client at a time; curl maximum5s; readiness20 polls with0.1s delay under the600s serial-command deadline. No general hostile-code isolation claim |
 | Network | Guest TCP loopback only: HAProxy 127.0.0.1:8443, base httpd 127.0.0.1:8444. No UDP, HTTP/3, host forward/share/monitor socket, external CA or guest network |
 | Inputs | ISO, signed patch manifest and 34 patch archives plus seven official release packages: 43 exact objects/678,045,345 bytes. Only exact missing objects may be acquired after approval, one GET each, no redirect/retry/mirror/fallback |
 | Host capacity | At least4 CPUs, load strictly below CPU count minus 2, 8 GiB available memory, 12 GiB free disk; observe before preparation and again before guest launch. Preserve recorded unrelated VM identities |
@@ -62,8 +62,13 @@ means quarantine and a precise report; never broad kill-by-name or automatic reu
 
 Successful guest cleanup stops/reaps owned daemons, observes no 8443/8444 listeners,
 records no external interface and halts. Failure cleanup can stop the exact owned
-QEMU group without an extra boot. The coordinator/guardian must then be quiescent,
-all recorded groups/handles absent, before logical deletion of only:
+QEMU group without an extra boot. Before logical deletion, producer groups and disposable handles must be absent.
+Exactly the trusted cleanup coordinator/jobwatch may remain active, executing
+only serialized finalization from the retained packet with no disposable file
+handles; work is durably cancelled. The jobwatch exits on the durable finished
+record. Independent post-return observation must then prove coordinator/guardian
+and all recorded groups absent. This is not a claim that the active cleaner was
+already absent before deletion. Delete only:
 
 - `/Users/cam/Documents/Codex/2026-10-19/task-2/probe-arm64-b1-v1/inputs`
 - `/Users/cam/Documents/Codex/2026-10-19/task-2/probe-arm64-b1-v1/work`

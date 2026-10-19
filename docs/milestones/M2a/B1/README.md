@@ -5,6 +5,7 @@ a fresh bounded proposal after D1v2, with ordinary source PR/review authority.
 This is a new request, not reuse of D1/N1/N2 approvals. No VM, acquisition, build,
 listener, mount, key or cleanup was performed for this proposal.
 
+- [Source corrections, review findings and offline results](RESULTS.md)
 - [Exact proposed effects and timing](EFFECTS.md)
 - [Design, sequence and stopping rules](EDD.md)
 - [Behavioral test/oracle plan](TDD.md)
@@ -31,17 +32,17 @@ negative trust/name classes and fixture-only mTLS controls. It can establish
 bounded functional evidence on the historical release package; it cannot qualify
 a current secure shipping target or close whole G01–G12 gates.
 
-The effects/inputs are finite and hash-bound here, but **this is not a launcher**.
-The held full executor still needs the source-only changes and final preparation recipes and generated-artifact
-readback gates listed in EDD before an approval-ready packet can exist. Do not
-approve unresolved executor source. Approval must bind the exact build/media
-recipes and inputs; generated hashes are recorded during approved preparation
-and independently rechecked before guest launch, never fabricated in advance. Those are ordinary engineering
-work; they do not require a user architecture choice. A later human approval must
-name the final source/manifest and exact effects, including owned logical deletion.
-This proposal has no countdown while waiting for review. The proposed launch
-window is seven days after explicit approval, with fresh admission immediately
-before execution and a separate 60-minute runtime clock starting at preparation.
+The finite executor corrections and offline replay are now complete; see
+[results](RESULTS.md). This remains an unapproved proposal. The final canonical
+source/tool/input/recipe packet and independent whole-packet review are prepared
+separately before any human execution request. No placeholder generated binary
+is approved: exact build/media recipes and source are frozen, then generated
+hashes are observed and independently read back during later approved preparation.
+No user architecture decision blocks source review. The human must separately
+approve the exact final effects, including future owned logical deletion. The
+seven-day maximum launch window is consistent with the pinned policy and remains
+a proposal until explicitly chosen; fresh admission and the original 60-minute
+runtime still apply. Nothing here creates that approval.
 
 ## WAF dependencies returned to the coordinator
 
@@ -55,3 +56,17 @@ fallback. Its reviewed source contract and tests must be adopted by Vectivium
 before required inspection can render/apply. Parsed-header counts alone cannot
 prove strict admission of raw framing. WAF #120/#121 do not supply runtime evidence
 for these Vectivium obligations. No overlapping WAF file/contract was edited.
+
+
+Coordinator update: Aegvium draft #122 at ace89cc proposes TLS 1.3 role identities,
+HTTP/1.1 ALPN, an 8192-byte pair descriptor, a 104-byte preflight, fresh startup
+generations and exact request fidelity. It is pending independent source review.
+Vectivium must not treat it as implemented inspection or enable required-WAF.
+Compatibility review must distinguish client-facing h2 from the proposed internal
+h1 inspection hop, compare role/SAN/trust and ALPN admission on both peers, frame
+and authenticate the descriptor/preflight without deadlock or bytes interpreted
+as HTTP, bind route/request/verdict to fresh generations, and prove fidelity after
+HAProxy normalization or explicitly reject transformations. Descriptor/preflight
+caps do not bound request bodies, streaming or concurrent work. Network backend
+isolation, deadlines and fail-closed restarts/transport errors remain mandatory.
+No proposed protocol byte layout or WAF source is changed here.

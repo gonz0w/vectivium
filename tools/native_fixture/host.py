@@ -1,4 +1,4 @@
-"""Fixed Vectivium N1 preparation/serial/cleanup coordinator. AUTHORIZATION REQUIRED.
+"""Fixed Vectivium B1 preparation/serial/cleanup coordinator. AUTHORIZATION REQUIRED.
 
 Not a general worker, installer, publisher or privileged product helper.
 The approval file is a trusted coordinator receipt, not an authorization mechanism.
@@ -28,8 +28,10 @@ from lifecycle import CustodyError, drain_group, known, recover_job, run_finaliz
 from serial_driver import ConsoleFilter, Driver
 
 PACKET = Path(__file__).resolve().parent.parent
-BASE = Path('/Users/cam/Documents/Codex/2026-10-18/task-2')
-JOB = BASE / 'probe-arm64-m2a-n2-v4'
+BASE = Path('/Users/cam/Documents/Codex/2026-10-19/task-2')
+JOB = BASE / 'probe-arm64-b1-v1'
+SOURCE_REPO = BASE / 'vectivium-qualification'
+LAUNCH_WINDOW_SECONDS = 604800
 CAP = 1073741824
 CANCEL = False
 
@@ -134,21 +136,38 @@ def limits_ok(state, test_work=True):
     assert not disk.exists() or disk.stat().st_size == 8589934592, 'Raw disk bound'
 
 
-def verify_packet(approval):
+def approval_window(approval, now):
+    # A trusted human receipt is input, not authentication or an approval grant.
+    # Both endpoints are explicit; future/expired/expanded windows fail closed.
+    start, end = approval.get('approved_at_unix'), approval.get('launch_not_after_unix')
+    assert type(start) in (int, float) and type(end) in (int, float)
+    assert 0 <= start <= now < end and 0 < end-start <= LAUNCH_WINDOW_SECONDS, 'Approval launch window'
+    assert approval.get('single_use') is True and type(approval.get('attempts_authorized')) is int and approval['attempts_authorized'] == 1
+    assert approval.get('job_path') == str(JOB), 'Exact fresh job'
+
+
+def verify_packet(approval, dispatch=True):
+    if dispatch: approval_window(approval, time.time())
     manifest = PACKET / 'MANIFEST.json'
     digest = sha(manifest)
     assert approval['approved'] is True and approval['packet_manifest_sha256'] == digest
     assert approval['authorization_reference'].strip(), 'Explicit human authorization reference required'
     assert approval['source_commit'] == load(manifest)['source_commit']
     assert re.fullmatch('[a-f0-9]{40}', approval['source_commit'])
+    assert approval['source_tree'] == load(manifest)['source_tree']
+    assert re.fullmatch('[a-f0-9]{40}', approval['source_tree'])
     python=load(PACKET/'inputs.json')['tools']['python']
     assert Path(sys.executable).resolve()==Path(python['path']) and sha(sys.executable)==python['sha256']
     for item in load(manifest)['files']:
-        p = PACKET/item['path']
-        assert p.is_relative_to(PACKET) and not p.is_symlink() and p.is_file()
+        relative = Path(item['path'])
+        assert not relative.is_absolute() and '..' not in relative.parts
+        p = PACKET/relative
+        assert p.resolve().is_relative_to(PACKET.resolve()) and not p.is_symlink() and p.is_file()
+        assert all(not parent.is_symlink() for parent in p.parents if parent.is_relative_to(PACKET))
         assert p.stat().st_size == item['bytes'] and sha(p) == item['sha256']
-    assert subprocess.check_output(['git', '-C', '/Users/cam/DEV/Vectivium', 'rev-parse', 'HEAD'], text=True, timeout=5).strip() == approval['source_commit']
-    assert not subprocess.check_output(['git', '-C', '/Users/cam/DEV/Vectivium', 'status', '--porcelain=v1'], text=True, timeout=5).strip()
+    assert subprocess.check_output(['git', '-C', str(SOURCE_REPO), 'rev-parse', 'HEAD'], text=True, timeout=5).strip() == approval['source_commit']
+    assert not subprocess.check_output(['git', '-C', str(SOURCE_REPO), 'status', '--porcelain=v1'], text=True, timeout=5).strip()
+    assert subprocess.check_output(['git', '-C', str(SOURCE_REPO), 'rev-parse', 'HEAD^{tree}'], text=True, timeout=5).strip() == approval['source_tree']
     return digest
 
 
@@ -169,7 +188,8 @@ def worker(owner_path):
     owner = load(owner_path)
     assert os.getpid() == owner['pid'] and os.getpgrp() == owner['pid']
     resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
-    resource.setrlimit(resource.RLIMIT_NOFILE, (256, 256))
+    resource.setrlimit(resource.RLIMIT_NOFILE, (64, 64))
+    if owner_path.stem != 'qemu': resource.setrlimit(resource.RLIMIT_CPU, (90, 90))
     bound = 8589934592 if owner_path.stem == 'qemu' else 134217728
     resource.setrlimit(resource.RLIMIT_FSIZE, (bound, bound))
     os.chdir(owner['cwd'])
@@ -553,7 +573,7 @@ def collect_serial():
         relative=Path(match[1]);size=int(match[2]);digest=match[3]
         assert not relative.is_absolute() and '..' not in relative.parts and size<=65536
         allowed=(re.fullmatch(r'cases/(pristine|baseline|mtls)/[a-zA-Z0-9_]+/(exit\.code|stderr|metrics|headers|body|class|context|target|arguments|expected\.[a-z]+|alpn\.headers|origin\.(before|after|delta)|nonce\.txt)',str(relative)) or
-                 str(relative) in ['generated.cfg','instrumented.cfg','mtls.cfg','model.json','readback.txt','status.txt','httpd.log','generated.log','instrumented.log','mtls.log','check.stdout','check.stderr','render.stderr','validate-generated.cfg.log','validate-instrumented.cfg.log','validate-mtls.cfg.log','httpd-check.log'])
+                 str(relative) in ['generated.cfg','instrumented.cfg','mtls.cfg','model.json','readback.txt','status.txt','httpd.log','generated.log','instrumented.log','mtls.log','check.stdout','check.stderr','render.stderr','validate-generated.cfg.log','validate-instrumented.cfg.log','validate-mtls.cfg.log','httpd-check.log','uname.log','patches.log','packages.log','haproxy-build.log','curl-build.log','linkage.log','interfaces.log','final-sockets.log'])
         assert allowed,'Unexpected extraction path'
         raw=base64.b64decode(match[4].replace('\n',''),validate=True)
         assert len(raw)==size and hashlib.sha256(raw).hexdigest()==digest
@@ -567,10 +587,10 @@ def collect_serial():
               and len(files)==len(re.findall(r'^N1_FILE_BEGIN ',text,re.M)))
     required={'generated.cfg','instrumented.cfg','mtls.cfg','model.json','readback.txt','status.txt',
               'check.stdout','check.stderr','render.stderr','validate-generated.cfg.log',
-              'validate-instrumented.cfg.log','validate-mtls.cfg.log','httpd-check.log'}
+              'validate-instrumented.cfg.log','validate-mtls.cfg.log','httpd-check.log','uname.log','patches.log','packages.log','haproxy-build.log','curl-build.log','linkage.log','interfaces.log','final-sockets.log'}
     cases={'pristine':['pristine_h11','pristine_h2','default_deny','deny_sentinel'],
-           'baseline':['http11_route','http2_route','wrong_trust','wrong_identity'],
-           'mtls':['valid_client','missing_client','wrong_client']}
+           'baseline':['http11_route','http2_route','wrong_trust','wrong_identity','wrong_trust_sentinel','wrong_identity_sentinel'],
+           'mtls':['valid_client','missing_client','wrong_client','missing_client_sentinel','wrong_client_sentinel']}
     for phase,names in cases.items():
         for name in names:
             for artifact in ['exit.code','stderr','metrics','headers','body','context','target','arguments','class']:
@@ -579,6 +599,10 @@ def collect_serial():
         required.add(f'cases/pristine/{name}/origin.delta')
     for artifact in ['origin.before','origin.after','origin.delta','nonce.txt']:
         required.add('cases/pristine/default_deny/'+artifact)
+    for phase,names in [('baseline',['wrong_trust','wrong_identity']),('mtls',['missing_client','wrong_client'])]:
+        for name in names:
+            for artifact in ['origin.before','origin.after','origin.delta','nonce.txt']:
+                required.add(f'cases/{phase}/{name}/{artifact}')
     complete=complete and required<=seen
     status=JOB/'evidence/guest/status.txt'
     complete=bool(complete and status.exists() and status.read_text()==
@@ -601,7 +625,7 @@ def run_guest(approval):
     state.update(launched=True,phase='running',coordinator_pid=os.getpid(),coordinator_birth=process(os.getpid())['birth']);put(JOB/'state.json',state)
     disk=JOB/'run/guest.raw'
     with disk.open('xb') as stream:stream.truncate(8589934592)
-    argv=[qemu['path'],'-name','vectivium-n2-v4','-machine','virt-11.1','-accel','hvf','-cpu','host','-smp','1','-m','1024',
+    argv=[qemu['path'],'-name','vectivium-b1-v1','-machine','virt-11.1','-accel','hvf','-cpu','host','-smp','1','-m','1024',
           '-nodefaults','-no-user-config','-nic','none','-display','none','-monitor','none','-serial','stdio',
           '-drive',f'if=pflash,format=raw,readonly=on,file={JOB}/inputs/edk2-aarch64-code.fd',
           '-drive',f'if=pflash,format=raw,file={JOB}/inputs/edk2-arm-vars.fd',
@@ -702,7 +726,7 @@ def main():
     try:
         if args.action=='prepare':prepare(approval,started)
         elif args.action=='run':run_guest(approval)
-        else:verify_packet(approval);finish()
+        else:verify_packet(approval, dispatch=False);finish()
     except BaseException:
         # Cleanup remains necessary on ordinary errors/cancellation. On SIGKILL,
         # independent watchdogs stop tools/VM and reconcile owned deletion.

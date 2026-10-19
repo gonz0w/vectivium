@@ -16,6 +16,8 @@ test "$SHELL_HASH" = 1d84976b533a19eb0d26b40d19b56798868032c6fde8db84dc6af905eac
 vx_mount_snapshot || fail mount-observation
 vx_mount_require /dev/rd0a / ffs rw || fail ramdisk-root
 vx_mount_require /dev/sd0a /mnt ffs rw || fail installed-target
+vx_bootstrap_target || fail installed-ancestry
+vx_bootstrap_keys || fail installed-key-identity
 vx_mount_require /dev/cd1c /probe cd9660 ro || fail payload-source
 MEDIA_CONTEXT=$(cat /probe/context.txt) || fail payload-context-command
 test "$MEDIA_CONTEXT" = "$CTX" || fail payload-context

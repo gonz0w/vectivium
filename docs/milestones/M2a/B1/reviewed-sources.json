@@ -1,0 +1,124 @@
+{
+  "files": [
+    {
+      "path": "tests/native/probe_oracles.sh",
+      "bytes": 7368,
+      "sha256": "54a5067d81ff47eb4f30a0148c848497816b4ed9701e0e0ebbefdbdc4494dda9"
+    },
+    {
+      "path": "tests/native/protocol_tls_cases.sh",
+      "bytes": 2507,
+      "sha256": "150d8f570df57b2b8abdecec4833cb6f6b4a05e55a7a1d6ece4cfa6bc161dc6f"
+    },
+    {
+      "path": "tests/native_fixture/recorded-installer.json",
+      "bytes": 21859,
+      "sha256": "13b42b5b0143dc6a44dabe6e59c1d39a7976f8f110269c8f640cb6bc399b9ff6"
+    },
+    {
+      "path": "tests/native_fixture/release-output.json",
+      "bytes": 13479,
+      "sha256": "12a4c72120b2953605d8aef0a7e45ad055a4554e84ca1b92cbcc189dec8159a3"
+    },
+    {
+      "path": "tests/native_fixture/test_b1.py",
+      "bytes": 7590,
+      "sha256": "4425cd7229c020546193ccf0935afc5fa271f84f819ca73399aa6c5d88c0e0c1"
+    },
+    {
+      "path": "tests/native_fixture/test_bootstrap_checks.py",
+      "bytes": 10816,
+      "sha256": "c49370f93735dcc9678652757080758228c72c7a80066970b4759065358a8017"
+    },
+    {
+      "path": "tests/native_fixture/test_guest_lifecycle.py",
+      "bytes": 3555,
+      "sha256": "e2588b9d950d4772c031d917a3d94d2107c95f2ac2fae4a97fc95e80fbe3ba7d"
+    },
+    {
+      "path": "tests/native_fixture/test_host.py",
+      "bytes": 7468,
+      "sha256": "94afe4317ba892f3eee7c2f28e4fb5977c48888827a6d118c32efb14b1d22c70"
+    },
+    {
+      "path": "tests/native_fixture/test_lifecycle.py",
+      "bytes": 6194,
+      "sha256": "40db6f93424acc7ad6508817d21df597f69cd37b98f21df3a473a80caf4ce396"
+    },
+    {
+      "path": "tests/native_fixture/test_phase.py",
+      "bytes": 2601,
+      "sha256": "89f81a264752e8b41d469a929b80b2edda7155a73bdba4964724b0a0a560e68d"
+    },
+    {
+      "path": "tests/native_fixture/test_preflight.py",
+      "bytes": 2235,
+      "sha256": "b43fa63bfce625ffa1c1b97ceac3fdc95d1fdef61423c2868552fb3f7116446c"
+    },
+    {
+      "path": "tests/native_fixture/test_ramdisk.py",
+      "bytes": 7598,
+      "sha256": "5bac94a48095bbcbe559da4eed7853fc56b35ec7f287a23449c071e6b02e4c0e"
+    },
+    {
+      "path": "tests/native_fixture/test_serial.py",
+      "bytes": 5941,
+      "sha256": "8ec1c924a59a49723a7a3ee67449aa66a9aa42207148d8e712d205cb262f25c0"
+    },
+    {
+      "path": "tools/native_fixture/README.md",
+      "bytes": 1391,
+      "sha256": "abac6dc551b138052328dd272cb07d6378658a3f0cb45327b8d6a313de3b90d9"
+    },
+    {
+      "path": "tools/native_fixture/bootstrap_checks.sh",
+      "bytes": 5691,
+      "sha256": "1bb976d5f11e699970a67f61d31ac60caca96bc1b0025e1cb9c0ca664c3cddd2"
+    },
+    {
+      "path": "tools/native_fixture/guest.sh",
+      "bytes": 11337,
+      "sha256": "eadce35fcf45e87f6aeb3105c97407868552ec1d71a79907bcd87dd56099c3f6"
+    },
+    {
+      "path": "tools/native_fixture/guest_lifecycle.sh",
+      "bytes": 5281,
+      "sha256": "e1b0f25b87e5984e01afc75c5a1b33f506189a6951dc78c6a0cf86e1a51d6585"
+    },
+    {
+      "path": "tools/native_fixture/host.py",
+      "bytes": 42984,
+      "sha256": "ad6c31fc6cab16a506a3eaf8d72986f3a1311f62fa730368efb073ad0a31255f"
+    },
+    {
+      "path": "tools/native_fixture/installed_checks.sh",
+      "bytes": 4043,
+      "sha256": "15141b18ef4d5712f7823935fa7d78fae59171ee8f9f876b9db35f7554767652"
+    },
+    {
+      "path": "tools/native_fixture/lifecycle.py",
+      "bytes": 3489,
+      "sha256": "51d1ee9bcbf8a94e53dfe97a0aa51f199ffdfa44b7471fd0a199f9f344a6e993"
+    },
+    {
+      "path": "tools/native_fixture/phase_audit.py",
+      "bytes": 1782,
+      "sha256": "2d8fe011f5f23a5c5d604083db5dec73f43cf30c6073d3643a66226487b61a4f"
+    },
+    {
+      "path": "tools/native_fixture/ramdisk.sh",
+      "bytes": 1940,
+      "sha256": "17090bb6334dbc422a4e3ee86e6a417971b18fe25b30522307e39a0ce0d3f084"
+    },
+    {
+      "path": "tools/native_fixture/serial_driver.py",
+      "bytes": 8416,
+      "sha256": "6a955e42f9771ebaab07a6e7efc08f806299641cbbfbfefdc0f049d0c0179141"
+    },
+    {
+      "path": "tools/native_fixture/verify_inputs.py",
+      "bytes": 2511,
+      "sha256": "a33a26be9c6448645f5d71f6efc9780809bc6fb1f23017ede2bce325a046fffb"
+    }
+  ]
+}

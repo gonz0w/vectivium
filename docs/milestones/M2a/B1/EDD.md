@@ -64,7 +64,7 @@ from a previous guest without the finite observed firmware listing check.
    teardown within the total 3600s. No retry, second cold launch, reset, repair or
    deadline extension.
 
-## Ordinary engineering work required before an executable approval packet
+## Required packet engineering gates (source corrections now evidenced)
 
 - Correct the held full-fixture bootstrap mount interpretation using D1v2's
   required invariants and exact literal output. Do not copy a discovery-only
@@ -89,8 +89,9 @@ from a previous guest without the finite observed firmware listing check.
 
 These tasks are engineering decisions already inside the requested proposal;
 there is no new product-architecture choice to ask the user now. Native execution
-and exact target/cleanup permission remain a separate final approval. The existing
-full fixture stays held until the above work is concrete and reviewed.
+and exact target/cleanup permission remain a separate final approval. The corrected source has [offline evidence](RESULTS.md). The final immutable
+packet, independent whole-packet review and fresh explicit human approval remain
+prerequisites to execution. No native gate is waived.
 
 ## Trust and evidence limits
 
