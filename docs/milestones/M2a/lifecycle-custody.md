@@ -83,3 +83,13 @@ standards checks and inspect the complete diff. No Go/product source changes,
 native entry, guest, listener, package acquisition or real credential is required.
 Future native qualification needs corrected verified source, a new reviewed packet
 and fresh specific authority; consumed approvals remain consumed.
+
+The first full mock replay retained one failing provenance check: it compared
+current corrected sources to the historical B1 review manifest. That manifest
+remains immutable. The separate [current source review](lifecycle-custody-sources.json)
+retains its byte/hash identity and binds the complete current executor/test
+closure of both variants. The audit checks exact coverage and every current hash.
+This is source-review metadata, not a native packet or execution authority.
+Unchanged historical records retain their original byte/hash values; the five
+superseded host/lifecycle/test records are explicitly labeled current revisions.
+Historical B1 qualification does not carry forward to this corrected source.

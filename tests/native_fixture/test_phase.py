@@ -16,11 +16,53 @@ class PhaseTests(unittest.TestCase):
         self.shared=(ROOT/'tools/native_fixture/bootstrap_checks.sh').read_text()
 
     def test_finite_audit_is_bound_to_all_executor_sources(self):
-        record=json.loads((ROOT/'docs/milestones/M2a/B1/reviewed-sources.json').read_text())
+        record=json.loads((ROOT/'docs/milestones/M2a/lifecycle-custody-sources.json').read_text())
+        self.assertEqual(record['scope'],'source-only review; no native packet or authority')
+        self.assertEqual(record['base_commit'],'434e60ab3f1c05b0de26bf6ef98052c949da5e71')
+        historical=record['historical_review']
+        self.assertEqual(historical['path'],'docs/milestones/M2a/B1/reviewed-sources.json')
+        self.assertEqual(historical['sha256'],'356e562df0d14a3479015461e65abbf36d281e165dd74db43ab46de93fce8868')
+        raw=(ROOT/historical['path']).read_bytes()
+        self.assertEqual(len(raw),historical['bytes'])
+        self.assertEqual(hashlib.sha256(raw).hexdigest(),historical['sha256'])
+        previous=json.loads(raw)
+        expected={item['path'] for item in previous['files']}
+        for name in ['tools/native_fixture','tools/ramdisk_discovery',
+                     'tests/native_fixture','tests/ramdisk_discovery']:
+            for path in (ROOT/name).rglob('*'):
+                self.assertFalse(path.is_symlink())
+                if path.is_file() and '__pycache__' not in path.parts:
+                    expected.add(str(path.relative_to(ROOT)))
+        expected.update(['TESTING.md','docs/milestones/M2a/lifecycle-custody.md'])
+        self.assertEqual({item['path'] for item in record['files']},expected)
+        self.assertEqual(len(record['files']),len(expected))
+        prior={item['path']:item for item in previous['files']}
+        superseded=[]
         for item in record['files']:
+            relative=Path(item['path'])
+            self.assertFalse(relative.is_absolute())
+            self.assertNotIn('..',relative.parts)
+            self.assertEqual(str(relative),item['path'])
+            component=ROOT
+            for part in relative.parts:
+                component=component/part
+                self.assertFalse(component.is_symlink())
             raw=(ROOT/item['path']).read_bytes()
             self.assertEqual(len(raw),item['bytes'])
             self.assertEqual(hashlib.sha256(raw).hexdigest(),item['sha256'])
+            old=prior.get(item['path'])
+            if old is None:
+                self.assertEqual(item['lineage'],'newly-covered-current-source')
+            elif (item['bytes'],item['sha256'])==(old['bytes'],old['sha256']):
+                self.assertEqual(item['lineage'],'unchanged-historical-source')
+            else:
+                self.assertEqual(item['lineage'],'superseding-current-source')
+                superseded.append(item['path'])
+        self.assertEqual(superseded,record['superseded_historical_sources'])
+        self.assertEqual(set(superseded),{
+            'tests/native_fixture/test_host.py','tests/native_fixture/test_lifecycle.py',
+            'tests/native_fixture/test_phase.py','tools/native_fixture/host.py',
+            'tools/native_fixture/lifecycle.py'})
 
     def test_actual_small_shell_and_script_closure(self):
         self.assertNotIn('printf',self.builtins['builtin_names'])
