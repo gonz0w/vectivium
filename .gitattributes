@@ -17,3 +17,6 @@ docs/milestones/M2a/D1/evidence/native-v1/evidence/qemu.log -text -diff
 docs/milestones/M2a/D1/evidence/native-v1/evidence/payload-media.log whitespace=-blank-at-eof
 # Upstream source reference text is hash-bound and retained without whitespace edits.
 docs/milestones/M2a/D1/correction/d1-diagnosis-references/** whitespace=-blank-at-eol,-blank-at-eof
+
+# Preserve the complete hash-bound D1v2 diagnostic transport byte-for-byte.
+docs/milestones/M2a/B1/evidence/d1-v2-console.txt -text -diff

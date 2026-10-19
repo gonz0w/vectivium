@@ -2,7 +2,7 @@
 
 Status: **review proposal; no execution approved**, 2026-10-19. The owner requested
 a fresh bounded proposal after D1v2, with ordinary source PR/review authority.
-This is a new request, not reuse of D1/N1/N2 approvals. No VM, acquisition, build,
+This is a new request, not reuse of D1/N1/N2 approvals. No VM, acquisition, native cross-build,
 listener, mount, key or cleanup was performed for this proposal.
 
 - [Source corrections, review findings and offline results](RESULTS.md)
