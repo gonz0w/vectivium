@@ -75,6 +75,8 @@ class FailurePathTests(unittest.TestCase):
         for boundary in (0, 1):
             with self.subTest(boundary=boundary):
                 ctx = SimpleNamespace(allow_query=lambda argv: None, base='/synthetic',
+                                      packet=PurePosixPath('/synthetic/packet'),
+                                      spec={'python': '/synthetic/python'},
                                       deadline_monotonic=lambda: boundary)
                 with mock.patch.object(runtime, 'require_wait_support'), \
                         mock.patch.object(runtime.subprocess, 'Popen') as spawn, \
@@ -86,6 +88,24 @@ class FailurePathTests(unittest.TestCase):
                 self.assertTrue(caught.exception.receipt['not_started'])
                 self.assertTrue(caught.exception.receipt['timeout'])
                 self.assertIsNone(caught.exception.receipt['pid'])
+
+    def test_context_resolution_cannot_start_child_after_deadline(self):
+        def original_deadline():
+            self.clock.value = 2
+            return 1
+        ctx = SimpleNamespace(allow_query=lambda argv: None, base='/synthetic',
+            packet=PurePosixPath('/synthetic/packet'), spec={'python': '/synthetic/python'},
+            deadline_monotonic=original_deadline)
+        with mock.patch.object(runtime, 'require_wait_support'), \
+                mock.patch.object(runtime.subprocess, 'Popen') as spawn, \
+                mock.patch.object(runtime.time, 'monotonic', side_effect=self.clock.now), \
+                mock.patch.object(runtime.time, 'time', return_value=1000):
+            with self.assertRaises(runtime.QueryError) as caught:
+                runtime.query(ctx, ['synthetic'])
+        spawn.assert_not_called()
+        self.assertTrue(caught.exception.receipt['not_started'])
+        self.assertTrue(caught.exception.receipt['timeout'])
+        self.assertIsNone(caught.exception.receipt['pid'])
 
 
 if __name__ == '__main__':

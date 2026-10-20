@@ -298,7 +298,9 @@ def query(ctx, argv, timeout=5, stdout_cap=1048576, stderr_cap=65536,
     require_wait_support()
     started, mono = time.time(), time.monotonic()
     deadline = min(mono + timeout, ctx.deadline_monotonic())
-    if deadline <= mono:
+    wrapped = [ctx.spec['python'], '-E', '-s', '-B',
+               str(ctx.packet / 'observer/query_gate.py'), json.dumps(argv)]
+    if deadline <= time.monotonic():
         raise QueryError('Original query deadline expired before spawn', {
             'argv': argv, 'cwd': str(ctx.base), 'started_unix': started,
             'finished_unix': time.time(), 'exit_code': None, 'pid': None,
@@ -307,8 +309,6 @@ def query(ctx, argv, timeout=5, stdout_cap=1048576, stderr_cap=65536,
             'stdout_sha256': hashlib.sha256(b'').hexdigest(),
             'stderr_sha256': hashlib.sha256(b'').hexdigest(),
             'stdout_base64': '', 'stderr_base64': ''})
-    wrapped = [ctx.spec['python'], '-E', '-s', '-B',
-               str(ctx.packet / 'observer/query_gate.py'), json.dumps(argv)]
     try:
         proc = subprocess.Popen(wrapped, cwd=ctx.base, env=ctx.env, shell=False,
                                 close_fds=True, pass_fds=(), start_new_session=True,
