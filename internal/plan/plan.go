@@ -204,6 +204,9 @@ func validate(m *model) error {
 			if err != nil {
 				return fmt.Errorf("pool %s: %w", p.Name, err)
 			}
+			if canonical == m.Listener.Address {
+				return fmt.Errorf("backend points to its own frontend listener")
+			}
 			if seen[canonical] {
 				return fmt.Errorf("duplicate backend address")
 			}

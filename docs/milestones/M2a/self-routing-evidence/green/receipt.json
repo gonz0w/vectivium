@@ -1,0 +1,62 @@
+{
+  "mode": "green",
+  "command": [
+    "/usr/bin/sandbox-exec",
+    "-f",
+    "/Users/cam/Documents/Codex/2026-10-19/task-2/vectivium-self-routing-green/profile.sb",
+    "/bin/sh",
+    "/Users/cam/Documents/Codex/2026-10-19/task-2/vectivium-self-routing-green/worker.sh",
+    "green"
+  ],
+  "started_utc": "2026-10-20T00:35:50.494187+00:00",
+  "finished_utc": "2026-10-20T00:36:08.796820+00:00",
+  "native": false,
+  "work_seconds": 270,
+  "total_seconds": 300,
+  "network_requested": false,
+  "credentials_inherited": false,
+  "hard_isolation_claimed": false,
+  "events": [
+    "final-group-kill-before-wait",
+    "actual-consuming-wait"
+  ],
+  "pid": 67025,
+  "pgid": 67025,
+  "group_at_start": [
+    "67025 67025 Mon Oct 19 18:35:50 2026     Rs   /bin/sh /Users/cam/Documents/Codex/2026-10-19/task-2/vectivium-self-routing-green/worker.sh green"
+  ],
+  "stop_errno": 1,
+  "permission_stop_observation": [
+    "67025 67025 Mon Oct 19 18:35:50 2026     Z    <defunct>"
+  ],
+  "stop_result": "signal refused; only zombies observed; wait pending",
+  "exit_code": 0,
+  "child_peak_rss_bytes": 271728640,
+  "remaining_group": [],
+  "wait_consumed": true,
+  "wait_lost": false,
+  "cleanup_errors": [],
+  "elapsed_seconds": 18.302279707975686,
+  "log_sha256": "38da6926bd3205abfd8ecd16c51e162b089d856023e1a4d936276db4f250b8ab",
+  "frozen_unchanged": true,
+  "outside_canary_unchanged": true,
+  "worker_output_hashes": {
+    "vet.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "format.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "test.log": "db8e1423c00ebdd5c55461289dbf6819610d9c93f74253d3a8dd1e24b4424b8c",
+    "boundary.log": "e2098d2f21b0cf02ea864ef720b395cb21636ef9a139f1aef3d7ce93f0a1e800",
+    "test.status": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  "source_unchanged": true,
+  "profile_sha256": "d30e9744d6895b8f9dac40955b9b681524e65f49e24ee07584ca4bf9758ffc9d",
+  "worker_sha256": "5959537b7c06b3ee78f031a49939e798e956c6e73c0b2f94eb0d54a2c612a70e",
+  "go_sha256": "71c4991041d8e44975c882e4f72005719c958013d3340dc665a3808b72ddf702",
+  "full_receipt_sha256": "049d6b743722e11bbdc3e0f3df67bf91804d3c56525b56ebc1cd535e3ceed079",
+  "code_source_sha256": {
+    "docs/milestones/M2a/self-routing.md": "2384ab40334c3c61d9386943f25a7583698eb90c39748b845712a7ea3d944ed1",
+    "internal/plan/plan.go": "602638a4e7cf3347dcc18464aec081842b0617e250b0affa7dfe8c1bb1bd6dfd",
+    "internal/plan/plan_test.go": "d3ac15c6450e6430c28052bad3a2f93273a5ad132b9ad5c21a3b22168fb2a2ce",
+    "cmd/vectivium/main_test.go": "6b1b848ad4b7bd9cb528209019d1d3ee09363106eee7a15a0fbdd2960af03416"
+  },
+  "result": "all portable checks passed"
+}

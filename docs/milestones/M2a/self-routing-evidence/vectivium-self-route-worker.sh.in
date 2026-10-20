@@ -1,0 +1,24 @@
+#!/bin/sh
+set -eu
+GO="@GO@"
+OUT="@JOB@/tmp/output"
+"$GO" run -p=1 "@CANARY@" > "$OUT/boundary.log" 2>&1
+cat "$OUT/boundary.log"
+if test "$1" = red; then
+    set +e
+    "$GO" test -p=1 -count=1 -timeout=60s -run TestRejectDirectSelfRoute ./internal/plan ./cmd/vectivium > "$OUT/test.log" 2>&1
+    code=$?
+    set -e
+    printf '%s\n' "$code" > "$OUT/test.status"
+    cat "$OUT/test.log"
+    test "$code" -eq 1
+    grep -F 'direct self-route accepted:' "$OUT/test.log" > /dev/null
+    grep -F 'check accepted direct self-route or emitted candidate:' "$OUT/test.log" > /dev/null
+else
+    "$GO" test -p=1 -count=1 -timeout=60s ./... > "$OUT/test.log" 2>&1
+    printf '0\n' > "$OUT/test.status"
+    cat "$OUT/test.log"
+    "$GO" vet -p=1 ./... > "$OUT/vet.log" 2>&1
+    "@GOFMT@" -l cmd internal tests > "$OUT/format.log"
+    test ! -s "$OUT/format.log"
+fi
