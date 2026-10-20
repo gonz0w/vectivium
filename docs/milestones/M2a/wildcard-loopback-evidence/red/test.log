@@ -1,0 +1,33 @@
+--- FAIL: TestRejectWildcardLoopbackSelfRoute (0.00s)
+    --- FAIL: TestRejectWildcardLoopbackSelfRoute/IPv4_loopback (0.00s)
+        wildcard_test.go:25: wildcard loopback self-route accepted: err=<nil> candidate bytes=706
+    --- FAIL: TestRejectWildcardLoopbackSelfRoute/IPv4_loopback_second_address (0.00s)
+        wildcard_test.go:25: wildcard loopback self-route accepted: err=<nil> candidate bytes=706
+    --- FAIL: TestRejectWildcardLoopbackSelfRoute/IPv4_loopback_range (0.00s)
+        wildcard_test.go:25: wildcard loopback self-route accepted: err=<nil> candidate bytes=706
+    --- FAIL: TestRejectWildcardLoopbackSelfRoute/IPv6_loopback (0.00s)
+        wildcard_test.go:25: wildcard loopback self-route accepted: err=<nil> candidate bytes=699
+    --- FAIL: TestRejectWildcardLoopbackSelfRoute/IPv6_expanded_aliases (0.00s)
+        wildcard_test.go:25: wildcard loopback self-route accepted: err=<nil> candidate bytes=696
+FAIL
+FAIL	github.com/gonz0w/vectivium/internal/plan	0.123s
+--- FAIL: TestRejectWildcardLoopbackSelfRouteCLI (0.00s)
+    --- FAIL: TestRejectWildcardLoopbackSelfRouteCLI/IPv4_loopback/check (0.00s)
+        wildcard_test.go:25: check accepted wildcard loopback self-route or emitted candidate: code=0 stdout=39 diagnostics=0
+    --- FAIL: TestRejectWildcardLoopbackSelfRouteCLI/IPv4_loopback/render (0.00s)
+        wildcard_test.go:25: render accepted wildcard loopback self-route or emitted candidate: code=0 stdout=678 diagnostics=0
+    --- FAIL: TestRejectWildcardLoopbackSelfRouteCLI/IPv4_loopback_range/check (0.00s)
+        wildcard_test.go:25: check accepted wildcard loopback self-route or emitted candidate: code=0 stdout=39 diagnostics=0
+    --- FAIL: TestRejectWildcardLoopbackSelfRouteCLI/IPv4_loopback_range/render (0.00s)
+        wildcard_test.go:25: render accepted wildcard loopback self-route or emitted candidate: code=0 stdout=678 diagnostics=0
+    --- FAIL: TestRejectWildcardLoopbackSelfRouteCLI/IPv6_loopback/check (0.00s)
+        wildcard_test.go:25: check accepted wildcard loopback self-route or emitted candidate: code=0 stdout=39 diagnostics=0
+    --- FAIL: TestRejectWildcardLoopbackSelfRouteCLI/IPv6_loopback/render (0.00s)
+        wildcard_test.go:25: render accepted wildcard loopback self-route or emitted candidate: code=0 stdout=671 diagnostics=0
+    --- FAIL: TestRejectWildcardLoopbackSelfRouteCLI/IPv6_expanded_aliases/check (0.00s)
+        wildcard_test.go:25: check accepted wildcard loopback self-route or emitted candidate: code=0 stdout=39 diagnostics=0
+    --- FAIL: TestRejectWildcardLoopbackSelfRouteCLI/IPv6_expanded_aliases/render (0.00s)
+        wildcard_test.go:25: render accepted wildcard loopback self-route or emitted candidate: code=0 stdout=668 diagnostics=0
+FAIL
+FAIL	github.com/gonz0w/vectivium/cmd/vectivium	0.117s
+FAIL

@@ -1,0 +1,4 @@
+PASS outside-read/outside-write/source-write/network refusals
+ok  	github.com/gonz0w/vectivium/cmd/vectivium	0.117s
+ok  	github.com/gonz0w/vectivium/internal/plan	0.133s
+ok  	github.com/gonz0w/vectivium/tests/oracles	7.875s

@@ -1,0 +1,18 @@
+{
+  "kind": "retained document-check wrapper failure",
+  "recorded_utc": "2026-10-20T13:24:20.472943+00:00",
+  "command": [
+    "make",
+    "PYTHON=/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "verify"
+  ],
+  "command_exit_code": 0,
+  "command_result": "foundation consistency passed",
+  "wrapper_result": "failed strict empty-stderr assertion before standards command",
+  "stderr_observation": "Apple developer-tool discovery warnings from make shim; no product/native command invoked",
+  "next_action": "direct existing tools/verify.py commands under same bounded environment, bypassing make shim",
+  "outputs": {
+    "verify.stdout": "f46a51034094549a222391df475e6534c96b89deab824b8536370a1553a4b935",
+    "verify.stderr": "ebf1cb73f2ac6e3abda073736ba767151cc566e075873a2f3602e15bb32618e9"
+  }
+}

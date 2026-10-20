@@ -1,0 +1,10 @@
+PASS outside-read/outside-write/source-write/network refusals
+ok  	github.com/gonz0w/vectivium/cmd/vectivium	0.113s
+ok  	github.com/gonz0w/vectivium/internal/plan	0.116s
+ok  	github.com/gonz0w/vectivium/tests/oracles	6.745s
+fuzz: elapsed: 0s, gathering baseline coverage: 0/2 completed
+fuzz: elapsed: 0s, gathering baseline coverage: 2/2 completed, now fuzzing with 1 workers
+fuzz: elapsed: 3s, execs: 95842 (31938/sec), new interesting: 29 (total: 31)
+fuzz: elapsed: 3s, execs: 95842 (0/sec), new interesting: 29 (total: 31)
+PASS
+ok  	github.com/gonz0w/vectivium/internal/plan	3.479s

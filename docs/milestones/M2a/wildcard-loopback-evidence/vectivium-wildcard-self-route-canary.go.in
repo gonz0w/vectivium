@@ -1,0 +1,10 @@
+package main
+import("os";"net";"errors";"syscall";"fmt")
+func denied(e error)bool{return errors.Is(e,syscall.EPERM)||errors.Is(e,syscall.EACCES)}
+func main(){
+ if _,e:=os.ReadFile("@OUTSIDE@");!denied(e){panic(fmt.Sprint("outside read: ",e))}
+ if e:=os.WriteFile("@OUTSIDE@",[]byte("changed"),0600);!denied(e){panic(fmt.Sprint("outside write: ",e))}
+ if e:=os.WriteFile("go.mod",[]byte("changed"),0600);!denied(e){panic(fmt.Sprint("source write: ",e))}
+ c,e:=net.Dial("tcp","127.0.0.1:9");if c!=nil{c.Close()};if !denied(e){panic(fmt.Sprint("network: ",e))}
+ fmt.Println("PASS outside-read/outside-write/source-write/network refusals")
+}
