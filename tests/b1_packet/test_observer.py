@@ -624,7 +624,20 @@ class TerminalTests(Fixture):
         self.assertTrue(value['groups_and_identities_absent'])
         self.assertFalse(value['reused_pid_witnesses'][0]['signals_sent'])
         ledger['observed_owned_identities'][0]['kind'] = 'external-role'
-        self.assertTrue(terminal.process_disposition(ledger, {41: row()})['groups_and_identities_absent'])
+        self.assertFalse(terminal.process_disposition(ledger, {41: row()})['groups_and_identities_absent'])
+
+    def test_prior_external_controller_and_observer_must_return_with_groups_absent(self):
+        ledger = dict(observed_owned_identities=[
+            {**row(41, command='/synthetic/controller'), 'kind': 'external-role'},
+            {**row(42, command='/synthetic/observer'), 'kind': 'external-role'}])
+        for rows in ({41: row()}, {42: row(42)}, {90: row(90, pgid=41)},
+                     {41: row(birth='reused')}, {42: row(42, birth='reused')}):
+            with self.subTest(rows=rows):
+                value = terminal.process_disposition(ledger, rows)
+                self.assertFalse(value['groups_and_identities_absent'])
+        value = terminal.process_disposition(ledger, {41: row(birth='reused', pgid=90)})
+        self.assertTrue(value['groups_and_identities_absent'])
+        self.assertFalse(value['reused_pid_witnesses'][0]['signals_sent'])
 
     def witness(self):
         ps = b'41 Tue Oct 20 00:00:00 2026 41\n'

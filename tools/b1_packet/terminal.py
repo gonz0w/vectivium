@@ -91,15 +91,12 @@ def process_disposition(ledger, rows):
         observer.require(key not in unique, 'Duplicate terminal incarnation')
         unique.add(key)
         current = rows.get(identity['pid'])
-        external = identity['kind'] == 'external-role'
         if current is not None and current['birth'] == identity['birth']:
-            if not external:
-                remaining.append(current)
+            remaining.append(current)
         elif current is not None:
             reused.append(dict(original=identity, reused_not_owned=current, signals_sent=False))
-        if not external:
-            pgid = identity['actual_pgid']
-            groups[str(pgid)] = [row for row in rows.values() if row['actual_pgid'] == pgid]
+        pgid = identity['actual_pgid']
+        groups[str(pgid)] = [row for row in rows.values() if row['actual_pgid'] == pgid]
     return dict(remaining_job_identities=remaining, actual_group_memberships=groups,
                 reused_pid_witnesses=reused, groups_and_identities_absent=
                 not remaining and not any(groups.values()), sampled_group_reuse_never_signalled=True)
