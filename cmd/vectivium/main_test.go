@@ -50,3 +50,13 @@ func TestOutputFailure(t *testing.T) {
 		t.Fatal("output error reported success")
 	}
 }
+
+func TestRejectDirectSelfRouteCLI(t *testing.T) {
+	for _, verb := range []string{"check", "render"} {
+		var out, diagnostics bytes.Buffer
+		self := strings.Replace(input, "127.0.0.1:8444", "127.0.0.1:8443", 1)
+		if code := run([]string{verb}, strings.NewReader(self), &out, &diagnostics); code != 1 || out.Len() != 0 || diagnostics.Len() == 0 || diagnostics.Len() > 256 {
+			t.Fatalf("%s accepted direct self-route or emitted candidate: stdout=%d diagnostics=%d", verb, out.Len(), diagnostics.Len())
+		}
+	}
+}

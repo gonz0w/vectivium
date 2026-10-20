@@ -1,0 +1,60 @@
+{
+  "mode": "red",
+  "command": [
+    "/usr/bin/sandbox-exec",
+    "-f",
+    "/Users/cam/Documents/Codex/2026-10-19/task-2/vectivium-self-routing-red/profile.sb",
+    "/bin/sh",
+    "/Users/cam/Documents/Codex/2026-10-19/task-2/vectivium-self-routing-red/worker.sh",
+    "red"
+  ],
+  "started_utc": "2026-10-20T00:31:11.518616+00:00",
+  "finished_utc": "2026-10-20T00:31:24.456710+00:00",
+  "native": false,
+  "work_seconds": 270,
+  "total_seconds": 300,
+  "network_requested": false,
+  "credentials_inherited": false,
+  "hard_isolation_claimed": false,
+  "events": [
+    "final-group-kill-before-wait",
+    "actual-consuming-wait"
+  ],
+  "pid": 56848,
+  "pgid": 56848,
+  "group_at_start": [
+    "56848 56848 Mon Oct 19 18:31:11 2026     Rs   /bin/sh /Users/cam/Documents/Codex/2026-10-19/task-2/vectivium-self-routing-red/worker.sh red"
+  ],
+  "stop_errno": 1,
+  "permission_stop_observation": [
+    "56848 56848 Mon Oct 19 18:31:11 2026     Z    <defunct>"
+  ],
+  "stop_result": "signal refused; only zombies observed; wait pending",
+  "exit_code": 0,
+  "child_peak_rss_bytes": 293502976,
+  "remaining_group": [],
+  "wait_consumed": true,
+  "wait_lost": false,
+  "cleanup_errors": [],
+  "elapsed_seconds": 12.937773915939033,
+  "log_sha256": "2325c6dfdcdce7747f80880ad1d5b5acd6f49b4b0e7cf1496f88ef427317c0c9",
+  "frozen_unchanged": true,
+  "outside_canary_unchanged": true,
+  "worker_output_hashes": {
+    "test.log": "126a74dc71ca73234ae3f37368ce276b5b7ed0db72967012ce21c67868ad4d57",
+    "boundary.log": "e2098d2f21b0cf02ea864ef720b395cb21636ef9a139f1aef3d7ce93f0a1e800",
+    "test.status": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+  },
+  "source_unchanged": true,
+  "profile_sha256": "620d9ae3a5d3ef97cef7d6e0e48dfe15f83cc90a3c8b164309e78bb224d6f261",
+  "worker_sha256": "11db769c8294b6f4e2f838e4f125e48f148f23a683545d5e7a62a5256309a622",
+  "go_sha256": "71c4991041d8e44975c882e4f72005719c958013d3340dc665a3808b72ddf702",
+  "full_receipt_sha256": "3a6f477e67c8aa3c5845631530730ea4a0a1e7c898aa119c64fbe2caa562e4bd",
+  "code_source_sha256": {
+    "docs/milestones/M2a/self-routing.md": "3749d187889bcc4e4eaa2d9350fffd5f6064183546c311e4409f14a23609edf6",
+    "internal/plan/plan.go": "8c4c3540ed4216b5714d56f05c307595f347ea137752cdd4ab589f4f7d4e9c2b",
+    "internal/plan/plan_test.go": "d3ac15c6450e6430c28052bad3a2f93273a5ad132b9ad5c21a3b22168fb2a2ce",
+    "cmd/vectivium/main_test.go": "6b1b848ad4b7bd9cb528209019d1d3ee09363106eee7a15a0fbdd2960af03416"
+  },
+  "result": "expected rejection regressions failed against unchanged compiler"
+}

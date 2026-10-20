@@ -25,6 +25,63 @@ func TestCompileGolden(t *testing.T) {
 	}
 }
 
+func TestRejectDirectSelfRoute(t *testing.T) {
+	for _, c := range []struct{ name, listener, backend string }{
+		{"IPv4", "127.0.0.1:8443", "127.0.0.1:8443"},
+		{"concrete IPv4", "192.0.2.10:443", "192.0.2.10:443"},
+		{"IPv6 loopback alias", "[0:0:0:0:0:0:0:1]:8443", "[::1]:8443"},
+		{"IPv6 expanded alias", "[2001:db8::1]:443", "[2001:0db8:0:0:0:0:0:1]:443"},
+	} {
+		t.Run(c.name, func(t *testing.T) {
+			input := strings.Replace(valid, "127.0.0.1:8443", c.listener, 1)
+			input = strings.Replace(input, "127.0.0.1:8444", c.backend, 1)
+			if got, err := Compile(strings.NewReader(input)); err == nil || len(got) != 0 {
+				t.Fatalf("direct self-route accepted: err=%v candidate bytes=%d", err, len(got))
+			}
+		})
+	}
+	input := strings.Replace(valid, `"127.0.0.1:8444"`, `"127.0.0.1:8444","127.0.0.1:8443"`, 1)
+	if got, err := Compile(strings.NewReader(input)); err == nil || len(got) != 0 {
+		t.Fatal("later self-route emitted a candidate")
+	}
+	var m map[string]any
+	if err := json.Unmarshal([]byte(valid), &m); err != nil {
+		t.Fatal(err)
+	}
+	m["pools"] = append(m["pools"].([]any), map[string]any{
+		"name": "second", "servers": []string{"127.0.0.1:8443"},
+		"tls": map[string]any{"server_name": "proxy.test", "ca_file": "/missing/ca.pem"},
+	})
+	m["routes"] = append(m["routes"].([]any), map[string]any{"host": "second.test", "pool": "second", "inspection": "none"})
+	later, err := json.Marshal(m)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got, err := Compile(strings.NewReader(string(later))); err == nil || len(got) != 0 {
+		t.Fatal("later self-route pool emitted a candidate")
+	}
+}
+
+func TestDirectSelfRouteControls(t *testing.T) {
+	for _, c := range []struct{ listener, backend string }{
+		{"127.0.0.1:8443", "127.0.0.1:8444"},
+		{"192.0.2.10:443", "192.0.2.11:443"},
+		{"[::1]:8443", "[::1]:8444"},
+		{"[2001:db8::1]:443", "[2001:db8::2]:443"},
+	} {
+		input := strings.Replace(valid, "127.0.0.1:8443", c.listener, 1)
+		input = strings.Replace(input, "127.0.0.1:8444", c.backend, 1)
+		first, err := Compile(strings.NewReader(input))
+		if err != nil || len(first) == 0 {
+			t.Fatalf("valid separate endpoint refused: %v", err)
+		}
+		again, err := Compile(strings.NewReader(input))
+		if err != nil || string(again) != string(first) {
+			t.Fatal("valid endpoint rendering is not deterministic")
+		}
+	}
+}
+
 func TestRejectAmbiguousOrUnsafeModels(t *testing.T) {
 	cases := map[string]string{
 		"case alias version":      strings.Replace(valid, `"version":1`, `"version":2,"Version":1`, 1),

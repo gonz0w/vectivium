@@ -1,0 +1,17 @@
+--- FAIL: TestRejectDirectSelfRoute (0.00s)
+    --- FAIL: TestRejectDirectSelfRoute/IPv4 (0.00s)
+        plan_test.go:39: direct self-route accepted: err=<nil> candidate bytes=708
+    --- FAIL: TestRejectDirectSelfRoute/concrete_IPv4 (0.00s)
+        plan_test.go:39: direct self-route accepted: err=<nil> candidate bytes=707
+    --- FAIL: TestRejectDirectSelfRoute/IPv6_loopback_alias (0.00s)
+        plan_test.go:39: direct self-route accepted: err=<nil> candidate bytes=700
+    --- FAIL: TestRejectDirectSelfRoute/IPv6_expanded_alias (0.00s)
+        plan_test.go:39: direct self-route accepted: err=<nil> candidate bytes=713
+    plan_test.go:45: later self-route emitted a candidate
+FAIL
+FAIL	github.com/gonz0w/vectivium/internal/plan	0.130s
+--- FAIL: TestRejectDirectSelfRouteCLI (0.00s)
+    main_test.go:59: check accepted direct self-route or emitted candidate: stdout=39 diagnostics=0
+FAIL
+FAIL	github.com/gonz0w/vectivium/cmd/vectivium	0.119s
+FAIL

@@ -56,7 +56,11 @@ No dependency download or installation is required.
 
 The preview supports explicit DNS host routes and verified-TLS backend pools,
 frontend HTTP/1.1/h2, numeric endpoints and deterministic rendering. Required WAF,
-path routing, auth and HTTP/3 are rejected. Backend connections in this preview
+path routing, auth and HTTP/3 are rejected. Backend connections
+whose canonical numeric endpoint equals the frontend listener are also rejected;
+see the [source correction and portable evidence](docs/milestones/M2a/self-routing-results.md).
+Other routing-loop and actual delivery checks remain native/admission gates.
+Backend connections in this preview
 are HTTP/1.1; backend h2/gRPC remains a native gate. Certificate/CA references are
 lexically checked but their files are never read. The example paths are illustrative,
 not a final certificate-store decision. There are no stage/apply/recover commands,
