@@ -36,3 +36,9 @@ The [normalized-input inspector amendment](design/normalized-inspector-amendment
 is a Vectivium-side proposal for joint Aegvium review. It retains mandatory
 inspection and permits only independently proved, enumerated normalization.
 It does not adopt a new contract, lift the validation pause or enable traffic.
+
+Its [proposed companion pairing bytes](design/pairing-bytes-proposal.md) and
+[independently authored complete vectors](design/pairing-byte-vectors.json) freeze
+the descriptor, profile/rules capability binding and104-byte preflight for joint
+Aegvium review. They remain unadopted fixture data, with no parser, TLS, package,
+engine, generation-history or serving-readiness evidence.
