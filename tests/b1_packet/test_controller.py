@@ -276,6 +276,27 @@ class ControllerTests(ControllerFixture):
                     self.drive()
         self.spawn.assert_not_called()
 
+    def test_observer_heartbeat_keeps_incarnation_when_RSS_and_live_state_change(self):
+        self.nodes[str(self.ctx.obs / 'baseline.json')]['observer_identity'] = {
+            **self.observer, 'rss_kib': 1024, 'state': 'S'}
+        heartbeat = self.nodes[str(self.ctx.obs / 'heartbeat.json')]
+        for state, rss in (('R', 2048), ('S', 3072)):
+            with self.subTest(state=state):
+                heartbeat['observer_identity'] = {
+                    **self.observer, 'rss_kib': rss, 'state': state}
+                self.query.return_value = (self.process_snapshot.replace(
+                    b'1024 S ', (str(rss) + ' ' + state + ' ').encode()),
+                    {'exit_code': 0, 'stderr_bytes': 0})
+                controller.observer_current(self.ctx, 1000)
+        for key, value in (('pid', 72018), ('birth', 'Tue Oct 20 00:00:01 2026'),
+                           ('actual_pgid', 72018), ('full_ps_command', '/foreign')):
+            with self.subTest(key=key):
+                heartbeat['observer_identity'] = {
+                    **self.observer, 'rss_kib': 2048, 'state': 'R', key: value}
+                with self.assertRaises(ValueError):
+                    controller.observer_current(self.ctx, 1000)
+        self.spawn.assert_not_called()
+
     def test_gate_wrong_incarnation_binding_or_admission_denies_G_and_finalizes(self):
         # Fresh independent records must bind the actually born gate, not a
         # foreign pid/group or a prior packet/approval/timestamp.

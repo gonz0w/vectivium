@@ -50,7 +50,7 @@ def observer_current(ctx, now):
     keys = ('pid', 'birth', 'actual_pgid', 'full_ps_command')
     if (current is None or any(current[k] != owner[k] for k in keys)
             or current['state'].startswith(('Z', 'T'))
-            or heartbeat['observer_identity'] != owner):
+            or any(heartbeat['observer_identity'][k] != owner[k] for k in keys)):
         raise ValueError('Observer incarnation/liveness changed')
 
 
