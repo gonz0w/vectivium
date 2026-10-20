@@ -23,6 +23,7 @@ image or real credential. The [EDD](EDD.md) bounds replay and future packet gate
 | O1-05 | Native success markers alone cannot prove coordinator/group/handle/path cleanup. Unrelated VM incarnation changes and unavailable observations are reported. |
 | O1-06 | Prelaunch requires exact input/staging/ELF/build metadata and strict complete ISO-PAX content/type/mode inventory; links, aliases, overrides, truncation and extras fail. |
 | O1-07 | Consumed authority/changed source/tool/recipe, stale gate/observer, output/retention cap or expired original deadline withholds new work. |
+| O1-08 | Baseline retains and refuses terminal visibility uncertainty from a fully typed PIPE or scanner/new PID absent in before/after snapshots, before any native preparation. No opaque type is inferred harmless. |
 | P1-01 | Final packet covers every current executable/helper/import/recipe and exact seven public package files, with fresh paths and no placeholder source/artifact/approval hash. |
 
 Retain initial failures and corrected replay receipts. AST/hash/document checks

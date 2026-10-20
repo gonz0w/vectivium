@@ -45,6 +45,14 @@ selectors/status/stderr and before/after process incarnations. Missing/unnamed
 fields remain uncertainty, not full handle absence. Historical201 unnamed fields
 and `full_cleanup_confirmed=false` are preserved; no reconstruction is attempted.
 
+Baseline admission now withholds before preparation when that same required
+terminal visibility predicate is already uncertain, retaining the exact typed
+raw witness and counts. Ordinary nonfilesystem descriptors and scanner processes
+missing from before/after snapshots are not reclassified as harmless. This makes
+the remaining proof-scope decision explicit: separate positive subtree/group/path
+facts do not yet replace the required terminal cleanup proof. A final packet can
+be complete while native dispatch remains held for that decision and review.
+
 ## Fixed future boundary and bindings
 
 Future packet helpers are finite scripts under `tools/b1_packet`, with guarded

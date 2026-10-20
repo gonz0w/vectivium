@@ -387,6 +387,14 @@ def baseline(ctx):
     handles, after = observe_handles(ctx, rows)
     require(not handles['matching_disposable_handles'], 'Reported disposable handle before prepare')
     commands.extend([handles['command'], after])
+    if handles['visibility_uncertain']:
+        blocked = receipt(ctx, 'baseline', commands)
+        blocked.update(observer_identity=rows[os.getpid()], handle_observation=handles,
+            admission_pass=False, errors=['Required terminal handle visibility already uncertain'],
+            conclusion={'pass_admission': False, 'global_handle_absence_claimed': False,
+                        'native_attempt_not_started': True})
+        common.put_receipt(ctx, 'baseline.json', blocked)
+        raise ValueError('Required terminal handle visibility already uncertain; admission withheld')
     limits, extra = capacity(ctx); commands.extend(extra)
     result = receipt(ctx, 'baseline', commands)
     result.update(observer_identity=rows[os.getpid()], approval_fresh_unused=True,

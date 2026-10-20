@@ -314,6 +314,35 @@ class ProducerTests(Fixture):
         self.assertFalse(value['global_coverage_claimed'])
         self.assertEqual(observer.decode_global_raw(value), raw)
 
+    def test_baseline_withholds_before_prepare_for_PIPE_and_unobserved_scanner_incarnation(self):
+        cases = [
+            (b'p41\nf3\ntPIPE\nD0x1\ni7\nn->0x123\n', {41: row()}, {41: row()}),
+            (b'p42\nf3\ntREG\nD0x1\ni7\nn/unrelated/scanner\n', {41: row()}, {41: row()}),
+            (b'p42\nf3\ntREG\nD0x1\ni7\nn/unrelated/new-process\n',
+             {41: row()}, {41: row(), 42: row(42)}),
+        ]
+        for raw, before, after in cases:
+            with self.subTest(raw=raw):
+                self.published.clear()
+                handles = observer.global_handles(raw, command(raw), before, after, self.ctx.job)
+                self.assertTrue(handles['visibility_uncertain'])
+                with mock.patch.object(observer, 'verify_source_tools', return_value=([], 1)), \
+                        mock.patch.object(observer, 'processes', return_value=(before, command())), \
+                        mock.patch.object(observer.os, 'getpid', return_value=41), \
+                        mock.patch.object(observer, 'observe_handles', return_value=(handles, command())), \
+                        mock.patch.object(observer, 'capacity') as capacity, \
+                        mock.patch.object(observer, 'heartbeat') as heartbeat:
+                    with self.assertRaisesRegex(ValueError, 'admission withheld'):
+                        observer.baseline(self.ctx)
+                capacity.assert_not_called()
+                heartbeat.assert_not_called()
+                rejected = self.published['baseline.json']
+                self.assertFalse(rejected['admission_pass'])
+                self.assertFalse(rejected['conclusion']['pass_admission'])
+                self.assertTrue(rejected['conclusion']['native_attempt_not_started'])
+                self.assertEqual(observer.decode_global_raw(rejected['handle_observation']), raw)
+                self.assertFalse(self.ctx.job.exists())
+
     def test_compressed_witness_reader_rejects_truncation_trailing_and_zipbomb(self):
         raw = b'p41\nf3\ntREG\nD0x1\ni7\nn/unrelated\n'
         value = observer.global_handles(raw, command(raw), {41: row()}, {41: row()}, self.ctx.job)
