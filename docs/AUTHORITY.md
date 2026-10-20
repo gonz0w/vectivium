@@ -211,3 +211,19 @@ The seven-day launch window is a proposal evaluated against the pinned policy;
 it is not a human approval receipt. Retained source replay uses synthetic mock
 files/native interfaces, not a product listener or real credentials. Actual WAF
 interfaces remain owned by the network lane; proposed #122 is not adopted here.
+
+## B1 external controller/observer correction — source only
+
+The owner authorized the finite C1/O1 source repairs identified in the independently
+accepted B1-v4 prerequisite packet, meaningful synthetic portable replay, independent
+source review and P1 final-packet assembly. Routine implementation/tests remain
+within the approved suite source scope and need no further routine assent. The
+[EDD](milestones/M2a/B1-v4/EDD.md) and [TDD](milestones/M2a/B1-v4/TDD.md) preserve
+the outer controller's direct-PID signal scope, existing resource/security bounds,
+strict observer identity/handle uncertainty and unchanged native budgets.
+
+This permits no acquisition, native cross-build/media preparation/launch, retained
+native-image read/change, real credential, security-setting change or evidence
+disposal. No consumed attempt receipt/window/load exception carries forward. Native
+assent remains held until the complete current final packet is independently
+accepted. Bootweave budgets and engine/WAF/H3/suite contracts are outside this change.
