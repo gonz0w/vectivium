@@ -31,3 +31,8 @@ setup discovery for M2a. It stops before installed boot and carries no product
 acceptance. Do not expand or dispatch the full fixture before reviewing actual
 bounded discovery under a separately approved exact packet. Shared cache/image
 optimization contracts are owned by the suite coordinator.
+
+The [normalized-input inspector amendment](design/normalized-inspector-amendment.md)
+is a Vectivium-side proposal for joint Aegvium review. It retains mandatory
+inspection and permits only independently proved, enumerated normalization.
+It does not adopt a new contract, lift the validation pause or enable traffic.
