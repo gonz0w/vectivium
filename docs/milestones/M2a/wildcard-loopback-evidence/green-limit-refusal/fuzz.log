@@ -1,0 +1,5 @@
+--- FAIL: FuzzCompile (0.00s)
+    truncate /Users/cam/Documents/Codex/2026-10-19/task-2/vectivium-wildcard-self-routing-green/tmp/fuzz-1908555116: file too large
+FAIL
+exit status 1
+FAIL	github.com/gonz0w/vectivium/internal/plan	0.150s

@@ -1,0 +1,111 @@
+{
+  "kind": "independent exact finite r2 boundary correction and unchanged source/fixture review",
+  "reviewed_utc": "2026-10-20T13:25:06.464195+00:00",
+  "base": "94ee46b3f63df88bf781425a1e2bfb0cd15213f3",
+  "branch": "codex/reject-wildcard-loopback",
+  "verdict": "CLEAR one fresh r2 green dispatch on this exact snapshot; complete result and exact-head merge review remain pending.",
+  "findings": [],
+  "failed_green": {
+    "path": "/Users/cam/Documents/Codex/2026-10-19/task-2/vectivium-wildcard-self-routing-green/receipt.json",
+    "sha256": "7247f398c7b91cd5faca0e70667672df848eeff5d69534e01be280079e761ab1",
+    "all_three_package_suites": "PASS",
+    "vet": "PASS; empty log",
+    "fuzz": "Toolchain scratch truncate refused at 64MiB per-file bound before mutation; not a candidate oracle failure.",
+    "format": "Not reached; must pass on r2.",
+    "failed_attempt_retained": true,
+    "exit_code": 1,
+    "all_source_frozen_snapshots_equal": true,
+    "wait_consumed": true,
+    "wait_lost": false,
+    "remaining_group": [],
+    "cleanup_errors": []
+  },
+  "r2_changes": [
+    "Unique new job prefix vectivium-wildcard-self-routing-r2-, mkdir no overwrite.",
+    "Child hard+soft RLIMIT_FSIZE changed from67108864 to104857640 bytes only.",
+    "Exact helper byte comparison confirms these are the only helper changes; worker/profile/canary remain byte-identical.",
+    "Scope document records the failed attempt and precise retry ceiling; implementation and independent tests unchanged."
+  ],
+  "limit_justification": {
+    "pinned_toolchain": "Go1.27.0 local arm64",
+    "value_bytes": 104857600,
+    "header_fields": "int64,int,uint64,uint64,bool at offsets0,8,16,24,32; arm64 gc word/alignment8, boolsize1, final33 rounded to40",
+    "header_bytes": 40,
+    "total_bytes": 104857640,
+    "derivation": "Static review of pinned Go source only; no build or new candidate execution.",
+    "source_files": [
+      {
+        "path": "/opt/homebrew/Cellar/go/1.27.0/libexec/src/internal/fuzz/worker.go",
+        "sha256": "6416ccc2b7bba6a986ca4beacde58dc2d6f4e648e0a9a1858af66b2123cd6f3a"
+      },
+      {
+        "path": "/opt/homebrew/Cellar/go/1.27.0/libexec/src/internal/fuzz/mem.go",
+        "sha256": "2440e87e72d5206ffc975485f009db30171570293dcc556288f2a10f5a552ff4"
+      },
+      {
+        "path": "/opt/homebrew/Cellar/go/1.27.0/libexec/src/go/types/sizes.go",
+        "sha256": "d097bbaba4237da84f93fd67c9133bcf2df7b429351283774895b7b909da5e93"
+      },
+      {
+        "path": "/opt/homebrew/Cellar/go/1.27.0/libexec/src/go/types/gcsizes.go",
+        "sha256": "129d9bc7a0fd76b818a8631fcbe8063a87236aa9ca6775280de29d96cf5ef6f7"
+      }
+    ]
+  },
+  "unchanged_boundary": "270s work/300s total; CPU90/process fd128 CORE0,8MiB log sampled512MiB HOME/tmp; GOMAXPROCS1 -p1; replaced private HOME/env; local-only modules CGO0; frozen RO source; deny-default outside-read/write/source-write/network canaries; unreaped leader custody and one consuming wait; no native or host-security changes.",
+  "helper": {
+    "path": "/Users/cam/Documents/Codex/2026-10-19/task-2/verify_vectivium_wildcard_self_route_r2.py",
+    "sha256": "e176e17d432096d17112214df6e30326294e95d04c2ad28032501e6e110b461e"
+  },
+  "source_manifest": {
+    "files": 557,
+    "sha256_of_sorted_compact_json": "85395b996073b3cd7d55ca7e0db9cc4661dc95fbd76d3a194076855911225212",
+    "implementation_sha256": "3783696525c73d2d420b5c87e2739af71c974e518dfd8810635d46907d6ca735",
+    "scope_doc_sha256": "8587b20531b6b2915f941d8c8176b112dc9fb2364ad000cadb65a7a86593ef79",
+    "independent_tests_unchanged": true
+  },
+  "artifacts": [
+    {
+      "path": "/Users/cam/Documents/Codex/2026-10-19/task-2/vectivium-wildcard-self-routing/internal/plan/wildcard_test.go",
+      "sha256": "e40b4589aee24721c2053a3808c073ec56a8ac73c138d0a2aa732bf4c5cf27c9"
+    },
+    {
+      "path": "/Users/cam/Documents/Codex/2026-10-19/task-2/vectivium-wildcard-self-routing/cmd/vectivium/wildcard_test.go",
+      "sha256": "da0b2f02f9b2784906553cd49dab84f42cf1631d2429162ed437022e4692402c"
+    },
+    {
+      "path": "/Users/cam/Documents/Codex/2026-10-19/task-2/vectivium-wildcard-self-routing/docs/milestones/M2a/wildcard-loopback-self-routing.md",
+      "sha256": "8587b20531b6b2915f941d8c8176b112dc9fb2364ad000cadb65a7a86593ef79"
+    },
+    {
+      "path": "/Users/cam/Documents/Codex/2026-10-19/task-2/vectivium-wildcard-self-routing/internal/plan/plan.go",
+      "sha256": "3783696525c73d2d420b5c87e2739af71c974e518dfd8810635d46907d6ca735"
+    },
+    {
+      "path": "/Users/cam/Documents/Codex/2026-10-19/task-2/vectivium-wildcard-self-routing/cmd/vectivium/main.go",
+      "sha256": "3515826f4f90d8249451a264848d05974fb325d8341bb6535683a46a7c6cffef"
+    },
+    {
+      "path": "/Users/cam/Documents/Codex/2026-10-19/task-2/verify_vectivium_wildcard_self_route.py",
+      "sha256": "67902b16d9985439b20889d1befdc8915108a6707dcd58a26fa6cae241b135dc"
+    },
+    {
+      "path": "/Users/cam/Documents/Codex/2026-10-19/task-2/vectivium-wildcard-self-route-worker.sh.in",
+      "sha256": "76a197f5c5deb32b402b736c27695a3978e96b26933b6392053972b476b64795"
+    },
+    {
+      "path": "/Users/cam/Documents/Codex/2026-10-19/task-2/vectivium-wildcard-self-route-profile.sb.in",
+      "sha256": "c4117bba65e32726b67f6a147e71326d13829a8dd777f8afb1d1cfd778b711c8"
+    },
+    {
+      "path": "/Users/cam/Documents/Codex/2026-10-19/task-2/vectivium-wildcard-self-route-canary.go.in",
+      "sha256": "0242fd521cd092da9bed0df24f30e8184a7bb481efc48bdfb272f120b8b95b0f"
+    }
+  ],
+  "reviewer_effects": {
+    "candidate_Go_or_helper_execution": false,
+    "product_edits": false,
+    "new_write": "This external receipt only"
+  },
+  "scope_limits": "Portable source behavior only; no native recursion, reachability, wildcard-interface, NAT, cross-family dual-stack or product acceptance claim."
+}

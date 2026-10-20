@@ -155,26 +155,26 @@ func safeFile(s string) bool {
 	return len(s) > 1 && len(s) <= 512 && fileRef.MatchString(s) && path.Clean(s) == s
 }
 
-func endpoint(s string, backend bool) (string, error) {
+func endpoint(s string, backend bool) (netip.AddrPort, error) {
 	a, err := netip.ParseAddrPort(s)
 	if err != nil || a.Port() == 0 || a.Addr().Zone() != "" || a.Addr().Is4In6() {
-		return "", fmt.Errorf("endpoint requires unscoped numeric IP and nonzero port")
+		return netip.AddrPort{}, fmt.Errorf("endpoint requires unscoped numeric IP and nonzero port")
 	}
 	if a.Addr().IsMulticast() || backend && a.Addr().IsUnspecified() {
-		return "", fmt.Errorf("unsafe endpoint address")
+		return netip.AddrPort{}, fmt.Errorf("unsafe endpoint address")
 	}
-	return a.String(), nil
+	return a, nil
 }
 
 func validate(m *model) error {
 	if m.Version != 1 {
 		return fmt.Errorf("preview model version must be 1")
 	}
-	var err error
-	m.Listener.Address, err = endpoint(m.Listener.Address, false)
+	frontend, err := endpoint(m.Listener.Address, false)
 	if err != nil {
 		return fmt.Errorf("listener: %w", err)
 	}
+	m.Listener.Address = frontend.String()
 	if !safeFile(m.Listener.Certificate) {
 		return fmt.Errorf("unsafe or missing certificate file reference")
 	}
@@ -200,13 +200,16 @@ func validate(m *model) error {
 		}
 		seen := map[string]bool{}
 		for j, s := range p.Servers {
-			canonical, err := endpoint(s, true)
+			backend, err := endpoint(s, true)
 			if err != nil {
 				return fmt.Errorf("pool %s: %w", p.Name, err)
 			}
-			if canonical == m.Listener.Address {
+			wildcardLoopback := frontend.Addr().IsUnspecified() && backend.Addr().IsLoopback() &&
+				frontend.Addr().Is4() == backend.Addr().Is4() && frontend.Port() == backend.Port()
+			if backend == frontend || wildcardLoopback {
 				return fmt.Errorf("backend points to its own frontend listener")
 			}
+			canonical := backend.String()
 			if seen[canonical] {
 				return fmt.Errorf("duplicate backend address")
 			}

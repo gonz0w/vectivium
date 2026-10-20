@@ -1,0 +1,94 @@
+{
+  "kind": "independent actual source diff and focused red evidence review; finite green dispatch gate",
+  "reviewed_utc": "2026-10-20T13:20:32.481293+00:00",
+  "base": "94ee46b3f63df88bf781425a1e2bfb0cd15213f3",
+  "branch": "codex/reject-wildcard-loopback",
+  "verdict": "CLEAR one green dispatch of the already reviewed finite envelope on this exact source/test snapshot; final result and eligible-merge review remain pending.",
+  "findings": [],
+  "implementation_review": [
+    "endpoint retains exactly the original ParseAddrPort, nonzero-port, zone, mapped-IPv6, multicast and unspecified-backend checks and returns only a validated AddrPort.",
+    "The frontend is canonicalized with String once for unchanged rendering. Backends remain canonicalized with String before deduplication/sort/storage.",
+    "Typed endpoint equality preserves canonical concrete self-route rejection for all admitted unscoped, nonmapped addresses.",
+    "The additional condition is precisely unspecified frontend AND loopback backend AND equal Is4 family AND equal port. All valid addresses are native IPv4 or IPv6; cross-family controls are excluded.",
+    "The check remains inside every server of every pool before rendering. Error text is bounded and does not echo input. No parser, schema, transport, filesystem or runtime effects added.",
+    "No changes to renderer, real CLI, existing golden tests, required-WAF refusal or protocol/TLS/runtime gates."
+  ],
+  "red_observations": {
+    "receipt_path": "/Users/cam/Documents/Codex/2026-10-19/task-2/vectivium-wildcard-self-routing-red/receipt.json",
+    "receipt_sha256": "868fbfd6c956ba9dc08ed4f1164e8615a99067ea29268091845a42d8c3186791",
+    "source_and_frozen_all_four_snapshots_equal": true,
+    "compiler_expected_failures": 5,
+    "CLI_check_expected_failures": 4,
+    "CLI_render_expected_failures": 4,
+    "test_exit_status": 1,
+    "wrapper_exit_status": 0,
+    "boundary_refusals": "PASS outside-read/outside-write/source-write/network refusals",
+    "elapsed_seconds": 16.77896074997261,
+    "wait_consumed": true,
+    "wait_lost": false,
+    "remaining_group": [],
+    "cleanup_errors": [],
+    "Darwin_signal_observation": "signal refused; only zombies observed; wait pending"
+  },
+  "source_manifest": {
+    "files": 557,
+    "sha256_of_sorted_compact_json": "ab4f0534e73540e9642c36ceb82c1fd1b3be669743f2146671c740cb4af56599",
+    "only_change_since_red": "internal/plan/plan.go",
+    "implementation_sha256": "3783696525c73d2d420b5c87e2739af71c974e518dfd8810635d46907d6ca735",
+    "independent_tests_unchanged": true
+  },
+  "finite_boundary": {
+    "source": "Unique frozen readonly copy; original/frozen full file hashes before and after",
+    "environment": "Replaced private HOME/tmp/cache, fixed Go1.27, local modules, CGO0, GOMAXPROCS1 and -p1; no signing/provider/home credentials",
+    "isolation": "Existing deny-default Mac child profile with outside-read/write/source-write/network refusal canaries before Go test; no general worker/native qualification claim",
+    "limits": "270s work/300s total; CPU90/process fd128 CORE0 64MiB/file 8MiB log sampled512MiB combined HOME/tmp",
+    "custody": "Born session leader kept unreaped until final owned group stop; actual wait consumed once; Darwin zombie-only EPERM observation is reported rather than treated as native success; no post-consumption signal",
+    "red_command": "go test -p=1 -count=1 -timeout=60s -run TestRejectWildcardLoopbackSelfRoute ./internal/plan ./cmd/vectivium",
+    "red_acceptance": "Exit1 plus explicit compiler/check failure markers. Final receipt review must additionally inspect expected render failures in the retained log.",
+    "green_envelope_reviewed": "Complete Go suites, vet, existing3s FuzzCompile baseline and gofmt-l; actual source/fixture gate still required before green."
+  },
+  "artifacts": [
+    {
+      "path": "/Users/cam/Documents/Codex/2026-10-19/task-2/vectivium-wildcard-self-routing/internal/plan/wildcard_test.go",
+      "sha256": "e40b4589aee24721c2053a3808c073ec56a8ac73c138d0a2aa732bf4c5cf27c9"
+    },
+    {
+      "path": "/Users/cam/Documents/Codex/2026-10-19/task-2/vectivium-wildcard-self-routing/cmd/vectivium/wildcard_test.go",
+      "sha256": "da0b2f02f9b2784906553cd49dab84f42cf1631d2429162ed437022e4692402c"
+    },
+    {
+      "path": "/Users/cam/Documents/Codex/2026-10-19/task-2/vectivium-wildcard-self-routing/docs/milestones/M2a/wildcard-loopback-self-routing.md",
+      "sha256": "542406293a990c6b327354b8c304fa2fd5c23184faff871b3ae740d88f799a59"
+    },
+    {
+      "path": "/Users/cam/Documents/Codex/2026-10-19/task-2/vectivium-wildcard-self-routing/internal/plan/plan.go",
+      "sha256": "3783696525c73d2d420b5c87e2739af71c974e518dfd8810635d46907d6ca735"
+    },
+    {
+      "path": "/Users/cam/Documents/Codex/2026-10-19/task-2/vectivium-wildcard-self-routing/cmd/vectivium/main.go",
+      "sha256": "3515826f4f90d8249451a264848d05974fb325d8341bb6535683a46a7c6cffef"
+    },
+    {
+      "path": "/Users/cam/Documents/Codex/2026-10-19/task-2/verify_vectivium_wildcard_self_route.py",
+      "sha256": "67902b16d9985439b20889d1befdc8915108a6707dcd58a26fa6cae241b135dc"
+    },
+    {
+      "path": "/Users/cam/Documents/Codex/2026-10-19/task-2/vectivium-wildcard-self-route-worker.sh.in",
+      "sha256": "76a197f5c5deb32b402b736c27695a3978e96b26933b6392053972b476b64795"
+    },
+    {
+      "path": "/Users/cam/Documents/Codex/2026-10-19/task-2/vectivium-wildcard-self-route-profile.sb.in",
+      "sha256": "c4117bba65e32726b67f6a147e71326d13829a8dd777f8afb1d1cfd778b711c8"
+    },
+    {
+      "path": "/Users/cam/Documents/Codex/2026-10-19/task-2/vectivium-wildcard-self-route-canary.go.in",
+      "sha256": "0242fd521cd092da9bed0df24f30e8184a7bb481efc48bdfb272f120b8b95b0f"
+    }
+  ],
+  "reviewer_effects": {
+    "candidate_Go_or_helper_execution": false,
+    "product_edits": false,
+    "new_write": "This external review receipt only"
+  },
+  "scope_limits": "Portable source behavior only; no native recursion, reachability, wildcard-interface, NAT, cross-family dual-stack or product acceptance claim."
+}

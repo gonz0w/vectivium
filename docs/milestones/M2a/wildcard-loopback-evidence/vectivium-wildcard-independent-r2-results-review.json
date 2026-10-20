@@ -1,0 +1,56 @@
+{
+  "kind": "independent completed r2 portable evidence review",
+  "reviewed_utc": "2026-10-20T13:27:11.663985+00:00",
+  "base": "94ee46b3f63df88bf781425a1e2bfb0cd15213f3",
+  "branch": "codex/reject-wildcard-loopback",
+  "verdict": "ACCEPT complete r2 green evidence for the reviewed implementation and fixtures; final source/document tree and exact-head PR/canonical gates remain pending.",
+  "findings": [],
+  "r2_receipt": {
+    "path": "/Users/cam/Documents/Codex/2026-10-19/task-2/vectivium-wildcard-self-routing-r2-green/receipt.json",
+    "sha256": "c92e4df6dc34ab4d33760c45c601bd5b4af9431a8999ab60ef6989ab8d647e9a"
+  },
+  "checks": {
+    "all_three_package_suites": "PASS",
+    "vet": "PASS; empty log",
+    "gofmt": "PASS; empty log",
+    "baseline_FuzzCompile": "PASS; 3s, one worker,95,842 executions, two seeds and29 new interesting cases",
+    "boundary_canaries": "PASS outside read/write, source write and network refusals",
+    "log_hashes_verified": true,
+    "rendered_worker_profile_canary_match_reviewed_templates": true,
+    "source_frozen_receipt_snapshots_all_equal": true,
+    "persisted_frozen_files_rehashed_match": true,
+    "current_Go_files_match_checked_snapshot": true,
+    "elapsed_seconds": 56.36732504190877,
+    "child_peak_rss_bytes": 291061760,
+    "events": [
+      "final-group-kill-before-wait",
+      "actual-consuming-wait"
+    ],
+    "wait_consumed": true,
+    "wait_lost": false,
+    "remaining_group": [],
+    "cleanup_errors": [],
+    "Darwin_signal_observation": "signal refused; only zombies observed; wait pending"
+  },
+  "checked_source_manifest": {
+    "files": 557,
+    "sha256_of_sorted_compact_json": "85395b996073b3cd7d55ca7e0db9cc4661dc95fbd76d3a194076855911225212",
+    "implementation_sha256": "3783696525c73d2d420b5c87e2739af71c974e518dfd8810635d46907d6ca735",
+    "compiler_test_sha256": "e40b4589aee24721c2053a3808c073ec56a8ac73c138d0a2aa732bf4c5cf27c9",
+    "CLI_test_sha256": "da0b2f02f9b2784906553cd49dab84f42cf1631d2429162ed437022e4692402c"
+  },
+  "worker_output_hashes": {
+    "vet.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "format.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "test.log": "2d11d957a5c69bc4ebbcd92c3bbb176baa108a3edb72a2897f9abeebf11dcc86",
+    "boundary.log": "e2098d2f21b0cf02ea864ef720b395cb21636ef9a139f1aef3d7ce93f0a1e800",
+    "test.status": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "fuzz.log": "2382ea0e6520917f73bde0f54759637189cc62ae467317236501850c01b47a5f"
+  },
+  "reviewer_effects": {
+    "candidate_Go_or_helper_execution": false,
+    "product_edits": false,
+    "new_write": "This external receipt only"
+  },
+  "scope_limits": "Portable source behavior only; no native recursion, reachability, wildcard-interface, NAT, cross-family dual-stack or product acceptance claim."
+}
