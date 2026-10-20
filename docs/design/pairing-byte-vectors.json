@@ -1,0 +1,587 @@
+{
+  "kind": "independent proposed pairing fixture data; not product JSON or runtime evidence",
+  "version": 1,
+  "status": "PROPOSED and unadopted",
+  "source_basis": "9159b251d159564f2e072157197110a9b15032d9",
+  "normative_document": {
+    "path": "docs/design/pairing-bytes-proposal.md",
+    "sha256": "94aa1d842aa2cc6ab67b5e58a6c8c4e69e8266f93186e0f6f27b234855c24c93"
+  },
+  "profile_ascii": "M2-H1/2",
+  "descriptor_magic_hex": "414750414952310a",
+  "descriptor_inclusive_max_bytes": 8192,
+  "preflight_magic_hex": "4147434845434b31",
+  "preflight_exact_bytes": 104,
+  "rule_blob_sha256_hex": "41552c37cdb549074ef3ff3324264d6dac5c0b353fb9b43c85ae839b741ebad9",
+  "capability_material_bytes": 39,
+  "capability_material_hex": "4d322d48312f3241552c37cdb549074ef3ff3324264d6dac5c0b353fb9b43c85ae839b741ebad9",
+  "capability_sha256_hex": "4221c05974e5124a6ab7da66cfecc8664e2632307150ba0beea0569bfbd85651",
+  "interpretation": [
+    "All hex is complete literal byte data; no ellipsis, omitted field, padding or mutation instruction is an input.",
+    "Generation and policy pins are ASCII, trust fingerprints and D/C are raw32 bytes; all integers are unsigned big-endian.",
+    "Descriptor P is variable-length with an inclusive8192-byte maximum, not an8192-byte padded record.",
+    "Q-positive/negative HTTP expectations are conditional on a future jointly adopted/prepared positive-A or positive-B M2-H1/2 snapshot; current selected M2-H1/1 does not implement/admit this new profile. No generation history, peer authentication, actual200 or serving/effect authority is established.",
+    "Descriptor refusals occur before pairing and do not invent an HTTP outcome.",
+    "All addresses/names/hashes are synthetic fixture metadata, not actual keys, certificates or a current policy.",
+    "These16 cases are not the complete M2-A01 grammar/limit/role/generation corpus or a native/package/engine proof."
+  ],
+  "vectors": [
+    {
+      "id": "positive-A",
+      "layer": "descriptor-and-preflight",
+      "input_semantics": {
+        "generation_ascii": "0123456789abcdef0123456789abcdef",
+        "profile_ascii": "M2-H1/2",
+        "routes_in_wire_order": [
+          {
+            "id_ascii": "viewer",
+            "public_dns_ascii": "viewer.test",
+            "public_port": 443,
+            "policy_pin_ascii": "1111111111111111111111111111111111111111111111111111111111111111",
+            "frontend_peer_dns_ascii_in_wire_order": [
+              "frontend.test"
+            ],
+            "inspector_numeric_address_ascii": "192.0.2.10",
+            "inspector_port": 8443,
+            "inspector_dns_ascii": "inspector.test",
+            "inspector_server_trust_anchor_der_sha256_hex": "2222222222222222222222222222222222222222222222222222222222222222",
+            "frontend_client_trust_anchor_der_sha256_hex": "3333333333333333333333333333333333333333333333333333333333333333"
+          }
+        ],
+        "fixed_limits": {
+          "public_headers": 4096,
+          "internal_headers": 5120,
+          "target": 2048,
+          "request_body": 4096,
+          "response_body": 4096,
+          "requests": 4,
+          "data_sockets": 8
+        }
+      },
+      "descriptor_bytes": 265,
+      "descriptor_hex": "414750414952310a30313233343536373839616263646566303132333435363738396162636465664d322d48312f320106766965776572000b7669657765722e7465737401bb3131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313101000d66726f6e74656e642e746573740a3139322e302e322e313020fb000e696e73706563746f722e746573742222222222222222222222222222222222222222222222222222222222222222333333333333333333333333333333333333333333333333333333333333333300001000000014000000080000001000000010000408",
+      "descriptor_sha256_hex": "64a80c9dccaf7a29e7f95feb2f19d0e3ee54cc42f3a428b79ab1b4714fa78225",
+      "capability_sha256_hex": "4221c05974e5124a6ab7da66cfecc8664e2632307150ba0beea0569bfbd85651",
+      "preflight_bytes": 104,
+      "preflight_hex": "4147434845434b31303132333435363738396162636465663031323334353637383961626364656664a80c9dccaf7a29e7f95feb2f19d0e3ee54cc42f3a428b79ab1b4714fa782254221c05974e5124a6ab7da66cfecc8664e2632307150ba0beea0569bfbd85651",
+      "expected": {
+        "descriptor": "valid under proposed profile only",
+        "preflight_http_status": 200,
+        "preflight_response_bytes": 104,
+        "preflight_response_hex": "4147434845434b31303132333435363738396162636465663031323334353637383961626364656664a80c9dccaf7a29e7f95feb2f19d0e3ee54cc42f3a428b79ab1b4714fa782254221c05974e5124a6ab7da66cfecc8664e2632307150ba0beea0569bfbd85651",
+        "serving_authority": false,
+        "backend_attempt_authority": false
+      }
+    },
+    {
+      "id": "positive-B",
+      "layer": "descriptor-and-preflight",
+      "input_semantics": {
+        "generation_ascii": "fedcba9876543210fedcba9876543210",
+        "profile_ascii": "M2-H1/2",
+        "routes_in_wire_order": [
+          {
+            "id_ascii": "resolver",
+            "public_dns_ascii": "resolver.test",
+            "public_port": 8443,
+            "policy_pin_ascii": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "frontend_peer_dns_ascii_in_wire_order": [
+              "alpha.frontend.test",
+              "zeta.frontend.test"
+            ],
+            "inspector_numeric_address_ascii": "2001:db8::20",
+            "inspector_port": 9443,
+            "inspector_dns_ascii": "inspector6.test",
+            "inspector_server_trust_anchor_der_sha256_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+            "frontend_client_trust_anchor_der_sha256_hex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+          },
+          {
+            "id_ascii": "viewer",
+            "public_dns_ascii": "viewer.test",
+            "public_port": 65535,
+            "policy_pin_ascii": "1111111111111111111111111111111111111111111111111111111111111111",
+            "frontend_peer_dns_ascii_in_wire_order": [
+              "frontend.test"
+            ],
+            "inspector_numeric_address_ascii": "192.0.2.10",
+            "inspector_port": 443,
+            "inspector_dns_ascii": "inspector.test",
+            "inspector_server_trust_anchor_der_sha256_hex": "2222222222222222222222222222222222222222222222222222222222222222",
+            "frontend_client_trust_anchor_der_sha256_hex": "3333333333333333333333333333333333333333333333333333333333333333"
+          }
+        ],
+        "fixed_limits": {
+          "public_headers": 4096,
+          "internal_headers": 5120,
+          "target": 2048,
+          "request_body": 4096,
+          "response_body": 4096,
+          "requests": 4,
+          "data_sockets": 8
+        }
+      },
+      "descriptor_bytes": 493,
+      "descriptor_hex": "414750414952310a66656463626139383736353433323130666564636261393837363534333231304d322d48312f3202087265736f6c766572000d7265736f6c7665722e7465737420fb61616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161020013616c7068612e66726f6e74656e642e7465737400127a6574612e66726f6e74656e642e746573740c323030313a6462383a3a323024e3000f696e73706563746f72362e74657374000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f06766965776572000b7669657765722e74657374ffff3131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313101000d66726f6e74656e642e746573740a3139322e302e322e313001bb000e696e73706563746f722e746573742222222222222222222222222222222222222222222222222222222222222222333333333333333333333333333333333333333333333333333333333333333300001000000014000000080000001000000010000408",
+      "descriptor_sha256_hex": "c7babd60c6049536188250cd293a6d5e4491304146b9656e662387c24c1a9c1d",
+      "capability_sha256_hex": "4221c05974e5124a6ab7da66cfecc8664e2632307150ba0beea0569bfbd85651",
+      "preflight_bytes": 104,
+      "preflight_hex": "4147434845434b316665646362613938373635343332313066656463626139383736353433323130c7babd60c6049536188250cd293a6d5e4491304146b9656e662387c24c1a9c1d4221c05974e5124a6ab7da66cfecc8664e2632307150ba0beea0569bfbd85651",
+      "expected": {
+        "descriptor": "valid under proposed profile only",
+        "preflight_http_status": 200,
+        "preflight_response_bytes": 104,
+        "preflight_response_hex": "4147434845434b316665646362613938373635343332313066656463626139383736353433323130c7babd60c6049536188250cd293a6d5e4491304146b9656e662387c24c1a9c1d4221c05974e5124a6ab7da66cfecc8664e2632307150ba0beea0569bfbd85651",
+        "serving_authority": false,
+        "backend_attempt_authority": false
+      }
+    },
+    {
+      "id": "Q-wrong-generation",
+      "layer": "preflight",
+      "prepared_local_facts": "positive-A",
+      "input_semantics": {
+        "generation_ascii": "1123456789abcdef0123456789abcdef",
+        "D_hex": "64a80c9dccaf7a29e7f95feb2f19d0e3ee54cc42f3a428b79ab1b4714fa78225",
+        "C_hex": "4221c05974e5124a6ab7da66cfecc8664e2632307150ba0beea0569bfbd85651"
+      },
+      "preflight_bytes": 104,
+      "preflight_hex": "4147434845434b31313132333435363738396162636465663031323334353637383961626364656664a80c9dccaf7a29e7f95feb2f19d0e3ee54cc42f3a428b79ab1b4714fa782254221c05974e5124a6ab7da66cfecc8664e2632307150ba0beea0569bfbd85651",
+      "expected": {
+        "preflight_http_status": 409,
+        "reason": "well-formed generation differs from local prepared A",
+        "identical_success_tuple": false,
+        "serving_authority": false,
+        "backend_attempt_authority": false
+      }
+    },
+    {
+      "id": "Q-wrong-D-last-byte",
+      "layer": "preflight",
+      "prepared_local_facts": "positive-A",
+      "input_semantics": {
+        "generation_ascii": "0123456789abcdef0123456789abcdef",
+        "D_hex": "64a80c9dccaf7a29e7f95feb2f19d0e3ee54cc42f3a428b79ab1b4714fa78224",
+        "C_hex": "4221c05974e5124a6ab7da66cfecc8664e2632307150ba0beea0569bfbd85651"
+      },
+      "preflight_bytes": 104,
+      "preflight_hex": "4147434845434b31303132333435363738396162636465663031323334353637383961626364656664a80c9dccaf7a29e7f95feb2f19d0e3ee54cc42f3a428b79ab1b4714fa782244221c05974e5124a6ab7da66cfecc8664e2632307150ba0beea0569bfbd85651",
+      "expected": {
+        "preflight_http_status": 409,
+        "reason": "complete 32-byte descriptor digest differs from local prepared A",
+        "identical_success_tuple": false,
+        "serving_authority": false,
+        "backend_attempt_authority": false
+      }
+    },
+    {
+      "id": "Q-wrong-C-first-byte",
+      "layer": "preflight",
+      "prepared_local_facts": "positive-A",
+      "input_semantics": {
+        "generation_ascii": "0123456789abcdef0123456789abcdef",
+        "D_hex": "64a80c9dccaf7a29e7f95feb2f19d0e3ee54cc42f3a428b79ab1b4714fa78225",
+        "C_hex": "4321c05974e5124a6ab7da66cfecc8664e2632307150ba0beea0569bfbd85651"
+      },
+      "preflight_bytes": 104,
+      "preflight_hex": "4147434845434b31303132333435363738396162636465663031323334353637383961626364656664a80c9dccaf7a29e7f95feb2f19d0e3ee54cc42f3a428b79ab1b4714fa782254321c05974e5124a6ab7da66cfecc8664e2632307150ba0beea0569bfbd85651",
+      "expected": {
+        "preflight_http_status": 409,
+        "reason": "complete 32-byte capability differs from local proposed rules",
+        "identical_success_tuple": false,
+        "serving_authority": false,
+        "backend_attempt_authority": false
+      }
+    },
+    {
+      "id": "Q-old-profile-label-capability",
+      "layer": "preflight",
+      "prepared_local_facts": "positive-A",
+      "input_semantics": {
+        "capability_material_hex": "4d322d48312f31",
+        "capability_material_bytes": 7,
+        "generation_ascii": "0123456789abcdef0123456789abcdef",
+        "D_hex": "64a80c9dccaf7a29e7f95feb2f19d0e3ee54cc42f3a428b79ab1b4714fa78225",
+        "C_hex": "1d987134086420d48b300a4cfda016ffc550a0bda6a6f20c58282db1b7d42dca"
+      },
+      "preflight_bytes": 104,
+      "preflight_hex": "4147434845434b31303132333435363738396162636465663031323334353637383961626364656664a80c9dccaf7a29e7f95feb2f19d0e3ee54cc42f3a428b79ab1b4714fa782251d987134086420d48b300a4cfda016ffc550a0bda6a6f20c58282db1b7d42dca",
+      "expected": {
+        "preflight_http_status": 409,
+        "reason": "old label-only capability is not the proposed profile/rules binding",
+        "identical_success_tuple": false,
+        "serving_authority": false,
+        "backend_attempt_authority": false
+      }
+    },
+    {
+      "id": "Q-new-profile-label-only-capability",
+      "layer": "preflight",
+      "prepared_local_facts": "positive-A",
+      "input_semantics": {
+        "capability_material_hex": "4d322d48312f32",
+        "capability_material_bytes": 7,
+        "generation_ascii": "0123456789abcdef0123456789abcdef",
+        "D_hex": "64a80c9dccaf7a29e7f95feb2f19d0e3ee54cc42f3a428b79ab1b4714fa78225",
+        "C_hex": "6012a148d9136afecc659c45e5bfe0f7d25072a5096f71dffaadc1306e3347a1"
+      },
+      "preflight_bytes": 104,
+      "preflight_hex": "4147434845434b31303132333435363738396162636465663031323334353637383961626364656664a80c9dccaf7a29e7f95feb2f19d0e3ee54cc42f3a428b79ab1b4714fa782256012a148d9136afecc659c45e5bfe0f7d25072a5096f71dffaadc1306e3347a1",
+      "expected": {
+        "preflight_http_status": 409,
+        "reason": "new profile name alone omits the exact raw rule digest",
+        "identical_success_tuple": false,
+        "serving_authority": false,
+        "backend_attempt_authority": false
+      }
+    },
+    {
+      "id": "Q-invalid-magic",
+      "layer": "preflight",
+      "prepared_local_facts": "positive-A",
+      "input_semantics": {
+        "magic_ascii": "AGCHECJ1",
+        "remaining_tuple_fields": "positive-A"
+      },
+      "preflight_bytes": 104,
+      "preflight_hex": "4147434845434a31303132333435363738396162636465663031323334353637383961626364656664a80c9dccaf7a29e7f95feb2f19d0e3ee54cc42f3a428b79ab1b4714fa782254221c05974e5124a6ab7da66cfecc8664e2632307150ba0beea0569bfbd85651",
+      "expected": {
+        "preflight_http_status": 400,
+        "reason": "invalid exact eight-byte magic",
+        "identical_success_tuple": false,
+        "serving_authority": false,
+        "backend_attempt_authority": false
+      }
+    },
+    {
+      "id": "Q-truncated",
+      "layer": "preflight",
+      "prepared_local_facts": "positive-A",
+      "input_semantics": {
+        "bytes": 103,
+        "complete_present_prefix_of": "positive-A"
+      },
+      "preflight_bytes": 103,
+      "preflight_hex": "4147434845434b31303132333435363738396162636465663031323334353637383961626364656664a80c9dccaf7a29e7f95feb2f19d0e3ee54cc42f3a428b79ab1b4714fa782254221c05974e5124a6ab7da66cfecc8664e2632307150ba0beea0569bfbd856",
+      "expected": {
+        "preflight_http_status": 400,
+        "reason": "103 bytes instead of exact104",
+        "identical_success_tuple": false,
+        "serving_authority": false,
+        "backend_attempt_authority": false
+      }
+    },
+    {
+      "id": "Q-extra-byte",
+      "layer": "preflight",
+      "prepared_local_facts": "positive-A",
+      "input_semantics": {
+        "bytes": 105,
+        "complete_tuple": "positive-A",
+        "extra_hex": "00"
+      },
+      "preflight_bytes": 105,
+      "preflight_hex": "4147434845434b31303132333435363738396162636465663031323334353637383961626364656664a80c9dccaf7a29e7f95feb2f19d0e3ee54cc42f3a428b79ab1b4714fa782254221c05974e5124a6ab7da66cfecc8664e2632307150ba0beea0569bfbd8565100",
+      "expected": {
+        "preflight_http_status": 400,
+        "reason": "105 bytes instead of exact104",
+        "identical_success_tuple": false,
+        "serving_authority": false,
+        "backend_attempt_authority": false
+      }
+    },
+    {
+      "id": "P-wrong-fixed-public-headers",
+      "layer": "descriptor",
+      "input_semantics": {
+        "generation_ascii": "0123456789abcdef0123456789abcdef",
+        "profile_ascii": "M2-H1/2",
+        "routes_in_wire_order": [
+          {
+            "id_ascii": "viewer",
+            "public_dns_ascii": "viewer.test",
+            "public_port": 443,
+            "policy_pin_ascii": "1111111111111111111111111111111111111111111111111111111111111111",
+            "frontend_peer_dns_ascii_in_wire_order": [
+              "frontend.test"
+            ],
+            "inspector_numeric_address_ascii": "192.0.2.10",
+            "inspector_port": 8443,
+            "inspector_dns_ascii": "inspector.test",
+            "inspector_server_trust_anchor_der_sha256_hex": "2222222222222222222222222222222222222222222222222222222222222222",
+            "frontend_client_trust_anchor_der_sha256_hex": "3333333333333333333333333333333333333333333333333333333333333333"
+          }
+        ],
+        "fixed_limits": {
+          "public_headers": 4097,
+          "internal_headers": 5120,
+          "target": 2048,
+          "request_body": 4096,
+          "response_body": 4096,
+          "requests": 4,
+          "data_sockets": 8
+        }
+      },
+      "descriptor_bytes": 265,
+      "descriptor_hex": "414750414952310a30313233343536373839616263646566303132333435363738396162636465664d322d48312f320106766965776572000b7669657765722e7465737401bb3131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313101000d66726f6e74656e642e746573740a3139322e302e322e313020fb000e696e73706563746f722e746573742222222222222222222222222222222222222222222222222222222222222222333333333333333333333333333333333333333333333333333333333333333300001001000014000000080000001000000010000408",
+      "candidate_descriptor_sha256_hex": "f8fef3daf1306c9f73f728f4656677c3e4b1345a2746724e7eff23eecbf9f0fb",
+      "expected": {
+        "descriptor": "refuse preparation",
+        "reason": "fixed tail public_headers must be exactly 4096",
+        "peer_exchange_allowed": false,
+        "serving_authority": false,
+        "backend_attempt_authority": false,
+        "http_status": null
+      }
+    },
+    {
+      "id": "P-wrong-fixed-requests",
+      "layer": "descriptor",
+      "input_semantics": {
+        "generation_ascii": "0123456789abcdef0123456789abcdef",
+        "profile_ascii": "M2-H1/2",
+        "routes_in_wire_order": [
+          {
+            "id_ascii": "viewer",
+            "public_dns_ascii": "viewer.test",
+            "public_port": 443,
+            "policy_pin_ascii": "1111111111111111111111111111111111111111111111111111111111111111",
+            "frontend_peer_dns_ascii_in_wire_order": [
+              "frontend.test"
+            ],
+            "inspector_numeric_address_ascii": "192.0.2.10",
+            "inspector_port": 8443,
+            "inspector_dns_ascii": "inspector.test",
+            "inspector_server_trust_anchor_der_sha256_hex": "2222222222222222222222222222222222222222222222222222222222222222",
+            "frontend_client_trust_anchor_der_sha256_hex": "3333333333333333333333333333333333333333333333333333333333333333"
+          }
+        ],
+        "fixed_limits": {
+          "public_headers": 4096,
+          "internal_headers": 5120,
+          "target": 2048,
+          "request_body": 4096,
+          "response_body": 4096,
+          "requests": 5,
+          "data_sockets": 8
+        }
+      },
+      "descriptor_bytes": 265,
+      "descriptor_hex": "414750414952310a30313233343536373839616263646566303132333435363738396162636465664d322d48312f320106766965776572000b7669657765722e7465737401bb3131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313101000d66726f6e74656e642e746573740a3139322e302e322e313020fb000e696e73706563746f722e746573742222222222222222222222222222222222222222222222222222222222222222333333333333333333333333333333333333333333333333333333333333333300001000000014000000080000001000000010000508",
+      "candidate_descriptor_sha256_hex": "8581f69f2ea53c8b401ac85c2eb2cfb075ffdddb269a6097b2c5b5ca600a06f6",
+      "expected": {
+        "descriptor": "refuse preparation",
+        "reason": "fixed tail requests must be exactly 4",
+        "peer_exchange_allowed": false,
+        "serving_authority": false,
+        "backend_attempt_authority": false,
+        "http_status": null
+      }
+    },
+    {
+      "id": "P-wrong-fixed-data-sockets",
+      "layer": "descriptor",
+      "input_semantics": {
+        "generation_ascii": "0123456789abcdef0123456789abcdef",
+        "profile_ascii": "M2-H1/2",
+        "routes_in_wire_order": [
+          {
+            "id_ascii": "viewer",
+            "public_dns_ascii": "viewer.test",
+            "public_port": 443,
+            "policy_pin_ascii": "1111111111111111111111111111111111111111111111111111111111111111",
+            "frontend_peer_dns_ascii_in_wire_order": [
+              "frontend.test"
+            ],
+            "inspector_numeric_address_ascii": "192.0.2.10",
+            "inspector_port": 8443,
+            "inspector_dns_ascii": "inspector.test",
+            "inspector_server_trust_anchor_der_sha256_hex": "2222222222222222222222222222222222222222222222222222222222222222",
+            "frontend_client_trust_anchor_der_sha256_hex": "3333333333333333333333333333333333333333333333333333333333333333"
+          }
+        ],
+        "fixed_limits": {
+          "public_headers": 4096,
+          "internal_headers": 5120,
+          "target": 2048,
+          "request_body": 4096,
+          "response_body": 4096,
+          "requests": 4,
+          "data_sockets": 9
+        }
+      },
+      "descriptor_bytes": 265,
+      "descriptor_hex": "414750414952310a30313233343536373839616263646566303132333435363738396162636465664d322d48312f320106766965776572000b7669657765722e7465737401bb3131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313101000d66726f6e74656e642e746573740a3139322e302e322e313020fb000e696e73706563746f722e746573742222222222222222222222222222222222222222222222222222222222222222333333333333333333333333333333333333333333333333333333333333333300001000000014000000080000001000000010000409",
+      "candidate_descriptor_sha256_hex": "ace1fda8fe70b9aaad74d77004ecf074eac709481f6b4615964a125850ecb0b7",
+      "expected": {
+        "descriptor": "refuse preparation",
+        "reason": "fixed tail data_sockets must be exactly 8",
+        "peer_exchange_allowed": false,
+        "serving_authority": false,
+        "backend_attempt_authority": false,
+        "http_status": null
+      }
+    },
+    {
+      "id": "P-unsorted-route-order",
+      "layer": "descriptor",
+      "input_semantics": {
+        "generation_ascii": "fedcba9876543210fedcba9876543210",
+        "profile_ascii": "M2-H1/2",
+        "routes_in_wire_order": [
+          {
+            "id_ascii": "viewer",
+            "public_dns_ascii": "viewer.test",
+            "public_port": 65535,
+            "policy_pin_ascii": "1111111111111111111111111111111111111111111111111111111111111111",
+            "frontend_peer_dns_ascii_in_wire_order": [
+              "frontend.test"
+            ],
+            "inspector_numeric_address_ascii": "192.0.2.10",
+            "inspector_port": 443,
+            "inspector_dns_ascii": "inspector.test",
+            "inspector_server_trust_anchor_der_sha256_hex": "2222222222222222222222222222222222222222222222222222222222222222",
+            "frontend_client_trust_anchor_der_sha256_hex": "3333333333333333333333333333333333333333333333333333333333333333"
+          },
+          {
+            "id_ascii": "resolver",
+            "public_dns_ascii": "resolver.test",
+            "public_port": 8443,
+            "policy_pin_ascii": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "frontend_peer_dns_ascii_in_wire_order": [
+              "alpha.frontend.test",
+              "zeta.frontend.test"
+            ],
+            "inspector_numeric_address_ascii": "2001:db8::20",
+            "inspector_port": 9443,
+            "inspector_dns_ascii": "inspector6.test",
+            "inspector_server_trust_anchor_der_sha256_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+            "frontend_client_trust_anchor_der_sha256_hex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+          }
+        ],
+        "fixed_limits": {
+          "public_headers": 4096,
+          "internal_headers": 5120,
+          "target": 2048,
+          "request_body": 4096,
+          "response_body": 4096,
+          "requests": 4,
+          "data_sockets": 8
+        }
+      },
+      "descriptor_bytes": 493,
+      "descriptor_hex": "414750414952310a66656463626139383736353433323130666564636261393837363534333231304d322d48312f320206766965776572000b7669657765722e74657374ffff3131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313101000d66726f6e74656e642e746573740a3139322e302e322e313001bb000e696e73706563746f722e7465737422222222222222222222222222222222222222222222222222222222222222223333333333333333333333333333333333333333333333333333333333333333087265736f6c766572000d7265736f6c7665722e7465737420fb61616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161020013616c7068612e66726f6e74656e642e7465737400127a6574612e66726f6e74656e642e746573740c323030313a6462383a3a323024e3000f696e73706563746f72362e74657374000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f00001000000014000000080000001000000010000408",
+      "candidate_descriptor_sha256_hex": "f5942734a7d08e82fb0926daead049bd6ac4336280f6982bf3e2d8c12b3fd7ab",
+      "expected": {
+        "descriptor": "refuse preparation",
+        "reason": "viewer precedes resolver; raw ASCII route order must be resolver,viewer",
+        "peer_exchange_allowed": false,
+        "serving_authority": false,
+        "backend_attempt_authority": false,
+        "http_status": null
+      }
+    },
+    {
+      "id": "P-unsorted-peer-order",
+      "layer": "descriptor",
+      "input_semantics": {
+        "generation_ascii": "fedcba9876543210fedcba9876543210",
+        "profile_ascii": "M2-H1/2",
+        "routes_in_wire_order": [
+          {
+            "id_ascii": "resolver",
+            "public_dns_ascii": "resolver.test",
+            "public_port": 8443,
+            "policy_pin_ascii": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "frontend_peer_dns_ascii_in_wire_order": [
+              "zeta.frontend.test",
+              "alpha.frontend.test"
+            ],
+            "inspector_numeric_address_ascii": "2001:db8::20",
+            "inspector_port": 9443,
+            "inspector_dns_ascii": "inspector6.test",
+            "inspector_server_trust_anchor_der_sha256_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+            "frontend_client_trust_anchor_der_sha256_hex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+          },
+          {
+            "id_ascii": "viewer",
+            "public_dns_ascii": "viewer.test",
+            "public_port": 65535,
+            "policy_pin_ascii": "1111111111111111111111111111111111111111111111111111111111111111",
+            "frontend_peer_dns_ascii_in_wire_order": [
+              "frontend.test"
+            ],
+            "inspector_numeric_address_ascii": "192.0.2.10",
+            "inspector_port": 443,
+            "inspector_dns_ascii": "inspector.test",
+            "inspector_server_trust_anchor_der_sha256_hex": "2222222222222222222222222222222222222222222222222222222222222222",
+            "frontend_client_trust_anchor_der_sha256_hex": "3333333333333333333333333333333333333333333333333333333333333333"
+          }
+        ],
+        "fixed_limits": {
+          "public_headers": 4096,
+          "internal_headers": 5120,
+          "target": 2048,
+          "request_body": 4096,
+          "response_body": 4096,
+          "requests": 4,
+          "data_sockets": 8
+        }
+      },
+      "descriptor_bytes": 493,
+      "descriptor_hex": "414750414952310a66656463626139383736353433323130666564636261393837363534333231304d322d48312f3202087265736f6c766572000d7265736f6c7665722e7465737420fb616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161610200127a6574612e66726f6e74656e642e746573740013616c7068612e66726f6e74656e642e746573740c323030313a6462383a3a323024e3000f696e73706563746f72362e74657374000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f06766965776572000b7669657765722e74657374ffff3131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313101000d66726f6e74656e642e746573740a3139322e302e322e313001bb000e696e73706563746f722e746573742222222222222222222222222222222222222222222222222222222222222222333333333333333333333333333333333333333333333333333333333333333300001000000014000000080000001000000010000408",
+      "candidate_descriptor_sha256_hex": "d2f5a0e879e6ee50afbf4c73c21f8022164cf6e0a1d56e6d44d72c74eef6fffa",
+      "expected": {
+        "descriptor": "refuse preparation",
+        "reason": "zeta precedes alpha; received bytes cannot be sorted into validity",
+        "peer_exchange_allowed": false,
+        "serving_authority": false,
+        "backend_attempt_authority": false,
+        "http_status": null
+      }
+    },
+    {
+      "id": "P-old-profile",
+      "layer": "descriptor",
+      "input_semantics": {
+        "generation_ascii": "0123456789abcdef0123456789abcdef",
+        "profile_ascii": "M2-H1/1",
+        "routes_in_wire_order": [
+          {
+            "id_ascii": "viewer",
+            "public_dns_ascii": "viewer.test",
+            "public_port": 443,
+            "policy_pin_ascii": "1111111111111111111111111111111111111111111111111111111111111111",
+            "frontend_peer_dns_ascii_in_wire_order": [
+              "frontend.test"
+            ],
+            "inspector_numeric_address_ascii": "192.0.2.10",
+            "inspector_port": 8443,
+            "inspector_dns_ascii": "inspector.test",
+            "inspector_server_trust_anchor_der_sha256_hex": "2222222222222222222222222222222222222222222222222222222222222222",
+            "frontend_client_trust_anchor_der_sha256_hex": "3333333333333333333333333333333333333333333333333333333333333333"
+          }
+        ],
+        "fixed_limits": {
+          "public_headers": 4096,
+          "internal_headers": 5120,
+          "target": 2048,
+          "request_body": 4096,
+          "response_body": 4096,
+          "requests": 4,
+          "data_sockets": 8
+        }
+      },
+      "descriptor_bytes": 265,
+      "descriptor_hex": "414750414952310a30313233343536373839616263646566303132333435363738396162636465664d322d48312f310106766965776572000b7669657765722e7465737401bb3131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313101000d66726f6e74656e642e746573740a3139322e302e322e313020fb000e696e73706563746f722e746573742222222222222222222222222222222222222222222222222222222222222222333333333333333333333333333333333333333333333333333333333333333300001000000014000000080000001000000010000408",
+      "candidate_descriptor_sha256_hex": "0f94e06f307a0654e47c2c363202877d03cbc072fc113f576621c42ad3a20234",
+      "expected": {
+        "descriptor": "refuse preparation",
+        "reason": "M2-H1/1 cannot be prepared as proposed M2-H1/2; no fallback",
+        "peer_exchange_allowed": false,
+        "serving_authority": false,
+        "backend_attempt_authority": false,
+        "http_status": null
+      }
+    }
+  ]
+}
