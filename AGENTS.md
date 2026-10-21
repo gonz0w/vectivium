@@ -79,3 +79,9 @@ The subsequent B1 continuation authorizes finite full-fixture source corrections
 bounded offline replay and an exact unexecuted packet with independent review.
 See docs/milestones/M2a/B1/. No native run, acquisition, real credential, deployment,
 security-setting change or historical/native artifact deletion is approved.
+
+## Task context
+
+Use the [local task context](docs/engineering/agent-tasks.md) for the compact shared
+packet and repository command/path index. Existing instructions, required reviews
+and source/native execution and acceptance gates remain authoritative.
