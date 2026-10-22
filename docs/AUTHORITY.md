@@ -227,3 +227,7 @@ native-image read/change, real credential, security-setting change or evidence
 disposal. No consumed attempt receipt/window/load exception carries forward. Native
 assent remains held until the complete current final packet is independently
 accepted. Bootweave budgets and engine/WAF/H3/suite contracts are outside this change.
+
+## Prospective baseline and retained-artifact direction — 2026-10-22
+
+The owner approved the [prospective B1 disposition and retention plan](milestones/M2a/B1-retained/README.md). Canonical09a0 is accepted prospectively; canonical71e permanently remains DCO-noncompliant. This is no retroactive attestation or future signature/DCO exemption. Prepare truthful retained-artifact observations with zero deletion; unknown owned processes/writers, lost custody and missing resource proof remain blockers. Routine isolated source preparation continues, but no native attempt, key generation, denied observer retry, security-setting change or shared-host clearance is approved. The historical deletion-based executor/packet remains frozen and unexecutable under this direction.

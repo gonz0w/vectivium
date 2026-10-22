@@ -1,0 +1,248 @@
+{
+  "schema": "vectivium-prospective-retained-plan-v1",
+  "status": "DIRECTIONS_ADOPTED_PREPARATION_ONLY_NOT_EXECUTION_READY",
+  "owner_decision_utc": "2026-10-22T00:41:57Z",
+  "prospective_baseline": {
+    "commit": "09a0f4b82be2374f2b668d4ca3198c59012ac234",
+    "tree": "a248758ad587680655d9ed7ee2cf5c2f423be75e",
+    "parent": "71e317d7e228a88318cc6801283f6a288044ff17",
+    "DCO": "genuine Cam author trailer covers09a0 changes only; owner accepts this revision prospectively",
+    "canonical_message": "docs(agents): add compact task context (#19)\n\nAdd the reviewed local task context pointer and command/path index, pinned to the shared Suite-Standards task convention. Existing runtime, security and native gates remain unchanged.\n\nSigned-off-by: Cam <cameronjstone@icloud.com>",
+    "change_paths_from_historical_parent": [
+      "AGENTS.md",
+      "docs/engineering/agent-tasks.md"
+    ],
+    "runtime_delta_from_historical_parent": "none; AGENTS.md + docs/engineering/agent-tasks.md only",
+    "canonical_message_bytes": 276,
+    "canonical_message_sha256": "e2c84b3fc1af9ef13d8f68dcc720076a331d2a755f4ef7c99aaf113a2ea2230e",
+    "canonical_message_source": "exact raw git commit object message bytes; no pretty-format newline added"
+  },
+  "historical_noncompliance": {
+    "commit": "71e317d7e228a88318cc6801283f6a288044ff17",
+    "tree": "2701d52e9341b7ceda8218f53b472f123ce014bc",
+    "status": "PERMANENT_DCO_NONCOMPLIANT_CANONICAL_SQUASH",
+    "canonical_message": "fix(native): bound B1 external custody and refuse known proof gaps\n\nA released coordinator could exit while inherited pipes kept its external controller waiting indefinitely. The observer also lost late-alias incarnation history, compared volatile heartbeat fields as identity, and could admit a fixture despite handle evidence that could never satisfy its own terminal predicate.\n\nAdd fixed B1-v4 helpers with direct born-PID wait/signal custody, original-deadline output draining, complete inherited-FD scrubbing, exact observer/gate identity, strict media checks and bounded lossless typed handle witnesses. Terminal checks now include earlier external controller/observer identities and actual groups. Baseline refuses known terminal visibility gaps before native preparation. The cleanup proof-scope decision remains explicitly held; ordinary nonfilesystem handles and scanner/new-PID uncertainty are not reclassified as harmless.\n\nValidation at signed head 4b15f1e692c607ce20c99dc791e29b11c18d4209, tree 2701d52e9341b7ceda8218f53b472f123ce014bc, base 4f28adb3ecf18800256443ac7b78928aca59e45d:\n\n- All 257 synthetic portable tests passed: 98 B1 helpers, 86 native-fixture mocks, 73 discovery mocks. The reviewed deny-network Mac envelope completed in 116.999 seconds, consumed its actual child wait once, observed no remaining owned group, and retained no cleanup errors. All 615 source hashes matched before and after replay.\n- Foundation consistency passed for 244 JSON files and all 13 adopted immutable standards blobs matched. Whitespace, author DCO and all five commits verified with the existing trusted SSH key.\n- Independent exact-head final source/test acceptance: 738a3f987b8ef10afb3a950c911be4b502ef6c5f1a589730bb8cf679ea64b13b. Static source/constructor acceptance: beb2348591a0cebadb6cfbc22928b62ef98253a11e483a35a820effd9d0835bf. Final source-check evidence: bddcc4a6ab1635d2b112583d90c3d4e7e4d37da0e0d5647342e5001294c65ac6. Replay receipt: 081888050c6d1ca7718f15485ec83cc5ea6e3c5c036ecd2593670e7523af7776.\n\nAll earlier packets, consumed attempts, failed replay evidence and primary worktrees are preserved. No native fixture, acquisition, build, retained image access, credentials, security changes or evidence disposal occurred. Native dispatch stays held for the real proof-scope decision and fresh exact-packet assent. Go/product source, native executor/policy, engine, WAF and optional HTTP/3 are unchanged. Refs #13; product/native gates remain open.",
+    "disposition": "Preserve unchanged. No retroactive attestation, rewrite, later-commit repair or claim of all-ancestor DCO compliance. Owner accepts prospective qualification baseline09a0, not old commit compliance.",
+    "canonical_message_bytes": 2475,
+    "canonical_message_sha256": "9747ff322b9404afedaca30e15d191a31403dd79bbd2e742e1d500329af09773",
+    "canonical_message_source": "exact raw git commit object message bytes; no pretty-format newline added"
+  },
+  "policy_scope": "one disclosed historical exception in qualification-baseline eligibility, not an exemption for any future contributor/canonical commit; signature requirements remain separate",
+  "premerge_gate": [
+    "Review exact complete proposed squash subject/body, author and genuine final DCO trailer before merge.",
+    "Independent reviewer verifies exact base/head/tree, contributor signatures/DCO, applicable current-head results, complete message and normal protections.",
+    "After merge read actual canonical commit/tree/parent, message/author/trailer and provider signature. Any mismatch is a failed gate, not retroactively repaired."
+  ],
+  "source_bindings": [
+    {
+      "path": "tools/b1_packet/common.py",
+      "bytes": 10928,
+      "sha256": "6724e2147150ab4d4595fa925b9eba66a44878a34c4264bdc7eac4cc707ff651",
+      "binding": "exact09a0 source; any executor adaptation invalidates dependent seals/replay"
+    },
+    {
+      "path": "tools/b1_packet/controller.py",
+      "bytes": 10085,
+      "sha256": "639d77fa4207a304f804023c6e1ee6637ea41fc5db2c02d9bb77de5723ea4779",
+      "binding": "exact09a0 source; any executor adaptation invalidates dependent seals/replay"
+    },
+    {
+      "path": "tools/b1_packet/environment_policy.py",
+      "bytes": 1794,
+      "sha256": "7519a97c895a239092bf6500f42a34af92bceaed65d0f8e0099205b79b1101a0",
+      "binding": "exact09a0 source; any executor adaptation invalidates dependent seals/replay"
+    },
+    {
+      "path": "tools/b1_packet/gate.py",
+      "bytes": 1241,
+      "sha256": "18688e973339ebb2d7051c2c3a2afa23d7b4f9feb87b0fdab00a1d590b76c22c",
+      "binding": "exact09a0 source; any executor adaptation invalidates dependent seals/replay"
+    },
+    {
+      "path": "tools/b1_packet/launch.py",
+      "bytes": 3297,
+      "sha256": "fbf09fbe813ae85679284aad36894efc42ad7ec0d9010357faa8c0d7ad97a1c5",
+      "binding": "exact09a0 source; any executor adaptation invalidates dependent seals/replay"
+    },
+    {
+      "path": "tools/b1_packet/media.py",
+      "bytes": 7031,
+      "sha256": "8b2e2cbc01441bba522f06c5b93d22902a5a20c373e7cb71387f7b4142822396",
+      "binding": "exact09a0 source; any executor adaptation invalidates dependent seals/replay"
+    },
+    {
+      "path": "tools/b1_packet/observer.py",
+      "bytes": 48631,
+      "sha256": "015345be1ede9bb65b7e4588eee3a794137283dac35748f517ceee6bfe98d886",
+      "binding": "exact09a0 source; any executor adaptation invalidates dependent seals/replay"
+    },
+    {
+      "path": "tools/b1_packet/query_gate.py",
+      "bytes": 762,
+      "sha256": "e4ba60940029e7fedb49b2c4cd113cef1ae4d4be29f3eb73d31691cc8dad4c83",
+      "binding": "exact09a0 source; any executor adaptation invalidates dependent seals/replay"
+    },
+    {
+      "path": "tools/b1_packet/runtime.py",
+      "bytes": 15150,
+      "sha256": "2916fa3782d0d7bac80791c3cc16f45d618fdf3e8631592a142fb0008f2a8186",
+      "binding": "exact09a0 source; any executor adaptation invalidates dependent seals/replay"
+    },
+    {
+      "path": "tools/b1_packet/terminal.py",
+      "bytes": 13369,
+      "sha256": "004e5b2de8767988e20aec41b86d32fd17451ab6205e8e67feeba653d598e6ba",
+      "binding": "exact09a0 source; any executor adaptation invalidates dependent seals/replay"
+    },
+    {
+      "path": "tools/native_fixture/host.py",
+      "bytes": 48305,
+      "sha256": "b2cbb2fe612408312eb47f2a84347823ac24910bbcc483519a5db774e81e9b3b",
+      "binding": "exact09a0 source; any executor adaptation invalidates dependent seals/replay"
+    },
+    {
+      "path": "tools/native_fixture/guest.sh",
+      "bytes": 11337,
+      "sha256": "eadce35fcf45e87f6aeb3105c97407868552ec1d71a79907bcd87dd56099c3f6",
+      "binding": "exact09a0 source; any executor adaptation invalidates dependent seals/replay"
+    },
+    {
+      "path": "docs/milestones/M2a/B1/inputs.json",
+      "bytes": 13373,
+      "sha256": "d5cba3321af57e6cbbc467b8a1809341fb82d54958493340becfb7d89c0cfa95",
+      "binding": "exact09a0 source; any executor adaptation invalidates dependent seals/replay"
+    },
+    {
+      "path": "docs/milestones/M2a/B1/proposal.json",
+      "bytes": 4469,
+      "sha256": "3e39d52351014ac39343b0dfaac958144424b292770d493cc196cbd176924d0f",
+      "binding": "exact09a0 source; any executor adaptation invalidates dependent seals/replay"
+    },
+    {
+      "path": "docs/milestones/M2a/B1/reviewed-sources.json",
+      "bytes": 4125,
+      "sha256": "356e562df0d14a3479015461e65abbf36d281e165dd74db43ab46de93fce8868",
+      "binding": "exact09a0 source; any executor adaptation invalidates dependent seals/replay"
+    },
+    {
+      "path": "cmd/vectivium/main.go",
+      "bytes": 710,
+      "sha256": "3515826f4f90d8249451a264848d05974fb325d8341bb6535683a46a7c6cffef",
+      "binding": "exact09a0 source; any executor adaptation invalidates dependent seals/replay"
+    },
+    {
+      "path": "internal/plan/plan.go",
+      "bytes": 8049,
+      "sha256": "3783696525c73d2d420b5c87e2739af71c974e518dfd8810635d46907d6ca735",
+      "binding": "exact09a0 source; any executor adaptation invalidates dependent seals/replay"
+    },
+    {
+      "path": "tests/native/protocol_tls_cases.sh",
+      "bytes": 2507,
+      "sha256": "150d8f570df57b2b8abdecec4833cb6f6b4a05e55a7a1d6ece4cfa6bc161dc6f",
+      "binding": "exact09a0 source; any executor adaptation invalidates dependent seals/replay"
+    },
+    {
+      "path": "tests/native/probe_oracles.sh",
+      "bytes": 7368,
+      "sha256": "54a5067d81ff47eb4f30a0148c848497816b4ed9701e0e0ebbefdbdc4494dda9",
+      "binding": "exact09a0 source; any executor adaptation invalidates dependent seals/replay"
+    },
+    {
+      "path": "tools/verify.py",
+      "bytes": 4642,
+      "sha256": "a5a25488eb1c7f4ea19ea04cc092f858768b9c23c7330ab9a739ebb517e8fdcc",
+      "binding": "exact09a0 source; any executor adaptation invalidates dependent seals/replay"
+    }
+  ],
+  "historical_only": {
+    "external_constructor": "build_vectivium_b1_v4_final_packet_r2.py",
+    "constructor_sha256": "d9d6fa4826472a8b29c9a6601a8adc0257acc51075f5df9fd3b4f8615cde9491",
+    "original_final_source": "vectivium-b1-v4-final-source at71e317d",
+    "rule": "do not mutate/reuse as retained-mode executor; old finish/terminal validation requires removal and common.put_receipt unlinks its temporary alias"
+  },
+  "proposed_namespace": {
+    "packet": "native-packet-b1-retained-r1",
+    "job": "probe-arm64-b1-retained-r1",
+    "observations": "b1-independent-observation-retained-r1",
+    "approval": "b1-human-approval-retained-r1.json",
+    "parent": "exact task workspace binding required in final local packet",
+    "existing_names": "not created by this plan; refuse collisions, no replacement or deletion",
+    "source": "fresh immutable exact reviewed source bundle after retained-mode adaptation; do not reset frozen historical worktrees"
+  },
+  "future_limits_unchanged": {
+    "guests": 1,
+    "vCPU": 1,
+    "guest_ram_bytes": 1073741824,
+    "guest_disk_bytes": 8589934592,
+    "original_total_seconds": 3600,
+    "work_seconds": 2700,
+    "closure_reserved_seconds": 900,
+    "packet_input_work_bytes": 1073741824,
+    "evidence_bytes": 67108864,
+    "serial_bytes": 8388608,
+    "observer_bytes": 4194304,
+    "signals": "outer controller original direct unreaped PID only, never process groups or sampled identities",
+    "allocation": "no deletion/reclaim credit, max observed samples never decrease; peak/high-water resource proof mandatory"
+  },
+  "product_scope": "one isolated synthetic inspection=none installed-boot + HAProxy configuration validation + actual frontend H1/H2 and verified backend TLS controls; historical release/architecture functional evidence only; not G01-G12 acceptance/current shipping security/WAF/H3",
+  "proposed_retained_effects": {
+    "acquisition_build_native_run": "requires new exact execution approval; none now",
+    "key_or_credential": "none now; any future synthetic guest credentials disclosed only in final native effects, never live material",
+    "writes": "only fresh future owned namespaces and reviewed guest state; exact media/recipe and generated output seals required before dependent steps",
+    "closure": "normal guest stop where possible, original child final direct-PID stop only while custody retained, retire rights before sole consuming wait, bounded capture close/EOF records; no repaired ownership",
+    "disposal": "zero artifact/path deletion, unlink/rmdir, replacement, truncation of retained evidence or freeing/reusing allocations; raw artifacts remain private after every outcome",
+    "receipts": "future immutable receipts require unique exclusive final names; no temp alias unlink or replacing existing records",
+    "retention_owner": "Cam holds private namespaces indefinitely pending separately approved disposal; not a sanitization guarantee; never Git/public raw credential/image export"
+  },
+  "terminal_claims": {
+    "allowed_separately": [
+      "actual original child consuming wait/status and whether rights were retired before wait",
+      "observed process-incarnation/group membership facts from exact bounded snapshots, without signal authority",
+      "scoped path/descriptor matches or no-matches including query argv/status/raw witnesses and before/after identities",
+      "observed stream EOF/close results and deadline/resource measurements",
+      "exact retained inventory/identity/size/hash of newly owned stopped artifacts only when separately admitted; no historical/native image read now"
+    ],
+    "required_unknowns": [
+      "unnamed/untyped handles and scanner identities not in surrounding snapshots remain uncertainty",
+      "no global open-handle absence or complete descendant absence follows from scoped zero matches",
+      "retained paths are present, not removed/cleaned; old cleanup_confirmed/full_cleanup_confirmed cannot be true",
+      "no final-image read/hash until guest/writer quiescence is independently proved; unknown writers block",
+      "lost ownership, unknown owned processes/writers, missing resource proof or uncertain close stops dependent work; no policy direction clears it"
+    ],
+    "historical": "retain201 unnamed records and full_cleanup_confirmed=false; never reinterpret as a pass",
+    "result_status": "separate product observations, process/stream closure, retained-artifact inventory and uncertainty; no blanket cleanup success"
+  },
+  "remaining_gates": [
+    {
+      "id": "R1",
+      "status": "UNIMPLEMENTED",
+      "action": "adapt complete assembly/controller/terminal/receipt/approval bindings to retained namespaces and zero deletion; prevent old finish path; independent source review and meaningful exact-head portable replay"
+    },
+    {
+      "id": "R2",
+      "status": "BLOCKED_EVIDENCE",
+      "action": "shared Mac four Aervium test groups have lost identities; no retirement/restart or unknown-writer/custody/resource clearance; cannot run aggregate campaign or affected native preparation"
+    },
+    {
+      "id": "R3",
+      "status": "UNBOUND",
+      "action": "fresh exact host/executor/tool/dependency/public-input/recipe seals, finite resource accounting and independent final-packet review; no retained native-image inspection now"
+    },
+    {
+      "id": "R4",
+      "status": "NOT_AUTHORIZED",
+      "action": "fresh exact native/acquisition/build/guest-key/effects approval; all previous attempt authorities consumed"
+    }
+  ],
+  "performed": {
+    "read_only_source_git_metadata": true,
+    "plan_documents_only": true,
+    "candidate_or_fixture_run": false,
+    "native_or_private_artifact_read": false,
+    "key_generation": false,
+    "deletion": false,
+    "denied_observer_retry": false,
+    "shared_host_clearance_claim": false
+  }
+}
