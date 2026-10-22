@@ -70,3 +70,7 @@ HAProxy normalization or explicitly reject transformations. Descriptor/preflight
 caps do not bound request bodies, streaming or concurrent work. Network backend
 isolation, deadlines and fail-closed restarts/transport errors remain mandatory.
 No proposed protocol byte layout or WAF source is changed here.
+
+## Superseding preparation direction, 2026-10-22
+
+The owner adopted the [prospective baseline and retained-artifact direction](../B1-retained/README.md). It supersedes this proposal's pending historical DCO/proof-scope choice and proposed logical deletion. Old source/effects/results remain historical and unchanged; old finish/assembly paths are not retained-mode executors. No native run or deletion is approved. Remaining source, exact-head replay, custody/resource evidence, complete packet review and fresh execution authority are explicit in the new plan.
