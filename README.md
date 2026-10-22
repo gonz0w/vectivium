@@ -5,7 +5,13 @@ reverse proxy and TLS termination appliance, provisionally using HAProxy.
 Management is planned in Go with a narrow privileged helper and a BSD Classic
 console. Independent installation must remain possible without other suite products.
 
-**Status: offline Go model compiler preview. No running proxy, console,
+Standalone operation is a product acceptance requirement. Ordinary proxy/TLS and
+backend-pool operation must not require Aegvium, Arxwall, another suite service or
+suite-managed installation. Integrations are explicit optional features with
+documented configuration and versioned boundaries. Once inspection is required
+for a route, its failure must refuse that route rather than bypass inspection.
+
+**Status: offline Go model compiler preview and unlinked standalone supervisor source. No running proxy, console,
 installer or beta is implemented or qualified. The planned beta is not pledged.** No upstream HAProxy
 `pledge(2)` calls have been verified by this work. Source research is not runtime
 evidence. HTTP/1.1 and HTTP/2 are the required baseline. HTTP/3 is an optional
@@ -67,3 +73,13 @@ lexically checked but their files are never read. The example paths are illustra
 not a final certificate-store decision. There are no stage/apply/recover commands,
 helper or service effects. Native syntax, certificate validity and actual delivery
 must be qualified before use. Do not feed this preview to a live service.
+
+The tagged [standalone supervisor source](docs/design/standalone-supervisor-source.md)
+adds protected immutable candidates, one foreground child, stopped-service apply
+and explicit previous-generation recovery. Its operational entry still refuses;
+no native service or installation was executed. The
+[required completion backlog](docs/STANDALONE-BACKLOG.md) tracks automated
+installation/service integration, certificates, updates, safe recovery and
+standalone/non-suite acceptance. Manual MVP steps are intermediate limitations.
+The separate [paired frontend PR](https://github.com/gonz0w/vectivium/pull/21)
+covers optional Aegvium-required routes; it is not a prerequisite for this source.

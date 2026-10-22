@@ -231,3 +231,25 @@ accepted. Bootweave budgets and engine/WAF/H3/suite contracts are outside this c
 ## Prospective baseline and retained-artifact direction — 2026-10-22
 
 The owner approved the [prospective B1 disposition and retention plan](milestones/M2a/B1-retained/README.md). Canonical09a0 is accepted prospectively; canonical71e permanently remains DCO-noncompliant. This is no retroactive attestation or future signature/DCO exemption. Prepare truthful retained-artifact observations with zero deletion; unknown owned processes/writers, lost custody and missing resource proof remain blockers. Routine isolated source preparation continues, but no native attempt, key generation, denied observer retry, security-setting change or shared-host clearance is approved. The historical deletion-based executor/packet remains frozen and unexecutable under this direction.
+
+## Independent standalone MVP source — 2026-10-22
+
+The owner approved the [standalone foreground supervisor design](design/standalone-supervisor-source.md),
+conditional on a tracked path to a finished product without routine manual steps.
+The [required completion backlog](STANDALONE-BACKLOG.md), issues22–26, records
+automated installation/service integration, certificate provisioning/renewal,
+safe updates, bounded recovery where provably safe, and standalone/non-suite
+acceptance. Those are completion requirements, not permission for future live
+effects or unapproved trust changes.
+
+This finite source scope is a separately root-invoked foreground actor, protected
+immutable configuration and distinct standalone authority, one original foreground
+HAProxy service child, validated candidates with stopped-service apply, and
+explicit previous-generation recovery with no automatic fallback after uncertainty.
+Reuse the existing typed model, renderer and ownership discipline; Aegvium and
+other suite products remain optional. Focused pure/intercepted checks, source
+cross-builds, independent review and the normal own-repository draft workflow are
+authorized. The public operational entry remains refused. No live installation,
+root execution, actual validator/service process, ports, credentials, deployment,
+security-setting change, new native campaign, cleanup or bypass of prior holds is
+authorized. Earlier unknown custody and historical failures remain unresolved.

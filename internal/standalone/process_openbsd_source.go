@@ -1,0 +1,247 @@
+//go:build openbsd && vectivium_standalone_source
+
+package standalone
+
+import (
+	"bytes"
+	"context"
+	"crypto/tls"
+	"crypto/x509"
+	"encoding/pem"
+	"os"
+	"os/exec"
+	"os/signal"
+	"syscall"
+	"time"
+
+	"golang.org/x/sys/unix"
+)
+
+// This adapts the paired original-child ownership algorithm, without importing
+// paired state or a supplied process/PID. It is private and never called by tests.
+type nativeChild struct {
+	store                      *nativeStore
+	cmd                        *exec.Cmd
+	queue                      *held
+	reaped, sealed, term, kill bool
+	stopClock
+	uncertain bool
+}
+
+func (s *nativeStore) validate(ctx context.Context, c *candidate) (bool, error) {
+	if ctx == nil || ctx.Err() != nil || !s.live() {
+		return true, ErrUnavailable
+	}
+	if validateMaterial(c) != nil {
+		return true, ErrUnavailable
+	}
+	known, e := s.runChild(ctx, c, true)
+	return known, e
+}
+func (s *nativeStore) serve(ctx context.Context, c *candidate) (bool, error) {
+	return s.runChild(ctx, c, false)
+}
+
+func validateMaterial(c *candidate) error {
+	if c == nil {
+		return ErrUnavailable
+	}
+	now := time.Now()
+	raw := c.files["public.pem"]
+	if !materialShape(raw, true) {
+		return ErrUnavailable
+	}
+	cert, e := tls.X509KeyPair(raw, raw)
+	if e != nil || len(cert.Certificate) < 1 || len(cert.Certificate) > 8 {
+		return ErrUnavailable
+	}
+	var prior *x509.Certificate
+	for i, der := range cert.Certificate {
+		parsed, e := x509.ParseCertificate(der)
+		if e != nil || now.Before(parsed.NotBefore) || !now.Before(parsed.NotAfter) {
+			return ErrUnavailable
+		}
+		if i == 0 {
+			serverUsage := len(parsed.ExtKeyUsage) == 0
+			for _, usage := range parsed.ExtKeyUsage {
+				serverUsage = serverUsage || usage == x509.ExtKeyUsageServerAuth || usage == x509.ExtKeyUsageAny
+			}
+			if parsed.IsCA || len(parsed.UnknownExtKeyUsage) != 0 || !serverUsage {
+				return ErrUnavailable
+			}
+			for _, name := range c.names {
+				if parsed.VerifyHostname(name) != nil {
+					return ErrUnavailable
+				}
+			}
+		}
+		if prior != nil && prior.CheckSignatureFrom(parsed) != nil {
+			return ErrUnavailable
+		}
+		prior = parsed
+	}
+	for name, raw := range c.files {
+		if len(name) < 5 || name[:5] != "root_" {
+			continue
+		}
+		if !materialShape(raw, false) {
+			return ErrUnavailable
+		}
+		count := 0
+		for len(bytes.TrimSpace(raw)) != 0 {
+			raw = bytes.TrimSpace(raw)
+			block, rest := pem.Decode(raw)
+			if block == nil || block.Type != "CERTIFICATE" || len(block.Headers) != 0 || !bytes.HasPrefix(raw, []byte("-----BEGIN CERTIFICATE-----")) || bytes.Count(raw[:len(raw)-len(rest)], []byte("-----BEGIN ")) != 1 {
+				return ErrUnavailable
+			}
+			ca, e := x509.ParseCertificate(block.Bytes)
+			count++
+			if e != nil || count > 8 || !ca.IsCA || ca.KeyUsage&x509.KeyUsageCertSign == 0 || now.Before(ca.NotBefore) || !now.Before(ca.NotAfter) {
+				return ErrUnavailable
+			}
+			raw = rest
+		}
+		if count == 0 {
+			return ErrUnavailable
+		}
+	}
+	return nil
+}
+
+func (s *nativeStore) runChild(ctx context.Context, c *candidate, validation bool) (bool, error) {
+	if ctx == nil || ctx.Err() != nil || !s.live() || signal.Ignored(syscall.SIGCHLD) || s.process != nil && !s.process.reaped {
+		return true, ErrUnavailable
+	}
+	config, e := s.config(c)
+	if e != nil {
+		return true, e
+	}
+	qfd, e := unix.Kqueue()
+	if e != nil {
+		return true, ErrUnavailable
+	}
+	q := &held{file: os.NewFile(uintptr(qfd), "standalone-original-child-kqueue")}
+	s.files = append(s.files, q)
+	if _, e = unix.FcntlInt(uintptr(qfd), unix.F_SETFD, unix.FD_CLOEXEC); e != nil {
+		s.quarantine()
+		return false, ErrUnavailable
+	}
+	flags := []string{"/usr/local/sbin/haproxy", "-db", "-f", "/dev/fd/3"}
+	if validation {
+		flags = []string{"/usr/local/sbin/haproxy", "-c", "-f", "/dev/fd/3"}
+	}
+	o := &nativeChild{store: s, queue: q, reaped: true}
+	s.process = o
+	o.cmd = &exec.Cmd{Path: "/usr/local/sbin/haproxy", Args: flags, ExtraFiles: []*os.File{config.file}, Env: []string{"PATH=/usr/bin:/bin:/usr/local/bin", "LANG=C", "LC_ALL=C", "TZ=UTC"}, Dir: "/"}
+	// Nil standard streams use owned /dev/null files, no Go copy goroutines,
+	// raw candidate diagnostics or credential/request output.
+	if !s.live() || ctx.Err() != nil {
+		return true, ErrUnavailable
+	}
+	o.reaped = false // attempt before any fallible birth: no invented no-child proof
+	if e = o.cmd.Start(); e != nil || o.cmd.Process == nil || o.cmd.Process.Pid <= 1 {
+		s.quarantine()
+		return false, ErrUnavailable
+	}
+	var ev unix.Kevent_t
+	unix.SetKevent(&ev, o.cmd.Process.Pid, unix.EVFILT_PROC, unix.EV_ADD|unix.EV_ENABLE|unix.EV_ONESHOT)
+	ev.Fflags = unix.NOTE_EXIT
+	zero := unix.NsecToTimespec(0)
+	if _, e = unix.Kevent(q.fd(), []unix.Kevent_t{ev}, nil, &zero); e != nil {
+		o.uncertain = true
+		o.beginStop(time.Now(), s.end)
+	}
+	for {
+		now := time.Now()
+		if ctx.Err() != nil || validation && !now.Before(s.end) {
+			limit := time.Time{}
+			if validation {
+				limit = s.end
+			}
+			o.beginStop(now, limit)
+		}
+		if !o.origin.IsZero() {
+			if !o.live(now) {
+				s.quarantine()
+				return false, ErrUnavailable
+			}
+			if !o.term {
+				o.term = true
+				if o.cmd.Process.Signal(syscall.SIGTERM) != nil {
+					o.uncertain = true
+				}
+			}
+			if !now.Before(o.killAt) && !o.kill {
+				o.kill = true
+				if o.cmd.Process.Signal(syscall.SIGKILL) != nil {
+					o.uncertain = true
+				}
+			}
+		}
+		done, pollErr := o.poll()
+		if pollErr != nil {
+			o.uncertain = true
+			limit := time.Time{}
+			if validation {
+				limit = s.end
+			}
+			o.beginStop(now, limit)
+		}
+		if done {
+			o.sealed = true // revoke every signal before the sole consuming wait
+			waitErr := o.cmd.Wait()
+			state := o.cmd.ProcessState
+			known := state != nil && state.Pid() == o.cmd.Process.Pid
+			if waitErr != nil {
+				exit, ok := waitErr.(*exec.ExitError)
+				known = known && ok && exit.ProcessState == state
+			}
+			o.reaped = known
+			if !validation {
+				if o.origin.IsZero() {
+					s.end = now.Add(4 * time.Second)
+				} else {
+					s.end = o.end
+				}
+			}
+			if !known || o.uncertain || !time.Now().Before(s.end) {
+				s.quarantine()
+				return false, ErrUnavailable
+			}
+			if o.queue.close() != nil {
+				s.quarantine()
+				return false, ErrUnavailable
+			}
+			if waitErr != nil {
+				return true, ErrUnavailable
+			}
+			return true, nil
+		}
+		time.Sleep(10 * time.Millisecond)
+	}
+}
+func (o *nativeChild) beginStop(now, limit time.Time) {
+	if o.sealed {
+		return
+	}
+	o.stopClock.begin(now, limit)
+}
+func (o *nativeChild) poll() (bool, error) {
+	if o.sealed || o.reaped || o.cmd == nil || o.cmd.Process == nil || o.queue.fd() < 0 {
+		return false, ErrUnavailable
+	}
+	var events [1]unix.Kevent_t
+	zero := unix.NsecToTimespec(0)
+	n, e := unix.Kevent(o.queue.fd(), nil, events[:], &zero)
+	if e != nil {
+		return false, e
+	}
+	if n == 0 {
+		return false, nil
+	}
+	v := events[0]
+	if n != 1 || v.Ident != uint64(o.cmd.Process.Pid) || v.Filter != unix.EVFILT_PROC || v.Flags&unix.EV_ERROR != 0 || v.Fflags&unix.NOTE_EXIT == 0 {
+		return false, ErrUnavailable
+	}
+	return true, nil
+}
