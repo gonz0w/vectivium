@@ -1,5 +1,5 @@
 {
-  "contract": "bootweave-product-requirements-v1",
+  "contract": "vectivium-appliance-requirements-v1",
   "product": "vectivium",
   "status": "source-only; no executable installer provider or qualified artifact",
   "release_direction": "OpenBSD 8.0",
@@ -7,19 +7,69 @@
   "runtime_requires_bootweave": false,
   "runtime_requires_aegvium": false,
   "install_assets": [
-    {"path": "/usr/local/sbin/vectivium", "owner": "root:wheel", "mode": "0555"},
-    {"path": "/usr/local/libexec/vectivium-supervisor", "owner": "root:wheel", "mode": "0500"},
-    {"path": "/etc/rc.d/vectivium", "owner": "root:wheel", "mode": "0555"}
+    {
+      "path": "/usr/local/sbin/vectivium",
+      "owner": "root:wheel",
+      "mode": "0555"
+    },
+    {
+      "path": "/usr/local/libexec/vectivium-supervisor",
+      "owner": "root:wheel",
+      "mode": "0500"
+    },
+    {
+      "path": "/etc/rc.d/vectivium",
+      "owner": "root:wheel",
+      "mode": "0555"
+    }
   ],
   "protected_roots": [
     "/etc/vectivium/standalone/input",
     "/var/db/vectivium/standalone"
   ],
-  "site_inputs": ["network interfaces and management reachability", "frontend addresses", "domains", "backend pools", "per-instance certificate/private-key and explicit backend-CA material"],
-  "typed_operations_required": ["SelectRelease", "ConfirmFreshTarget", "InstallStock", "PlaceVerified", "BindPrivateInput", "ConfigurePolicy", "ConfigureObservability", "RegisterService", "ObserveAndHandoff"],
-  "setup_order": ["authenticate exact release and package closure", "install shared package assets", "initialize or verify protected state", "import per-instance site material without logging it", "commission immutable validated selection and own-service enablement", "perform independently qualified startup and product acceptance"],
-  "observability": {"events": "closed local sendsyslog codes, at most32 attempts of64 bytes/helper lifetime", "health": "root-only existing CONTROL HEALTH, ownership/audit/traffic status distinct", "retention": "base syslog/newsyslog policy must qualify; no external collector required"},
-  "updates_and_recovery": {"required_issues": [22, 23, 24, 25, 26], "status": "unfinished acceptance work; no automatic uncertain fallback or deletion"},
-  "acceptance_required": ["independent install/start/reboot/stop", "hostname and backend-pool routing", "frontend/backend TLS identity/trust and expiry failures", "HTTP/1.1 and HTTP/2, streaming/WebSocket behavior", "optional Aeg integration refuses affected required feature on failure, without making Aeg a core dependency", "hardened defaults, bounded useful logs/health, update and recovery failures"],
-  "authority": "requirements data only; no root command, caller PID, signature verdict, disk capability or runtime enable switch"
+  "site_inputs": [
+    "network interfaces and management reachability",
+    "frontend addresses",
+    "domains",
+    "backend pools",
+    "per-instance certificate/private-key and explicit backend-CA material"
+  ],
+  "setup_order": [
+    "authenticate exact release and package closure",
+    "install shared package assets",
+    "initialize or verify protected state",
+    "import per-instance site material without logging it",
+    "commission immutable validated selection and own-service enablement",
+    "perform independently qualified startup and product acceptance"
+  ],
+  "observability": {
+    "events": "closed local sendsyslog codes, at most32 attempts of64 bytes/helper lifetime",
+    "health": "root-only existing CONTROL HEALTH, ownership/audit/traffic status distinct",
+    "retention": "base syslog/newsyslog policy must qualify; no external collector required"
+  },
+  "updates_and_recovery": {
+    "required_issues": [
+      22,
+      23,
+      24,
+      25,
+      26
+    ],
+    "status": "unfinished acceptance work; no automatic uncertain fallback or deletion"
+  },
+  "acceptance_required": [
+    "independent install/start/reboot/stop",
+    "hostname and backend-pool routing",
+    "frontend/backend TLS identity/trust and expiry failures",
+    "HTTP/1.1 and HTTP/2, streaming/WebSocket behavior",
+    "optional Aeg integration refuses affected required feature on failure, without making Aeg a core dependency",
+    "hardened defaults, bounded useful logs/health, update and recovery failures"
+  ],
+  "authority": "requirements data only; no root command, caller PID, signature verdict, disk capability or runtime enable switch",
+  "installer_integration": {
+    "optional_provider": "third-party Bootweave generic stock-site/package-entry-v1",
+    "consumer_owned_configuration": "packaging/bootweave/profile.py",
+    "consumer_owned_instructions": "packaging/bootweave/README.md",
+    "setup_owner": "existing Vectivium prepare-appliance; no Bootweave product dispatch"
+  }
 }
