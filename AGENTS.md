@@ -1,5 +1,12 @@
 # Agent instructions
 
+Delivery authority: [Suite-Standards backlog delivery](https://github.com/gonz0w/suite-standards/blob/4aeb70ae4d7423c4ae7d52c025f94af4fb53ff22/docs/backlog-delivery.md)
+and [rollout](https://github.com/gonz0w/suite-standards/blob/4aeb70ae4d7423c4ae7d52c025f94af4fb53ff22/docs/backlog-delivery-rollout.md),
+prospectively adopted at that immutable revision. Use the [local issue/command/WIP
+index](docs/engineering/backlog.md), owned by [#28](https://github.com/gonz0w/vectivium/issues/28),
+before selecting a batch. Existing advisory profile pins and stronger rules below
+remain effective; this does not adopt a new maintenance/runtime authority.
+
 Read README, docs/AUTHORITY.md, docs/ROADMAP.md, TESTING.md and the pinned
 standards adoption before changing this repository. Inspect path/symlinks, Git
 status/worktrees, applicable instructions, active tasks/processes and existing
