@@ -274,6 +274,14 @@ type backend interface {
 	quarantine()
 }
 
+// Only the private native store can spend an incident. It requires the actual
+// original child's terminal state and continuously held writer/material owner.
+// No public recovery receipt, supplied PID or alternate-generation fallback.
+type recoveryBackend interface {
+	backend
+	claimRecovery(context.Context, string) error
+}
+
 func operate(ctx context.Context, action Action, b backend) error {
 	if ctx == nil || ctx.Err() != nil || action < Install || action > Recover {
 		return ErrUnavailable
@@ -403,6 +411,14 @@ func operateLoaded(ctx context.Context, action Action, b backend, r record) erro
 		return ErrUnavailable
 	}
 	if serveErr != nil {
+		// The durable failed outcome precedes the once-only recovery claim.
+		// Re-entering reads and validates the SAME current immutable generation.
+		// A replacement failure shares the spent claim, never a new incident.
+		if action != Recover && ctx.Err() == nil {
+			if recovery, ok := b.(recoveryBackend); ok && recovery.claimRecovery(ctx, c.id) == nil {
+				return operateLoaded(ctx, Start, b, v)
+			}
+		}
 		return ErrUnavailable
 	}
 	return nil

@@ -40,6 +40,8 @@ type nativeStore struct {
 	end                                               time.Time
 	files                                             []*held
 	root, state, lock, journal, generations, inputDir *held
+	incidents                                         *held
+	recoveryAttempted                                 bool
 	latest                                            record
 	uncertain                                         bool
 	process                                           *nativeChild
@@ -241,6 +243,10 @@ func openNativeStoreUntil(ctx context.Context, install bool, end time.Time, wait
 		if e != nil {
 			return s, e
 		}
+		s.incidents, e = s.mkdir(s.state, "incidents")
+		if e != nil {
+			return s, e
+		}
 	} else {
 		s.state, e = s.open(parent, "standalone", true, 0700)
 		if e != nil {
@@ -251,6 +257,10 @@ func openNativeStoreUntil(ctx context.Context, install bool, end time.Time, wait
 			return s, e
 		}
 		s.generations, e = s.open(s.state, "generations", true, 0700)
+		if e != nil {
+			return s, e
+		}
+		s.incidents, e = s.open(s.state, "incidents", true, 0700)
 		if e != nil {
 			return s, e
 		}
@@ -346,12 +356,12 @@ func (s *nativeStore) writeNew(parent *held, name string, raw []byte) (*held, er
 	return f, nil
 }
 func (s *nativeStore) load() (record, error) {
-	stateNames, se := s.state.file.Readdirnames(4)
-	if se != nil && se != io.EOF || len(stateNames) != 3 {
+	stateNames, se := s.state.file.Readdirnames(5)
+	if se != nil && se != io.EOF || len(stateNames) != 4 {
 		return record{}, ErrUnavailable
 	}
 	sort.Strings(stateNames)
-	if fmt.Sprint(stateNames) != "[generations journal writer.lock]" {
+	if fmt.Sprint(stateNames) != "[generations incidents journal writer.lock]" {
 		return record{}, ErrUnavailable
 	}
 	names, e := s.journal.file.Readdirnames(maxJournal + 1)
@@ -392,6 +402,19 @@ func (s *nativeStore) load() (record, error) {
 	}
 	for _, id := range []string{prior.current, prior.previous, prior.staged} {
 		if id != "" && !present[id] {
+			return record{}, ErrUnavailable
+		}
+	}
+	incidents, e := s.incidents.file.Readdirnames(maxGenerations + 1)
+	if e != nil && e != io.EOF || len(incidents) > maxGenerations {
+		return record{}, ErrUnavailable
+	}
+	for _, id := range incidents {
+		if !identifier(id) || !present[id] {
+			return record{}, ErrUnavailable
+		}
+		raw, e := s.readFile(s.incidents, id, 70)
+		if e != nil || string(raw) != "VWR1\n"+id+"\n" {
 			return record{}, ErrUnavailable
 		}
 	}

@@ -40,7 +40,12 @@ func (s *nativeStore) validate(ctx context.Context, c *candidate) (bool, error) 
 	return known, e
 }
 func (s *nativeStore) serve(ctx context.Context, c *candidate) (bool, error) {
-	return s.runChild(ctx, c, false)
+	known, e := s.runChild(ctx, c, false)
+	// An unrequested clean exit is also a service failure, not a stop request.
+	if known && e == nil && ctx.Err() == nil {
+		e = ErrUnavailable
+	}
+	return known, e
 }
 
 func validateMaterial(c *candidate) error {
@@ -262,12 +267,21 @@ func (s *nativeStore) runOwned(ctx context.Context, c *candidate, kind ownedKind
 				}
 			}
 			if !known || o.uncertain || !time.Now().Before(s.end) {
+				if !validation && s.control != nil {
+					s.control.set("uncertain")
+				}
 				s.quarantine()
 				return false, ErrUnavailable
 			}
 			if o.queue.close() != nil {
+				if !validation && s.control != nil {
+					s.control.set("uncertain")
+				}
 				s.quarantine()
 				return false, ErrUnavailable
+			}
+			if !validation && s.control != nil {
+				s.control.childTerminal(waitErr != nil || ctx.Err() == nil)
 			}
 			if waitErr != nil {
 				return true, ErrUnavailable

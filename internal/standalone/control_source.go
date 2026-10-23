@@ -59,6 +59,28 @@ func (c *controlState) set(phase string) {
 	}
 }
 
+func (c *controlState) childTerminal(failed bool) {
+	c.Lock()
+	defer c.Unlock()
+	if c.stopping {
+		return
+	}
+	c.phase = "stopped"
+	if failed {
+		c.phase = "failed"
+	}
+}
+
+func (c *controlState) recoveryPending() bool {
+	c.Lock()
+	defer c.Unlock()
+	if c.stopping || c.phase != "failed" {
+		return false
+	}
+	c.phase = "starting"
+	return true
+}
+
 // readControl requires EOF as well as the exact bytes. Native callers supply a
 // deadline-bounded nonblocking reader; a partial command cannot cancel service.
 func readControl(r io.Reader) (string, error) {

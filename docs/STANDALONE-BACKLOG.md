@@ -1,5 +1,10 @@
 # Finished standalone product: required completion backlog
 
+Adopted2026-10-23: [maintenance source direction and first recovery slice](design/standalone-maintenance-source.md).
+Optional explicit certificate automation/external delivery, pinned stopped updates
+and one persisted-incident recovery are now approved source work. Actual
+enrollment/credentials/packages/services/native qualification remain excluded.
+
 The foreground, stopped-service-update MVP is an intermediate deliverable.
 Routine manual installation, certificate maintenance, updates and recovery are
 not the finished product. These items are required completion work for RP-01,
