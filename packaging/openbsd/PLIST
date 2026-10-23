@@ -7,6 +7,7 @@ libexec/vectivium-supervisor
 @mode 0555
 @rcscript /etc/rc.d/vectivium
 @cwd /usr/local
+@mode 0755
 @dir share/vectivium
 @mode 0444
 share/vectivium/appliance-profile.json

@@ -45,6 +45,18 @@ func dispatchNativeServiceSource(ctx context.Context, verb string) (string, erro
 		return "", runNativeSource(ctx, Stage)
 	case "inspect":
 		return "", inspectNativeSource(ctx)
+	case "rotate-certificate":
+		owned, stop := signal.NotifyContext(ctx, syscall.SIGTERM, syscall.SIGINT)
+		defer stop()
+		return "", maintainStoppedNative(owned, false)
+	case "update-stopped":
+		owned, stop := signal.NotifyContext(ctx, syscall.SIGTERM, syscall.SIGINT)
+		defer stop()
+		return "", maintainStoppedNative(owned, true)
+	case "renew":
+		// Durable pre-stop candidate admission and actual maintenance/service
+		// handoff are unfinished. No automatic STOP follows file arrival.
+		return "", ErrUnavailable
 	}
 	return "", ErrUnavailable
 }

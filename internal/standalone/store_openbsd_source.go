@@ -48,6 +48,7 @@ type nativeStore struct {
 	control                                           *controlState
 	endpoint                                          *nativeControl
 	audit                                             *auditLog
+	maintenance                                       *nativeMaintenance
 }
 
 var nativeConstruction struct {
@@ -213,6 +214,11 @@ func openNativeStoreUntil(ctx context.Context, install bool, end time.Time, wait
 	if e != nil {
 		return s, e
 	}
+	if install {
+		if _, e = s.directory(etc, "maintenance"); e != nil {
+			return s, e
+		}
+	}
 	parent := s.root
 	for _, v := range []struct {
 		name string
@@ -228,6 +234,16 @@ func openNativeStoreUntil(ctx context.Context, install bool, end time.Time, wait
 		}
 	}
 	if install {
+		maintenance, e := s.directory(parent, "maintenance")
+		if e != nil {
+			return s, e
+		}
+		if _, e = s.directory(maintenance, "incoming"); e != nil {
+			return s, e
+		}
+		if _, e = s.directory(maintenance, "history"); e != nil {
+			return s, e
+		}
 		s.state, e = s.mkdir(parent, "standalone")
 		if e != nil {
 			return s, e
@@ -319,6 +335,21 @@ func (s *nativeStore) readFile(parent *held, name string, limit int) ([]byte, er
 	}
 	return raw, nil
 }
+
+// A fresh directory stream is required for repeated same-owner inventory.
+// Reusing an earlier EOF offset is not evidence of an empty namespace.
+func (s *nativeStore) names(directory *held, limit int) ([]string, error) {
+	d, e := s.open(directory, ".", true, 0700)
+	if e != nil {
+		return nil, e
+	}
+	names, e := d.file.Readdirnames(limit)
+	if d.close() != nil {
+		s.quarantine()
+		return nil, ErrUnavailable
+	}
+	return names, e
+}
 func (s *nativeStore) writeNew(parent *held, name string, raw []byte) (*held, error) {
 	if !s.local(parent, true) || len(raw) > maxSnapshot {
 		return nil, ErrUnavailable
@@ -356,7 +387,10 @@ func (s *nativeStore) writeNew(parent *held, name string, raw []byte) (*held, er
 	return f, nil
 }
 func (s *nativeStore) load() (record, error) {
-	stateNames, se := s.state.file.Readdirnames(5)
+	if s.maintenanceSettled() != nil {
+		return record{}, ErrUnavailable
+	}
+	stateNames, se := s.names(s.state, 5)
 	if se != nil && se != io.EOF || len(stateNames) != 4 {
 		return record{}, ErrUnavailable
 	}
@@ -364,7 +398,7 @@ func (s *nativeStore) load() (record, error) {
 	if fmt.Sprint(stateNames) != "[generations incidents journal writer.lock]" {
 		return record{}, ErrUnavailable
 	}
-	names, e := s.journal.file.Readdirnames(maxJournal + 1)
+	names, e := s.names(s.journal, maxJournal+1)
 	if e != nil && e != io.EOF || len(names) < 1 || len(names) > maxJournal {
 		return record{}, ErrUnavailable
 	}
@@ -384,7 +418,7 @@ func (s *nativeStore) load() (record, error) {
 		}
 		prior = r
 	}
-	gen, e := s.generations.file.Readdirnames(maxGenerations + 1)
+	gen, e := s.names(s.generations, maxGenerations+1)
 	if e != nil && e != io.EOF || len(gen) > maxGenerations {
 		return record{}, ErrUnavailable
 	}
@@ -405,7 +439,7 @@ func (s *nativeStore) load() (record, error) {
 			return record{}, ErrUnavailable
 		}
 	}
-	incidents, e := s.incidents.file.Readdirnames(maxGenerations + 1)
+	incidents, e := s.names(s.incidents, maxGenerations+1)
 	if e != nil && e != io.EOF || len(incidents) > maxGenerations {
 		return record{}, ErrUnavailable
 	}
@@ -457,7 +491,7 @@ func (s *nativeStore) input() (*candidate, error) {
 		return nil, e
 	}
 	material := make(map[string][]byte, len(p))
-	inputNames, e := s.inputDir.file.Readdirnames(35)
+	inputNames, e := s.names(s.inputDir, 35)
 	if e != nil && e != io.EOF || len(inputNames) != len(p)+1 {
 		return nil, ErrUnavailable
 	}

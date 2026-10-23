@@ -1,4 +1,4 @@
-# Adopted standalone maintenance: first recovery integration
+# Adopted standalone maintenance source
 
 Stories #23–#25, existing PR27 batch. On2026-10-23 the owner adopted optional
 explicit ACME HTTP-01 or verified external certificate delivery, authenticated
@@ -68,3 +68,76 @@ Signed complete release selection, monotonic floor/freshness, package transactio
 and preservation remain #24 source work. Their adopted direction is not completion.
 Recovery native failure/power-loss/storage/restore/traffic acceptance remains #25.
 All actual install/start/use/restart/non-suite qualification remains open.
+
+## Certificate and stopped-update continuation (#23/#24)
+
+Private `rotate-certificate` and `update-stopped` source operations acquire the
+actual existing writer/material owner. They require a clean terminal current
+generation, no staged change, settled package history and actual control-endpoint
+absence. Running services, stale endpoints, unknown history or cancellation refuse
+before mutation. Signals cancel the same operation context. Public entries still
+refuse unconditionally. These are not finished automatic renewal/update features.
+
+Fresh install source creates empty root:wheel0700 maintenance directories under
+`/etc/vectivium/standalone/maintenance` and `/var/db/vectivium/maintenance`, with
+`incoming` and `history` children. It creates no policy, credential or default issuer
+and repairs no existing layout. Policy absence preserves manually commissioned
+standalone use; a present invalid policy never falls back. Admitted files remain
+root:wheel0600 single-link regular files under the existing local-filesystem policy.
+
+Certificate policy version1 binds explicit mode, exact current route names,
+frontend-root SHA256, optional explicit HTTPS issuer directory and known revoked
+leaf SHA256 values. External delivery reads fixed `incoming/public.pem` and
+`frontend-roots.pem`; verifies matching key, server identity, ordered presented
+chain, validity, explicit CA roots and configured revocations; then builds only
+new public material. Route/backend bytes and backend trust stay unchanged. The
+existing journal stages an immutable candidate without selecting/starting it.
+Ordinary startup/recovery also enforce a present certificate policy. No online
+revocation observation is claimed. External wildcards require the exact wildcard
+SAN; HTTP-01 does not promise wildcard issuance.
+
+Optional ACME configuration uses the explicit issuer, fixed private account/key/
+chain paths and `challengedir /var/www/vectivium-acme`, never the shared default.
+Rendering executes no client. Challenge-only httpd/account ownership, enrollment,
+delivery completion and real expiry/renewal remain source/qualification work.
+Automatic `renew` explicitly refuses: a durable candidate must precede STOP under
+a compatible actual owner. A Go buffer or file arrival cannot substitute, and
+failed acquisition must retain a valid running service.
+
+Update policy version1 pins exact manifest bytes, explicit signify public-key
+bytes and minimum sequence. The manifest selects architecture, state-schema1,
+expiry, up to16 exact local package names/hashes and five fixed critical assets.
+Native source verifies the detached manifest using base signify over actual held
+descriptors, then hashes every held package before intent. Frozen policy/floor/key
+binding and expiry are rechecked before intent, after hashing and immediately
+before pkg_add birth. Initial validation is not a renewable freshness lease.
+Normal package signatures retain separately admitted OS/product trust; no unsigned
+option, remote package path or Git-signature-as-package-authority is introduced.
+
+An exclusive sequence directory retains immutable manifest-digest intent before
+one fixed local `pkg_add -I -r`. Unknown/failed package, storage, readback or close
+outcomes quarantine the actor and leave the barrier. Listed-package @name readback
+and critical-asset hashes precede immutable completion. Ordinary start/stage/
+recovery reject incomplete history after restart. Completion is this readback,
+not traffic health, complete dependency/writer proof or power-loss atomicity.
+At most16 records retain130 file-data bytes each plus allocation overhead; none
+are reclaimed. Opaque snapshot rollback is not detectable by these counters.
+
+One development-source120s maintenance bound includes admission, hashing, tools
+and readback, clamped by cancellation. Existing4s startup/retirement and8s STOP
+bounds are unchanged. This is an unqualified bound, not measured package capacity.
+Archive size/expansion/inodes, complete dependency/loader closure, script descendants,
+allocation/FD peaks, timings and actual preservation remain operational gates.
+No tiny payload cap or complete capacity proof is invented. An updated supervisor
+must become the actual owner before its fixes apply: automatic update-to-old-helper
+restart is absent; qualified new-helper handoff remains required.
+
+Focused tests intercept the real transaction: explicit issuer/paths, ambiguous
+policy, changed pin/key, stale/floor/expiry, architecture/assets, durable intent,
+each package/readback failure, uncertainty and staging without service birth.
+Inert PEM envelopes are negative controls, never positive credential/signature
+proof. Scoped tests/vet and cross-builds qualify source only. Native tools, positive
+credential validation, CA contact, root files/sockets, signals, writer retirement,
+install/reboot/restore and live traffic remain unrun. The base
+[ACME manual](https://man.openbsd.org/acme-client.conf.5) defines the challenge
+directive; exact8.0 tool/material qualification remains open.

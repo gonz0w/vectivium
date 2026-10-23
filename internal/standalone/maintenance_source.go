@@ -1,0 +1,396 @@
+//go:build vectivium_standalone_source
+
+package standalone
+
+import (
+	"bytes"
+	"context"
+	"crypto/sha256"
+	"crypto/tls"
+	"crypto/x509"
+	"encoding/hex"
+	"encoding/json"
+	"encoding/pem"
+	"fmt"
+	"io"
+	"net/url"
+	"regexp"
+	"sort"
+	"strings"
+	"time"
+	"unicode/utf8"
+)
+
+// Fixed private maintenance configuration, admitted by the actual root store.
+// No API accepts a CA default, arbitrary command, path, PID or completion token.
+type certificatePolicy struct {
+	Version         int      `json:"version"`
+	Mode            string   `json:"mode"`
+	Domains         []string `json:"domains"`
+	RootsSHA256     string   `json:"roots_sha256"`
+	IssuerDirectory string   `json:"issuer_directory"`
+	RevokedSHA256   []string `json:"revoked_sha256,omitempty"`
+}
+type updatePin struct {
+	Version          int    `json:"version"`
+	ManifestSHA256   string `json:"manifest_sha256"`
+	ReleaseKeySHA256 string `json:"release_key_sha256"`
+	MinimumSequence  uint64 `json:"minimum_sequence"`
+}
+type releasePackage struct {
+	Name   string `json:"name"`
+	SHA256 string `json:"sha256"`
+}
+type releaseManifest struct {
+	Version      int                `json:"version"`
+	Sequence     uint64             `json:"sequence"`
+	Expires      int64              `json:"expires"`
+	Architecture string             `json:"architecture"`
+	StateSchema  int                `json:"state_schema"`
+	Packages     []releasePackage   `json:"packages"`
+	Files        []releaseInstalled `json:"files"`
+}
+type releaseInstalled struct {
+	Name   string `json:"name"`
+	SHA256 string `json:"sha256"`
+}
+
+var installedAssets = map[string]struct {
+	Path string
+	Mode uint32
+}{
+	"cli":        {"usr/local/sbin/vectivium", 0555},
+	"supervisor": {"usr/local/libexec/vectivium-supervisor", 0500},
+	"rc":         {"etc/rc.d/vectivium", 0555},
+	"profile":    {"usr/local/share/vectivium/appliance-profile.json", 0444},
+	"haproxy":    {"usr/local/sbin/haproxy", 0555},
+}
+
+var localPackage = regexp.MustCompile(`^[a-zA-Z0-9][a-zA-Z0-9+_.-]*\.tgz$`)
+var domainName = regexp.MustCompile(`^[a-z0-9]([a-z0-9.-]*[a-z0-9])?$`)
+
+func digest(raw []byte) string { v := sha256.Sum256(raw); return hex.EncodeToString(v[:]) }
+
+// The three small closed schemas reject duplicate/case-aliased keys and nulls;
+// unlike encoding/json's struct decoder alone they cannot hide a second policy.
+func maintenanceJSON(raw []byte, target any) error {
+	if len(raw) == 0 || len(raw) > 65536 || !utf8.Valid(raw) {
+		return ErrUnavailable
+	}
+	d := json.NewDecoder(bytes.NewReader(raw))
+	d.UseNumber()
+	var value func(int) error
+	value = func(depth int) error {
+		if depth > 8 {
+			return ErrUnavailable
+		}
+		t, e := d.Token()
+		if e != nil || t == nil {
+			return ErrUnavailable
+		}
+		x, ok := t.(json.Delim)
+		if !ok {
+			return nil
+		}
+		if x != '{' && x != '[' {
+			return ErrUnavailable
+		}
+		seen := map[string]bool{}
+		for d.More() {
+			if x == '{' {
+				k, e := d.Token()
+				key, ok := k.(string)
+				if e != nil || !ok || key == "" || seen[key] {
+					return ErrUnavailable
+				}
+				for i, c := range []byte(key) {
+					if !(c >= 'a' && c <= 'z' || c == '_' || i > 0 && c >= '0' && c <= '9') {
+						return ErrUnavailable
+					}
+				}
+				seen[key] = true
+			}
+			if value(depth+1) != nil {
+				return ErrUnavailable
+			}
+		}
+		_, e = d.Token()
+		return e
+	}
+	if value(0) != nil {
+		return ErrUnavailable
+	}
+	if _, e := d.Token(); e != io.EOF {
+		return ErrUnavailable
+	}
+	d = json.NewDecoder(bytes.NewReader(raw))
+	d.DisallowUnknownFields()
+	if d.Decode(target) != nil {
+		return ErrUnavailable
+	}
+	return nil
+}
+
+func parseCertificatePolicy(raw []byte, names []string) (*certificatePolicy, error) {
+	var p certificatePolicy
+	if maintenanceJSON(raw, &p) != nil || p.Version != 1 || !identifier(p.RootsSHA256) || len(p.Domains) == 0 || len(p.Domains) > 64 {
+		return nil, ErrUnavailable
+	}
+	want := append([]string(nil), names...)
+	sort.Strings(want)
+	got := append([]string(nil), p.Domains...)
+	sort.Strings(got)
+	if len(got) != len(want) {
+		return nil, ErrUnavailable
+	}
+	for i, n := range got {
+		base := n
+		if strings.HasPrefix(base, "*.") && p.Mode == "external" {
+			base = strings.TrimPrefix(base, "*.")
+		}
+		if n != want[i] || len(n) > 253 || !domainName.MatchString(base) || strings.Contains(base, "..") || i > 0 && n == got[i-1] {
+			return nil, ErrUnavailable
+		}
+		for _, label := range strings.Split(base, ".") {
+			if len(label) == 0 || len(label) > 63 || label[0] == '-' || label[len(label)-1] == '-' {
+				return nil, ErrUnavailable
+			}
+		}
+	}
+	if len(p.RevokedSHA256) > 64 {
+		return nil, ErrUnavailable
+	}
+	for _, revoked := range p.RevokedSHA256 {
+		if !identifier(revoked) {
+			return nil, ErrUnavailable
+		}
+	}
+	switch p.Mode {
+	case "external":
+		if p.IssuerDirectory != "" {
+			return nil, ErrUnavailable
+		}
+	case "acme-http-01":
+		u, e := url.Parse(p.IssuerDirectory)
+		if e != nil || u.Scheme != "https" || u.Hostname() == "" || u.User != nil || u.RawQuery != "" || u.Fragment != "" || len(p.IssuerDirectory) > 1024 || strings.ContainsAny(p.IssuerDirectory, "\"\\\r\n\t ") {
+			return nil, ErrUnavailable
+		}
+		for _, c := range []byte(p.IssuerDirectory) {
+			if c < 33 || c > 126 {
+				return nil, ErrUnavailable
+			}
+		}
+	default:
+		return nil, ErrUnavailable
+	}
+	p.Domains = got
+	return &p, nil
+}
+
+// Generates the real base-client configuration; no enrollment/key-generation
+// operation is run here. Dedicated HTTP-01 owner and private account admission
+// remain required before the optional acquisition action may be enabled.
+func (p *certificatePolicy) acmeConfiguration() ([]byte, error) {
+	if p == nil || p.Mode != "acme-http-01" || len(p.Domains) == 0 {
+		return nil, ErrUnavailable
+	}
+	text := fmt.Sprintf("authority vectivium {\n api url \"%s\"\n account key \"/etc/vectivium/standalone/maintenance/account.pem\"\n}\n", p.IssuerDirectory)
+	text += fmt.Sprintf("domain %s {\n", p.Domains[0])
+	if len(p.Domains) > 1 {
+		text += " alternative names { " + strings.Join(p.Domains[1:], " ") + " }\n"
+	}
+	text += " domain key \"/etc/vectivium/standalone/maintenance/domain.pem\"\n domain full chain certificate \"/etc/vectivium/standalone/maintenance/chain.pem\"\n challengedir \"/var/www/vectivium-acme\"\n sign with vectivium\n}\n"
+	return []byte(text), nil
+}
+
+// Rebuild only the public material of the actual immutable current snapshot.
+// Root trust is explicit, not the last certificate in the supplied chain.
+func certificateReplacement(c *candidate, p *certificatePolicy, public, roots []byte, now time.Time) (*candidate, error) {
+	if c == nil || p == nil || len(p.Domains) == 0 || len(p.Domains) != len(c.names) || digest(roots) != p.RootsSHA256 || len(public) > 81920 || len(roots) > 32768 || !materialShape(public, true) || !materialShape(roots, false) {
+		return nil, ErrUnavailable
+	}
+	pair, e := tls.X509KeyPair(public, public)
+	if e != nil || len(pair.Certificate) == 0 || len(pair.Certificate) > 8 {
+		return nil, ErrUnavailable
+	}
+	leaf, e := x509.ParseCertificate(pair.Certificate[0])
+	if e != nil || leaf.IsCA {
+		return nil, ErrUnavailable
+	}
+	for _, revoked := range p.RevokedSHA256 {
+		if revoked == digest(pair.Certificate[0]) {
+			return nil, ErrUnavailable
+		}
+	}
+	pool := x509.NewCertPool()
+	for rest := roots; len(bytes.TrimSpace(rest)) != 0; {
+		block, tail := pem.Decode(bytes.TrimSpace(rest))
+		if block == nil || block.Type != "CERTIFICATE" {
+			return nil, ErrUnavailable
+		}
+		ca, e := x509.ParseCertificate(block.Bytes)
+		if e != nil || !ca.IsCA || ca.KeyUsage&x509.KeyUsageCertSign == 0 || now.Before(ca.NotBefore) || !now.Before(ca.NotAfter) {
+			return nil, ErrUnavailable
+		}
+		pool.AddCert(ca)
+		rest = tail
+	}
+	intermediates := x509.NewCertPool()
+	prior := leaf
+	for _, der := range pair.Certificate[1:] {
+		cert, e := x509.ParseCertificate(der)
+		if e != nil || now.Before(cert.NotBefore) || !now.Before(cert.NotAfter) || prior.CheckSignatureFrom(cert) != nil {
+			return nil, ErrUnavailable
+		}
+		intermediates.AddCert(cert)
+		prior = cert
+	}
+	for _, name := range p.Domains {
+		if strings.HasPrefix(name, "*.") {
+			present := false
+			for _, san := range leaf.DNSNames {
+				present = present || san == name
+			}
+			if !present {
+				return nil, ErrUnavailable
+			}
+			name = "vectivium-scope-check." + strings.TrimPrefix(name, "*.")
+		}
+		if _, e = leaf.Verify(x509.VerifyOptions{DNSName: name, Roots: pool, Intermediates: intermediates, CurrentTime: now, KeyUsages: []x509.ExtKeyUsage{x509.ExtKeyUsageServerAuth}}); e != nil {
+			return nil, ErrUnavailable
+		}
+	}
+	material := map[string][]byte{}
+	for name, raw := range c.files {
+		if name != "model.json" && name != "frontend.cfg" {
+			material[name] = raw
+		}
+	}
+	material["public.pem"] = public
+	return prepare(c.files["model.json"], material)
+}
+
+func parseRelease(raw, pinRaw, key []byte, architecture string, previous uint64, now time.Time) (*releaseManifest, error) {
+	var pin updatePin
+	var release releaseManifest
+	if maintenanceJSON(pinRaw, &pin) != nil || pin.Version != 1 || pin.MinimumSequence == 0 || !identifier(pin.ManifestSHA256) || !identifier(pin.ReleaseKeySHA256) || digest(raw) != pin.ManifestSHA256 || digest(key) != pin.ReleaseKeySHA256 {
+		return nil, ErrUnavailable
+	}
+	if maintenanceJSON(raw, &release) != nil || release.Version != 1 || release.StateSchema != 1 || release.Sequence == 0 || release.Sequence < pin.MinimumSequence || release.Sequence <= previous || release.Expires <= now.Unix() || release.Architecture != architecture || len(release.Packages) == 0 || len(release.Packages) > 16 {
+		return nil, ErrUnavailable
+	}
+	seen := map[string]bool{}
+	product := false
+	for _, p := range release.Packages {
+		if !localPackage.MatchString(p.Name) || strings.Contains(p.Name, "..") || !identifier(p.SHA256) || seen[p.Name] {
+			return nil, ErrUnavailable
+		}
+		seen[p.Name] = true
+		product = product || strings.HasPrefix(p.Name, "vectivium-")
+	}
+	if !product || len(release.Files) != len(installedAssets) {
+		return nil, ErrUnavailable
+	}
+	seen = map[string]bool{}
+	for _, f := range release.Files {
+		if _, ok := installedAssets[f.Name]; !ok || seen[f.Name] || !identifier(f.SHA256) {
+			return nil, ErrUnavailable
+		}
+		seen[f.Name] = true
+	}
+	return &release, nil
+}
+
+// Used again at the last package-birth admission. Preparation never turns
+// expiry or the operator's pinned policy into a renewable freshness lease.
+func releaseStillSelected(r *releaseManifest, frozen, current, raw, key []byte, now time.Time) bool {
+	if r == nil || now.Unix() >= r.Expires || !bytes.Equal(frozen, current) {
+		return false
+	}
+	var pin updatePin
+	return maintenanceJSON(current, &pin) == nil && pin.Version == 1 && pin.MinimumSequence != 0 && r.Sequence >= pin.MinimumSequence && digest(raw) == pin.ManifestSHA256 && digest(key) == pin.ReleaseKeySHA256
+}
+
+// Private store contract. Native methods use held protected material and fixed
+// base-tool arguments; tests intercept these exact transaction boundaries.
+type updateBackend interface {
+	backend
+	release(context.Context) (*releaseManifest, error)
+	updateIntent(*releaseManifest) error
+	installRelease(context.Context, *releaseManifest) (bool, error)
+	installedRelease(context.Context, *releaseManifest) (bool, error)
+	updateComplete(*releaseManifest) error
+}
+
+func updateStopped(ctx context.Context, b updateBackend) error {
+	if ctx == nil || ctx.Err() != nil {
+		return ErrUnavailable
+	}
+	r, e := b.load()
+	if e != nil {
+		return ErrUnavailable
+	}
+	return updateStoppedLoaded(ctx, b, r)
+}
+func updateStoppedLoaded(ctx context.Context, b updateBackend, r record) error {
+	if ctx == nil || ctx.Err() != nil || !validRecord(r) || r.phase != stopped || r.staged != "" || !identifier(r.current) {
+		return ErrUnavailable
+	}
+	release, e := b.release(ctx)
+	if e != nil || release == nil || ctx.Err() != nil {
+		return ErrUnavailable
+	}
+	if b.updateIntent(release) != nil {
+		b.quarantine()
+		return ErrUnavailable
+	}
+	known, e := b.installRelease(ctx, release)
+	if !known || e != nil || ctx.Err() != nil {
+		b.quarantine()
+		return ErrUnavailable
+	}
+	known, e = b.installedRelease(ctx, release)
+	if !known || e != nil || ctx.Err() != nil || b.updateComplete(release) != nil {
+		b.quarantine()
+		return ErrUnavailable
+	}
+	return nil
+}
+
+func stageCandidate(ctx context.Context, b backend, r record, c *candidate) error {
+	if ctx == nil || ctx.Err() != nil || !validRecord(r) || r.phase != stopped || r.staged != "" || c == nil || !identifier(c.id) || r.seq >= maxJournal-2 {
+		return ErrUnavailable
+	}
+	if b.save(c) != nil {
+		b.quarantine()
+		return ErrUnavailable
+	}
+	intent := r
+	intent.seq++
+	intent.phase = validating
+	intent.staged = c.id
+	if !transition(r, intent) || b.append(intent) != nil {
+		b.quarantine()
+		return ErrUnavailable
+	}
+	known, e := b.validate(ctx, c)
+	if !known {
+		b.quarantine()
+		return ErrUnavailable
+	}
+	out := intent
+	out.seq++
+	out.phase = staged
+	if e != nil || ctx.Err() != nil {
+		out.phase = rejected
+		out.staged = ""
+	}
+	if !transition(intent, out) || b.append(out) != nil {
+		b.quarantine()
+		return ErrUnavailable
+	}
+	if e != nil || ctx.Err() != nil {
+		return ErrUnavailable
+	}
+	return nil
+}

@@ -33,13 +33,16 @@ func (s *nativeStore) validate(ctx context.Context, c *candidate) (bool, error) 
 	if ctx == nil || ctx.Err() != nil || !s.live() {
 		return true, ErrUnavailable
 	}
-	if validateMaterial(c) != nil {
+	if validateMaterial(c) != nil || s.checkCertificatePolicy(c) != nil {
 		return true, ErrUnavailable
 	}
 	known, e := s.runChild(ctx, c, true)
 	return known, e
 }
 func (s *nativeStore) serve(ctx context.Context, c *candidate) (bool, error) {
+	if validateMaterial(c) != nil || s.checkCertificatePolicy(c) != nil {
+		return true, ErrUnavailable
+	}
 	known, e := s.runChild(ctx, c, false)
 	// An unrequested clean exit is also a service failure, not a stop request.
 	if known && e == nil && ctx.Err() == nil {
@@ -129,6 +132,8 @@ const (
 	ownedServe
 	ownedEnable
 	ownedEnabled
+	ownedReleaseVerify
+	ownedPackageUpdate
 )
 
 func (s *nativeStore) selected() record { return s.latest }
@@ -139,13 +144,21 @@ func (s *nativeStore) enabled(ctx context.Context) (bool, error) {
 	return s.runOwned(ctx, nil, ownedEnabled)
 }
 
-// Four closed native commands share the original owner. No supplied argv/path,
+// Closed native commands share the original owner. No supplied argv/path,
 // PID, callback or public command runner exists.
 func (s *nativeStore) runOwned(ctx context.Context, c *candidate, kind ownedKind) (bool, error) {
 	if ctx == nil || ctx.Err() != nil || !s.live() || signal.Ignored(syscall.SIGCHLD) || s.process != nil && !s.process.reaped {
 		return true, ErrUnavailable
 	}
 	validation := kind != ownedServe
+	commandEnd := s.end
+	if kind == ownedValidate {
+		// Maintenance's separate window must not expand the existing four-
+		// second HAProxy validator cap or renew an earlier startup origin.
+		if cap := time.Now().Add(4 * time.Second); cap.Before(commandEnd) {
+			commandEnd = cap
+		}
+	}
 	var extras []*os.File
 	var flags []string
 	switch kind {
@@ -163,6 +176,22 @@ func (s *nativeStore) runOwned(ctx context.Context, c *candidate, kind ownedKind
 		flags = []string{"/usr/sbin/rcctl", "enable", "vectivium"}
 	case ownedEnabled:
 		flags = []string{"/usr/sbin/rcctl", "get", "vectivium", "status"}
+	case ownedReleaseVerify:
+		m := s.maintenance
+		if m == nil || m.key.fd() < 0 || m.signature.fd() < 0 || m.manifest.fd() < 0 {
+			return true, ErrUnavailable
+		}
+		extras = []*os.File{m.key.file, m.signature.file, m.manifest.file}
+		flags = []string{"/usr/bin/signify", "-V", "-q", "-p", "/dev/fd/3", "-x", "/dev/fd/4", "-m", "/dev/fd/5"}
+	case ownedPackageUpdate:
+		m := s.maintenance
+		if m == nil || m.validated == nil || m.attempt == nil {
+			return true, ErrUnavailable
+		}
+		flags = []string{"/usr/sbin/pkg_add", "-I", "-r"}
+		for _, p := range m.validated.Packages {
+			flags = append(flags, "/var/db/vectivium/maintenance/incoming/"+p.Name)
+		}
 	default:
 		return true, ErrUnavailable
 	}
@@ -179,13 +208,16 @@ func (s *nativeStore) runOwned(ctx context.Context, c *candidate, kind ownedKind
 	o := &nativeChild{store: s, queue: q, reaped: true, preparation: validation}
 	s.process = o
 	childPath := "PATH=/usr/bin:/bin:/usr/local/bin"
-	if kind == ownedEnable || kind == ownedEnabled {
+	if kind == ownedEnable || kind == ownedEnabled || kind == ownedReleaseVerify || kind == ownedPackageUpdate {
 		childPath = "PATH=/usr/bin:/bin:/usr/sbin:/sbin"
 	}
 	o.cmd = &exec.Cmd{Path: flags[0], Args: flags, ExtraFiles: extras, Env: []string{childPath, "LANG=C", "LC_ALL=C", "TZ=UTC"}, Dir: "/"}
+	if kind == ownedPackageUpdate {
+		o.cmd.Env = append(o.cmd.Env, "PKG_PATH=/var/db/vectivium/maintenance/incoming")
+	}
 	// Nil standard streams use owned /dev/null files, no Go copy goroutines,
 	// raw candidate diagnostics or credential/request output.
-	if !s.live() || ctx.Err() != nil {
+	if !s.live() || ctx.Err() != nil || validation && !time.Now().Before(commandEnd) || kind == ownedPackageUpdate && !s.releaseCurrent(s.maintenance.validated) {
 		return true, ErrUnavailable
 	}
 	o.reaped = false // attempt before any fallible birth: no invented no-child proof
@@ -199,7 +231,7 @@ func (s *nativeStore) runOwned(ctx context.Context, c *candidate, kind ownedKind
 	zero := unix.NsecToTimespec(0)
 	if _, e = unix.Kevent(q.fd(), []unix.Kevent_t{ev}, nil, &zero); e != nil {
 		o.uncertain = true
-		o.beginStop(time.Now(), s.end)
+		o.beginStop(time.Now(), commandEnd)
 	}
 	if !validation && s.control != nil && !o.uncertain {
 		s.control.set("owned-running")
@@ -209,10 +241,10 @@ func (s *nativeStore) runOwned(ctx context.Context, c *candidate, kind ownedKind
 	}
 	for {
 		now := time.Now()
-		if ctx.Err() != nil || validation && !now.Before(s.end) {
+		if ctx.Err() != nil || validation && !now.Before(commandEnd) {
 			limit := time.Time{}
 			if validation {
-				limit = s.end
+				limit = commandEnd
 			}
 			o.beginStop(now, limit)
 		}
@@ -245,7 +277,7 @@ func (s *nativeStore) runOwned(ctx context.Context, c *candidate, kind ownedKind
 			o.uncertain = true
 			limit := time.Time{}
 			if validation {
-				limit = s.end
+				limit = commandEnd
 			}
 			o.beginStop(now, limit)
 		}
@@ -266,7 +298,11 @@ func (s *nativeStore) runOwned(ctx context.Context, c *candidate, kind ownedKind
 					s.end = o.end
 				}
 			}
-			if !known || o.uncertain || !time.Now().Before(s.end) {
+			completionEnd := s.end
+			if validation {
+				completionEnd = commandEnd
+			}
+			if !known || o.uncertain || !time.Now().Before(completionEnd) {
 				if !validation && s.control != nil {
 					s.control.set("uncertain")
 				}

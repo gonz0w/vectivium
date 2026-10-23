@@ -15,7 +15,7 @@ func main() {
 		os.Exit(64)
 	}
 	switch os.Args[1] {
-	case "install", "inspect", "stage", "commission", "serve", "apply", "recover", "status", "health", "stop":
+	case "install", "inspect", "stage", "commission", "serve", "apply", "recover", "status", "health", "stop", "rotate-certificate", "update-stopped", "renew":
 		out, err := standalone.RunServiceSource(context.Background(), os.Args[1])
 		if err != nil {
 			os.Exit(77)
