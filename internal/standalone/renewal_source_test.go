@@ -239,3 +239,64 @@ func TestExplicitStopDuringInternalRenewalRetirementCancelsWithoutExtending(t *t
 		t.Fatal("STOP lost to renewal retirement", e)
 	}
 }
+
+func TestControlStopAndBirthHaveOneAcceptanceOrder(t *testing.T) {
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	stopped := &controlState{phase: "starting", cancel: cancel}
+	_, _ = stopped.reply("VWCTL1 STOP\n", 0, 0)
+	if stopped.admitBirth(ctx) {
+		stopped.finishBirth()
+		t.Fatal("STOP won but birth admitted")
+	}
+	ctx2, cancel2 := context.WithCancel(context.Background())
+	defer cancel2()
+	starting := &controlState{phase: "starting", cancel: cancel2}
+	if !starting.admitBirth(ctx2) {
+		t.Fatal("birth could not admit")
+	}
+	attempted := make(chan struct{})
+	accepted := make(chan struct{})
+	go func() { close(attempted); _, _ = starting.reply("VWCTL1 STOP\n", 0, 0); close(accepted) }()
+	<-attempted
+	select {
+	case <-accepted:
+		t.Fatal("STOP accepted inside Start critical section")
+	default:
+	}
+	if ctx2.Err() != nil {
+		t.Fatal("STOP canceled before Start completed")
+	}
+	starting.finishBirth()
+	select {
+	case <-accepted:
+	case <-time.After(time.Second):
+		t.Fatal("STOP remained blocked after Start")
+	}
+	if ctx2.Err() == nil || !starting.explicitStop || starting.admitBirth(ctx2) {
+		t.Fatal("STOP not final after admitted Start")
+	}
+}
+
+func TestFinalBirthUsesCapturedCommandEndAndExpiryAfterAdmission(t *testing.T) {
+	ctx := context.Background()
+	future := time.Now().Add(time.Minute)
+	if !birthCurrent(ctx, future, 0) || birthCurrent(ctx, time.Now().Add(-time.Second), 0) || birthCurrent(ctx, future, time.Now().Unix()-1) || birthCurrent(ctx, time.Time{}, 0) {
+		t.Fatal("final birth clock ignored")
+	}
+	c := &controlState{phase: "starting", cancel: func() {}}
+	c.Lock()
+	admitted := make(chan bool, 1)
+	go func() {
+		if !c.admitBirth(ctx) {
+			admitted <- false
+			return
+		}
+		defer c.finishBirth()
+		admitted <- birthCurrent(ctx, time.Now().Add(-time.Second), 0)
+	}()
+	c.Unlock()
+	if <-admitted {
+		t.Fatal("expired command admitted after control wait")
+	}
+}

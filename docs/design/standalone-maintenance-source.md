@@ -164,7 +164,8 @@ signals, sealed consuming wait, queue close and original cancellation lifetime
 remain. The durable old-generation terminal journal precedes post-stop validation,
 staging and Apply of the exact held candidate. A new four-second startup admission
 begins after known retirement; it never extends the spent retirement clock.
-Concurrent explicit STOP/cancellation always prevents the new birth. The control
+Accepted control STOP prevents a later birth. Asynchronous cancellation is
+checked at admission and retires any already-admitted attempted child. The control
 owner distinguishes an explicit STOP from its own renewal retirement; no cleared
 STOP, old-certificate fallback, retry or replacement after uncertainty is allowed.
 Policy/root material is re-read and the candidate is revalidated before staging.
@@ -199,3 +200,16 @@ source slice permits one attempt per helper; it is not a finished unattended
 renewal scheduler. Ordinary STATUS/HEALTH meanings remain unchanged. ACME child/
 challenge-server ownership and same-kernel-owner updated-helper execution remain
 next source work; they are not blocked by the Boot authentication-fixture gate.
+
+Control STOP acceptance is serialized with the actual final native `Start`
+attempt using the existing control mutex. Preparation occurs outside that lock.
+If STOP wins, no birth is attempted and the unused owned queue is closed once;
+if Start wins, STOP is accepted after that attempt returns. No borrowed PID or
+permission object is introduced. Asynchronous context/signal cancellation can
+race an already admitted Start; that remains an owned attempted birth followed
+by bounded retirement, never an assertion that no process could have existed.
+
+The final birth boundary also rechecks the immutable command deadline after any
+control-lock wait, including the4s validator cap inside120s maintenance. Package
+birth rechecks authenticated in-memory expiry there; no deadline/freshness lease
+is renewed by admission or scheduling.

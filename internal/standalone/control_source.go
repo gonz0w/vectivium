@@ -194,3 +194,23 @@ func (c *controlState) renewalStart() bool {
 	c.stopping, c.end, c.phase, c.renewal = false, time.Time{}, "starting", "applying"
 	return true
 }
+
+// The caller is the actual private native child owner. A successful admission
+// holds this mutex until its one Start attempt returns. No permission object is
+// exported or transferable. Preparation must finish before this critical section.
+func (c *controlState) admitBirth(ctx context.Context) bool {
+	c.Lock()
+	if ctx == nil || ctx.Err() != nil || c.stopping || c.explicitStop {
+		c.Unlock()
+		return false
+	}
+	return true
+}
+func (c *controlState) finishBirth() { c.Unlock() }
+
+// Used at the actual final Start boundary, after any control-lock wait. The
+// captured command deadline and authenticated expiry are never renewed here.
+func birthCurrent(ctx context.Context, end time.Time, expires int64) bool {
+	now := time.Now()
+	return ctx != nil && ctx.Err() == nil && !end.IsZero() && now.Before(end) && (expires == 0 || now.Unix() < expires)
+}

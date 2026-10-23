@@ -222,10 +222,17 @@ func (s *nativeStore) runOwned(ctx context.Context, c *candidate, kind ownedKind
 	// Nil standard streams use owned /dev/null files, no Go copy goroutines,
 	// raw candidate diagnostics or credential/request output.
 	if !s.live() || ctx.Err() != nil || validation && !time.Now().Before(commandEnd) || kind == ownedPackageUpdate && !s.releaseCurrent(s.maintenance.validated) {
-		return true, ErrUnavailable
+		return o.rejectBirth()
 	}
-	o.reaped = false // attempt before any fallible birth: no invented no-child proof
-	if e = o.cmd.Start(); e != nil || o.cmd.Process == nil || o.cmd.Process.Pid <= 1 {
+	expires := int64(0)
+	if kind == ownedPackageUpdate {
+		expires = s.maintenance.validated.Expires
+	}
+	attempted, birthErr := o.start(ctx, commandEnd, expires)
+	if !attempted {
+		return o.rejectBirth()
+	}
+	if birthErr != nil || o.cmd.Process == nil || o.cmd.Process.Pid <= 1 {
 		s.quarantine()
 		return false, ErrUnavailable
 	}
@@ -368,4 +375,30 @@ func (o *nativeChild) poll() (bool, error) {
 	}
 	o.exitObserved = true
 	return true, nil
+}
+
+// Only this actual command object can attempt birth. The same mutex used to
+// accept control STOP spans the final check and Start, with no preparation in it.
+func (o *nativeChild) start(ctx context.Context, commandEnd time.Time, expires int64) (bool, error) {
+	c := o.store.control
+	if c != nil {
+		if !c.admitBirth(ctx) {
+			return false, ErrUnavailable
+		}
+		defer c.finishBirth()
+	}
+	if !birthCurrent(ctx, commandEnd, expires) || !o.store.live() {
+		return false, ErrUnavailable
+	}
+	o.reaped = false // any attempted Start failure retains uncertain birth
+	return true, o.cmd.Start()
+}
+func (o *nativeChild) rejectBirth() (bool, error) {
+	// This path is strictly before Start; consume only our unused queue.
+	if !o.reaped || o.sealed || o.queue == nil || o.queue.close() != nil {
+		o.store.quarantine()
+		return false, ErrUnavailable
+	}
+	o.sealed = true
+	return true, ErrUnavailable
 }
