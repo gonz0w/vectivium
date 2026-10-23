@@ -1,5 +1,9 @@
 # Contributing
 
+Select a ready owning issue under the [central delivery agreement and local
+queue](docs/engineering/backlog.md). Related stories may share one coherent PR;
+map acceptance to evidence and keep unmet native/product criteria open.
+
 Cam (@gonz0w) owns product direction and acceptance. Current work is a private
 offline compiler preview, with no public release. The owner delegated coherent
 own-suite PRs, review and eligible merges without per-PR confirmation. See [authority](docs/AUTHORITY.md) before any external action.
