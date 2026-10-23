@@ -354,11 +354,19 @@ func runServiceSource(parent context.Context, action Action, verb, expected stri
 		}
 		joined <- known
 	}()
+	s.updateControlFinish, s.updateControlJoined = finishControl, joined
 	if setup {
 		_ = audit.emit(auditCommissioning)
 		e = commissionThenStart(ctx, s)
 	} else {
 		e = operate(ctx, action, s)
+	}
+	if e == errScheduledUpdate {
+		_ = audit.emit(auditStopped) // the original child is durably terminal
+		if s.beginScheduledContinuation(ctx) {
+			return updateResumeLoaded(ctx, s, s.latest)
+		}
+		e = ErrUnavailable // normal bounded teardown still owns every old endpoint
 	}
 	if e == nil {
 		_ = audit.emit(auditStopped)

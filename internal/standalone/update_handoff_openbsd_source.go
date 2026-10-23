@@ -79,6 +79,10 @@ func (s *nativeStore) retireUpdateControl(ctx context.Context) error {
 	if s.retireEndpoint(s.endpoint) != nil || ctx.Err() != nil || !s.live() {
 		return ErrUnavailable
 	}
+	if s.audit != nil && s.audit.close() != nil {
+		s.quarantine()
+		return ErrUnavailable
+	}
 	return nil
 }
 

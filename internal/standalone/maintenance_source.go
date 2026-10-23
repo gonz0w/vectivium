@@ -35,6 +35,7 @@ type updatePin struct {
 	ManifestSHA256   string `json:"manifest_sha256"`
 	ReleaseKeySHA256 string `json:"release_key_sha256"`
 	MinimumSequence  uint64 `json:"minimum_sequence"`
+	InstallAfter     int64  `json:"install_after,omitempty"`
 }
 type releasePackage struct {
 	Name   string `json:"name"`
@@ -282,13 +283,21 @@ func certificateReplacement(c *candidate, p *certificatePolicy, public, roots []
 	return prepare(c.files["model.json"], material)
 }
 
-func parseRelease(raw, pinRaw, key []byte, architecture string, previous uint64, now time.Time) (*releaseManifest, error) {
+func parseUpdatePin(raw []byte) (*updatePin, error) {
 	var pin updatePin
-	var release releaseManifest
-	if maintenanceJSON(pinRaw, &pin) != nil || pin.Version != 1 || pin.MinimumSequence == 0 || !identifier(pin.ManifestSHA256) || !identifier(pin.ReleaseKeySHA256) || digest(raw) != pin.ManifestSHA256 || digest(key) != pin.ReleaseKeySHA256 {
+	if maintenanceJSON(raw, &pin) != nil || pin.Version != 1 || pin.MinimumSequence == 0 || !identifier(pin.ManifestSHA256) || !identifier(pin.ReleaseKeySHA256) || pin.InstallAfter < 0 {
 		return nil, ErrUnavailable
 	}
-	if maintenanceJSON(raw, &release) != nil || release.Version != 1 || release.StateSchema != 1 || release.Sequence == 0 || release.Sequence < pin.MinimumSequence || release.Sequence <= previous || release.Expires <= now.Unix() || release.Architecture != architecture || len(release.Packages) == 0 || len(release.Packages) > 16 {
+	return &pin, nil
+}
+
+func parseRelease(raw, pinRaw, key []byte, architecture string, previous uint64, now time.Time) (*releaseManifest, error) {
+	pin, err := parseUpdatePin(pinRaw)
+	var release releaseManifest
+	if err != nil || digest(raw) != pin.ManifestSHA256 || digest(key) != pin.ReleaseKeySHA256 {
+		return nil, ErrUnavailable
+	}
+	if maintenanceJSON(raw, &release) != nil || release.Version != 1 || release.StateSchema != 1 || release.Sequence == 0 || release.Sequence < pin.MinimumSequence || release.Sequence <= previous || release.Expires <= now.Unix() || pin.InstallAfter >= release.Expires || release.Architecture != architecture || len(release.Packages) == 0 || len(release.Packages) > 16 {
 		return nil, ErrUnavailable
 	}
 	seen := map[string]bool{}
@@ -319,8 +328,8 @@ func releaseStillSelected(r *releaseManifest, frozen, current, raw, key []byte, 
 	if r == nil || now.Unix() >= r.Expires || !bytes.Equal(frozen, current) {
 		return false
 	}
-	var pin updatePin
-	return maintenanceJSON(current, &pin) == nil && pin.Version == 1 && pin.MinimumSequence != 0 && r.Sequence >= pin.MinimumSequence && digest(raw) == pin.ManifestSHA256 && digest(key) == pin.ReleaseKeySHA256
+	pin, err := parseUpdatePin(current)
+	return err == nil && r.Sequence >= pin.MinimumSequence && pin.InstallAfter < r.Expires && digest(raw) == pin.ManifestSHA256 && digest(key) == pin.ReleaseKeySHA256
 }
 
 // Private store contract. Native methods use held protected material and fixed

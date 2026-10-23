@@ -29,6 +29,7 @@ type nativeChild struct {
 	preparation               bool
 	exitObserved, renewalStop bool
 	policyStop                bool
+	updateStop                bool
 }
 
 func (s *nativeStore) validate(ctx context.Context, c *candidate) (bool, error) {
@@ -45,9 +46,15 @@ func (s *nativeStore) serve(ctx context.Context, c *candidate) (bool, error) {
 	if validateMaterial(c) != nil || s.checkCertificatePolicy(c) != nil {
 		return true, ErrUnavailable
 	}
+	if s.prepareScheduledUpdate(ctx) != nil {
+		return !s.uncertain, errPolicyWithdrawal // no child/recovery for a bad pin
+	}
 	known, e := s.runChild(ctx, c, false)
 	if known && s.process != nil && s.process.policyStop && ctx.Err() == nil && !s.uncertain {
 		return true, errPolicyWithdrawal
+	}
+	if known && s.process != nil && s.process.updateStop && ctx.Err() == nil && !s.uncertain {
+		return true, errScheduledUpdate
 	}
 	// An unrequested clean exit is also a service failure, not a stop request.
 	if known && s.renewal != nil && s.process.renewalStop && ctx.Err() == nil && !s.uncertain {
@@ -269,6 +276,7 @@ func (s *nativeStore) runOwned(ctx context.Context, c *candidate, kind ownedKind
 	}
 	for {
 		if !validation {
+			s.scheduleOwnedUpdate(ctx, o)
 			s.scheduleOwnedRenewal(c, o)
 			s.prepareOwnedRenewal(ctx, c, o)
 		}

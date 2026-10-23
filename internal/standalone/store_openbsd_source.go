@@ -63,6 +63,8 @@ type nativeStore struct {
 	handoffDone                                       bool
 	updateControlFinish                               context.CancelFunc
 	updateControlJoined                               chan bool
+	scheduleChecked                                   bool
+	scheduled                                         *scheduledUpdate
 }
 
 var nativeConstruction struct {

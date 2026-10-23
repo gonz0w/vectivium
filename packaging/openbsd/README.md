@@ -76,3 +76,13 @@ old cancellation owner remains until acknowledged handoff; the new owner keeps
 its own STOP/birth context. No inherited writer lock or allow token, old-image
 restart, fallback or retry is used. See the maintenance design for finite resource
 accounting, uncertainty and native proof requirements.
+
+Optional `install_after` in the protected version1 update pin schedules that exact
+supplied release (Unix seconds; omitted/zero means manual). Its signature and
+package closure are admitted before HAProxy birth within the existing startup
+bound. The original service owner later performs at most one due stop/update/
+fresh-helper transition; accepted STOP and uncertainty still refuse. The latest
+completed exact pin is not replayed. Candidate delivery/selection stays explicit;
+there is no download or tracking of arbitrary latest releases. A changed/expired
+selection or active renewal refuses that attempt. See the maintenance design's
+scheduled-update section for timing, startup and qualification limits.

@@ -299,8 +299,17 @@ func (s *nativeStore) hashHeld(f *held) (string, error) {
 
 func (s *nativeStore) release(ctx context.Context) (*releaseManifest, error) {
 	m := s.maintenance
-	if m == nil || m.validated != nil {
+	if m == nil {
 		return nil, ErrUnavailable
+	}
+	if m.validated != nil {
+		// Only the actual scheduled owner may reuse its pre-birth authenticated
+		// handles, after the original HAProxy terminal record and consuming wait.
+		o, u := s.process, s.scheduled
+		if u == nil || !u.stop || o == nil || !o.updateStop || !o.reaped || !o.sealed || o.uncertain || o.queue.fd() >= 0 || s.latest.phase != stopped || !s.releaseCurrent(m.validated) {
+			return nil, ErrUnavailable
+		}
+		return m.validated, nil
 	}
 	previous, e := s.maintenanceHistory(m.history, true)
 	if e != nil {

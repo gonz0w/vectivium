@@ -424,3 +424,47 @@ source. No live CA, keys, packages, services, sockets or native execution ran.
 source entries continue unconditional refusal until qualification. Automatic
 release selection/scheduling, actual positive credential tests and full installed
 certificate/update/recovery/traffic acceptance remain open backlog work.
+
+## Explicitly pinned scheduled update continuation (#24)
+
+The existing protected update pin optionally supplies `install_after`, a positive
+Unix timestamp. Omission/zero remains manual. The operator still chooses the
+exact manifest, release key and package closure. No latest-release/channel
+selection, download, discovery service, new signer or implicit issuer exists.
+
+Before HAProxy birth, the actual service helper reads this optional policy and
+authenticates the supplied manifest/signature and held package hashes through
+the existing native verifier. This uses the unchanged four-second startup bound;
+large/slow preflight refuses rather than borrowing the update window. The exact
+policy and handles stay frozen; changed policy requires a new helper admission.
+The settled latest exact manifest is recognized without replaying its update.
+Invalid scheduled input refuses startup. An absent/unscheduled policy preserves
+ordinary independently commissioned operation.
+
+The original HAProxy loop observes the configured time without a timer goroutine.
+It spends one due consideration, fixes the original120-second maintenance end
+before current-policy readback, and admits its ordinary four-second original-child
+retirement only if the exact selection is still current/unexpired, journal room
+exists, no certificate operation is pending and STOP has not won. Known refusal
+leaves the existing service; uncertainty retires it. No busy-loop or automatic
+rearm occurs. Certificate-maintenance conflict requires a freshly admitted later
+schedule, rather than racing two transitions. This is one explicit candidate,
+not a complete automatic release-selection or delivery mechanism.
+
+The real consuming wait, closed original queue and durable stopped journal must
+precede package effects. Only that continuously held native owner may reuse its
+pre-birth authenticated handles. The same cancellation lifetime then reaches the
+existing pinned stopped transaction and one freshly authenticated helper handoff.
+The maintenance deadline is reused after retirement, never renewed. Accepted
+STOP stays permanent; failed/unknown retirement, journal, package or handoff has
+no retry, old-image fallback or automatic recovery claim. Old control admission
+is drained and its audit closed before writer transfer. The helper retains at
+most the already bounded sixteen package handles plus existing maintenance
+handles during service lifetime; native FD/allocation/peak proof remains open.
+
+Focused pure/intercepted controls exercise timing, frozen selection, expiry,
+conflicting renewal, accepted STOP, original terminal-before-update ordering and
+failure refusal. Native tools, signatures/keys, package effects, service traffic,
+process/resource closure and stopped-stream impact remain unexecuted acceptance.
+Public operation entries continue unconditional refusal. This source slice does
+not close #24, #26 or #29.
