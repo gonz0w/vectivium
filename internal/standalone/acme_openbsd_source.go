@@ -24,6 +24,9 @@ type nativeACME struct {
 	files                    *acmeFiles
 	slot, public, challenges *held
 	server, client           *nativeChild
+	reader, writer           *held
+	outputEOF                bool
+	clientExit               int
 }
 
 // Only initial commissioning with an actually absent public.pem and explicit
@@ -74,7 +77,32 @@ func (a *nativeACME) terminal() bool {
 			return false
 		}
 	}
-	return true
+	return a.client == nil || a.outputEOF
+}
+
+// A pipe EOF establishes closure of the inherited writer copies, not a general
+// process/resource census. Exact stock8.0 executable/dependency/stdio coverage
+// remains a required qualification of this fixed nonverbose acme-client path.
+func (a *nativeACME) outputClosed() (bool, error) {
+	if a.outputEOF {
+		return true, nil
+	}
+	if a.reader.fd() < 0 || a.writer.fd() >= 0 {
+		return false, ErrUnavailable
+	}
+	var raw [1]byte
+	n, e := unix.Read(a.reader.fd(), raw[:])
+	if e == unix.EINTR || e == unix.EAGAIN || e == unix.EWOULDBLOCK {
+		return false, nil
+	}
+	if e != nil || n != 0 { // unexpected stdout is never retained/logged
+		return false, ErrUnavailable
+	}
+	if a.reader.close() != nil {
+		return false, ErrUnavailable
+	}
+	a.outputEOF = true
+	return true, nil
 }
 
 // A retained partial slot is an interruption barrier, not a completed attempt
@@ -112,13 +140,22 @@ func (s *nativeStore) acmeHistory(parent *held) (int, error) {
 		if e != nil || !bytes.Equal(intent, policy) {
 			return 0, ErrUnavailable
 		}
-		complete, e := s.readFile(d, "complete", 65)
-		if e != nil || len(complete) != 65 || complete[64] != '\n' || !identifier(string(complete[:64])) {
-			return 0, ErrUnavailable
-		}
 		entries, e := s.names(d, 7)
 		sort.Strings(entries)
-		if e != nil && e != io.EOF || fmt.Sprint(entries) != "[chain.pem client.conf complete httpd.conf intent public]" {
+		if e != nil && e != io.EOF {
+			return 0, ErrUnavailable
+		}
+		if fmt.Sprint(entries) == "[chain.pem client.conf complete httpd.conf intent public]" {
+			complete, e := s.readFile(d, "complete", 65)
+			if e != nil || len(complete) != 65 || complete[64] != '\n' || !identifier(string(complete[:64])) {
+				return 0, ErrUnavailable
+			}
+		} else if fmt.Sprint(entries) == "[client.conf httpd.conf intent public refused]" || fmt.Sprint(entries) == "[chain.pem client.conf httpd.conf intent public refused]" {
+			refused, e := s.readFile(d, "refused", 16)
+			if e != nil || string(refused) != "VWACME1-REFUSED\n" {
+				return 0, ErrUnavailable
+			}
+		} else {
 			return 0, ErrUnavailable
 		}
 		for _, config := range []string{"client.conf", "httpd.conf"} {
@@ -126,8 +163,10 @@ func (s *nativeStore) acmeHistory(parent *held) (int, error) {
 				return 0, e
 			}
 		}
-		if _, e = s.readMode(d, "chain.pem", 65536, 0444); e != nil {
-			return 0, e
+		if entries[0] == "chain.pem" {
+			if _, e = s.readMode(d, "chain.pem", 65536, 0444); e != nil {
+				return 0, e
+			}
 		}
 		public, e := s.open(d, "public", true, 0755)
 		if e != nil {
@@ -266,13 +305,33 @@ func (s *nativeStore) startACME(ctx context.Context, f *acmeFiles, client bool) 
 		flags = []string{"/usr/sbin/acme-client", "-f", f.base + "/client.conf", "vectivium"}
 	}
 	o.cmd = &exec.Cmd{Path: flags[0], Args: flags, Env: []string{"PATH=/usr/bin:/bin:/usr/sbin:/sbin", "LANG=C", "LC_ALL=C", "TZ=UTC"}, Dir: "/"}
-	// No stdout/stderr copier or raw diagnostic/credential log.
+	if client {
+		var fds [2]int
+		if unix.Pipe2(fds[:], unix.O_CLOEXEC) != nil {
+			return o, ErrUnavailable
+		}
+		a := s.acme
+		a.reader, e = s.hold(fds[0], "acme-output-reader")
+		if e != nil {
+			_ = unix.Close(fds[1])
+			return o, ErrUnavailable
+		}
+		a.writer, e = s.hold(fds[1], "acme-output-writer")
+		if e != nil || unix.SetNonblock(a.reader.fd(), true) != nil {
+			return o, ErrUnavailable
+		}
+		o.cmd.Stdout = a.writer.file // actual file, no Go copier goroutine
+	}
+	// No raw diagnostic/credential log. Stderr remains the fixed /dev/null.
 	attempted, e := o.start(ctx, s.end.Add(-4*time.Second), 0)
+	if client && s.acme.writer.close() != nil {
+		o.uncertain = true
+	}
 	if !attempted {
 		o.rejectBirth()
 		return o, ErrUnavailable
 	}
-	if e != nil || o.cmd.Process == nil || o.cmd.Process.Pid <= 1 {
+	if e != nil || o.uncertain || o.cmd.Process == nil || o.cmd.Process.Pid <= 1 {
 		o.uncertain = true
 		return o, ErrUnavailable
 	}
@@ -287,7 +346,7 @@ func (s *nativeStore) startACME(ctx context.Context, f *acmeFiles, client bool) 
 	return o, nil
 }
 
-func (o *nativeChild) finishACME() (bool, error) {
+func (o *nativeChild) finishACME(client bool) (bool, error) {
 	if o == nil || o.reaped || o.sealed {
 		return false, ErrUnavailable
 	}
@@ -305,9 +364,17 @@ func (o *nativeChild) finishACME() (bool, error) {
 	}
 	o.reaped = known
 	closeErr := o.queue.close()
-	if !known || o.uncertain || o.kill || waitErr != nil || closeErr != nil {
+	code := -1
+	if known {
+		code = state.ExitCode()
+	}
+	if !known || o.uncertain || o.kill || closeErr != nil ||
+		(!client && code != 0) || (client && (o.term || code < 0 || code > 2)) {
 		o.uncertain = true
 		return true, ErrUnavailable
+	}
+	if client {
+		o.store.acme.clientExit = code
 	}
 	return true, nil
 }
@@ -369,17 +436,17 @@ func (s *nativeStore) runACME(ctx context.Context, f *acmeFiles) error {
 				failed = true
 				continue
 			}
-			done, pe := o.finishACME()
+			done, pe := o.finishACME(o == a.client)
 			if pe != nil {
 				failed = true
 			}
 			if done {
-				if o == a.server && (a.client == nil || !a.client.sealed) {
+				if o == a.server && (a.client == nil || !a.client.sealed || !a.outputEOF) {
 					failed = true
 				}
 				continue
 			}
-			if failed || o == a.server && a.client != nil && a.client.sealed {
+			if failed || o == a.server && a.client != nil && a.client.sealed && a.outputEOF {
 				o.beginStop(now, s.end)
 			}
 			if !o.origin.IsZero() {
@@ -388,9 +455,14 @@ func (s *nativeStore) runACME(ctx context.Context, f *acmeFiles) error {
 				}
 			}
 		}
+		if a.client != nil && a.client.sealed && a.client.reaped && !a.outputEOF {
+			if _, e := a.outputClosed(); e != nil {
+				failed = true
+			}
+		}
 		spent := true
 		for _, o := range []*nativeChild{a.server, a.client} {
-			if o != nil && (!o.sealed || !o.reaped) {
+			if o != nil && (!o.sealed || !o.reaped) || o == a.client && o != nil && !a.outputEOF {
 				spent = false
 			}
 		}
@@ -400,6 +472,9 @@ func (s *nativeStore) runACME(ctx context.Context, f *acmeFiles) error {
 			}
 			if !a.terminal() {
 				return ErrUnavailable
+			}
+			if a.clientExit != 0 {
+				return errACMERefused
 			}
 			return nil
 		}
@@ -470,6 +545,55 @@ func (s *nativeStore) finishACME(f *acmeFiles, public []byte) error {
 		return e
 	}
 	for _, d := range []*held{s.acme.challenges, s.acme.public, s.acme.slot} {
+		if d.close() != nil {
+			s.quarantine()
+			return ErrUnavailable
+		}
+	}
+	return nil
+}
+
+// A known negative tool outcome does not invalidate a still-valid HAProxy
+// generation. Retain bounded partial material and an immutable negative result;
+// unknown writers, challenge residue, extra files or failed writes still refuse.
+func (s *nativeStore) refuseACME(f *acmeFiles) error {
+	if s.acme == nil || s.acme.files != f || !s.acme.terminal() || !s.live() {
+		return ErrUnavailable
+	}
+	a := s.acme
+	names, e := s.names(a.slot, 7)
+	sort.Strings(names)
+	if e != nil && e != io.EOF ||
+		(fmt.Sprint(names) != "[client.conf httpd.conf intent public]" &&
+			fmt.Sprint(names) != "[chain.pem client.conf httpd.conf intent public]") {
+		return ErrUnavailable
+	}
+	if names[0] == "chain.pem" {
+		if _, e = s.readMode(a.slot, "chain.pem", 65536, 0444); e != nil {
+			return e
+		}
+	}
+	names, e = s.namesMode(a.challenges, 1, 0755)
+	if e != nil && e != io.EOF || len(names) != 0 {
+		return ErrUnavailable
+	}
+	for _, name := range []string{"account.pem", "domain.pem"} {
+		var st unix.Stat_t
+		e := unix.Fstatat(s.maintenance.config.fd(), name, &st, unix.AT_SYMLINK_NOFOLLOW)
+		if e == unix.ENOENT {
+			continue // early ordinary CA/config rejection can precede keys
+		}
+		if e != nil {
+			return ErrUnavailable
+		}
+		if _, e = s.readFile(s.maintenance.config, name, 16384); e != nil {
+			return e
+		}
+	}
+	if _, e = s.writeNew(a.slot, "refused", []byte("VWACME1-REFUSED\n")); e != nil {
+		return e
+	}
+	for _, d := range []*held{a.challenges, a.public, a.slot} {
 		if d.close() != nil {
 			s.quarantine()
 			return ErrUnavailable

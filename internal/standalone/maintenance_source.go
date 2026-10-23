@@ -334,6 +334,43 @@ type updateBackend interface {
 	updateComplete(*releaseManifest) error
 }
 
+type updateResumeBackend interface {
+	updateBackend
+	retireUpdateControl(context.Context) error
+	handoffUpdatedOwner(context.Context) error
+}
+
+// Fix the child-admission origin before any handoff preparation. Four seconds
+// of retirement remain inside the original operation even if preparation stalls.
+func updateHandoffDeadline(operationEnd, now time.Time) (time.Time, error) {
+	if operationEnd.IsZero() || !now.Add(8*time.Second).Before(operationEnd) {
+		return time.Time{}, ErrUnavailable
+	}
+	return now.Add(4 * time.Second), nil
+}
+
+func parseUpdatedSelection(raw, policy, key, retainedPin []byte, expected, architecture string, sequence uint64, now time.Time) (*releaseManifest, error) {
+	if !identifier(expected) || digest(raw) != expected || sequence == 0 || string(retainedPin) != digest(policy)+"\n" {
+		return nil, ErrUnavailable
+	}
+	r, e := parseRelease(raw, policy, key, architecture, sequence-1, now)
+	if e != nil || r.Sequence != sequence {
+		return nil, ErrUnavailable
+	}
+	return r, nil
+}
+
+// Drain old STOP admission before the sole new-helper attempt. The continuously
+// owned context spans update, endpoint retirement and acknowledged handoff.
+func updateResumeLoaded(ctx context.Context, b updateResumeBackend, r record) error {
+	updateErr := updateStoppedLoaded(ctx, b, r)
+	retireErr := b.retireUpdateControl(ctx)
+	if updateErr != nil || retireErr != nil || ctx == nil || ctx.Err() != nil {
+		return ErrUnavailable
+	}
+	return b.handoffUpdatedOwner(ctx)
+}
+
 func updateStopped(ctx context.Context, b updateBackend) error {
 	if ctx == nil || ctx.Err() != nil {
 		return ErrUnavailable

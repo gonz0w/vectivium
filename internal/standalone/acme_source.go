@@ -4,6 +4,7 @@ package standalone
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"strings"
 	"time"
@@ -16,6 +17,10 @@ const certificateAttempts = "/var/db/vectivium/maintenance/certificate-attempts"
 // Certificate slots plus authenticated update inputs share5MiB INSIDE the
 // existing48MiB file-data allowance, not an additional disk/runtime cap.
 const maintenanceReserve = 5 * 1024 * 1024
+
+// Only the actual native owner can report this after its original parents and
+// inherited output-writer lifetime are terminal. It is not a credential verdict.
+var errACMERefused = errors.New("certificate acquisition refused cleanly")
 
 // Selection/configuration alone cannot enlarge ordinary startup. Only the
 // actual initial input producer calls this, while the original4s is live.
@@ -69,6 +74,7 @@ type acmeProducer interface {
 	runACME(context.Context, *acmeFiles) error
 	readACME(*acmeFiles) ([]byte, error)
 	finishACME(*acmeFiles, []byte) error
+	refuseACME(*acmeFiles) error
 	quarantine()
 }
 
@@ -81,7 +87,17 @@ func produceACME(ctx context.Context, b acmeProducer, p *certificatePolicy, mode
 		return nil, ErrUnavailable
 	}
 	// From the durable claim onward partial keys/files/actors must be retained.
-	if ctx.Err() != nil || b.runACME(ctx, f) != nil {
+	if ctx.Err() != nil {
+		b.quarantine()
+		return nil, ErrUnavailable
+	}
+	runErr := b.runACME(ctx, f)
+	if runErr == errACMERefused && ctx.Err() == nil {
+		if b.refuseACME(f) == nil {
+			return nil, errACMERefused // retain the still-valid serving generation
+		}
+	}
+	if runErr != nil || ctx.Err() != nil {
 		b.quarantine()
 		return nil, ErrUnavailable
 	}

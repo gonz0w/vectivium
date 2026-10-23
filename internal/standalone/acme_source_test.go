@@ -11,10 +11,11 @@ import (
 )
 
 type acmeMemory struct {
-	calls       []string
-	fail        string
-	cancel      context.CancelFunc
-	quarantined bool
+	calls        []string
+	fail         string
+	cancel       context.CancelFunc
+	quarantined  bool
+	cleanRefusal bool
 }
 
 func (m *acmeMemory) hit(name string) error {
@@ -34,6 +35,10 @@ func (m *acmeMemory) claimACME(p *certificatePolicy, model []byte) (*acmeFiles, 
 	return p.acmeConfiguration(model, 1)
 }
 func (m *acmeMemory) runACME(context.Context, *acmeFiles) error {
+	if m.cleanRefusal {
+		m.calls = append(m.calls, "actual-producer-terminal")
+		return errACMERefused
+	}
 	return m.hit("actual-producer-terminal")
 }
 func (m *acmeMemory) readACME(*acmeFiles) ([]byte, error) {
@@ -43,6 +48,7 @@ func (m *acmeMemory) readACME(*acmeFiles) ([]byte, error) {
 	return []byte("inert intercepted producer bytes; not a credential"), nil
 }
 func (m *acmeMemory) finishACME(*acmeFiles, []byte) error { return m.hit("persist-observation") }
+func (m *acmeMemory) refuseACME(*acmeFiles) error         { return m.hit("persist-refusal") }
 func (m *acmeMemory) quarantine()                         { m.quarantined = true; m.calls = append(m.calls, "quarantine") }
 
 func TestACMEProducerClaimPrecedesToolsAndAllFailurePathsRetainUncertainty(t *testing.T) {
@@ -83,6 +89,27 @@ func TestACMEProducerClaimPrecedesToolsAndAllFailurePathsRetainUncertainty(t *te
 	m := &acmeMemory{}
 	if _, e := produceACME(ctx, m, p, []byte(modelInput)); e == nil || len(m.calls) != 0 {
 		t.Fatal("canceled producer acted")
+	}
+}
+
+func TestCleanACMERefusalRetainsCurrentGenerationWithoutCredentialRead(t *testing.T) {
+	p, e := parseCertificatePolicy(policyJSON(t, "acme-http-01", "https://ca.example.test/directory"), []string{"app.example.test"})
+	if e != nil {
+		t.Fatal(e)
+	}
+	for _, fail := range []string{"", "persist-refusal"} {
+		m := &acmeMemory{cleanRefusal: true, fail: fail}
+		public, e := produceACME(context.Background(), m, p, []byte(modelInput))
+		if public != nil || e == nil || m.quarantined != (fail != "") {
+			t.Fatal(fail, e, m.calls)
+		}
+		if fail == "" && e != errACMERefused {
+			t.Fatal("lost known refusal", e)
+		}
+		joined := strings.Join(m.calls, ",")
+		if strings.Contains(joined, "read-material") || strings.Contains(joined, "persist-observation") {
+			t.Fatal("negative acquisition became credential admission", m.calls)
+		}
 	}
 }
 

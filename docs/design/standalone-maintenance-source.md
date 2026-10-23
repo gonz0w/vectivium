@@ -335,3 +335,92 @@ Until that source integration and qualification pass, `update-stopped` remains
 stopped-only: no automatic restart, fallback, new-image claim or finished-update
 claim. This is an engineering gap in approved work, not a request to relax STOP or
 invent another user trust decision.
+
+
+## Completed finite maintenance source continuation (#23–#25)
+
+This continuation supersedes the earlier checkpoint gaps above for clean ACME
+refusal, deferred appliance acquisition and the updated-owner path. It does not
+supply native/product acceptance or activate any entry. Bootweave remains a
+third-party generic installer; all code and setup here is product owned.
+
+Clean ACME exit1/2 is now a negative result only after the actual client parent's
+consuming Wait, signal sealing and queue close; an inherited stdout-writer pipe
+must also reach EOF, and the original httpd must retire normally. The parent
+closes its own writer once after Start; the fixed nonverbose client inherits FD1.
+There is no Go copier, raw output retention, process census or descendant signal.
+Unexpected stdout, unfinished writers, killed/unknown parents, challenge residue,
+extra/unbounded files or failed outcome storage quarantine rather than preserve
+an assumed clean result. A known refusal stores an immutable `refused` marker in
+the same retained attempt slot, without reading it as a certificate; a still-valid
+HAProxy generation remains owned. Existing expiry, policy withdrawal, one-hour
+scheduling,16 attempts and existing material/config bounds remain. Two pipe FDs
+are added during acquisition. Complete and refused slots share the existing5MiB
+maintenance reserve inside48MiB; no reclamation or resource ceiling is raised.
+
+Pipe EOF proves writer closure only. Qualification must pin the actual8.0 client,
+libs/build options and every fork/exec/stdio path, demonstrate that no relevant
+role closes/replaces FD1 early, and independently establish process/resource
+retirement. Current OpenBSD source analysis motivates the mechanism; it is not
+exact-release/native proof. The source [main](https://raw.githubusercontent.com/openbsd/src/master/usr.sbin/acme-client/main.c)
+can exit1 on a failed fork before its normal waits, so exit status alone was
+insufficient. [Documented exit codes](https://man.openbsd.org/acme-client.1)
+also distinguish ordinary failure and unchanged material.
+
+With absent public.pem and an explicit valid HTTP-01 policy, the product-owned
+prepare-appliance entry now binds the actual model, frontend trust/policy and all
+provided backend roots. It records immutable73-byte first-boot intent before
+fixed enable/readback commands, then73-byte ready. No account/domain key, CA
+request, listener or fake certificate is produced during preparation. Both files
+fit the existing maintenance reserve. Incomplete/mismatched records refuse load;
+source state and original failures are never repaired. The product rc start uses
+`boot`: a fresh idle state requires the exact recorded first-boot selection,
+whereas a commissioned state starts its existing immutable generation. A changed
+input/trust binding refuses before acquisition. The existing initial120s producer
+and separate4s startup admission remain; certificate validation and ordinary
+stage/enable/start occur under the same actual owner before serving.
+
+The existing12-poll rc wait is unchanged. Acquisition may remain owned after that
+wait reports not-ready; STATUS/HEALTH do not label pending issuance traffic-ready.
+No operator is asked to generate or install the initial credential in this source
+flow. Native initial-boot timing, rc reporting and issuer/network failures remain
+acceptance gates, not a claim of an installed working appliance.
+
+The private `update` entry requires a known stopped current service and invokes
+the existing authenticated pinned package transaction. It publishes its root-only
+control endpoint while updating. Every admitted old STOP is drained before that
+endpoint retires and the actual writer lock is closed. The original cancellation
+context remains owned through one new-helper attempt. During the brief endpoint
+gap a STOP request can fail; it is never acknowledged as accepted/stopped. The
+new helper independently obtains the writer, reauthenticates the retained exact
+manifest/signature/key/current pin, checks expected digest/sequence/architecture/
+expiry and installed assets, then validates the current service selection. It is
+a newly invoked fixed executable; the updater cannot reuse its once-per-process
+constructor or continue serving from its old Go image. No inherited lock,
+credential, permission token, new principal or management listener is introduced.
+Exact executable/dependency provenance still needs native qualification; a path
+hash is not kernel-image attestation.
+
+A bounded stdout observation reports the expected release only after the new
+owner actually admits its original HAProxy child. It authorizes nothing: the new
+owner already authenticated policy and holds its own service/control lifetime.
+Its STOP mutex spans observation just as it spans birth. The old controller keeps
+its original new-helper process object until this observation or bounded failure;
+it may signal only that still-owned unreaped child. Positive handoff deliberately
+leaves the new helper alive and seals old signalling: it is not retirement, a
+consuming Wait or complete cleanup. Failed/unknown birth, status, wait or close
+never starts another helper or falls back. The new-helper4s admission and at most
+4s retirement are reserved inside the original120s update window (at least8s must
+remain before attempting it). One extra root helper, one status pipe and one
+kqueue can overlap during transition; actual FD/process/storage/script-descendant
+peaks remain mandatory qualification under unchanged resource ceilings.
+
+Portable interception drives the real update→control-drain→new-owner coordinator,
+including STOP during drain and every failed stage. Metadata parsing tests are
+negative/stale selection controls, not signify or image-authentication evidence.
+Tagged tests, scoped vet and OpenBSD amd64/arm64 compile-only checks cover this
+source. No live CA, keys, packages, services, sockets or native execution ran.
+`update-stopped` still deliberately stays stopped; public lifecycle and updated
+source entries continue unconditional refusal until qualification. Automatic
+release selection/scheduling, actual positive credential tests and full installed
+certificate/update/recovery/traffic acceptance remain open backlog work.

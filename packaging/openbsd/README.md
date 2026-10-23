@@ -57,9 +57,22 @@ package preservation/removal, useful traffic health and automation acceptance
 remain required. Logging now has closed source events through base sendsyslog
 with explicit audit health; kernel acceptance is not durable log delivery.
 
-Bootweave's stock bootstrap uses the fixed `prepare-appliance` source verb,
-which initializes only fresh state through the actual Install owner, stages
-supplied configuration/material and enables future startup without
-starting the serving path. Interactive setup still uses `commission`. Both are
-unavailable pending qualification. Missing certificate material refuses stopped
-preparation; first-boot ACME commissioning is not yet a completed appliance path.
+Vectivium's own `../bootweave/profile.py` selects the product prepare-appliance
+entry through Bootweave's generic package-entry contract. No Vect path or command
+mapping belongs in Bootweave. Supplied valid material is staged/commissioned while
+stopped. With missing public.pem and an explicit HTTP-01 policy, preparation records
+bound first-boot intent/ready and enables future setup without CA contact or keys.
+The product rc start calls `boot`, which acquires/validates the initial certificate
+before serving or starts the existing commissioned selection. Changed/partial
+preparation refuses. The12-poll rc wait can report not-ready while acquisition is
+still owned; STATUS/HEALTH never promise traffic readiness for pending issuance.
+Interactive setup still uses commission. Every operational entry remains refused;
+this is source automation, not installed/native acceptance.
+
+Private update source completes a pinned stopped transaction, drains old STOP
+admission and attempts one independently authenticated new helper. During the
+endpoint gap STOP is unacknowledged, rather than falsely reported stopped. The
+old cancellation owner remains until acknowledged handoff; the new owner keeps
+its own STOP/birth context. No inherited writer lock or allow token, old-image
+restart, fallback or retry is used. See the maintenance design for finite resource
+accounting, uncertainty and native proof requirements.

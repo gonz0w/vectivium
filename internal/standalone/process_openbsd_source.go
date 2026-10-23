@@ -228,8 +228,14 @@ func (s *nativeStore) runOwned(ctx context.Context, c *candidate, kind ownedKind
 	if !s.live() || ctx.Err() != nil || validation && !time.Now().Before(commandEnd) || kind == ownedPackageUpdate && !s.releaseCurrent(s.maintenance.validated) {
 		return o.rejectBirth()
 	}
+	if kind == ownedServe && s.updatedExpected != "" && !s.releaseCurrent(s.maintenance.validated) {
+		return o.rejectBirth()
+	}
 	expires := int64(0)
 	if kind == ownedPackageUpdate {
+		expires = s.maintenance.validated.Expires
+	}
+	if kind == ownedServe && s.updatedExpected != "" {
 		expires = s.maintenance.validated.Expires
 	}
 	attempted, birthErr := o.start(ctx, commandEnd, expires)
@@ -249,9 +255,15 @@ func (s *nativeStore) runOwned(ctx context.Context, c *candidate, kind ownedKind
 		o.beginStop(time.Now(), commandEnd)
 	}
 	if !validation && s.control != nil && !o.uncertain {
+		if s.acknowledgeUpdatedOwner(ctx) != nil {
+			o.uncertain = true
+			o.beginStop(time.Now(), commandEnd)
+		}
 		s.renewalCheck = time.Time{}
-		s.control.set("owned-running")
-		if s.audit != nil {
+		if !o.uncertain {
+			s.control.set("owned-running")
+		}
+		if s.audit != nil && !o.uncertain {
 			_ = s.audit.emit(auditRunning)
 		}
 	}

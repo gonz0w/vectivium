@@ -11,11 +11,17 @@ import (
 )
 
 func main() {
+	if len(os.Args) == 3 && os.Args[1] == "resume-update" {
+		if standalone.RunUpdatedSource(context.Background(), os.Args[2]) != nil {
+			os.Exit(77)
+		}
+		return
+	}
 	if len(os.Args) != 2 {
 		os.Exit(64)
 	}
 	switch os.Args[1] {
-	case "install", "inspect", "stage", "commission", "prepare-appliance", "serve", "apply", "recover", "status", "health", "stop", "rotate-certificate", "update-stopped", "renew", "renewal":
+	case "install", "inspect", "stage", "commission", "prepare-appliance", "boot", "serve", "apply", "recover", "status", "health", "stop", "rotate-certificate", "update", "update-stopped", "renew", "renewal":
 		out, err := standalone.RunServiceSource(context.Background(), os.Args[1])
 		if err != nil {
 			os.Exit(77)

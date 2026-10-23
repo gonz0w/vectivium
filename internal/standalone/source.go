@@ -39,6 +39,10 @@ func RunSource(context.Context, Action) error { return ErrUnavailable }
 // exact OpenBSD service qualification is accepted. No caller can enable it.
 func RunServiceSource(context.Context, string) (string, error) { return "", ErrUnavailable }
 
+// Separate typed selection for the fixed updated-helper child. Expected digest
+// narrows selection and grants no authority; this entry also always refuses.
+func RunUpdatedSource(context.Context, string) error { return ErrUnavailable }
+
 const (
 	maxGenerations = 16
 	maxJournal     = 4096

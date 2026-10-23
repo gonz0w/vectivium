@@ -595,6 +595,9 @@ func (s *nativeStore) maintenanceHistory(history *held, reserve bool) (uint64, e
 // Ordinary start/stage/recovery admission shares the persisted update barrier.
 // Incomplete/uncertain package intent blocks it, even after a helper restart.
 func (s *nativeStore) maintenanceSettled() error {
+	if _, e := s.firstBootSelection(); e != nil {
+		return e
+	}
 	p := s.root
 	for _, name := range []string{"var", "db", "vectivium"} {
 		mode := uint32(0755)

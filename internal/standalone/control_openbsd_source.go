@@ -3,6 +3,7 @@
 package standalone
 
 import (
+	"bytes"
 	"context"
 	"io"
 	"os"
@@ -22,7 +23,7 @@ func dispatchNativeServiceSource(ctx context.Context, verb string) (string, erro
 		return "", ErrUnavailable
 	}
 	switch verb {
-	case "serve", "apply", "recover", "commission":
+	case "serve", "apply", "recover", "commission", "boot":
 		owned, stop := signal.NotifyContext(ctx, syscall.SIGTERM, syscall.SIGINT)
 		defer stop()
 		action := Start
@@ -32,7 +33,7 @@ func dispatchNativeServiceSource(ctx context.Context, verb string) (string, erro
 		if verb == "recover" {
 			action = Recover
 		}
-		return "", runServiceSource(owned, action, verb == "commission")
+		return "", runServiceSource(owned, action, verb, "")
 	case "status":
 		return queryControlSource(ctx, "status")
 	case "health":
@@ -53,6 +54,10 @@ func dispatchNativeServiceSource(ctx context.Context, verb string) (string, erro
 		owned, stop := signal.NotifyContext(ctx, syscall.SIGTERM, syscall.SIGINT)
 		defer stop()
 		return "", maintainStoppedNative(owned, true)
+	case "update":
+		owned, stop := signal.NotifyContext(ctx, syscall.SIGTERM, syscall.SIGINT)
+		defer stop()
+		return "", updateAndResumeNative(owned)
 	case "prepare-appliance":
 		owned, stop := signal.NotifyContext(ctx, syscall.SIGTERM, syscall.SIGINT)
 		defer stop()
@@ -67,6 +72,7 @@ func dispatchNativeServiceSource(ctx context.Context, verb string) (string, erro
 // installation target. Existing stopped commissioning stages exact supplied
 // material and enables future rc startup; it never takes the serving branch.
 func prepareApplianceNative(ctx context.Context) (out error) {
+	origin := time.Now()
 	// Actual existing Install initialization, not a state file packaged as a
 	// freshness claim. Existing/partial state collides and is never repaired.
 	s, e := openNativeStore(ctx, true)
@@ -78,6 +84,12 @@ func prepareApplianceNative(ctx context.Context) (out error) {
 			out = ErrUnavailable
 		}
 	}()
+	if s.initialCertificateWindow(origin) != nil {
+		return ErrUnavailable
+	}
+	if s.initialACME {
+		return prepareFirstBoot(ctx, s) // no CA contact, key or listener here
+	}
 	return commission(ctx, s)
 }
 
@@ -276,7 +288,17 @@ func (s *nativeStore) retireEndpoint(c *nativeControl) error {
 // Dedicated helper-process body, currently unreachable from RunSource. It must
 // exit after return: final anchors and writer lock stay retained for kernel exit.
 // No reusable API promises to close the last lock after withdrawing its endpoint.
-func runServiceSource(parent context.Context, action Action, setup bool) error {
+func dispatchNativeUpdatedSource(parent context.Context, expected string) error {
+	if !identifier(expected) || parent == nil || parent.Err() != nil {
+		return ErrUnavailable
+	}
+	owned, stop := signal.NotifyContext(parent, syscall.SIGTERM, syscall.SIGINT)
+	defer stop()
+	return runServiceSource(owned, Start, "resume-update", expected)
+}
+
+func runServiceSource(parent context.Context, action Action, verb, expected string) error {
+	setup, boot, updated := verb == "commission", verb == "boot", verb == "resume-update"
 	if parent == nil || parent.Err() != nil || action != Start && action != Apply && action != Recover || setup && action != Start {
 		return ErrUnavailable
 	}
@@ -287,8 +309,33 @@ func runServiceSource(parent context.Context, action Action, setup bool) error {
 	if e != nil {
 		return ErrUnavailable
 	}
+	if updated && s.authenticateUpdatedOwner(ctx, expected) != nil {
+		return ErrUnavailable
+	}
+	selection, e := s.firstBootSelection()
+	if e != nil {
+		return ErrUnavailable
+	}
+	if boot {
+		r, e := s.load()
+		if e != nil {
+			return ErrUnavailable
+		}
+		if r.phase == idle {
+			if selection == nil {
+				return ErrUnavailable
+			}
+			setup = true
+		}
+	}
 	if setup && s.initialCertificateWindow(origin) != nil {
 		return ErrUnavailable
+	}
+	if setup && selection != nil {
+		binding, e := s.firstBootInputs()
+		if e != nil || !bytes.Equal(selection, binding) {
+			return ErrUnavailable
+		}
 	}
 	audit := s.openAudit()
 	_ = audit.emit(auditStarting)

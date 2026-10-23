@@ -28,8 +28,12 @@ domain/backend settings, explicit CA/certificate/private-key material and any
 selected maintenance policy. No credentials or network defaults are embedded in
 the public configuration or logs. Setup is installation-privileged code requiring
 review and exact execution authority; a digest is not permission or authenticity.
-The current stopped path needs supplied valid public material. Deferred first-boot
-ACME setup and new-helper/STOP update continuity remain implementation work; do
-not describe them as delivered by this mapping. Actual install/boot/start/use/
+Explicit HTTP-01 policy may instead select deferred first-boot acquisition:
+preparation records the exact model/trust/backend inputs and future enablement
+without CA contact or keys. The product boot owner performs acquisition and actual
+validation before serving; changed/partial preparation refuses. The private update
+owner now implements one authenticated new-helper attempt with STOP admission
+drained across the old endpoint. These are product source flows, not installed or
+native proof, and the generic mapping itself grants no execution authority. Actual install/boot/start/use/
 restart, TLS/routing/protection, resource/retirement and supported target acceptance
 remain #22/#26/#29. No native action, service, credential, listener or install ran.

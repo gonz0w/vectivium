@@ -99,7 +99,7 @@ func TestControlFramingAndAuthority(t *testing.T) {
 	if RunSource(context.Background(), Start) != ErrUnavailable {
 		t.Fatal("operational refusal changed")
 	}
-	for _, verb := range []string{"install", "inspect", "stage", "commission", "serve", "apply", "recover", "status", "health", "stop", "renew", "renewal", ""} {
+	for _, verb := range []string{"install", "inspect", "stage", "commission", "prepare-appliance", "boot", "resume-update", "serve", "apply", "recover", "status", "health", "stop", "renew", "renewal", ""} {
 		if out, e := RunServiceSource(context.Background(), verb); out != "" || e != ErrUnavailable {
 			t.Fatal("service operational refusal changed", verb)
 		}

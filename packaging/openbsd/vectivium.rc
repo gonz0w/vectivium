@@ -17,7 +17,9 @@ rc_check() {
 	[[ "$("${daemon}" status 2>/dev/null)" == 'VWCTL1 owned-running' ]]
 }
 rc_start() {
-	"${daemon}" serve >/dev/null 2>&1 &
+	# The same owner either provisions the explicitly selected first boot or
+	# starts its existing immutable selection. No installer/runtime dependency.
+	"${daemon}" boot >/dev/null 2>&1 &
 	vectivium_wait_owned
 }
 vectivium_wait_owned() {

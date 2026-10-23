@@ -58,6 +58,11 @@ type nativeStore struct {
 	acme                                              *nativeACME
 	initialACME                                       bool
 	acmeOrigin                                        time.Time
+	updatedExpected                                   string
+	handoff                                           *nativeChild
+	handoffDone                                       bool
+	updateControlFinish                               context.CancelFunc
+	updateControlJoined                               chan bool
 }
 
 var nativeConstruction struct {
@@ -694,7 +699,7 @@ func (s *nativeStore) config(c *candidate) (*held, error) {
 	return f, nil
 }
 func (s *nativeStore) close() error {
-	if s.uncertain || s.process != nil && !s.process.reaped || s.acme != nil && !s.acme.terminal() {
+	if s.uncertain || s.process != nil && !s.process.reaped || s.acme != nil && !s.acme.terminal() || s.handoff != nil && !s.handoffDone && !s.handoff.reaped {
 		return ErrUnavailable
 	}
 	for i := len(s.files) - 1; i >= 0; i-- {
