@@ -100,9 +100,12 @@ Optional ACME configuration uses the explicit issuer, fixed private account/key/
 chain paths and `challengedir /var/www/vectivium-acme`, never the shared default.
 Rendering executes no client. Challenge-only httpd/account ownership, enrollment,
 delivery completion and real expiry/renewal remain source/qualification work.
-Automatic `renew` explicitly refuses: a durable candidate must precede STOP under
-a compatible actual owner. A Go buffer or file arrival cannot substitute, and
-failed acquisition must retain a valid running service.
+The earlier stopped-only checkpoint refused private `renew`; the continuation
+below now admits one explicit external-delivery request through the actual owner.
+ACME acquisition and scheduled renewal remain unavailable. A durable candidate
+must precede STOP; a Go buffer or file arrival cannot substitute. Clean acquisition
+rejection leaves the running service alone, while unknown durable writes retain
+ownership uncertainty and require bounded retirement.
 
 Update policy version1 pins exact manifest bytes, explicit signify public-key
 bytes and minimum sequence. The manifest selects architecture, state-schema1,
@@ -141,3 +144,58 @@ credential validation, CA contact, root files/sockets, signals, writer retiremen
 install/reboot/restore and live traffic remain unrun. The base
 [ACME manual](https://man.openbsd.org/acme-client.conf.5) defines the challenge
 directive; exact8.0 tool/material qualification remains open.
+
+## Durable external renewal through the existing owner (#23)
+
+The next source slice adds one root-only `VWCTL1 RENEW` request on the existing
+local control protocol. It is an acknowledgement of pending work, not success,
+a transferable permission, or a second writer. Only an owned-running original
+service may admit it, at most once per helper lifetime. The main service owner
+reads the fixed external-delivery files, validates actual certificate policy,
+crypto/identity/time, and durably saves/readbacks a complete immutable candidate.
+No validator or second child runs alongside the current HAProxy. Invalid input
+leaves that running child alone; failed/unknown durable writes quarantine instead
+of inventing a clean save. ACME mode still refuses here: no account/client/httpd
+producer is implemented by external file admission.
+
+Only a successfully saved, readback-equal candidate permits this owner to begin
+retiring its actual child. The existing four-second retirement clock, direct-PID
+signals, sealed consuming wait, queue close and original cancellation lifetime
+remain. The durable old-generation terminal journal precedes post-stop validation,
+staging and Apply of the exact held candidate. A new four-second startup admission
+begins after known retirement; it never extends the spent retirement clock.
+Concurrent explicit STOP/cancellation always prevents the new birth. The control
+owner distinguishes an explicit STOP from its own renewal retirement; no cleared
+STOP, old-certificate fallback, retry or replacement after uncertainty is allowed.
+Policy/root material is re-read and the candidate is revalidated before staging.
+
+The existing16-generation/48MiB/journal bounds apply, no reclamation is introduced.
+One pending request and one candidate pointer are added; file-data retention uses
+the existing generation store. The preparation window is bounded at120s from
+request admission and is not renewed by phases. A rejected acquisition is exposed
+as a fixed renewal status while ordinary STATUS/HEALTH compatibility remains.
+Public operations still refuse. Native timing, storage, positive certificates,
+actual signals/socket/process ownership and traffic continuity remain unqualified.
+
+TDD: drive the actual private renewal coordinator with intercepted storage and
+service boundaries: clean invalid/full-store preparation must never stop; unknown
+write/readback quarantines and retains original-child retirement uncertainty; durable save/readback
+must precede retirement; each terminal/staging/apply failure must stop progress;
+explicit STOP before/during handoff must never be reset; only known intentional
+retirement can proceed, with no recovery claim. Ordinary control requests keep
+framing/peer/deadline rules. No new credential, listener or child is run in tests.
+
+The complete seven-record journal path and protected generation availability/reuse
+are checked before SAVE or retirement. A full16-generation store cleanly refuses
+a new generation while the old service continues; an exact retained candidate can
+be read back and reused. A child exit observed after preparation remains an
+unexpected original-child outcome rather than a successful renewal. Its event is
+cached until the sole normal consuming wait, avoiding loss of a one-shot event.
+
+`RENEW` returns only `renewal-pending`. `RENEWAL` reports fixed local states
+idle/queued/preparing/prepared/applying/applied/refused/failed; applied means actual
+replacement birth, never traffic/credential/native qualification. This first
+source slice permits one attempt per helper; it is not a finished unattended
+renewal scheduler. Ordinary STATUS/HEALTH meanings remain unchanged. ACME child/
+challenge-server ownership and same-kernel-owner updated-helper execution remain
+next source work; they are not blocked by the Boot authentication-fixture gate.

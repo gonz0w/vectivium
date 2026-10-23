@@ -394,3 +394,69 @@ func stageCandidate(ctx context.Context, b backend, r record, c *candidate) erro
 	}
 	return nil
 }
+
+// These private boundaries are implemented by the continuously held native
+// service store. A pending command, certificate filename or hash is not a writer.
+type renewalPreparation interface {
+	replacement(context.Context, *candidate) (*candidate, error)
+	reserveReplacement(*candidate) error
+	save(*candidate) error
+	read(string) (*candidate, error)
+	quarantine()
+}
+
+func prepareRenewal(ctx context.Context, b renewalPreparation, current *candidate) (*candidate, error) {
+	if ctx == nil || ctx.Err() != nil || current == nil {
+		return nil, ErrUnavailable
+	}
+	c, e := b.replacement(ctx, current)
+	if e != nil || c == nil || c.id == current.id || ctx.Err() != nil {
+		return nil, ErrUnavailable
+	}
+	if b.reserveReplacement(c) != nil {
+		return nil, ErrUnavailable
+	}
+	if b.save(c) != nil {
+		b.quarantine()
+		return nil, ErrUnavailable
+	}
+	held, e := b.read(c.id)
+	if e != nil || !sameCandidate(c, held) {
+		b.quarantine()
+		return nil, ErrUnavailable
+	}
+	if ctx.Err() != nil {
+		return nil, ErrUnavailable
+	}
+	return held, nil
+}
+
+// The caller must first consume its original child and persist terminal state.
+// No original service stop, alternate generation or fallback is performed here.
+func applyRenewal(ctx context.Context, b backend, r record, prepared *candidate) error {
+	if ctx == nil || ctx.Err() != nil || prepared == nil || r.phase != stopped || r.seq > maxJournal-6 {
+		return ErrUnavailable
+	}
+	held, e := b.read(prepared.id)
+	if e != nil || !sameCandidate(prepared, held) {
+		b.quarantine()
+		return ErrUnavailable
+	}
+	if stageCandidate(ctx, b, r, held) != nil {
+		return ErrUnavailable
+	}
+	stagedRecord := r
+	stagedRecord.seq += 2
+	stagedRecord.phase = staged
+	stagedRecord.staged = held.id
+	return operateLoaded(ctx, Apply, b, stagedRecord)
+}
+
+type renewalBackend interface {
+	completeRenewal(context.Context, record) error
+}
+
+func renewalCapacity(r record) bool {
+	// old terminal(1), stage(2), Apply validation/outcome/start/terminal(4)
+	return validRecord(r) && r.phase == starting && r.seq <= maxJournal-7
+}

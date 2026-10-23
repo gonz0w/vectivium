@@ -25,8 +25,9 @@ type nativeChild struct {
 	queue                      *held
 	reaped, sealed, term, kill bool
 	stopClock
-	uncertain   bool
-	preparation bool
+	uncertain                 bool
+	preparation               bool
+	exitObserved, renewalStop bool
 }
 
 func (s *nativeStore) validate(ctx context.Context, c *candidate) (bool, error) {
@@ -45,6 +46,9 @@ func (s *nativeStore) serve(ctx context.Context, c *candidate) (bool, error) {
 	}
 	known, e := s.runChild(ctx, c, false)
 	// An unrequested clean exit is also a service failure, not a stop request.
+	if known && s.renewal != nil && s.process.renewalStop && ctx.Err() == nil && !s.uncertain {
+		return true, nil // known intentional renewal retirement, not an incident
+	}
 	if known && e == nil && ctx.Err() == nil {
 		e = ErrUnavailable
 	}
@@ -240,6 +244,9 @@ func (s *nativeStore) runOwned(ctx context.Context, c *candidate, kind ownedKind
 		}
 	}
 	for {
+		if !validation {
+			s.prepareOwnedRenewal(ctx, c, o)
+		}
 		now := time.Now()
 		if ctx.Err() != nil || validation && !now.Before(commandEnd) {
 			limit := time.Time{}
@@ -256,7 +263,7 @@ func (s *nativeStore) runOwned(ctx context.Context, c *candidate, kind ownedKind
 				s.quarantine()
 				return false, ErrUnavailable
 			}
-			if !o.term {
+			if !o.term && !o.exitObserved {
 				o.term = true
 				if !validation && s.audit != nil {
 					_ = s.audit.emit(auditRetiring)
@@ -265,7 +272,7 @@ func (s *nativeStore) runOwned(ctx context.Context, c *candidate, kind ownedKind
 					o.uncertain = true
 				}
 			}
-			if !now.Before(o.killAt) && !o.kill {
+			if !now.Before(o.killAt) && !o.kill && !o.exitObserved {
 				o.kill = true
 				if o.cmd.Process.Signal(syscall.SIGKILL) != nil {
 					o.uncertain = true
@@ -343,6 +350,9 @@ func (o *nativeChild) poll() (bool, error) {
 	if o.sealed || o.reaped || o.cmd == nil || o.cmd.Process == nil || o.queue.fd() < 0 {
 		return false, ErrUnavailable
 	}
+	if o.exitObserved {
+		return true, nil
+	}
 	var events [1]unix.Kevent_t
 	zero := unix.NsecToTimespec(0)
 	n, e := unix.Kevent(o.queue.fd(), nil, events[:], &zero)
@@ -356,5 +366,6 @@ func (o *nativeChild) poll() (bool, error) {
 	if n != 1 || v.Ident != uint64(o.cmd.Process.Pid) || v.Filter != unix.EVFILT_PROC || v.Flags&unix.EV_ERROR != 0 || v.Fflags&unix.NOTE_EXIT == 0 {
 		return false, ErrUnavailable
 	}
+	o.exitObserved = true
 	return true, nil
 }

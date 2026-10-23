@@ -49,6 +49,7 @@ type nativeStore struct {
 	endpoint                                          *nativeControl
 	audit                                             *auditLog
 	maintenance                                       *nativeMaintenance
+	renewal                                           *candidate
 }
 
 var nativeConstruction struct {

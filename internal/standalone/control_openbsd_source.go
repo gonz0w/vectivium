@@ -53,10 +53,8 @@ func dispatchNativeServiceSource(ctx context.Context, verb string) (string, erro
 		owned, stop := signal.NotifyContext(ctx, syscall.SIGTERM, syscall.SIGINT)
 		defer stop()
 		return "", maintainStoppedNative(owned, true)
-	case "renew":
-		// Durable pre-stop candidate admission and actual maintenance/service
-		// handoff are unfinished. No automatic STOP follows file arrival.
-		return "", ErrUnavailable
+	case "renew", "renewal":
+		return queryControlSource(ctx, verb)
 	}
 	return "", ErrUnavailable
 }
@@ -334,7 +332,7 @@ func runServiceSource(parent context.Context, action Action, setup bool) error {
 // terminal protected inventory AND endpoint absence AND the original writer
 // lock. The one eight-second client window includes framing and helper exit.
 func queryControlSource(ctx context.Context, verb string) (out string, err error) {
-	if verb != "status" && verb != "stop" && verb != "health" {
+	if verb != "status" && verb != "stop" && verb != "health" && verb != "renew" && verb != "renewal" {
 		return "", ErrUnavailable
 	}
 	stop := verb == "stop"
@@ -404,6 +402,12 @@ func queryControlSource(ctx context.Context, verb string) (out string, err error
 		return "", ErrUnavailable
 	}
 	request := "VWCTL1 STATUS\n"
+	if verb == "renew" {
+		request = "VWCTL1 RENEW\n"
+	}
+	if verb == "renewal" {
+		request = "VWCTL1 RENEWAL\n"
+	}
 	if verb == "health" {
 		request = "VWCTL1 HEALTH\n"
 	}
@@ -432,6 +436,20 @@ func queryControlSource(ctx context.Context, verb string) (out string, err error
 		return "", ErrUnavailable
 	}
 	if !stop {
+		if verb == "renew" {
+			if reply == "VWCTL1 renewal-pending\n" {
+				return reply, nil
+			}
+			return "", ErrUnavailable
+		}
+		if verb == "renewal" {
+			for _, status := range []string{"idle", "queued", "preparing", "prepared", "applying", "applied", "refused", "failed"} {
+				if reply == "VWCTL1 renewal-"+status+"\n" {
+					return reply, nil
+				}
+			}
+			return "", ErrUnavailable
+		}
 		if verb == "health" {
 			if validHealthReply(reply) {
 				return reply, nil

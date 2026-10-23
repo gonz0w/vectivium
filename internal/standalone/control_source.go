@@ -12,11 +12,14 @@ import (
 // Fixed local protocol. No argument, caller-supplied PID, path or command exists.
 type controlState struct {
 	sync.Mutex
-	phase    string
-	cancel   context.CancelFunc
-	stopping bool
-	end      time.Time
-	audit    *auditLog
+	phase        string
+	cancel       context.CancelFunc
+	stopping     bool
+	explicitStop bool
+	renewal      string
+	renewalEnd   time.Time
+	end          time.Time
+	audit        *auditLog
 }
 
 // One request window spans read and reply. After admission, only the fixed reply
@@ -53,6 +56,9 @@ func (c *controlState) set(phase string) {
 	case "starting", "owned-running", "retiring", "stopped", "failed", "uncertain":
 		if !c.stopping || phase != "owned-running" {
 			c.phase = phase
+			if phase == "owned-running" && c.renewal == "applying" {
+				c.renewal = "applied"
+			}
 		}
 	default:
 		c.phase = "uncertain"
@@ -90,7 +96,7 @@ func readControl(r io.Reader) (string, error) {
 		return "", ErrUnavailable
 	}
 	s := string(raw[:n])
-	if s != "VWCTL1 STATUS\n" && s != "VWCTL1 STOP\n" && s != "VWCTL1 HEALTH\n" {
+	if s != "VWCTL1 STATUS\n" && s != "VWCTL1 STOP\n" && s != "VWCTL1 HEALTH\n" && s != "VWCTL1 RENEW\n" && s != "VWCTL1 RENEWAL\n" {
 		return "", ErrUnavailable
 	}
 	return s, nil
@@ -108,13 +114,31 @@ func (c *controlState) reply(request string, uid, gid uint32) (string, error) {
 		return healthReply(phase, audit.health())
 	}
 	defer c.Unlock()
+	if request == "VWCTL1 RENEWAL\n" {
+		status := c.renewal
+		if status == "" {
+			status = "idle"
+		}
+		return "VWCTL1 renewal-" + status + "\n", nil
+	}
+	if request == "VWCTL1 RENEW\n" {
+		if c.phase != "owned-running" || c.stopping || c.renewal != "" {
+			return "", ErrUnavailable
+		}
+		c.renewal, c.renewalEnd = "queued", time.Now().Add(120*time.Second)
+		return "VWCTL1 renewal-pending\n", nil
+	}
 	if request == "VWCTL1 STOP\n" {
+		firstStop := !c.explicitStop
+		c.explicitStop = true
 		if !c.stopping {
 			c.stopping = true
 			c.end = time.Now().Add(4 * time.Second)
 			c.phase = "retiring"
-			c.cancel()
 		}
+		if firstStop {
+			c.cancel()
+		} // also cancel during internal renewal retirement
 		return "VWCTL1 retirement-pending\n", nil
 	}
 	if request != "VWCTL1 STATUS\n" {
@@ -141,4 +165,32 @@ func (c *controlState) retiring(end time.Time) {
 	if c.end.IsZero() || end.Before(c.end) {
 		c.end = end
 	}
+}
+
+// One maintenance request belongs to this actual service owner. Its pending
+// acknowledgement is never a completion or an authority accepted by another actor.
+func (c *controlState) takeRenewal() (time.Time, bool) {
+	c.Lock()
+	defer c.Unlock()
+	if c.renewal != "queued" || c.stopping {
+		return time.Time{}, false
+	}
+	c.renewal = "preparing"
+	return c.renewalEnd, true
+}
+func (c *controlState) renewalResult(status string) {
+	c.Lock()
+	defer c.Unlock()
+	c.renewal = status
+}
+func (c *controlState) renewalStart() bool {
+	c.Lock()
+	defer c.Unlock()
+	if c.explicitStop || c.renewal != "prepared" {
+		return false
+	}
+	// The former child's consuming wait and terminal journal are already spent.
+	// This is a new startup, not an extension of its retirement deadline.
+	c.stopping, c.end, c.phase, c.renewal = false, time.Time{}, "starting", "applying"
+	return true
 }

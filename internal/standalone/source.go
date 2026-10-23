@@ -410,6 +410,11 @@ func operateLoaded(ctx context.Context, action Action, b backend, r record) erro
 		b.quarantine()
 		return ErrUnavailable
 	}
+	if serveErr == nil && ctx.Err() == nil {
+		if renewal, ok := b.(renewalBackend); ok {
+			return renewal.completeRenewal(ctx, v)
+		}
+	}
 	if serveErr != nil {
 		// The durable failed outcome precedes the once-only recovery claim.
 		// Re-entering reads and validates the SAME current immutable generation.

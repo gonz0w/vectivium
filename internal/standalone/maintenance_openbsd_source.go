@@ -530,3 +530,115 @@ func (s *nativeStore) maintenanceSettled() error {
 	}
 	return nil
 }
+
+func (s *nativeStore) replacement(ctx context.Context, current *candidate) (*candidate, error) {
+	if ctx == nil || ctx.Err() != nil || !s.live() || current == nil || s.openMaintenance() != nil {
+		return nil, ErrUnavailable
+	}
+	raw, e := s.readFile(s.maintenance.config, "certificate.json", 65536)
+	if e != nil {
+		return nil, e
+	}
+	p, e := parseCertificatePolicy(raw, current.names)
+	if e != nil || p.Mode != "external" {
+		return nil, ErrUnavailable
+	}
+	public, e := s.readFile(s.maintenance.incoming, "public.pem", 81920)
+	if e != nil {
+		return nil, e
+	}
+	roots, e := s.readFile(s.maintenance.config, "frontend-roots.pem", 32768)
+	if e != nil {
+		return nil, e
+	}
+	return certificateReplacement(current, p, public, roots, time.Now())
+}
+
+// Called only from the original service-child loop, never the control goroutine.
+// The continuously owned writer saves and reads back before stop is admitted.
+func (s *nativeStore) prepareOwnedRenewal(ctx context.Context, current *candidate, o *nativeChild) {
+	if s.control == nil || o.preparation || !o.origin.IsZero() || o.reaped || o.sealed {
+		return
+	}
+	end, requested := s.control.takeRenewal()
+	if !requested {
+		return
+	}
+	s.end = end
+	if ctx.Err() != nil || !s.live() || !renewalCapacity(s.latest) || s.latest.current != current.id {
+		s.control.renewalResult("refused")
+		return
+	}
+	c, e := prepareRenewal(ctx, s, current)
+	if e != nil {
+		s.control.renewalResult("refused")
+		if s.uncertain {
+			s.control.renewalResult("failed")
+			o.uncertain = true
+			o.beginStop(time.Now(), time.Time{})
+		}
+		return
+	}
+	if ctx.Err() != nil || !s.live() {
+		s.control.renewalResult("refused")
+		return
+	}
+	// Preparation may take time. Observe the original child before admitting
+	// intentional retirement; cache a consumed exit event for the normal wait.
+	exited, pollErr := o.poll()
+	if pollErr != nil {
+		o.uncertain = true
+		o.beginStop(time.Now(), time.Time{})
+		s.control.renewalResult("failed")
+		return
+	}
+	if exited {
+		s.control.renewalResult("refused")
+		return
+	}
+	s.renewal = c
+	o.renewalStop = true
+	s.control.renewalResult("prepared")
+	o.beginStop(time.Now(), time.Time{})
+}
+func (s *nativeStore) completeRenewal(ctx context.Context, r record) error {
+	if s.renewal == nil {
+		return nil
+	}
+	c := s.renewal
+	s.renewal = nil // sole consumption, no later fallback/retry
+	if ctx.Err() != nil || !s.live() || s.process == nil || !s.process.reaped || !s.process.sealed || s.process.uncertain || s.process.queue == nil || s.process.queue.fd() >= 0 || s.control == nil || !s.control.renewalStart() {
+		return ErrUnavailable
+	}
+	s.end = time.Now().Add(4 * time.Second)
+	e := applyRenewal(ctx, s, r, c)
+	if e != nil {
+		s.control.renewalResult("failed")
+	} else {
+		s.control.renewalResult("applied")
+	}
+	return e
+}
+
+func (s *nativeStore) reserveReplacement(c *candidate) error {
+	if c == nil || !s.live() {
+		return ErrUnavailable
+	}
+	var st unix.Stat_t
+	e := unix.Fstatat(s.generations.fd(), c.id, &st, unix.AT_SYMLINK_NOFOLLOW)
+	if e == nil {
+		prior, e := s.read(c.id)
+		if e != nil || !sameCandidate(prior, c) {
+			return ErrUnavailable
+		}
+		return nil
+	}
+	if e != unix.ENOENT {
+		return ErrUnavailable
+	}
+	names, e := s.names(s.generations, maxGenerations+1)
+	if e != nil && e != io.EOF || len(names) >= maxGenerations {
+		return ErrUnavailable
+	}
+	return nil
+}
