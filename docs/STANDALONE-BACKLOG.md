@@ -21,6 +21,15 @@ root terminal holding a foreground supervisor. Unsupported platforms, conflictin
 installations, damaged ownership and uncertain prior processes require explicit
 operator attention; normal installation/service management does not.
 
+Source progress: fixed native source-package recipe/PLIST, protected roots and
+immutable state, existing control status/stop, bounded base audit and separate
+HEALTH, and initial setup enable/readback into the same foreground child owner
+are implemented behind unconditional operational refusal. The rc setup action
+backgrounds that original helper; no attached root terminal is required by this
+source flow. Package creation/installation/removal/preservation, real base-tool
+descendants,8.0 package/privilege/resource behavior, log retention, actual product
+health and reboot/traffic acceptance remain unrun. This is not a completed item.
+
 ## Certificate provisioning, renewal and recovery
 
 Tracked: [#23](https://github.com/gonz0w/vectivium/issues/23).

@@ -16,6 +16,7 @@ type controlState struct {
 	cancel   context.CancelFunc
 	stopping bool
 	end      time.Time
+	audit    *auditLog
 }
 
 // One request window spans read and reply. After admission, only the fixed reply
@@ -67,7 +68,7 @@ func readControl(r io.Reader) (string, error) {
 		return "", ErrUnavailable
 	}
 	s := string(raw[:n])
-	if s != "VWCTL1 STATUS\n" && s != "VWCTL1 STOP\n" {
+	if s != "VWCTL1 STATUS\n" && s != "VWCTL1 STOP\n" && s != "VWCTL1 HEALTH\n" {
 		return "", ErrUnavailable
 	}
 	return s, nil
@@ -75,10 +76,16 @@ func readControl(r io.Reader) (string, error) {
 
 func (c *controlState) reply(request string, uid, gid uint32) (string, error) {
 	c.Lock()
-	defer c.Unlock()
 	if uid != 0 || gid != 0 || c.cancel == nil {
+		c.Unlock()
 		return "", ErrUnavailable
 	}
+	if request == "VWCTL1 HEALTH\n" {
+		phase, audit := c.phase, c.audit
+		c.Unlock() // audit emission consults the control deadline: never nest C→A
+		return healthReply(phase, audit.health())
+	}
+	defer c.Unlock()
 	if request == "VWCTL1 STOP\n" {
 		if !c.stopping {
 			c.stopping = true

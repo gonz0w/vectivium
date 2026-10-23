@@ -45,6 +45,7 @@ type nativeStore struct {
 	process                                           *nativeChild
 	control                                           *controlState
 	endpoint                                          *nativeControl
+	audit                                             *auditLog
 }
 
 var nativeConstruction struct {
@@ -418,6 +419,9 @@ func (s *nativeStore) append(r record) error {
 		return e
 	}
 	s.latest = r
+	if r.phase == commissioned && s.audit != nil {
+		_ = s.audit.emit(auditCommissioned)
+	}
 	return nil
 }
 func (s *nativeStore) input() (*candidate, error) {

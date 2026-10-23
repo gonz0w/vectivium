@@ -18,8 +18,11 @@ const controlPath = "/var/run/vectivium/standalone/control.sock"
 // Native dispatcher is intentionally not linked to the public availability
 // gate. A future qualified helper main must exit after this one dispatch.
 func dispatchNativeServiceSource(ctx context.Context, verb string) (string, error) {
+	if ctx == nil || ctx.Err() != nil {
+		return "", ErrUnavailable
+	}
 	switch verb {
-	case "serve", "apply", "recover":
+	case "serve", "apply", "recover", "commission":
 		owned, stop := signal.NotifyContext(ctx, syscall.SIGTERM, syscall.SIGINT)
 		defer stop()
 		action := Start
@@ -29,17 +32,38 @@ func dispatchNativeServiceSource(ctx context.Context, verb string) (string, erro
 		if verb == "recover" {
 			action = Recover
 		}
-		return "", runServiceSource(owned, action)
+		return "", runServiceSource(owned, action, verb == "commission")
 	case "status":
-		return queryControlSource(ctx, false)
+		return queryControlSource(ctx, "status")
+	case "health":
+		return queryControlSource(ctx, "health")
 	case "stop":
-		return queryControlSource(ctx, true)
+		return queryControlSource(ctx, "stop")
 	case "install":
 		return "", runNativeSource(ctx, Install)
 	case "stage":
 		return "", runNativeSource(ctx, Stage)
+	case "inspect":
+		return "", inspectNativeSource(ctx)
 	}
 	return "", ErrUnavailable
+}
+
+func inspectNativeSource(ctx context.Context) (out error) {
+	s, e := openNativeStore(ctx, false)
+	if e != nil {
+		return ErrUnavailable
+	}
+	defer func() {
+		if s.close() != nil {
+			out = ErrUnavailable
+		}
+	}()
+	r, e := s.load()
+	if e != nil || !validRecord(r) || !certain(r) {
+		return ErrUnavailable
+	}
+	return nil
 }
 
 type controlStream struct {
@@ -220,8 +244,8 @@ func (s *nativeStore) retireEndpoint(c *nativeControl) error {
 // Dedicated helper-process body, currently unreachable from RunSource. It must
 // exit after return: final anchors and writer lock stay retained for kernel exit.
 // No reusable API promises to close the last lock after withdrawing its endpoint.
-func runServiceSource(parent context.Context, action Action) error {
-	if parent == nil || parent.Err() != nil || action != Start && action != Apply && action != Recover {
+func runServiceSource(parent context.Context, action Action, setup bool) error {
+	if parent == nil || parent.Err() != nil || action != Start && action != Apply && action != Recover || setup && action != Start {
 		return ErrUnavailable
 	}
 	ctx, cancel := context.WithCancel(parent)
@@ -230,7 +254,9 @@ func runServiceSource(parent context.Context, action Action) error {
 	if e != nil {
 		return ErrUnavailable
 	}
-	state := &controlState{phase: "starting", cancel: cancel}
+	audit := s.openAudit()
+	_ = audit.emit(auditStarting)
+	state := &controlState{phase: "starting", cancel: cancel, audit: audit}
 	s.control = state
 	c, e := s.controlEndpoint()
 	if e != nil {
@@ -245,7 +271,17 @@ func runServiceSource(parent context.Context, action Action) error {
 		}
 		joined <- known
 	}()
-	e = operate(ctx, action, s)
+	if setup {
+		_ = audit.emit(auditCommissioning)
+		e = commissionThenStart(ctx, s)
+	} else {
+		e = operate(ctx, action, s)
+	}
+	if e == nil {
+		_ = audit.emit(auditStopped)
+	} else {
+		_ = audit.emit(auditFailed)
+	}
 	finishControl()
 	remaining := time.Until(s.end)
 	if remaining <= 0 {
@@ -269,6 +305,10 @@ func runServiceSource(parent context.Context, action Action) error {
 	}
 	state.set("stopped")
 	s.terminal = true
+	if audit.close() != nil {
+		s.quarantine()
+		return ErrUnavailable
+	}
 	if s.retireEndpoint(c) != nil {
 		s.quarantine()
 		return ErrUnavailable
@@ -281,11 +321,19 @@ func runServiceSource(parent context.Context, action Action) error {
 // Uncalled root client. STOP success requires the pending acknowledgement AND
 // terminal protected inventory AND endpoint absence AND the original writer
 // lock. The one eight-second client window includes framing and helper exit.
-func queryControlSource(ctx context.Context, stop bool) (out string, err error) {
+func queryControlSource(ctx context.Context, verb string) (out string, err error) {
+	if verb != "status" && verb != "stop" && verb != "health" {
+		return "", ErrUnavailable
+	}
+	stop := verb == "stop"
 	if ctx == nil || ctx.Err() != nil || unix.Getuid() != 0 || unix.Geteuid() != 0 || unix.Getgid() != 0 || unix.Getegid() != 0 {
 		return "", ErrUnavailable
 	}
-	end := time.Now().Add(8 * time.Second)
+	window := time.Second
+	if stop {
+		window = 8 * time.Second
+	}
+	end := time.Now().Add(window)
 	if deadline, ok := ctx.Deadline(); ok && deadline.Before(end) {
 		end = deadline
 	}
@@ -344,6 +392,9 @@ func queryControlSource(ctx context.Context, stop bool) (out string, err error) 
 		return "", ErrUnavailable
 	}
 	request := "VWCTL1 STATUS\n"
+	if verb == "health" {
+		request = "VWCTL1 HEALTH\n"
+	}
 	if stop {
 		request = "VWCTL1 STOP\n"
 	}
@@ -369,6 +420,12 @@ func queryControlSource(ctx context.Context, stop bool) (out string, err error) 
 		return "", ErrUnavailable
 	}
 	if !stop {
+		if verb == "health" {
+			if validHealthReply(reply) {
+				return reply, nil
+			}
+			return "", ErrUnavailable
+		}
 		switch reply {
 		case "VWCTL1 starting\n", "VWCTL1 owned-running\n", "VWCTL1 retiring\n", "VWCTL1 stopped\n", "VWCTL1 failed\n", "VWCTL1 uncertain\n":
 			return reply, nil

@@ -265,3 +265,13 @@ design/implementation authority with focused pure/intercepted tests, scoped vet,
 cross-build and independent review. Actual package installation, rc enablement,
 root execution, control socket, credentials, native/service operation, deployment,
 security changes and historical disposal remain unapproved. Public entry refuses.
+
+The subsequent continuation includes fixed initial commissioning/enable/readback
+and same-owner startup, native source-package recipe, root-only HEALTH on the
+existing endpoint and bounded base sendsyslog events. It preserves the4s original
+preparation/retirement clocks, source-only public refusal and native gates. The
+owner also adopted Vectivium as a fourth Bootweave appliance alongside its
+independent package: one product codebase, optional Aeg integration, site-specific
+network/backend/domain/certificate input and unfinished update/recovery/health
+acceptance. No image, disk, credential, live rc/syslog/service/security operation
+or release/deployment is authorized by source development.

@@ -18,6 +18,9 @@ rc_check() {
 }
 rc_start() {
 	"${daemon}" serve >/dev/null 2>&1 &
+	vectivium_wait_owned
+}
+vectivium_wait_owned() {
 	# The helper owns its original child. This script never signals $! or
 	# guesses a PID after an uncertain start. Twelve fixed polls bound wait.
 	integer remaining=12
@@ -28,4 +31,12 @@ rc_start() {
 	done
 	return 1
 }
-rc_cmd "$1"
+case "$1" in
+setup)
+	# Fixed initial setup only; never retry initialization or clear ambiguity.
+	[[ "$(/usr/bin/id -u)" == 0 ]] || exit 1
+	"${daemon}" commission >/dev/null 2>&1 &
+	vectivium_wait_owned
+	;;
+*) rc_cmd "$1" ;;
+esac

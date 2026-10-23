@@ -73,7 +73,9 @@ no automatic fallback, full inventory and one original deadline. Native source
 cross-build/vet covers both selected architectures; it proves no actual socket,
 peer credentials, disk, child, rc behavior or service readiness.
 
-Exact OpenBSD8.0 HAProxy package/dependency/account compatibility, installation
-manifest, service commissioning and controlled stop-client completion remain
-explicit qualification/integration work. Keep release direction8.0 separate from
+The [commissioning/package/audit continuation](standalone-commission-source.md)
+adds actual source for setup, package staging, bounded events and separate HEALTH.
+Exact OpenBSD8.0 HAProxy package/dependency/account compatibility, native
+installation/setup and controlled stop-client completion remain qualification
+work. Keep release direction8.0 separate from
 historical7.9 evidence; do not invent artifact pins.

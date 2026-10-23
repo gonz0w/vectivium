@@ -25,7 +25,8 @@ type nativeChild struct {
 	queue                      *held
 	reaped, sealed, term, kill bool
 	stopClock
-	uncertain bool
+	uncertain   bool
+	preparation bool
 }
 
 func (s *nativeStore) validate(ctx context.Context, c *candidate) (bool, error) {
@@ -109,12 +110,56 @@ func validateMaterial(c *candidate) error {
 }
 
 func (s *nativeStore) runChild(ctx context.Context, c *candidate, validation bool) (bool, error) {
+	kind := ownedServe
+	if validation {
+		kind = ownedValidate
+	}
+	return s.runOwned(ctx, c, kind)
+}
+
+type ownedKind uint8
+
+const (
+	ownedValidate ownedKind = iota
+	ownedServe
+	ownedEnable
+	ownedEnabled
+)
+
+func (s *nativeStore) selected() record { return s.latest }
+func (s *nativeStore) enable(ctx context.Context) (bool, error) {
+	return s.runOwned(ctx, nil, ownedEnable)
+}
+func (s *nativeStore) enabled(ctx context.Context) (bool, error) {
+	return s.runOwned(ctx, nil, ownedEnabled)
+}
+
+// Four closed native commands share the original owner. No supplied argv/path,
+// PID, callback or public command runner exists.
+func (s *nativeStore) runOwned(ctx context.Context, c *candidate, kind ownedKind) (bool, error) {
 	if ctx == nil || ctx.Err() != nil || !s.live() || signal.Ignored(syscall.SIGCHLD) || s.process != nil && !s.process.reaped {
 		return true, ErrUnavailable
 	}
-	config, e := s.config(c)
-	if e != nil {
-		return true, e
+	validation := kind != ownedServe
+	var extras []*os.File
+	var flags []string
+	switch kind {
+	case ownedValidate, ownedServe:
+		config, e := s.config(c)
+		if e != nil {
+			return true, e
+		}
+		extras = []*os.File{config.file}
+		flags = []string{"/usr/local/sbin/haproxy", "-db", "-f", "/dev/fd/3"}
+		if kind == ownedValidate {
+			flags[1] = "-c"
+		}
+	case ownedEnable:
+		flags = []string{"/usr/sbin/rcctl", "enable", "vectivium"}
+	case ownedEnabled:
+		flags = []string{"/usr/sbin/rcctl", "get", "vectivium", "status"}
+	default:
+		return true, ErrUnavailable
 	}
 	qfd, e := unix.Kqueue()
 	if e != nil {
@@ -126,13 +171,13 @@ func (s *nativeStore) runChild(ctx context.Context, c *candidate, validation boo
 		s.quarantine()
 		return false, ErrUnavailable
 	}
-	flags := []string{"/usr/local/sbin/haproxy", "-db", "-f", "/dev/fd/3"}
-	if validation {
-		flags = []string{"/usr/local/sbin/haproxy", "-c", "-f", "/dev/fd/3"}
-	}
-	o := &nativeChild{store: s, queue: q, reaped: true}
+	o := &nativeChild{store: s, queue: q, reaped: true, preparation: validation}
 	s.process = o
-	o.cmd = &exec.Cmd{Path: "/usr/local/sbin/haproxy", Args: flags, ExtraFiles: []*os.File{config.file}, Env: []string{"PATH=/usr/bin:/bin:/usr/local/bin", "LANG=C", "LC_ALL=C", "TZ=UTC"}, Dir: "/"}
+	childPath := "PATH=/usr/bin:/bin:/usr/local/bin"
+	if kind == ownedEnable || kind == ownedEnabled {
+		childPath = "PATH=/usr/bin:/bin:/usr/sbin:/sbin"
+	}
+	o.cmd = &exec.Cmd{Path: flags[0], Args: flags, ExtraFiles: extras, Env: []string{childPath, "LANG=C", "LC_ALL=C", "TZ=UTC"}, Dir: "/"}
 	// Nil standard streams use owned /dev/null files, no Go copy goroutines,
 	// raw candidate diagnostics or credential/request output.
 	if !s.live() || ctx.Err() != nil {
@@ -153,6 +198,9 @@ func (s *nativeStore) runChild(ctx context.Context, c *candidate, validation boo
 	}
 	if !validation && s.control != nil && !o.uncertain {
 		s.control.set("owned-running")
+		if s.audit != nil {
+			_ = s.audit.emit(auditRunning)
+		}
 	}
 	for {
 		now := time.Now()
@@ -173,6 +221,9 @@ func (s *nativeStore) runChild(ctx context.Context, c *candidate, validation boo
 			}
 			if !o.term {
 				o.term = true
+				if !validation && s.audit != nil {
+					_ = s.audit.emit(auditRetiring)
+				}
 				if o.cmd.Process.Signal(syscall.SIGTERM) != nil {
 					o.uncertain = true
 				}

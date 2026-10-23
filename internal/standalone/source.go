@@ -158,6 +158,8 @@ const (
 	stopped
 	rejected
 	failed
+	enabling
+	commissioned
 )
 
 type record struct {
@@ -178,7 +180,7 @@ func identifier(s string) bool {
 	return true
 }
 func validRecord(r record) bool {
-	if r.seq == 0 || r.seq > maxJournal || r.phase < idle || r.phase > failed {
+	if r.seq == 0 || r.seq > maxJournal || r.phase < idle || r.phase > commissioned {
 		return false
 	}
 	for _, id := range []string{r.current, r.previous, r.staged} {
@@ -195,6 +197,8 @@ func validRecord(r record) bool {
 		return r.current != "" && r.staged == ""
 	case rejected:
 		return r.staged == ""
+	case enabling, commissioned:
+		return r.staged != "" && r.current == "" && r.previous == ""
 	}
 	return false
 }
@@ -228,7 +232,9 @@ func decode(raw []byte) (record, error) {
 	}
 	return r, nil
 }
-func certain(r record) bool { return r.phase != validating && r.phase != starting }
+func certain(r record) bool {
+	return r.phase != validating && r.phase != starting && r.phase != enabling
+}
 func transition(a, b record) bool {
 	if !validRecord(a) || !validRecord(b) || b.seq != a.seq+1 {
 		return false
@@ -238,6 +244,12 @@ func transition(a, b record) bool {
 	}
 	if a.phase == validating {
 		return b.current == a.current && b.previous == a.previous && (b.phase == staged && b.staged == a.staged || b.phase == rejected && b.staged == "")
+	}
+	if a.phase == staged && b.phase == enabling {
+		return a.current == "" && a.previous == "" && b.staged == a.staged
+	}
+	if a.phase == enabling && b.phase == commissioned {
+		return b.staged == a.staged
 	}
 	if a.phase == staged && b.phase == starting {
 		previous := a.previous
@@ -267,9 +279,17 @@ func operate(ctx context.Context, action Action, b backend) error {
 		return ErrUnavailable
 	}
 	r, err := b.load()
-	if err != nil || !validRecord(r) || !certain(r) {
+	if err != nil {
 		return ErrUnavailable
 	}
+	return operateLoaded(ctx, action, b, r)
+}
+
+func operateLoaded(ctx context.Context, action Action, b backend, r record) error {
+	if ctx == nil || ctx.Err() != nil || action < Install || action > Recover || !validRecord(r) || !certain(r) {
+		return ErrUnavailable
+	}
+	var err error
 	if action == Install {
 		if r.phase == idle {
 			return nil

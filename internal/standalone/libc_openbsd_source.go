@@ -19,9 +19,23 @@ func callLibc(fn, a1, a2, a3 uintptr) (r1, r2 uintptr, err syscall.Errno)
 func callLibc6(fn, a1, a2, a3, a4, a5, a6 uintptr) (r1, r2 uintptr, err syscall.Errno)
 
 var peerTrampoline, acceptTrampoline uintptr
+var auditTrampoline uintptr
 
 //go:cgo_import_dynamic standalone_getpeereid getpeereid "libc.so"
 //go:cgo_import_dynamic standalone_accept4 accept4 "libc.so"
+//go:cgo_import_dynamic standalone_sendsyslog sendsyslog "libc.so"
+
+func sendAudit(raw []byte) error {
+	if len(raw) < 1 || len(raw) > 64 {
+		return ErrUnavailable
+	}
+	_, _, e := callLibc(auditTrampoline, uintptr(unsafe.Pointer(&raw[0])), uintptr(len(raw)), 0)
+	runtime.KeepAlive(raw)
+	if e != 0 {
+		return e
+	}
+	return nil
+}
 
 func peerIdentity(fd int) (uid, gid uint32, err error) {
 	uid, gid = ^uint32(0), ^uint32(0)
