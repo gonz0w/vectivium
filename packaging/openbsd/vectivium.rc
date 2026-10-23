@@ -1,0 +1,31 @@
+#!/bin/ksh
+# Source only: helper entry remains refused pending native qualification.
+daemon="/usr/local/libexec/vectivium-supervisor"
+# shellcheck source=/dev/null
+. /etc/rc.d/rc.subr
+
+# Used by stock rc_cmd; no reload fallback is permitted.
+# shellcheck disable=SC2034
+rc_reload=NO
+rc_stop() {
+	# Completion checks the durable terminal history, endpoint absence and
+	# writer lock. Never use rc.subr's default process-pattern stop.
+	"${daemon}" stop >/dev/null 2>&1
+}
+rc_check() {
+	# Status is ownership, not traffic readiness. Exact running-state output.
+	[[ "$("${daemon}" status 2>/dev/null)" == 'VWCTL1 owned-running' ]]
+}
+rc_start() {
+	"${daemon}" serve >/dev/null 2>&1 &
+	# The helper owns its original child. This script never signals $! or
+	# guesses a PID after an uncertain start. Twelve fixed polls bound wait.
+	integer remaining=12
+	while (( remaining > 0 )); do
+		if rc_check; then return 0; fi
+		sleep 1
+		(( remaining -= 1 ))
+	done
+	return 1
+}
+rc_cmd "$1"

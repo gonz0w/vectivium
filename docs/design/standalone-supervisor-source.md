@@ -5,7 +5,9 @@ The MVP direction is approved conditionally on the required
 certificate import, stopped updates and explicit recovery are intermediate.
 This authorizes source preparation and portable/intercepted checks, not live
 installation/root execution, ports, credentials, deployment or security changes.
-Operational entry remains closed pending native qualification.
+Operational entry remains closed pending native qualification. The subsequent
+[package/service source design](standalone-service-source.md) extends this MVP's
+missing-root and local-control/rc scope; its source approval grants no live effect.
 
 ## One independent authority
 

@@ -1,0 +1,29 @@
+//go:build vectivium_standalone_source
+
+package main
+
+import (
+	"context"
+	"io"
+	"os"
+
+	"github.com/gonz0w/vectivium/internal/standalone"
+)
+
+func main() {
+	if len(os.Args) != 2 {
+		os.Exit(64)
+	}
+	switch os.Args[1] {
+	case "install", "stage", "serve", "apply", "recover", "status", "stop":
+		out, err := standalone.RunServiceSource(context.Background(), os.Args[1])
+		if err != nil {
+			os.Exit(77)
+		}
+		if _, err = io.WriteString(os.Stdout, out); err != nil {
+			os.Exit(74)
+		}
+	default:
+		os.Exit(64)
+	}
+}

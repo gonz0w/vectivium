@@ -43,6 +43,8 @@ type nativeStore struct {
 	latest                                            record
 	uncertain                                         bool
 	process                                           *nativeChild
+	control                                           *controlState
+	endpoint                                          *nativeControl
 }
 
 var nativeConstruction struct {
@@ -147,13 +149,17 @@ func (s *nativeStore) mkdir(parent *held, name string) (*held, error) {
 	return s.open(parent, name, true, 0700)
 }
 func openNativeStore(ctx context.Context, install bool) (s *nativeStore, err error) {
+	return openNativeStoreUntil(ctx, install, time.Now().Add(4*time.Second), false)
+}
+
+func openNativeStoreUntil(ctx context.Context, install bool, end time.Time, waitLock bool) (s *nativeStore, err error) {
 	nativeConstruction.Lock()
 	defer nativeConstruction.Unlock()
 	if nativeConstruction.attempted {
 		return nil, ErrUnavailable
 	}
 	nativeConstruction.attempted = true
-	s = &nativeStore{ctx: ctx, end: time.Now().Add(4 * time.Second)}
+	s = &nativeStore{ctx: ctx, end: end}
 	nativeConstruction.owner = s
 	complete := false
 	defer func() {
@@ -186,15 +192,21 @@ func openNativeStore(ctx context.Context, install bool) (s *nativeStore, err err
 	if e != nil {
 		return s, e
 	}
-	etc, e = s.open(etc, "vectivium", true, 0700)
+	protected := func(parent *held, name string) (*held, error) {
+		if install {
+			return s.directory(parent, name)
+		}
+		return s.open(parent, name, true, 0700)
+	}
+	etc, e = protected(etc, "vectivium")
 	if e != nil {
 		return s, e
 	}
-	etc, e = s.open(etc, "standalone", true, 0700)
+	etc, e = protected(etc, "standalone")
 	if e != nil {
 		return s, e
 	}
-	s.inputDir, e = s.open(etc, "input", true, 0700)
+	s.inputDir, e = protected(etc, "input")
 	if e != nil {
 		return s, e
 	}
@@ -203,7 +215,11 @@ func openNativeStore(ctx context.Context, install bool) (s *nativeStore, err err
 		name string
 		perm uint32
 	}{{"var", 0755}, {"db", 0755}, {"vectivium", 0700}} {
-		parent, e = s.open(parent, v.name, true, v.perm)
+		if install && v.name == "vectivium" {
+			parent, e = protected(parent, v.name)
+		} else {
+			parent, e = s.open(parent, v.name, true, v.perm)
+		}
 		if e != nil {
 			return s, e
 		}
@@ -243,7 +259,20 @@ func openNativeStore(ctx context.Context, install bool) (s *nativeStore, err err
 		return s, e
 	}
 	st, e = s.stat(s.lock)
-	if e != nil || st.Size != 0 || unix.Flock(s.lock.fd(), unix.LOCK_EX|unix.LOCK_NB) != nil || !s.name(s.state, s.lock, "writer.lock", st) {
+	if e != nil || st.Size != 0 {
+		return s, ErrUnavailable
+	}
+	for {
+		e = unix.Flock(s.lock.fd(), unix.LOCK_EX|unix.LOCK_NB)
+		if e == nil {
+			break
+		}
+		if !waitLock || e != unix.EWOULDBLOCK && e != unix.EAGAIN || !s.live() {
+			return s, ErrUnavailable
+		}
+		time.Sleep(time.Millisecond)
+	}
+	if !s.name(s.state, s.lock, "writer.lock", st) {
 		return s, ErrUnavailable
 	}
 	if install {

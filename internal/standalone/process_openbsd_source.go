@@ -151,6 +151,9 @@ func (s *nativeStore) runChild(ctx context.Context, c *candidate, validation boo
 		o.uncertain = true
 		o.beginStop(time.Now(), s.end)
 	}
+	if !validation && s.control != nil && !o.uncertain {
+		s.control.set("owned-running")
+	}
 	for {
 		now := time.Now()
 		if ctx.Err() != nil || validation && !now.Before(s.end) {
@@ -161,6 +164,9 @@ func (s *nativeStore) runChild(ctx context.Context, c *candidate, validation boo
 			o.beginStop(now, limit)
 		}
 		if !o.origin.IsZero() {
+			if !validation && s.control != nil {
+				s.control.retiring(o.end)
+			}
 			if !o.live(now) {
 				s.quarantine()
 				return false, ErrUnavailable
@@ -223,6 +229,12 @@ func (s *nativeStore) runChild(ctx context.Context, c *candidate, validation boo
 func (o *nativeChild) beginStop(now, limit time.Time) {
 	if o.sealed {
 		return
+	}
+	if o.store.control != nil {
+		end := o.store.control.deadline()
+		if !end.IsZero() && (limit.IsZero() || end.Before(limit)) {
+			limit = end
+		}
 	}
 	o.stopClock.begin(now, limit)
 }

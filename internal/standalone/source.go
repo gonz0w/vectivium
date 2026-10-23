@@ -31,6 +31,10 @@ const (
 // No caller switch, receipt, PID or test provider can enable this entry.
 func RunSource(context.Context, Action) error { return ErrUnavailable }
 
+// RunServiceSource keeps package/rc source unavailable until the independent
+// exact OpenBSD service qualification is accepted. No caller can enable it.
+func RunServiceSource(context.Context, string) (string, error) { return "", ErrUnavailable }
+
 const (
 	maxGenerations = 16
 	maxJournal     = 4096

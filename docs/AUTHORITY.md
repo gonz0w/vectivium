@@ -253,3 +253,15 @@ authorized. The public operational entry remains refused. No live installation,
 root execution, actual validator/service process, ports, credentials, deployment,
 security-setting change, new native campaign, cleanup or bypass of prior holds is
 authorized. Earlier unknown custody and historical failures remain unresolved.
+
+## Standalone package/service source — 2026-10-23
+
+The owner approved [OpenBSD package/service and local control source](design/standalone-service-source.md):
+automatic startup after completed commissioning, fixed protected installation and
+state, a root-only local stop/status endpoint and the existing original foreground
+HAProxy owner. No automatic crash-restart loop, default process-pattern stop,
+setuid, new account, TCP management or seamless reload is added. This is source
+design/implementation authority with focused pure/intercepted tests, scoped vet,
+cross-build and independent review. Actual package installation, rc enablement,
+root execution, control socket, credentials, native/service operation, deployment,
+security changes and historical disposal remain unapproved. Public entry refuses.
