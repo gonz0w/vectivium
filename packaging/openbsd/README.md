@@ -56,3 +56,10 @@ source/installer binding, current dependency closure, per-instance material,
 package preservation/removal, useful traffic health and automation acceptance
 remain required. Logging now has closed source events through base sendsyslog
 with explicit audit health; kernel acceptance is not durable log delivery.
+
+Bootweave's stock bootstrap uses the fixed `prepare-appliance` source verb,
+which initializes only fresh state through the actual Install owner, stages
+supplied configuration/material and enables future startup without
+starting the serving path. Interactive setup still uses `commission`. Both are
+unavailable pending qualification. Missing certificate material refuses stopped
+preparation; first-boot ACME commissioning is not yet a completed appliance path.

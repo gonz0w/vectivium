@@ -50,6 +50,14 @@ type nativeStore struct {
 	audit                                             *auditLog
 	maintenance                                       *nativeMaintenance
 	renewal                                           *candidate
+	certificatePolicy                                 *certificatePolicy
+	certificateChecked                                bool
+	certificatePolicyBytes, certificateRoots          []byte
+	renewalCheck                                      time.Time
+	activeExpiry                                      time.Time
+	acme                                              *nativeACME
+	initialACME                                       bool
+	acmeOrigin                                        time.Time
 }
 
 var nativeConstruction struct {
@@ -239,10 +247,19 @@ func openNativeStoreUntil(ctx context.Context, install bool, end time.Time, wait
 		if e != nil {
 			return s, e
 		}
-		if _, e = s.directory(maintenance, "incoming"); e != nil {
+		incoming, e := s.directory(maintenance, "incoming")
+		if e != nil {
 			return s, e
 		}
+		for _, name := range []string{"certificates", "updates"} {
+			if _, e = s.directory(incoming, name); e != nil {
+				return s, e
+			}
+		}
 		if _, e = s.directory(maintenance, "history"); e != nil {
+			return s, e
+		}
+		if _, e = s.directory(maintenance, "certificate-attempts"); e != nil {
 			return s, e
 		}
 		s.state, e = s.mkdir(parent, "standalone")
@@ -314,7 +331,10 @@ func openNativeStoreUntil(ctx context.Context, install bool, end time.Time, wait
 	return s, nil
 }
 func (s *nativeStore) readFile(parent *held, name string, limit int) ([]byte, error) {
-	f, e := s.open(parent, name, false, 0600)
+	return s.readMode(parent, name, limit, 0600)
+}
+func (s *nativeStore) readMode(parent *held, name string, limit int, mode uint32) ([]byte, error) {
+	f, e := s.open(parent, name, false, mode)
 	if e != nil {
 		return nil, e
 	}
@@ -340,7 +360,10 @@ func (s *nativeStore) readFile(parent *held, name string, limit int) ([]byte, er
 // A fresh directory stream is required for repeated same-owner inventory.
 // Reusing an earlier EOF offset is not evidence of an empty namespace.
 func (s *nativeStore) names(directory *held, limit int) ([]string, error) {
-	d, e := s.open(directory, ".", true, 0700)
+	return s.namesMode(directory, limit, 0700)
+}
+func (s *nativeStore) namesMode(directory *held, limit int, mode uint32) ([]string, error) {
+	d, e := s.open(directory, ".", true, mode)
 	if e != nil {
 		return nil, e
 	}
@@ -493,7 +516,11 @@ func (s *nativeStore) input() (*candidate, error) {
 	}
 	material := make(map[string][]byte, len(p))
 	inputNames, e := s.names(s.inputDir, 35)
-	if e != nil && e != io.EOF || len(inputNames) != len(p)+1 {
+	want := len(p) + 1
+	if s.initialACME {
+		want--
+	}
+	if e != nil && e != io.EOF || len(inputNames) != want {
 		return nil, ErrUnavailable
 	}
 	allowed := map[string]bool{"model.json": true}
@@ -501,11 +528,14 @@ func (s *nativeStore) input() (*candidate, error) {
 		allowed[name] = true
 	}
 	for _, name := range inputNames {
-		if !allowed[name] {
+		if !allowed[name] || s.initialACME && name == "public.pem" {
 			return nil, ErrUnavailable
 		}
 	}
 	for _, name := range p {
+		if s.initialACME && name == "public.pem" {
+			continue
+		}
 		limit := 32768
 		if name == "public.pem" {
 			limit = 81920
@@ -514,6 +544,21 @@ func (s *nativeStore) input() (*candidate, error) {
 		if e != nil {
 			return nil, e
 		}
+	}
+	if s.initialACME {
+		end, e := initialAcquisitionEnd(s.acmeOrigin, time.Now())
+		if e != nil || !s.live() {
+			return nil, ErrUnavailable
+		}
+		s.end = end // only the actual input/producer path may enter acquisition
+		material["public.pem"], e = produceACME(s.ctx, s, s.certificatePolicy, model)
+		if e != nil {
+			return nil, e
+		}
+		s.initialACME = false
+		// Acquisition is terminal before this distinct ordinary startup clock.
+		// Crypto, immutable staging, validation, enable/readback and birth share it.
+		s.end = time.Now().Add(4 * time.Second)
 	}
 	return prepare(model, material)
 }
@@ -533,6 +578,9 @@ func (s *nativeStore) save(c *candidate) error {
 		return nil
 	}
 	if err != unix.ENOENT {
+		return ErrUnavailable
+	}
+	if s.generationRoom(c, maintenanceReserve) != nil {
 		return ErrUnavailable
 	}
 	// A fresh directory stream avoids trusting an earlier inventory offset.
@@ -559,6 +607,10 @@ func (s *nativeStore) save(c *candidate) error {
 		}
 	}
 	if !s.live() || unix.Fsync(gen.fd()) != nil || unix.Fsync(s.generations.fd()) != nil {
+		s.quarantine()
+		return ErrUnavailable
+	}
+	if gen.close() != nil || d.close() != nil {
 		s.quarantine()
 		return ErrUnavailable
 	}
@@ -608,6 +660,10 @@ func (s *nativeStore) read(id string) (*candidate, error) {
 			return nil, ErrUnavailable
 		}
 	}
+	if gen.close() != nil {
+		s.quarantine()
+		return nil, ErrUnavailable
+	}
 	return c, nil
 }
 func (s *nativeStore) config(c *candidate) (*held, error) {
@@ -638,7 +694,7 @@ func (s *nativeStore) config(c *candidate) (*held, error) {
 	return f, nil
 }
 func (s *nativeStore) close() error {
-	if s.uncertain || s.process != nil && !s.process.reaped {
+	if s.uncertain || s.process != nil && !s.process.reaped || s.acme != nil && !s.acme.terminal() {
 		return ErrUnavailable
 	}
 	for i := len(s.files) - 1; i >= 0; i-- {

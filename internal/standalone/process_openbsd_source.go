@@ -28,6 +28,7 @@ type nativeChild struct {
 	uncertain                 bool
 	preparation               bool
 	exitObserved, renewalStop bool
+	policyStop                bool
 }
 
 func (s *nativeStore) validate(ctx context.Context, c *candidate) (bool, error) {
@@ -45,6 +46,9 @@ func (s *nativeStore) serve(ctx context.Context, c *candidate) (bool, error) {
 		return true, ErrUnavailable
 	}
 	known, e := s.runChild(ctx, c, false)
+	if known && s.process != nil && s.process.policyStop && ctx.Err() == nil && !s.uncertain {
+		return true, errPolicyWithdrawal
+	}
 	// An unrequested clean exit is also a service failure, not a stop request.
 	if known && s.renewal != nil && s.process.renewalStop && ctx.Err() == nil && !s.uncertain {
 		return true, nil // known intentional renewal retirement, not an incident
@@ -194,7 +198,7 @@ func (s *nativeStore) runOwned(ctx context.Context, c *candidate, kind ownedKind
 		}
 		flags = []string{"/usr/sbin/pkg_add", "-I", "-r"}
 		for _, p := range m.validated.Packages {
-			flags = append(flags, "/var/db/vectivium/maintenance/incoming/"+p.Name)
+			flags = append(flags, "/var/db/vectivium/maintenance/incoming/updates/"+p.Name)
 		}
 	default:
 		return true, ErrUnavailable
@@ -217,7 +221,7 @@ func (s *nativeStore) runOwned(ctx context.Context, c *candidate, kind ownedKind
 	}
 	o.cmd = &exec.Cmd{Path: flags[0], Args: flags, ExtraFiles: extras, Env: []string{childPath, "LANG=C", "LC_ALL=C", "TZ=UTC"}, Dir: "/"}
 	if kind == ownedPackageUpdate {
-		o.cmd.Env = append(o.cmd.Env, "PKG_PATH=/var/db/vectivium/maintenance/incoming")
+		o.cmd.Env = append(o.cmd.Env, "PKG_PATH=/var/db/vectivium/maintenance/incoming/updates")
 	}
 	// Nil standard streams use owned /dev/null files, no Go copy goroutines,
 	// raw candidate diagnostics or credential/request output.
@@ -245,6 +249,7 @@ func (s *nativeStore) runOwned(ctx context.Context, c *candidate, kind ownedKind
 		o.beginStop(time.Now(), commandEnd)
 	}
 	if !validation && s.control != nil && !o.uncertain {
+		s.renewalCheck = time.Time{}
 		s.control.set("owned-running")
 		if s.audit != nil {
 			_ = s.audit.emit(auditRunning)
@@ -252,6 +257,7 @@ func (s *nativeStore) runOwned(ctx context.Context, c *candidate, kind ownedKind
 	}
 	for {
 		if !validation {
+			s.scheduleOwnedRenewal(c, o)
 			s.prepareOwnedRenewal(ctx, c, o)
 		}
 		now := time.Now()
@@ -339,6 +345,40 @@ func (s *nativeStore) runOwned(ctx context.Context, c *candidate, kind ownedKind
 			return true, nil
 		}
 		time.Sleep(10 * time.Millisecond)
+	}
+}
+
+// Runs in the original service loop; there is no timer goroutine, second root
+// writer or credential exposure. Time/policy come from the admitted current
+// snapshot. Missing optional policy preserves manually provisioned operation.
+func (s *nativeStore) scheduleOwnedRenewal(c *candidate, o *nativeChild) {
+	now := time.Now()
+	if s.certificatePolicy == nil || s.control == nil || !o.origin.IsZero() || o.sealed || now.Before(s.renewalCheck) {
+		return
+	}
+	s.renewalCheck = now.Add(time.Hour) // failed preparation cannot busy-loop
+	pair, e := tls.X509KeyPair(c.files["public.pem"], c.files["public.pem"])
+	if e != nil || len(pair.Certificate) == 0 {
+		o.policyStop = true
+		o.beginStop(now, time.Time{})
+		return
+	}
+	leaf, e := x509.ParseCertificate(pair.Certificate[0])
+	if e != nil {
+		o.policyStop = true
+		o.beginStop(now, time.Time{})
+		return
+	}
+	s.activeExpiry = leaf.NotAfter
+	due, next, e := renewalSchedule(leaf, now)
+	if e != nil {
+		o.policyStop = true
+		o.beginStop(now, time.Time{}) // expired current material cannot run forever
+		return
+	}
+	s.renewalCheck = next
+	if due {
+		s.control.scheduledRenewal(now)
 	}
 }
 func (o *nativeChild) beginStop(now, limit time.Time) {

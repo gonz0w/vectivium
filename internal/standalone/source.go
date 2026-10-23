@@ -17,6 +17,10 @@ import (
 
 var ErrUnavailable = errors.New("standalone lifecycle unavailable")
 
+// A known policy withdrawal is terminal but is not an unexpected crash or a
+// reason to spend the persisted same-generation recovery allowance.
+var errPolicyWithdrawal = errors.New("current material withdrawn")
+
 type Action uint8
 
 const (
@@ -400,7 +404,7 @@ func operateLoaded(ctx context.Context, action Action, b backend, r record) erro
 	}
 	v = r
 	v.phase = stopped
-	if serveErr != nil {
+	if serveErr != nil && serveErr != errPolicyWithdrawal {
 		v.phase = failed
 	}
 	// A terminal record must persist even after normal cancellation; no new
@@ -408,6 +412,9 @@ func operateLoaded(ctx context.Context, action Action, b backend, r record) erro
 	v.seq = r.seq + 1
 	if !transition(r, v) || b.append(v) != nil {
 		b.quarantine()
+		return ErrUnavailable
+	}
+	if serveErr == errPolicyWithdrawal {
 		return ErrUnavailable
 	}
 	if serveErr == nil && ctx.Err() == nil {

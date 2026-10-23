@@ -24,18 +24,22 @@ func TestCertificatePolicyExplicitIssuerAndFixedClientConfiguration(t *testing.T
 	if e != nil {
 		t.Fatal(e)
 	}
-	if _, e = external.acmeConfiguration(); e == nil {
+	if _, e = external.acmeConfiguration([]byte(modelInput), 1); e == nil {
 		t.Fatal("external enrolled")
 	}
 	p, e := parseCertificatePolicy(policyJSON(t, "acme-http-01", "https://ca.example.test/directory"), names)
 	if e != nil {
 		t.Fatal(e)
 	}
-	raw, e := p.acmeConfiguration()
-	if e != nil || !strings.Contains(string(raw), `api url "https://ca.example.test/directory"`) || !strings.Contains(string(raw), `account key "/etc/vectivium/standalone/maintenance/account.pem"`) || strings.Contains(string(raw), "lets") {
+	files, e := p.acmeConfiguration([]byte(modelInput), 1)
+	if e != nil {
+		t.Fatal(e)
+	}
+	raw := files.client
+	if !strings.Contains(string(raw), `api url "https://ca.example.test/directory"`) || !strings.Contains(string(raw), `account key "/etc/vectivium/standalone/maintenance/account.pem"`) || strings.Contains(string(raw), "lets") {
 		t.Fatal("implicit issuer or path")
 	}
-	if !strings.Contains(string(raw), `challengedir "/var/www/vectivium-acme"`) || strings.Contains(string(raw), `challengedir "/var/www/acme"`) {
+	if !strings.Contains(string(raw), `challengedir "/var/db/vectivium/maintenance/certificate-attempts/01/public/challenges"`) || strings.Contains(string(raw), `challengedir "/var/www/acme"`) {
 		t.Fatal("shared implicit challenge directory")
 	}
 	for _, issuer := range []string{"", "http://ca.example.test/", "https://user@ca.example.test/", "https://ca.example.test/?alternate=yes", "https://ca.example.test/\n}\ninclude \"x\""} {

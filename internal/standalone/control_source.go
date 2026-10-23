@@ -18,6 +18,7 @@ type controlState struct {
 	explicitStop bool
 	renewal      string
 	renewalEnd   time.Time
+	renewalCount int
 	end          time.Time
 	audit        *auditLog
 }
@@ -122,10 +123,9 @@ func (c *controlState) reply(request string, uid, gid uint32) (string, error) {
 		return "VWCTL1 renewal-" + status + "\n", nil
 	}
 	if request == "VWCTL1 RENEW\n" {
-		if c.phase != "owned-running" || c.stopping || c.renewal != "" {
+		if !c.queueRenewal(time.Now()) {
 			return "", ErrUnavailable
 		}
-		c.renewal, c.renewalEnd = "queued", time.Now().Add(120*time.Second)
 		return "VWCTL1 renewal-pending\n", nil
 	}
 	if request == "VWCTL1 STOP\n" {
@@ -149,6 +149,28 @@ func (c *controlState) reply(request string, uid, gid uint32) (string, error) {
 		return "VWCTL1 " + c.phase + "\n", nil
 	}
 	return "", ErrUnavailable
+}
+
+// Called with the control mutex held. Both scheduled and explicit requests use
+// the same finite admission; a terminal result can be replaced, a pending one
+// cannot. Persistent generation/ACME inventories separately bound durable work.
+func (c *controlState) queueRenewal(now time.Time) bool {
+	if c.phase != "owned-running" || c.stopping || c.explicitStop || c.renewalCount >= maxGenerations {
+		return false
+	}
+	switch c.renewal {
+	case "", "refused", "applied":
+	default:
+		return false
+	}
+	c.renewalCount++
+	c.renewal, c.renewalEnd = "queued", now.Add(120*time.Second)
+	return true
+}
+func (c *controlState) scheduledRenewal(now time.Time) bool {
+	c.Lock()
+	defer c.Unlock()
+	return c.queueRenewal(now)
 }
 
 func (c *controlState) deadline() time.Time {

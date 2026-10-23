@@ -19,12 +19,13 @@ import (
 )
 
 type nativeMaintenance struct {
-	config, incoming, history *held
-	key, signature, manifest  *held
-	packages                  []*held
-	validated                 *releaseManifest
-	attempt                   *held
-	policy                    []byte
+	config, incoming, certificates, history *held
+	attempts                                *held
+	key, signature, manifest                *held
+	packages                                []*held
+	validated                               *releaseManifest
+	attempt                                 *held
+	policy                                  []byte
 }
 
 // Same actual protected-root/writer owner as ordinary standalone operations.
@@ -76,7 +77,7 @@ func maintainWithStore(ctx context.Context, s *nativeStore, update bool) error {
 	if p.Mode != "external" {
 		return ErrUnavailable
 	}
-	public, e := s.readFile(s.maintenance.incoming, "public.pem", 81920)
+	public, e := s.externalCertificate()
 	if e != nil {
 		return ErrUnavailable
 	}
@@ -115,45 +116,72 @@ func (s *nativeStore) stoppedEndpointAbsent() error {
 // Optional explicit maintenance trust applies to ordinary startup/recovery too.
 // Absence leaves the existing manually commissioned mode; a present invalid
 // policy never falls back to ambient roots or prior material.
-func (s *nativeStore) checkCertificatePolicy(c *candidate) error {
-	if c == nil || !s.live() {
-		return ErrUnavailable
+// Read current protected trust at each material admission. Existing helpers
+// freeze its meaning: a changed/added/removed policy refuses, never hot reloads.
+func (s *nativeStore) readCertificateTrust() (raw, roots []byte, out error) {
+	if !s.live() {
+		return nil, nil, ErrUnavailable
 	}
-	p := s.root
+	var opened []*held
+	defer func() {
+		for i := len(opened) - 1; i >= 0; i-- {
+			if opened[i].close() != nil {
+				s.quarantine()
+				out = ErrUnavailable
+			}
+		}
+	}()
+	parent := s.root
 	for _, part := range []struct {
 		name string
 		mode uint32
 	}{{"etc", 0755}, {"vectivium", 0700}, {"standalone", 0700}} {
-		next, e := s.open(p, part.name, true, part.mode)
+		next, e := s.open(parent, part.name, true, part.mode)
 		if e != nil {
-			return e
+			return nil, nil, e
 		}
-		p = next
+		opened = append(opened, next)
+		parent = next
 	}
 	var st unix.Stat_t
-	if e := unix.Fstatat(p.fd(), "maintenance", &st, unix.AT_SYMLINK_NOFOLLOW); e == unix.ENOENT {
-		return nil
+	if e := unix.Fstatat(parent.fd(), "maintenance", &st, unix.AT_SYMLINK_NOFOLLOW); e == unix.ENOENT {
+		return nil, nil, nil
 	} else if e != nil {
-		return ErrUnavailable
+		return nil, nil, ErrUnavailable
 	}
-	config, e := s.open(p, "maintenance", true, 0700)
+	config, e := s.open(parent, "maintenance", true, 0700)
 	if e != nil {
-		return e
+		return nil, nil, e
 	}
+	opened = append(opened, config)
 	if e := unix.Fstatat(config.fd(), "certificate.json", &st, unix.AT_SYMLINK_NOFOLLOW); e == unix.ENOENT {
-		return nil
+		return nil, nil, nil
 	} else if e != nil {
+		return nil, nil, ErrUnavailable
+	}
+	raw, e = s.readFile(config, "certificate.json", 65536)
+	if e != nil {
+		return nil, nil, e
+	}
+	roots, e = s.readFile(config, "frontend-roots.pem", 32768)
+	return raw, roots, e
+}
+func (s *nativeStore) checkCertificatePolicy(c *candidate) error {
+	if c == nil || !s.live() {
 		return ErrUnavailable
 	}
-	raw, e := s.readFile(config, "certificate.json", 65536)
+	raw, roots, e := s.readCertificateTrust()
 	if e != nil {
 		return e
+	}
+	if s.certificateChecked && (!bytes.Equal(raw, s.certificatePolicyBytes) || !bytes.Equal(roots, s.certificateRoots)) {
+		return ErrUnavailable
+	}
+	if len(raw) == 0 {
+		s.certificateChecked = true
+		return nil
 	}
 	policy, e := parseCertificatePolicy(raw, c.names)
-	if e != nil {
-		return e
-	}
-	roots, e := s.readFile(config, "frontend-roots.pem", 32768)
 	if e != nil {
 		return e
 	}
@@ -161,12 +189,17 @@ func (s *nativeStore) checkCertificatePolicy(c *candidate) error {
 	if e != nil || !sameCandidate(c, verified) {
 		return ErrUnavailable
 	}
+	s.certificatePolicy, s.certificatePolicyBytes, s.certificateRoots = policy, bytes.Clone(raw), bytes.Clone(roots)
+	s.certificateChecked = true
 	return nil
 }
 
 func (s *nativeStore) openMaintenance() error {
-	if s.maintenance != nil || !s.live() {
+	if !s.live() {
 		return ErrUnavailable
+	}
+	if s.maintenance != nil {
+		return nil
 	}
 	etc, e := s.open(s.root, "etc", true, 0755)
 	if e != nil {
@@ -180,7 +213,6 @@ func (s *nativeStore) openMaintenance() error {
 		}
 	}
 	m := &nativeMaintenance{config: p}
-	s.maintenance = m
 	p = s.root
 	for _, n := range []string{"var", "db", "vectivium", "maintenance"} {
 		mode := uint32(0755)
@@ -192,11 +224,31 @@ func (s *nativeStore) openMaintenance() error {
 			return e
 		}
 	}
-	m.incoming, e = s.open(p, "incoming", true, 0700)
+	incoming, e := s.open(p, "incoming", true, 0700)
+	if e != nil {
+		return e
+	}
+	names, e := s.names(incoming, 3)
+	sort.Strings(names)
+	if e != nil && e != io.EOF || fmt.Sprint(names) != "[certificates updates]" {
+		return ErrUnavailable
+	}
+	m.incoming, e = s.open(incoming, "updates", true, 0700)
+	if e != nil {
+		return e
+	}
+	m.certificates, e = s.open(incoming, "certificates", true, 0700)
 	if e != nil {
 		return e
 	}
 	m.history, e = s.open(p, "history", true, 0700)
+	if e != nil {
+		return e
+	}
+	m.attempts, e = s.open(p, "certificate-attempts", true, 0700)
+	if e == nil {
+		s.maintenance = m
+	}
 	return e
 }
 
@@ -338,8 +390,43 @@ func (s *nativeStore) updateIntent(r *releaseManifest) error {
 	if e != nil || n != int(st.Size) {
 		return ErrUnavailable
 	}
-	_, e = s.writeNew(d, "intent", []byte(digest(raw[:st.Size])+"\n"))
+	if _, e = s.writeNew(d, "intent", []byte(digest(raw[:st.Size])+"\n")); e != nil {
+		return e
+	}
+	// Preserve the exact already-authenticated release material before package
+	// effects. A future new helper can reauthenticate; a completion digest alone
+	// cannot reconstruct it after incoming delivery changes.
+	if _, e = s.writeNew(d, "manifest.json", raw[:st.Size]); e != nil {
+		return e
+	}
+	for _, entry := range []struct {
+		name  string
+		file  *held
+		limit int
+	}{{"manifest.sig", m.signature, 16384}, {"release.pub", m.key, 8192}} {
+		value, e := s.copyHeld(entry.file, entry.limit)
+		if e != nil {
+			return e
+		}
+		if _, e = s.writeNew(d, entry.name, value); e != nil {
+			return e
+		}
+	}
+	_, e = s.writeNew(d, "pin.sha256", []byte(digest(m.policy)+"\n"))
 	return e
+}
+func (s *nativeStore) copyHeld(f *held, limit int) ([]byte, error) {
+	st, e := s.stat(f)
+	if e != nil || st.Size < 1 || st.Size > int64(limit) {
+		return nil, ErrUnavailable
+	}
+	raw := make([]byte, int(st.Size))
+	n, e := f.file.ReadAt(raw, 0)
+	after, se := s.stat(f)
+	if e != nil || n != len(raw) || se != nil || !sameStat(st, after) {
+		return nil, ErrUnavailable
+	}
+	return raw, nil
 }
 func (s *nativeStore) installRelease(ctx context.Context, r *releaseManifest) (bool, error) {
 	if s.maintenance == nil || r != s.maintenance.validated || s.maintenance.attempt == nil || !s.releaseCurrent(r) {
@@ -474,12 +561,26 @@ func (s *nativeStore) maintenanceHistory(history *held, reserve bool) (uint64, e
 		if e != nil || !bytes.Equal(intent, complete) {
 			return 0, ErrUnavailable
 		}
-		entries, e := d.file.Readdirnames(3)
-		if e != nil && e != io.EOF || len(entries) != 2 {
+		manifest, e := s.readFile(d, "manifest.json", 65536)
+		if e != nil || digest(manifest) != string(intent[:64]) {
+			return 0, ErrUnavailable
+		}
+		pin, e := s.readFile(d, "pin.sha256", 65)
+		if e != nil || len(pin) != 65 || pin[64] != '\n' || !identifier(string(pin[:64])) {
+			return 0, ErrUnavailable
+		}
+		if _, e = s.readFile(d, "manifest.sig", 16384); e != nil {
+			return 0, e
+		}
+		if _, e = s.readFile(d, "release.pub", 8192); e != nil {
+			return 0, e
+		}
+		entries, e := d.file.Readdirnames(7)
+		if e != nil && e != io.EOF || len(entries) != 6 {
 			return 0, ErrUnavailable
 		}
 		sort.Strings(entries)
-		if fmt.Sprint(entries) != "[complete intent]" {
+		if fmt.Sprint(entries) != "[complete intent manifest.json manifest.sig pin.sha256 release.pub]" {
 			return 0, ErrUnavailable
 		}
 		if d.close() != nil {
@@ -516,6 +617,17 @@ func (s *nativeStore) maintenanceSettled() error {
 	if e != nil {
 		return e
 	}
+	attempts, e := s.open(m, "certificate-attempts", true, 0700)
+	if e != nil {
+		return e
+	}
+	if _, e = s.acmeHistory(attempts); e != nil {
+		return e
+	}
+	if attempts.close() != nil {
+		s.quarantine()
+		return ErrUnavailable
+	}
 	history, e := s.open(m, "history", true, 0700)
 	if e != nil {
 		return e
@@ -535,23 +647,33 @@ func (s *nativeStore) replacement(ctx context.Context, current *candidate) (*can
 	if ctx == nil || ctx.Err() != nil || !s.live() || current == nil || s.openMaintenance() != nil {
 		return nil, ErrUnavailable
 	}
-	raw, e := s.readFile(s.maintenance.config, "certificate.json", 65536)
-	if e != nil {
-		return nil, e
-	}
-	p, e := parseCertificatePolicy(raw, current.names)
-	if e != nil || p.Mode != "external" {
+	// Current protected bytes must still equal this helper's startup trust.
+	raw, roots, e := s.readCertificateTrust()
+	if e != nil || !s.certificateChecked || !bytes.Equal(raw, s.certificatePolicyBytes) || !bytes.Equal(roots, s.certificateRoots) {
 		return nil, ErrUnavailable
 	}
-	public, e := s.readFile(s.maintenance.incoming, "public.pem", 81920)
+	p, e := parseCertificatePolicy(s.certificatePolicyBytes, current.names)
+	if e != nil {
+		return nil, ErrUnavailable
+	}
+	var public []byte
+	if p.Mode == "acme-http-01" {
+		public, e = produceACME(ctx, s, p, current.files["model.json"])
+	} else {
+		public, e = s.externalCertificate()
+	}
 	if e != nil {
 		return nil, e
 	}
-	roots, e := s.readFile(s.maintenance.config, "frontend-roots.pem", 32768)
-	if e != nil {
-		return nil, e
+	return certificateReplacement(current, p, public, s.certificateRoots, time.Now())
+}
+
+func (s *nativeStore) externalCertificate() ([]byte, error) {
+	names, e := s.names(s.maintenance.certificates, 2)
+	if e != nil && e != io.EOF || fmt.Sprint(names) != "[public.pem]" {
+		return nil, ErrUnavailable
 	}
-	return certificateReplacement(current, p, public, roots, time.Now())
+	return s.readFile(s.maintenance.certificates, "public.pem", 81920)
 }
 
 // Called only from the original service-child loop, never the control goroutine.
@@ -563,6 +685,9 @@ func (s *nativeStore) prepareOwnedRenewal(ctx context.Context, current *candidat
 	end, requested := s.control.takeRenewal()
 	if !requested {
 		return
+	}
+	if !s.activeExpiry.IsZero() && s.activeExpiry.Before(end) {
+		end = s.activeExpiry
 	}
 	s.end = end
 	if ctx.Err() != nil || !s.live() || !renewalCapacity(s.latest) || s.latest.current != current.id {
@@ -636,8 +761,37 @@ func (s *nativeStore) reserveReplacement(c *candidate) error {
 	if e != unix.ENOENT {
 		return ErrUnavailable
 	}
+	if s.generationRoom(c, maintenanceReserve) != nil {
+		return ErrUnavailable
+	}
 	names, e := s.names(s.generations, maxGenerations+1)
 	if e != nil && e != io.EOF || len(names) >= maxGenerations {
+		return ErrUnavailable
+	}
+	return nil
+}
+
+func (s *nativeStore) generationRoom(next *candidate, reserve int64) error {
+	names, e := s.names(s.generations, maxGenerations+1)
+	if e != nil && e != io.EOF || len(names) > maxGenerations {
+		return ErrUnavailable
+	}
+	used := reserve
+	for _, id := range names {
+		c, e := s.read(id)
+		if e != nil {
+			return e
+		}
+		for _, raw := range c.files {
+			used += int64(len(raw))
+		}
+	}
+	if next != nil {
+		for _, raw := range next.files {
+			used += int64(len(raw))
+		}
+	}
+	if used > int64(maxGenerations*maxSnapshot) {
 		return ErrUnavailable
 	}
 	return nil

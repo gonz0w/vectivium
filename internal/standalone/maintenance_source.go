@@ -11,7 +11,6 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"encoding/pem"
-	"fmt"
 	"io"
 	"net/url"
 	"regexp"
@@ -70,6 +69,29 @@ var localPackage = regexp.MustCompile(`^[a-zA-Z0-9][a-zA-Z0-9+_.-]*\.tgz$`)
 var domainName = regexp.MustCompile(`^[a-z0-9]([a-z0-9.-]*[a-z0-9])?$`)
 
 func digest(raw []byte) string { v := sha256.Sum256(raw); return hex.EncodeToString(v[:]) }
+
+// Called only after cryptographic startup admission. This computes scheduling,
+// never certificate validity or authority. Keep the base client's renewal
+// threshold and inspect again at most an hour later (or at expiry if earlier).
+func renewalSchedule(leaf *x509.Certificate, now time.Time) (due bool, next time.Time, err error) {
+	if leaf == nil || !leaf.NotAfter.After(leaf.NotBefore) || now.Before(leaf.NotBefore) || !now.Before(leaf.NotAfter) {
+		return false, time.Time{}, ErrUnavailable
+	}
+	lifetime := leaf.NotAfter.Sub(leaf.NotBefore)
+	remaining := lifetime / 3
+	if lifetime <= 10*24*time.Hour {
+		remaining = lifetime / 2
+	}
+	threshold := leaf.NotAfter.Add(-remaining)
+	next = now.Add(time.Hour)
+	if threshold.After(now) && threshold.Before(next) {
+		next = threshold
+	}
+	if leaf.NotAfter.Before(next) {
+		next = leaf.NotAfter
+	}
+	return !now.Before(threshold), next, nil
+}
 
 // The three small closed schemas reject duplicate/case-aliased keys and nulls;
 // unlike encoding/json's struct decoder alone they cannot hide a second policy.
@@ -190,18 +212,8 @@ func parseCertificatePolicy(raw []byte, names []string) (*certificatePolicy, err
 // Generates the real base-client configuration; no enrollment/key-generation
 // operation is run here. Dedicated HTTP-01 owner and private account admission
 // remain required before the optional acquisition action may be enabled.
-func (p *certificatePolicy) acmeConfiguration() ([]byte, error) {
-	if p == nil || p.Mode != "acme-http-01" || len(p.Domains) == 0 {
-		return nil, ErrUnavailable
-	}
-	text := fmt.Sprintf("authority vectivium {\n api url \"%s\"\n account key \"/etc/vectivium/standalone/maintenance/account.pem\"\n}\n", p.IssuerDirectory)
-	text += fmt.Sprintf("domain %s {\n", p.Domains[0])
-	if len(p.Domains) > 1 {
-		text += " alternative names { " + strings.Join(p.Domains[1:], " ") + " }\n"
-	}
-	text += " domain key \"/etc/vectivium/standalone/maintenance/domain.pem\"\n domain full chain certificate \"/etc/vectivium/standalone/maintenance/chain.pem\"\n challengedir \"/var/www/vectivium-acme\"\n sign with vectivium\n}\n"
-	return []byte(text), nil
-}
+// Configuration is generated together with the fixed, retained attempt path in
+// acme_source.go. There is no shared output file to overwrite or .1 to reclaim.
 
 // Rebuild only the public material of the actual immutable current snapshot.
 // Root trust is explicit, not the last certificate in the supplied chain.

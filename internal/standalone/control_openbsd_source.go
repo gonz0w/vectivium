@@ -53,10 +53,32 @@ func dispatchNativeServiceSource(ctx context.Context, verb string) (string, erro
 		owned, stop := signal.NotifyContext(ctx, syscall.SIGTERM, syscall.SIGINT)
 		defer stop()
 		return "", maintainStoppedNative(owned, true)
+	case "prepare-appliance":
+		owned, stop := signal.NotifyContext(ctx, syscall.SIGTERM, syscall.SIGINT)
+		defer stop()
+		return "", prepareApplianceNative(owned)
 	case "renew", "renewal":
 		return queryControlSource(ctx, verb)
 	}
 	return "", ErrUnavailable
+}
+
+// Stock install.site must return without starting a serving process in the
+// installation target. Existing stopped commissioning stages exact supplied
+// material and enables future rc startup; it never takes the serving branch.
+func prepareApplianceNative(ctx context.Context) (out error) {
+	// Actual existing Install initialization, not a state file packaged as a
+	// freshness claim. Existing/partial state collides and is never repaired.
+	s, e := openNativeStore(ctx, true)
+	if e != nil {
+		return ErrUnavailable
+	}
+	defer func() {
+		if s.close() != nil {
+			out = ErrUnavailable
+		}
+	}()
+	return commission(ctx, s)
 }
 
 func inspectNativeSource(ctx context.Context) (out error) {
@@ -260,8 +282,12 @@ func runServiceSource(parent context.Context, action Action, setup bool) error {
 	}
 	ctx, cancel := context.WithCancel(parent)
 	defer cancel()
+	origin := time.Now()
 	s, e := openNativeStore(ctx, false)
 	if e != nil {
+		return ErrUnavailable
+	}
+	if setup && s.initialCertificateWindow(origin) != nil {
 		return ErrUnavailable
 	}
 	audit := s.openAudit()

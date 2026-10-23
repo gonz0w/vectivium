@@ -6,6 +6,7 @@ import (
 	"bytes"
 	"encoding/json"
 	"errors"
+	"net/netip"
 )
 
 const StandaloneInputSource = "/etc/vectivium/standalone/input/"
@@ -53,6 +54,19 @@ func (s *StandaloneSource) Names() []string {
 		out[i] = r.Host
 	}
 	return out
+}
+
+// The ACME source owner uses the actual validated frontend address. HTTP-01
+// has fixed port80; it cannot share a TLS listener already occupying that port.
+func (s *StandaloneSource) HTTP01Address() (string, error) {
+	if s == nil {
+		return "", errors.New("missing standalone model")
+	}
+	a, e := netip.ParseAddrPort(s.model.Listener.Address)
+	if e != nil || a.Port() == 80 {
+		return "", errors.New("HTTP-01 listener conflict")
+	}
+	return a.Addr().String(), nil
 }
 
 // Render binds only fixed protected immutable generation paths, never raw config.

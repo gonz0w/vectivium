@@ -87,7 +87,7 @@ root:wheel0600 single-link regular files under the existing local-filesystem pol
 
 Certificate policy version1 binds explicit mode, exact current route names,
 frontend-root SHA256, optional explicit HTTPS issuer directory and known revoked
-leaf SHA256 values. External delivery reads fixed `incoming/public.pem` and
+leaf SHA256 values. External delivery reads fixed `incoming/certificates/public.pem` and
 `frontend-roots.pem`; verifies matching key, server identity, ordered presented
 chain, validity, explicit CA roots and configured revocations; then builds only
 new public material. Route/backend bytes and backend trust stay unchanged. The
@@ -96,8 +96,9 @@ Ordinary startup/recovery also enforce a present certificate policy. No online
 revocation observation is claimed. External wildcards require the exact wildcard
 SAN; HTTP-01 does not promise wildcard issuance.
 
-Optional ACME configuration uses the explicit issuer, fixed private account/key/
-chain paths and `challengedir /var/www/vectivium-acme`, never the shared default.
+The earlier optional ACME configuration renderer used an explicit issuer and
+fixed account/key/output paths. The producer continuation below replaces its
+shared output/challenge paths with fresh retained private attempt paths.
 Rendering executes no client. Challenge-only httpd/account ownership, enrollment,
 delivery completion and real expiry/renewal remain source/qualification work.
 The earlier stopped-only checkpoint refused private `renew`; the continuation
@@ -147,10 +148,11 @@ directive; exact8.0 tool/material qualification remains open.
 
 ## Durable external renewal through the existing owner (#23)
 
-The next source slice adds one root-only `VWCTL1 RENEW` request on the existing
+The initial renewal source slice added one root-only `VWCTL1 RENEW` request on the existing
 local control protocol. It is an acknowledgement of pending work, not success,
 a transferable permission, or a second writer. Only an owned-running original
-service may admit it, at most once per helper lifetime. The main service owner
+service may admit it. The initial once-per-helper restriction is superseded by
+the bounded scheduled continuation below. The main service owner
 reads the fixed external-delivery files, validates actual certificate policy,
 crypto/identity/time, and durably saves/readbacks a complete immutable candidate.
 No validator or second child runs alongside the current HAProxy. Invalid input
@@ -195,9 +197,9 @@ cached until the sole normal consuming wait, avoiding loss of a one-shot event.
 
 `RENEW` returns only `renewal-pending`. `RENEWAL` reports fixed local states
 idle/queued/preparing/prepared/applying/applied/refused/failed; applied means actual
-replacement birth, never traffic/credential/native qualification. This first
-source slice permits one attempt per helper; it is not a finished unattended
-renewal scheduler. Ordinary STATUS/HEALTH meanings remain unchanged. ACME child/
+replacement birth, never traffic/credential/native qualification. That first
+source slice permitted one attempt per helper; the continuation below adds bounded
+scheduling, with ACME failure availability and native acceptance still unfinished. Ordinary STATUS/HEALTH meanings remain unchanged. ACME child/
 challenge-server ownership and same-kernel-owner updated-helper execution remain
 next source work; they are not blocked by the Boot authentication-fixture gate.
 
@@ -213,3 +215,123 @@ The final birth boundary also rechecks the immutable command deadline after any
 control-lock wait, including the4s validator cap inside120s maintenance. Package
 birth rechecks authenticated in-memory expiry there; no deadline/freshness lease
 is renewed by admission or scheduling.
+
+## Owner scheduling and stock HTTP-01 producer continuation (#23)
+
+The source now separates protected incoming `certificates/public.pem` from the
+closed `updates` inventory. Fresh installation creates both0700 children; old
+mixed layouts refuse without repair/deletion. Certificate and package admission
+cannot conflict by requiring each other's payload in one directory.
+
+Policy and frontend roots are frozen by actual helper startup admission and
+re-read at every material admission. Added/removed/changed policy, roots or known
+revocations refuse in the existing helper; they are never silently hot reloaded
+or ignored during replacement. Fresh explicit service admission is required to
+use changed trust. A same-helper replacement must keep the same route identities. The original
+HAProxy loop checks admitted certificate lifetime, using the base client's final
+third (lifetimes>10days) or final half threshold. One next-check timestamp limits
+scheduled checks to hourly while due, with an earlier expiry check. Explicit and
+scheduled requests share control admission, the unchanged120s preparation end,
+one pending operation and at most16 requests per helper. Durable generation,
+journal and ACME-attempt inventories provide additional persistent bounds. An
+accepted STOP cannot be cleared by scheduling; expired current material triggers
+bounded retirement. Repeated successful renewal uses the same outer control,
+audit, original context and writer owner; no cron/second root writer is added.
+
+The optional HTTP-01 source uses base httpd/acme-client. It obtains the actual
+numeric address from the validated frontend model and binds only fixed port80;
+a TLS frontend already using80 refuses this mode. The generated httpd config has
+one worker, a private per-attempt chroot, only the challenge path,404 elsewhere,
+no backend and no access/syslog request logging. No shared/default CA, challenge
+directory or external account binding is invented. The explicit issuer and exact
+names determine client configuration; fresh numbered output avoids stock `.1`
+replacement/backups. The fixed account/domain keys persist separately.
+
+Before tool birth, the same root writer exclusively creates and durably records
+a numbered slot under `/var/db/vectivium/maintenance/certificate-attempts`.
+At most16 slots are retained. An immutable issuer identity digest prevents silent reuse of
+an account under a different issuer. Fresh root-admitted domain/root/revocation
+policy remains separate; changing revocations does not accidentally strand that
+issuer account. Missing completion,
+partial output, extra inventory and exhausted slots refuse after helper restart;
+no automatic reset, deletion or alternate attempt bypasses a retained barrier.
+Completion records a producer observation, not credential or serving acceptance.
+Actual key/account creation happens only inside the still-unavailable native
+operation, never in the portable tests.
+
+The actual HAProxy object remains `s.process`. Separate actual foreground httpd
+and acme-client command/queue objects are held alongside it. STOP/cancellation
+begins retirement of every original owned object under the earliest accepted
+clock. No process name, supplied/reconstructed PID, descendant signal or callback
+is used. Each parent has one consuming Wait and revokes signals before it;
+forced, failed or unknown auxiliary outcomes retain uncertainty. Material is
+read only after normal producer completion and graceful server retirement, then
+passes existing actual key/chain/name/time/root validation and immutable candidate
+save/readback before HAProxy may stop for selection. Merely exiting0/2 is never
+certificate admission; unchanged/no-output refuses. Initial commissioning may
+obtain missing public material only with an explicit ACME policy and actual model,
+using one120s acquisition origin before a distinct4s ordinary startup admission.
+Existing supplied-material setup retains its original4s window.
+
+The fixed `prepare-appliance` source entry first uses the existing actual fresh
+Install initialization and the same writer owner, then calls the stopped
+commissioning coordinator: stage supplied material, fixed rc enable/readback, then
+return after
+owned child completion. It never calls serve, opens the control/application
+listener or starts HAProxy to serve traffic. Bootweave now selects this entry;
+using interactive `commission` there would have started serving and prevented
+installer return. The first installed rc start selects the commissioned staged
+snapshot through ordinary `serve`. Missing public material currently refuses
+stopped preparation; deferred first-boot ACME setup still needs integration.
+The public availability gate refuses this new verb too.
+
+Resource accounting reserves5MiB **inside** the existing48MiB generation file-data
+allowance for the whole maintenance feature; new generations therefore share at
+most43MiB, still at most16 snapshots of at most3MiB each. Completed ACME admission
+allows16 slots with two configs<=32KiB each, chain<=64KiB, small intent/completion,
+empty challenge directories and fixed keys/policy/roots. Updates retain exact
+manifest<=64KiB, signature<=16KiB, release key<=8KiB and three65-byte records per
+attempt: at most1,444,912 bytes for16 records. These closures fit the shared5MiB
+reserve without raising the48MiB ceiling. Existing larger retained stores can be
+read; new writes refuse if they cannot leave the reserve. No reclamation occurs.
+This is admission accounting, not a proved cap on stock tools' transient writes
+or filesystem allocation. Exact8.0 child/descriptor/loader coverage, actual
+transient file/inode/allocation and FD/process peaks, socket release, limits and
+timing remain mandatory native qualification. Source compilation does not supply
+that evidence.
+
+One functional limitation remains explicit: this first native producer cannot
+classify a nonzero acme-client exit as a completely retired transient CA failure;
+stock early-fork failure can share exit1 with ordinary network failure. It therefore
+retains uncertainty and stops conservatively. The required availability behavior
+(keep a valid service after a *proved clean* transient issuer failure) is still
+open #23 work. We do not weaken that acceptance or call this finished unattended
+certificate support. Exact stock closure/retirement evidence or a separately
+reviewed bounded observer is needed; no new observer authority is inferred here.
+
+TDD drives the actual producer coordinator with intercepted leaves: durable claim
+before any producer; fail each tool/material/completion boundary; cancellation;
+no inert bytes becoming positive credential evidence. Address/port conflict and
+private config paths are checked without listening. Scheduling checks actual
+lifetime thresholds, expiry, finite repeated requests and irreversible STOP.
+Affected tests/vet and OpenBSD cross-builds qualify source only.
+
+## Updated-helper handoff: remaining #24 implementation
+
+Installed readback does not establish that a running old Go image gained fixes.
+The automatic path must invoke the authenticated new helper as actual service
+owner, after known package/writer retirement and fresh protected admission. The
+earlier inherited-lock/pipe-capability paragraph was an unadopted design option;
+no such ABI is implemented or required by the adopted product contract.
+
+A fixed root service handoff is the smaller path. Exact authenticated release inputs are now
+retained before package effects: manifest, detached signature, public key and
+frozen policy digest join intent/completion in the closed protected sequence
+directory. Subsequent incoming deliveries cannot erase that evidence. This does
+not substitute for new-helper signature verification or prove the current image.
+The remaining handoff work is to bridge an accepted STOP durably across updater exit/new-helper admission without clearing it or
+starting from the old image. A completed package record alone is insufficient.
+Until that source integration and qualification pass, `update-stopped` remains
+stopped-only: no automatic restart, fallback, new-image claim or finished-update
+claim. This is an engineering gap in approved work, not a request to relax STOP or
+invent another user trust decision.

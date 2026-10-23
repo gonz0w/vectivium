@@ -118,3 +118,31 @@ func TestRecoveryStatusNeverReportsDeadChildRunningOrErasesStop(t *testing.T) {
 		t.Fatal(reply)
 	}
 }
+
+type withdrawnMemory struct{ *recoveryMemory }
+
+func (m *withdrawnMemory) serve(context.Context, *candidate) (bool, error) {
+	m.serves++
+	return m.servingKnown, errPolicyWithdrawal
+}
+func TestExpiredMaterialWithdrawalNeverSpendsRecoveryOrRevalidates(t *testing.T) {
+	for _, known := range []bool{true, false} {
+		m := &withdrawnMemory{recoveryFixture(t, 0)}
+		m.servingKnown = known
+		m.calls = nil
+		if operate(context.Background(), Start, m) == nil || m.serves != 1 || len(m.spent) != 0 {
+			t.Fatal("withdrawal restarted", m.calls)
+		}
+		if known && (m.r.phase != stopped || m.quarantined) {
+			t.Fatal("known withdrawal became incident", m.r)
+		}
+		if !known && !m.quarantined {
+			t.Fatal("unknown withdrawal called clean")
+		}
+		for _, call := range m.calls {
+			if strings.HasPrefix(call, "claim:") {
+				t.Fatal("spent recovery on expiry")
+			}
+		}
+	}
+}
