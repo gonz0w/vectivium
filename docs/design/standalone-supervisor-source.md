@@ -41,7 +41,8 @@ public PEM80KiB, up to32 CA PEMs32KiB each, rendered configuration1MiB. Keep at
 most4096 fixed209-byte journal records (magic8, sequence8, phase1, current64,
 previous64, staged64). File data is therefore bounded by48MiB
 plus856064 journal bytes; filesystem allocation/metadata is separate and remains
-unqualified. Full, malformed, partial or unknown inventory refuses. No automatic
+unqualified. Full inventory refuses new generations; malformed, partial or unknown
+inventory refuses every operation. No automatic
 pruning or erasing failures; safe automated retention is required backlog work.
 
 One exclusive nonblocking writer lock lasts through any child lifetime. Each
@@ -53,7 +54,15 @@ receipt, content hash, elapsed time, free lock or caller flag.
 
 Install prepares an empty namespace only. Stage publishes an immutable candidate,
 records validation intent and validates it before committing staged selection,
-without changing current/previous. Start uses the first staged candidate, or
+without changing current/previous. Repeated input may reuse a retained generation
+only after the store re-reads its entire protected snapshot and compares every
+file byte, exact file closure and model-derived name. No directory or file is
+rewritten, repaired or removed; the content ID alone is insufficient. Reuse still
+records fresh validation intent and runs the ordinary validator before selection.
+It consumes journal capacity and the original operation clock as usual, but no
+new generation slot. This also permits explicit re-selection at the16-generation
+limit while new content still refuses. A mismatch/unknown read blocks dependent
+work and retains uncertainty. Start uses the first staged candidate, or
 explicitly restarts certainly stopped current when no staged selection exists.
 Apply requires a certainly stopped prior generation and
 starts only the explicitly selected staged candidate. Recover requires a certainly
@@ -93,6 +102,10 @@ encoding/truncation/sequence/phase errors; install conflicts, validation failure
 stale/busy/full state, stage without selection change, stopped apply and explicit
 previous recovery; failure at create/write/readback/fsync/close and birth/wait;
 starting-intent crash, no automatic fallback, cancellation and unknown custody.
+Include unchanged stage/apply/restart with previous-generation preservation,
+explicit retained re-selection at full capacity, and retained content/read failure
+with no repair, validation or child birth. These are source-only operation checks,
+not native filesystem reuse evidence or service readiness.
 Tests assert attempted operations and final retained state, not just returned
 booleans. Actual root/filesystem/crypto/HAProxy/ports remain unexecuted; scoped
 OpenBSD source builds/vet do not establish runtime acceptance.

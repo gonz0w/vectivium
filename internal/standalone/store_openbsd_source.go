@@ -430,6 +430,20 @@ func (s *nativeStore) save(c *candidate) error {
 	if c == nil || !identifier(c.id) || !s.live() {
 		return ErrUnavailable
 	}
+	var existing unix.Stat_t
+	err := unix.Fstatat(s.generations.fd(), c.id, &existing, unix.AT_SYMLINK_NOFOLLOW)
+	if err == nil {
+		// Re-read every protected file and its exact closure before reuse.
+		// Never rewrite/repair an existing directory or trust its name as proof.
+		prior, e := s.read(c.id)
+		if e != nil || !sameCandidate(prior, c) {
+			return ErrUnavailable
+		}
+		return nil
+	}
+	if err != unix.ENOENT {
+		return ErrUnavailable
+	}
 	// A fresh directory stream avoids trusting an earlier inventory offset.
 	d, e := s.open(s.state, "generations", true, 0700)
 	if e != nil {

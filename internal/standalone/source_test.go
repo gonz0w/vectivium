@@ -61,8 +61,17 @@ func (m *memoryBackend) save(c *candidate) error {
 	if e := m.hit("save"); e != nil {
 		return e
 	}
-	if len(m.items) >= maxGenerations || m.items[c.id] != nil {
+	if prior := m.items[c.id]; prior != nil {
+		if m.hit("reuse:"+c.id) != nil || !sameCandidate(prior, c) {
+			return ErrUnavailable
+		}
+		return nil
+	}
+	if len(m.items) >= maxGenerations {
 		return ErrUnavailable
+	}
+	if e := m.hit("create:" + c.id); e != nil {
+		return e
 	}
 	m.items[c.id] = c
 	return nil
@@ -233,6 +242,122 @@ func TestNoAutomaticFallbackAfterKnownOrUnknownFailure(t *testing.T) {
 				t.Fatal("uncertain intent permitted recovery")
 			}
 		}
+	}
+}
+
+func TestRepeatedStageRevalidatesWithoutRewritingCurrentOrHistory(t *testing.T) {
+	m := memory(t)
+	ctx := context.Background()
+	if operate(ctx, Stage, m) != nil || operate(ctx, Start, m) != nil {
+		t.Fatal("first stage/start")
+	}
+	first := m.r.current
+	m.next = example(t, "second.example.test")
+	if operate(ctx, Stage, m) != nil || operate(ctx, Apply, m) != nil {
+		t.Fatal("first stopped update")
+	}
+	current, previous := m.r.current, m.r.previous
+	if previous != first {
+		t.Fatal("lost previous")
+	}
+	// Fresh imported bytes for the same configuration, not a saved receipt.
+	m.next = example(t, "second.example.test")
+	before := len(m.calls)
+	if operate(ctx, Stage, m) != nil || m.r.current != current || m.r.previous != previous || m.r.staged != current || len(m.items) != 2 {
+		t.Fatal("repeat stage changed current/history or duplicated generation")
+	}
+	want := "load|input|save|reuse:" + current + "|append:3|validate:" + current + "|append:2"
+	if strings.Join(m.calls[before:], "|") != want {
+		t.Fatal("reuse wrote a generation or skipped fresh validation", m.calls[before:])
+	}
+	if operate(ctx, Apply, m) != nil || m.r.current != current || m.r.previous != previous || m.r.phase != stopped {
+		t.Fatal("unchanged stopped apply changed recovery history")
+	}
+	if operate(ctx, Start, m) != nil || m.r.current != current || m.r.previous != previous {
+		t.Fatal("explicit restart")
+	}
+	// A prior successful validator cannot authorize reuse after later rejection.
+	m.fail = "validate:" + current
+	before = len(m.calls)
+	if operate(ctx, Stage, m) == nil || m.r.phase != rejected || m.r.current != current || m.r.previous != previous || m.r.staged != "" || m.quarantined {
+		t.Fatal("old validation bypassed a fresh known rejection")
+	}
+	for _, call := range m.calls[before:] {
+		if strings.HasPrefix(call, "create:") || strings.HasPrefix(call, "serve:") {
+			t.Fatal("rejected retained candidate rewrote or started service", call)
+		}
+	}
+}
+
+func TestFullGenerationStoreCanReselectRetainedButCannotCreate(t *testing.T) {
+	m := memory(t)
+	ctx := context.Background()
+	for i := 0; i < maxGenerations; i++ {
+		m.next = example(t, fmt.Sprintf("app%d.example.test", i))
+		action := Apply
+		if i == 0 {
+			action = Start
+		}
+		if operate(ctx, Stage, m) != nil || operate(ctx, action, m) != nil {
+			t.Fatal("populate retained store", i)
+		}
+	}
+	m.next = example(t, "app0.example.test")
+	before := len(m.calls)
+	if operate(ctx, Stage, m) != nil || len(m.items) != maxGenerations || m.quarantined {
+		t.Fatal("verified retained selection should not require free capacity")
+	}
+	if strings.Contains(strings.Join(m.calls[before:], "|"), "create:") {
+		t.Fatal("existing generation rewritten")
+	}
+	if operate(ctx, Apply, m) != nil || m.r.current != m.next.id {
+		t.Fatal("explicit retained apply")
+	}
+	m.next = example(t, "new.example.test")
+	before = len(m.calls)
+	if operate(ctx, Stage, m) == nil || len(m.items) != maxGenerations || !m.quarantined {
+		t.Fatal("full store admitted new generation")
+	}
+	for _, call := range m.calls[before:] {
+		if strings.HasPrefix(call, "create:") || strings.HasPrefix(call, "validate:") || strings.HasPrefix(call, "serve:") {
+			t.Fatal("full store attempted dependent work", call)
+		}
+	}
+}
+
+func TestRetainedGenerationMismatchNeverReusesOrRepairs(t *testing.T) {
+	for _, corrupt := range []string{"bytes", "missing", "extra", "names", "read"} {
+		t.Run(corrupt, func(t *testing.T) {
+			m := memory(t)
+			ctx := context.Background()
+			if operate(ctx, Stage, m) != nil || operate(ctx, Start, m) != nil {
+				t.Fatal("setup")
+			}
+			beforeRecord := m.r
+			m.next = example(t, "app.example.test")
+			prior := m.items[m.next.id]
+			switch corrupt {
+			case "bytes":
+				prior.files["public.pem"][0] ^= 1
+			case "missing":
+				delete(prior.files, "root_origin.pem")
+			case "extra":
+				prior.files["extra"] = []byte("unexpected")
+			case "names":
+				prior.names[0] = "other.example.test"
+			case "read":
+				m.fail = "reuse:" + m.next.id
+			}
+			before := len(m.calls)
+			if operate(ctx, Stage, m) == nil || m.r != beforeRecord || !m.quarantined || len(m.items) != 1 {
+				t.Fatal("mismatched retained content was repaired or selected")
+			}
+			for _, call := range m.calls[before:] {
+				if strings.HasPrefix(call, "create:") || strings.HasPrefix(call, "append:") || strings.HasPrefix(call, "validate:") || strings.HasPrefix(call, "serve:") {
+					t.Fatal("uncertain retained snapshot permitted dependent work", call)
+				}
+			}
+		})
 	}
 }
 func TestValidationIntentSurvivesUnknownAndKnownFailure(t *testing.T) {

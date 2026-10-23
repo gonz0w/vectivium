@@ -44,6 +44,26 @@ type candidate struct {
 	names []string
 }
 
+// An existing generation is reusable only after the store re-reads its full
+// protected snapshot. The content ID alone is never a reuse decision.
+func sameCandidate(a, b *candidate) bool {
+	if a == nil || b == nil || a.id != b.id || len(a.files) != len(b.files) || len(a.names) != len(b.names) {
+		return false
+	}
+	for name, raw := range a.files {
+		other, ok := b.files[name]
+		if !ok || !bytes.Equal(raw, other) {
+			return false
+		}
+	}
+	for i, name := range a.names {
+		if name != b.names[i] {
+			return false
+		}
+	}
+	return true
+}
+
 func prepare(model []byte, material map[string][]byte) (*candidate, error) {
 	p, err := plan.ParseStandaloneSource(model)
 	if err != nil {
