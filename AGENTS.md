@@ -3,7 +3,7 @@
 Read [PROJECT.md](PROJECT.md), the pinned [Agent Temper method](.agent-temper/METHOD.md)
 and the selected issue with its comments first. GitHub Issues alone own live work;
 no issue means no implementation. PROJECT records settled choices and compatible
-Suite extensions; no optional Agent Temper profile is active. Required unresolved
+Suite extensions; the Codex profile selected in PROJECT.md applies. Required unresolved
 policy stops dependent work for owner Q&A; record decisions once and reuse them.
 Use the [delivery index](docs/engineering/backlog.md) for Ready/Done and WIP rules.
 Keep work finite, implement the simplest suitable change, and update human-facing
@@ -15,7 +15,8 @@ status/worktrees, applicable instructions, active tasks/processes and existing
 issues/PRs before claiming work. Preserve concurrent work; do not stop fixtures.
 This task owns only Vectivium. Other suite repositories and Codevium lifecycle
 work belong to a separate owner. Agents may delegate bounded read-only reviews of
-accepted work; this grants no implementation or runtime delegation. Record reviewer
+accepted work. Bounded implementation delegation follows the later Codex selection
+in PROJECT.md; runtime authority remains unchanged. Record reviewer
 identity, source, findings and limits. Required human/affected-owner gates remain.
 
 Use one bounded outcome per branch/PR, signed Conventional Commits and author
@@ -99,3 +100,18 @@ denied observations or lost custody. Old cleanup prose grants no disposal author
 Use the [local task context](docs/engineering/agent-tasks.md) for the compact shared
 packet and repository command/path index. Existing instructions, required reviews
 and source/native execution and acceptance gates remain authoritative.
+
+
+## Codex routing
+
+Apply the selected `.agent-temper/profiles/codex.md` through PROJECT.md. When
+useful, assign bounded read-only inspection to `temper_workflow`, difficult
+read-only analysis to `temper_analyst`, and separate final review to
+`temper_reviewer`. Assign accepted bounded implementation to
+`temper_implementer` with explicit nonoverlapping file ownership and only
+authorized checks. The owner-approved selection in PROJECT.md records this
+replacement of the earlier read-only-only delegation limit.
+Supply the owning item, applicable policy, source, acceptance, inputs, boundaries
+and checks. Follow recorded fallback/resource limits; the lead verifies evidence
+and owns tracker writes and integration. No role may bypass existing execution,
+review, access or consequential-action gates.

@@ -10,9 +10,9 @@ across sessions; agents resolve routine implementation details within accepted s
 ## Method and project extensions
 
 [Agent Temper](.agent-temper/METHOD.md) owns the general engineering method at
-revision `588698ff019fbde5bfc01f426c02af66c4987b6d`. The offline copy has an exact
+revision `c07af93dc99e770bf4f3ec6f30a0536cb2ae14c5`. The offline copy has an exact
 [source record](.agent-temper/SOURCE.md), [manifest](.agent-temper/SHA256SUMS) and
-[BSD-3-Clause license](.agent-temper/LICENSE). No optional profile is selected.
+[BSD-3-Clause license](.agent-temper/LICENSE). The [Codex routing profile](.agent-temper/profiles/codex.md) is selected.
 The bundled GitHub and strict-test-first profiles are inactive: Vectivium keeps
 its existing issue status fields, coherent batches and milestone-entry design rules.
 
@@ -111,8 +111,8 @@ create/review PRs and merge eligible accepted work without per-PR confirmation.
 
 Agents may delegate bounded read-only reviews of accepted work. Record reviewer
 identity, scope, source revision, findings and limits in the issue/PR. Self-review
-is not independent review. This delegation grants no implementation or runtime
-authority. Peer-agent review does not replace required affected-owner/human review,
+is not independent review. The later Codex routing decision below governs bounded implementation
+delegation; runtime authority remains unchanged. Peer-agent review does not replace required affected-owner/human review,
 native acceptance or explicit operational approval.
 
 Before merge, inspect actual CI triggers/effects, current protection/check/review
@@ -131,7 +131,7 @@ retained-artifact restrictions remain controlling; this adoption renews none.
 
 ## Method maintenance
 
-Keep local rules outside `.agent-temper`. Check its eight upstream files against
+Keep local rules outside `.agent-temper`. Check its nine upstream files against
 the recorded Git revision and SHA256 manifest; reject unexpected files and symlinks.
 The only additional bundle files are SOURCE.md and SHA256SUMS. From that directory,
 `shasum -a 256 -c SHA256SUMS` checks listed bytes but not inventory/provenance.
@@ -144,3 +144,52 @@ through completion. Classify adoption findings using the
 optional practice, local requirement or obsolete guidance. Keep the method small.
 Any authorized public upstream proposal uses a sanitized example; private source
 or evidence stays private. An upstream merge does not change this consumer's pin.
+
+
+## Codex routing selection
+
+On 2026-10-24 the owner explicitly requested the existing Temper adoption update
+and Codex routing selection. This replaces the previous no-optional-profile
+decision for Codex only. The selected profile supplements the method; local
+contracts and execution, access, native, release, deployment and merge gates
+continue to apply. Cam owns changes to this routing selection and its authority.
+The primary chat keeps its current configured model.
+
+| Role | Model / effort | Local applicability |
+| --- | --- | --- |
+| `temper_workflow` | `gpt-6-luna` / `medium` | Bounded routine read-only inspection, summaries and evidence collection. |
+| `temper_implementer` | `gpt-6.1-sol` / `high` | Owner-accepted bounded implementation with explicit nonoverlapping file ownership and authorized checks only. |
+| `temper_analyst` | `gpt-6-astra` / `high` | Difficult bounded read-only analysis or separate complex review. |
+| `temper_reviewer` | `gpt-6.1-sol` / `high` | Separate bounded read-only final source/policy/evidence review. |
+
+Role files live in `.codex/agents/`, outside the immutable bundle. The owner
+explicitly selected model-routed implementation subagents and authorized this
+fleet update on 2026-10-24 so existing adopters are ready. This replaces the earlier
+read-only-only delegation allowance with bounded implementation delegation within
+owner-accepted work and explicit nonoverlapping file ownership. The reason is to
+apply the accepted role routing while the lead retains integration and authority
+decisions. Existing read-only inspection and separate review remain permitted.
+No generalized operational, native, execution or merge authority follows. No role may execute a held candidate, native workload or check.
+A reviewer must not author the change it supplies required separate review for;
+agent review does not supply independent human or GitHub approving review.
+
+The lead owns work selection, tracker writes, integration and returned-evidence
+validation. Supply the issue with discussion, applicable policy, relevant source,
+acceptance, inputs, edit boundaries, checks and stop conditions in each assignment.
+Use at most three concurrent spawned agents, excluding the primary, and honor
+stricter existing resource, WIP and ownership limits. Recursive delegation needs
+a lead assignment; role configuration grants no additional spending or access.
+
+If a selected role/model is unavailable, record the failure and observed settings
+without silent substitution. The lead may perform the bounded work on its current
+model only when existing permission, resource and quality requirements permit;
+otherwise obtain the missing owner decision. Preserve failed evidence and return
+ambiguous scope or repeated failures to the lead.
+
+TOML/source validation establishes configuration only. Actual discovery and
+model/effort routing remain **unverified** until a fresh supporting Codex client
+exercises each applicable role and exposes observed runtime metadata. Record
+client/version, source, requested and observed settings, results and limits in
+the owning update item. Existing chats and agents do not switch models when these
+files change. Do not change project trust, permissions or integrations to make
+a routing check pass; unavailable metadata stays an explicit limitation.
