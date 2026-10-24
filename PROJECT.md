@@ -76,7 +76,8 @@ scope and dated evidence; historical next-action prose does not assign new work.
 ## Verification and documentation
 
 [TESTING](TESTING.md) owns commands, execution boundaries and milestone gates.
-For document changes run the existing `make verify`, `make standards-check` and
+On an admitted appropriate BSD executor, document changes require the existing
+`make verify`, `make standards-check` and
 `git diff --check` from the repository root. Check imported source, complete
 inventory and links as described below. These checks are not native acceptance.
 
@@ -145,6 +146,23 @@ optional practice, local requirement or obsolete guidance. Keep the method small
 Any authorized public upstream proposal uses a sanitized example; private source
 or evidence stays private. An upstream merge does not change this consumer's pin.
 
+
+## Current execution boundary
+
+The owner's current [BSD-only LAB direction](https://github.com/gonz0w/suite-standards/issues/33)
+controls this project. All repository checks, commit hooks, tests, builds,
+scanners, formatters and content/document validators must run on an admitted
+appropriate BSD executor. Mac/Linux may perform trusted source coordination and
+read-only source review; they must not execute these repository checks or
+candidate workloads. A tool command listed below is a required gate, not host
+execution permission. No new executor or runner startup is authorized here.
+
+Prior adoption-only host/runner/fixture exceptions are exhausted and do not
+cover this routing update or another candidate. Preserve their results as
+historical observations. Missing BSD validation remains blocked/not run; do not
+reuse an expired exception, bypass a hook, weaken a selector or relabel host
+observations as accepted BSD evidence. This boundary applies to the lead and
+every configured role. New execution admission needs the owner's explicit scope.
 
 ## Codex routing selection
 
