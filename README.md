@@ -14,6 +14,13 @@ Initial 0-RTT remains disabled in any future HTTP/3 lane.
 
 ## Read and work
 
+Start development with [project policy](PROJECT.md), the pinned
+[Agent Temper method](.agent-temper/METHOD.md) and a ready
+[GitHub issue](https://github.com/gonz0w/vectivium/issues). The
+[contribution guide](CONTRIBUTING.md) explains delivery; the
+[delivery index](docs/engineering/backlog.md) links existing Suite extensions.
+The method is available offline and needs no agent plugin or runtime dependency.
+
 - [Product requirements](docs/PRD.md), [architecture](docs/ARCHITECTURE.md)
 - [Provisional engine decision](docs/adr/0001-provisional-haproxy.md)
 - [Exact-package feasibility](docs/FEASIBILITY.md), [source records](docs/SOURCES.md)
