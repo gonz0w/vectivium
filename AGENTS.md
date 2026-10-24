@@ -1,18 +1,22 @@
 # Agent instructions
 
-Delivery authority: [Suite-Standards backlog delivery](https://github.com/gonz0w/suite-standards/blob/4aeb70ae4d7423c4ae7d52c025f94af4fb53ff22/docs/backlog-delivery.md)
-and [rollout](https://github.com/gonz0w/suite-standards/blob/4aeb70ae4d7423c4ae7d52c025f94af4fb53ff22/docs/backlog-delivery-rollout.md),
-prospectively adopted at that immutable revision. Use the [local issue/command/WIP
-index](docs/engineering/backlog.md), owned by [#28](https://github.com/gonz0w/vectivium/issues/28),
-before selecting a batch. Existing advisory profile pins and stronger rules below
-remain effective; this does not adopt a new maintenance/runtime authority.
+Read [PROJECT.md](PROJECT.md), the pinned [Agent Temper method](.agent-temper/METHOD.md)
+and the selected issue with its comments first. GitHub Issues alone own live work;
+no issue means no implementation. PROJECT records settled choices and compatible
+Suite extensions; no optional Agent Temper profile is active. Required unresolved
+policy stops dependent work for owner Q&A; record decisions once and reuse them.
+Use the [delivery index](docs/engineering/backlog.md) for Ready/Done and WIP rules.
+Keep work finite, implement the simplest suitable change, and update human-facing
+instructions with behavior. Follow the [documentation reference](.agent-temper/docs/reference/documentation.md).
 
 Read README, docs/AUTHORITY.md, docs/ROADMAP.md, TESTING.md and the pinned
 standards adoption before changing this repository. Inspect path/symlinks, Git
 status/worktrees, applicable instructions, active tasks/processes and existing
 issues/PRs before claiming work. Preserve concurrent work; do not stop fixtures.
 This task owns only Vectivium. Other suite repositories and Codevium lifecycle
-work belong to a separate owner. Do not spawn agents without explicit authorization.
+work belong to a separate owner. Agents may delegate bounded read-only reviews of
+accepted work; this grants no implementation or runtime delegation. Record reviewer
+identity, source, findings and limits. Required human/affected-owner gates remain.
 
 Use one bounded outcome per branch/PR, signed Conventional Commits and author
 DCO sign-offs when the existing identity works. Do not create keys/credentials or
@@ -86,6 +90,9 @@ The subsequent B1 continuation authorizes finite full-fixture source corrections
 bounded offline replay and an exact unexecuted packet with independent review.
 See docs/milestones/M2a/B1/. No native run, acquisition, real credential, deployment,
 security-setting change or historical/native artifact deletion is approved.
+The later retained-artifact direction in [AUTHORITY](docs/AUTHORITY.md) controls:
+zero deletion, frozen/unexecutable historical deletion packets, and no retry of
+denied observations or lost custody. Old cleanup prose grants no disposal authority.
 
 ## Task context
 

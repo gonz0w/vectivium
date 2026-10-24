@@ -1,0 +1,146 @@
+# Vectivium engineering policy
+
+This file records enduring choices for work in Vectivium. Start with the
+[README](README.md) for product maturity and setup. Select accepted work from
+[GitHub Issues](https://github.com/gonz0w/vectivium/issues); read the issue and its
+comments before implementation. The owner authorized this adoption in
+[#31](https://github.com/gonz0w/vectivium/issues/31). Recorded decisions persist
+across sessions; agents resolve routine implementation details within accepted scope.
+
+## Method and project extensions
+
+[Agent Temper](.agent-temper/METHOD.md) owns the general engineering method at
+revision `588698ff019fbde5bfc01f426c02af66c4987b6d`. The offline copy has an exact
+[source record](.agent-temper/SOURCE.md), [manifest](.agent-temper/SHA256SUMS) and
+[BSD-3-Clause license](.agent-temper/LICENSE). No optional profile is selected.
+The bundled GitHub and strict-test-first profiles are inactive: Vectivium keeps
+its existing issue status fields, coherent batches and milestone-entry design rules.
+
+The following remain scoped extensions, with their original applicability:
+
+| Source | Purpose and applicability |
+| --- | --- |
+| [Suite advisory standards](docs/STANDARDS.md), `331e2c22027b3da414b7abfa9d2f4ef08925b883` | Existing console, dependency, trust, provenance and evidence conventions. The advisory manifest and its 13 hashes stay unchanged; importing Agent Temper does not activate unrelated Suite automation. |
+| [Suite task packet](docs/engineering/agent-tasks.md), `e9653b677a3b295d5a7c2d507f86cdc3805bd94e` | Advisory compact issue context, not another tracker or execution permission. |
+| [Suite delivery and rollout](docs/engineering/backlog.md), `4aeb70ae4d7423c4ae7d52c025f94af4fb53ff22` | Already adopted delivery agreement: Ready/Done, coherent batches, proportional checks and bounded WIP. Keep its immutable central pointer. |
+| [Authority](docs/AUTHORITY.md), [contributing](CONTRIBUTING.md), [testing](TESTING.md), [product contracts](docs/PRD.md) | Existing local authority, technical and evidence rules, identified by the consumer revision containing them. Relevant milestone designs and frozen evidence retain their own exact identities. |
+
+Apply compatible stronger requirements together. File order and newer upstream
+text cannot override settled policy. Missing or conflicting required choices stop
+only dependent work for owner Q&A. Record the answer and any explicit supersession
+in the owning issue and durable policy before relying on it. Adoption grants no
+operational authority. No core deviation is introduced.
+
+## Settled product and technology choices
+
+| Area | Decision |
+| --- | --- |
+| Product and support | Independent OpenBSD reverse proxy/TLS appliance; current main is an offline compiler preview. Preserve standalone/non-suite installation and operation. Native protocol, service and beta acceptance remain separate gates. |
+| Stack | Go management, a narrow privileged helper, suitable OpenBSD base tools and official ports for extra runtime dependencies. HAProxy is the single provisional beta engine; no silent engine switch. Keep the BSD Classic/no-JS console direction and local, pinned browser assets. |
+| Protocols | HTTP/1.1 and HTTP/2 are required. HTTP/3 is optional and disabled until separately qualified; it is never a beta blocker. Pledge work follows beta under its separately authorized scope. |
+| Simplicity | Prefer the established stack and stock capabilities. A new language, service, dependency or abstraction needs a current requirement, simpler-alternative comparison and maintenance/removal rationale. Changes to settled scope or guarantees require the owner; routine choices within it do not. |
+| Dependencies | Preserve exact source/version/license, provenance and advisory review. Runtime additions must satisfy official OpenBSD port requirements. No download or tool installation follows from a missing check. |
+| Licensing | Original Vectivium material stays private under [LICENSE](LICENSE); public licensing is deferred to the explicit release decision. Imported Agent Temper and Suite material retain their own notices. A method import does not relicense the product. |
+| Evidence and custody | Preserve exact historical bytes, failures, frozen packets and source identities. Follow the latest retained-artifact direction in AUTHORITY: zero deletion of retained/native artifacts; unknown writers, lost custody or missing resource proof remain blockers. Historical canonical71e remains DCO-noncompliant. Generic cleanup instructions cannot revive the frozen deletion executor. |
+
+## Work selection and completion
+
+GitHub Issues alone own live scope, priority, acceptance, dependencies, status,
+approach, results and continuation. Use an existing owning issue where suitable;
+otherwise create a finite issue before implementation. Read its comments and audit
+the actual path, worktrees, current changes, active owners and open PRs before
+claiming work. Preserve concurrent work and held fixtures.
+
+The [delivery index](docs/engineering/backlog.md) routes to the existing central
+Ready/Done and WIP agreement. A ready issue names its owner, outcome, non-goals,
+acceptance, dependencies, test selection, authority/holds and rollout or recovery.
+A broad milestone is context, not an executable assignment. Keep small designs in
+the issue; use EDDs/ADRs when a lasting contract or milestone design warrants them.
+Record new findings before unrelated fixes. The owner resolves material priority,
+product, architecture and authority changes.
+
+The normal cap is two active batches per repository and one per implementer,
+including Blocked and Review. Temporary exceptions belong in the owning issue
+with owner, reason, review date and end condition. Closing or relabeling unmet
+work does not free capacity. One coherent PR may satisfy related issues; map each
+acceptance criterion to actual evidence. Use a closing line only for a fully
+satisfied issue. Source-only work leaves unmet native/product acceptance open.
+
+At handoff record the current source, completed acceptance, actual checks/review,
+remaining blockers, decision owner and next bounded action in the issue. After
+integration verify the canonical result, reconcile the issue and affected parent
+links, and expire its WIP exception. Do not maintain a second roadmap, agent log
+or status list. Existing ROADMAP and milestone documents describe durable product
+scope and dated evidence; historical next-action prose does not assign new work.
+
+## Verification and documentation
+
+[TESTING](TESTING.md) owns commands, execution boundaries and milestone gates.
+For document changes run the existing `make verify`, `make standards-check` and
+`git diff --check` from the repository root. Check imported source, complete
+inventory and links as described below. These checks are not native acceptance.
+
+For behavior changes specify expected outcomes and failures before implementation;
+prefer meaningful test-first work. Reproduce defects first, or record why a
+deterministic reproduction is unavailable and what alternative evidence will
+establish the result. At milestone entry retain the existing EDD and independent
+behavioral TDD requirement. Never fabricate a past red run, weaken assertions or
+refresh old results to changed source. Run focused checks during iteration and
+the required affected integration gates before merge; broaden only for changed
+contracts, failures or unresolved concerns. Report unavailable checks as gaps.
+Documentation uses source, link, policy and reader review, not artificial runtime
+tests. Product, portable, native, hardware and release claims remain distinct.
+
+Use reader-oriented Markdown and STE-informed plain English, without claiming
+ASD-STE100 compliance. README owns purpose, maturity, setup and navigation; AGENTS
+points to method and local policy; product docs own behavior; ADRs own durable
+choices; issues own live work; dated evidence owns observations. Separate tutorials,
+how-tos, reference and explanation when useful, without empty template folders.
+Procedures state prerequisites, working directory, actions, expected results and
+recovery. Update affected instructions and examples with behavior. Review links,
+commands, presentation and comprehensibility using the
+[documentation reference](.agent-temper/docs/reference/documentation.md).
+
+## Review and integration authority
+
+Use short-lived `codex/` branches and PRs targeting `main` in the existing private
+`gonz0w/vectivium` repository. Preserve signed Conventional Commits, genuine author
+DCO and the existing authorized signing identity. Do not create keys or change
+security configuration to force signing. The owner already permits agents to
+create/review PRs and merge eligible accepted work without per-PR confirmation.
+
+Agents may delegate bounded read-only reviews of accepted work. Record reviewer
+identity, scope, source revision, findings and limits in the issue/PR. Self-review
+is not independent review. This delegation grants no implementation or runtime
+authority. Peer-agent review does not replace required affected-owner/human review,
+native acceptance or explicit operational approval.
+
+Before merge, inspect actual CI triggers/effects, current protection/check/review
+requirements and exact reviewed source/base/tree. Resolve findings and revalidate
+affected evidence if inputs change. Review the exact proposed squash author,
+message and DCO. After merge, verify canonical parent/tree/author/message/signature
+and reconcile acceptance. Source signatures and authenticated provider verification
+are distinct evidence; describe the method actually used. No automatic merge
+eligibility follows from a tool or passing document check.
+
+Public releases, visibility, original licensing, new remotes, credentials, native
+runs, images, listeners, service/security changes, deployment, artifact disposal,
+other-repository edits and contact with external people retain their existing
+explicit gates. All consumed native permissions remain exhausted. Current B1
+retained-artifact restrictions remain controlling; this adoption renews none.
+
+## Method maintenance
+
+Keep local rules outside `.agent-temper`. Check its eight upstream files against
+the recorded Git revision and SHA256 manifest; reject unexpected files and symlinks.
+The only additional bundle files are SOURCE.md and SHA256SUMS. From that directory,
+`shasum -a 256 -c SHA256SUMS` checks listed bytes but not inventory/provenance.
+The existing document checker includes the bundle; check heading anchors separately.
+
+Updates need a bounded issue, immutable source comparison, compatibility review,
+required checks and separate review. Recheck a representative issue from selection
+through completion. Classify adoption findings using the
+[extension rules](.agent-temper/docs/reference/extensions.md): core defect, useful
+optional practice, local requirement or obsolete guidance. Keep the method small.
+Any authorized public upstream proposal uses a sanitized example; private source
+or evidence stays private. An upstream merge does not change this consumer's pin.
