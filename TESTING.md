@@ -1,5 +1,12 @@
 # Testing conventions
 
+Current execution boundary: [PROJECT.md](PROJECT.md#current-execution-boundary)
+controls every command below. All checks, hooks, tests, builds, scanners and
+content/document validators require an admitted appropriate BSD executor.
+Mac/Linux permit trusted source coordination and read-only source review only.
+Prior adoption-only exceptions are exhausted. Old host observations remain
+historical and cannot satisfy current BSD validation.
+
 [PROJECT](PROJECT.md) records the method and settled verification policy. A named
 command does not authorize its effects. Retained/native artifacts follow the latest
 zero-deletion direction in [AUTHORITY](docs/AUTHORITY.md); generic fixture cleanup
