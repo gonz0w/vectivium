@@ -1,5 +1,8 @@
 # Agent instructions
 
+Read root [policy.toml](policy.toml), every selected module and its prerequisites
+before work. PROJECT remains the policy entry point; selection grants no authority.
+
 Current execution boundary: follow PROJECT.md. All repository checks, hooks,
 tests, builds, scanners, formatters and content/document validators run only on
 an admitted appropriate BSD executor. Mac/Linux are limited to trusted source
