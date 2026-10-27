@@ -10,7 +10,7 @@ across sessions; agents resolve routine implementation details within accepted s
 ## Method and project extensions
 
 [Agent Temper](.agent-temper/METHOD.md) owns the general engineering method at
-revision `fcfb819f62d1a1091010db1df8fc5b7560cd1b8a`. The offline copy has an exact
+revision `4e6804a2c10be6e9ffc9fd057a7d109dcc167504`. The offline copy has an exact
 [source record](.agent-temper/SOURCE.md), [manifest](.agent-temper/SHA256SUMS) and
 [BSD-3-Clause license](.agent-temper/LICENSE). The [Codex routing profile](.agent-temper/profiles/codex.md) is selected.
 The bundled GitHub and strict-test-first profiles are inactive: Vectivium keeps
@@ -260,3 +260,18 @@ future bypass or runtime-routing claim.
 No VM, runner, publisher, tool installation, extra retry or infrastructure startup
 is included. Existing failed evidence remains failed; earlier exceptions stay
 expired outside this exact Terra patch and policy recording.
+
+## One-time Temper guidance integration — 2026-10-27
+
+On 2026-10-27 the owner approved a one-time integration decision for this owning
+Temper guidance-refresh issue. For this exact reviewed pin/provenance patch only,
+the upstream read-only auditor and trusted passive source/inventory/hash/link/
+role-preservation checks may run on inert coordinator copies. Separate source
+review and those checks replace unavailable required BSD gates and commit hooks,
+which are waived/not run, never passed. Existing SSH signatures, actual-author
+DCO, PRs, separate review and canonical verification remain. No consumer check,
+module, hook or product/native workload may execute on that host. The decision
+ends at this PR's merge or abandonment and grants no future bypass, CI workflow/
+infrastructure change, executor startup, model change, release or deployment.
+
+Owning work: [issue #37](https://github.com/gonz0w/vectivium/issues/37).
