@@ -1,9 +1,8 @@
 # Contributing
 
 Current execution boundary: follow [PROJECT.md](PROJECT.md#current-execution-boundary).
-Run all checks, hooks, tests, builds, scanners and document validators only on an
-admitted appropriate BSD executor. Mac/Linux are for trusted source coordination
-and read-only source review; prior adoption-only exceptions are exhausted.
+Run classified portable checks under the [portable-check and target policy](docs/policy/verification.md#portable-checks-and-target-verification);
+OpenBSD product/native checks retain their target and action requirements.
 
 Read [PROJECT](PROJECT.md) and the pinned [method](.agent-temper/METHOD.md).
 Select a ready owning issue and read its comments under the [existing delivery

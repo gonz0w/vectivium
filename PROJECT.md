@@ -10,7 +10,7 @@ across sessions; agents resolve routine implementation details within accepted s
 ## Method and project extensions
 
 [Agent Temper](.agent-temper/METHOD.md) owns the general engineering method at
-revision `781a4b9f71d002b93bc4ad26669d01a3b37c482e`. The offline copy has an exact
+revision `cf928f4120b687f34f1b1f974603a4979b5b874c`. The offline copy has an exact
 [source record](.agent-temper/SOURCE.md), [manifest](.agent-temper/SHA256SUMS) and
 [BSD-3-Clause license](.agent-temper/LICENSE). The [Codex routing profile](.agent-temper/profiles/codex.md) is selected.
 The bundled GitHub and strict-test-first profiles are inactive: Vectivium keeps

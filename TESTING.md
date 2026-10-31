@@ -1,11 +1,11 @@
 # Testing conventions
 
 Current execution boundary: [PROJECT.md](PROJECT.md#current-execution-boundary)
-controls every command below. All checks, hooks, tests, builds, scanners and
-content/document validators require an admitted appropriate BSD executor.
-Mac/Linux permit trusted source coordination and read-only source review only.
-Prior adoption-only exceptions are exhausted. Old host observations remain
-historical and cannot satisfy current BSD validation.
+controls every command below. Classified portable documentation/source checks may
+run on a permitted development host under the
+[host and target policy](docs/policy/verification.md#portable-checks-and-target-verification).
+OS-dependent and native checks retain their target and separate effect authority.
+Historical results remain tied to their actual source and environment.
 
 [PROJECT](PROJECT.md) records the method and settled verification policy. A named
 command does not authorize its effects. Retained/native artifacts follow the latest
