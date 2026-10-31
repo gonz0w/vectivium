@@ -9,7 +9,7 @@ their existing scope. The owner changes required policy through the existing pro
 ## Verification and documentation
 
 [TESTING](../../TESTING.md) owns commands, execution boundaries and milestone gates.
-On an admitted appropriate BSD executor, document changes require the existing
+Under the [host and target policy](#portable-checks-and-target-verification), document changes require the existing
 `make verify`, `make standards-check` and
 `git diff --check` from the repository root. Check imported source, complete
 inventory and links as described in [method maintenance](documentation.md#method-maintenance). These checks are not native acceptance.
@@ -37,17 +37,34 @@ commands, presentation and comprehensibility using the
 
 ## Current execution boundary
 
-The owner's current [BSD-only LAB direction](https://github.com/gonz0w/suite-standards/issues/33)
-controls this project. All repository checks, commit hooks, tests, builds,
-scanners, formatters and content/document validators must run on an admitted
-appropriate BSD executor. Mac/Linux may perform trusted source coordination and
-read-only source review; they must not execute these repository checks or
-candidate workloads. A tool command listed below is a required gate, not host
-execution permission. No new executor or runner startup is authorized here.
+Follow the [portable-check and target policy](#portable-checks-and-target-verification).
 
-Prior adoption-only host/runner/fixture exceptions are exhausted and do not
-cover this routing update or another candidate. Preserve their results as
-historical observations. Missing BSD validation remains blocked/not run; do not
-reuse an expired exception, bypass a hook, weaken a selector or relabel host
-observations as accepted BSD evidence. This boundary applies to the lead and
-every configured role. New execution admission needs the owner's explicit scope.
+## Portable checks and target verification
+
+On 2026-10-31, Cam approved the lasting host-policy replacement in
+[issue 41](https://github.com/gonz0w/vectivium/issues/41), coordinated by
+[Temper 38](https://github.com/gonz0w/agent-temper/issues/38). This replaces the
+previous blanket BSD-only restriction for portable documentation, metadata and
+source checks. It does not renew any expired adoption exception.
+
+These portable checks may run on a permitted development host after inspection
+of their exact commands, dependencies and effects. Existing trust, isolation,
+resource and action limits still apply. OS-dependent behavior and integration
+checks run on the affected component's declared target OS. Release qualification
+follows the declared support matrix. Documentation-only changes do not by
+themselves require native product qualification.
+
+Mixed entry points retain every restriction of the checks they invoke. A command
+name, file type or implementation language does not make a check portable.
+Preserve required current CI, hooks and executable selectors; this decision does
+not implement a narrower selector or turn an unavailable gate into a pass.
+Record applicability, exact source, host/tool versions, results, skips and limits.
+Portable evidence cannot substitute for target-native evidence. Product support,
+worker admission, VM/service operations, credentials, signing, security settings,
+release and deployment retain their existing boundaries.
+
+For unchanged offline document consistency and immutable source comparison,
+`make verify`, `make standards-check` and `git diff --check` are portable checks.
+The standards command reads pinned Git blobs; it does not execute another
+repository's scripts. OpenBSD product/native gates remain separate. Prior
+fixture/runner authority remains exhausted.

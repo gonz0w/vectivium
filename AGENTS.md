@@ -3,11 +3,8 @@
 Read root [policy.toml](policy.toml), every selected module and its prerequisites
 before work. PROJECT remains the policy entry point; selection grants no authority.
 
-Current execution boundary: follow PROJECT.md. All repository checks, hooks,
-tests, builds, scanners, formatters and content/document validators run only on
-an admitted appropriate BSD executor. Mac/Linux are limited to trusted source
-coordination and read-only source review. Prior adoption exceptions are expired;
-listed commands do not authorize their execution on this host.
+Follow the [portable-check and target policy](docs/policy/verification.md#portable-checks-and-target-verification).
+Prior fixture exceptions remain expired; no native effects follow from a portable check.
 
 Read [PROJECT.md](PROJECT.md), the pinned [Agent Temper method](.agent-temper/METHOD.md)
 and the selected issue with its comments first. GitHub Issues alone own live work;
@@ -58,8 +55,8 @@ branch/security rules or install CI services.
 Write detailed EDD and behavioral TDD at milestone entry, after its prerequisites
 are known. Do not prewrite every milestone design. Use documented bounded checks
 and reversible local changes. Follow TESTING.md before executing candidate code;
-ordinary foundation work authorizes offline document checks only on an admitted
-appropriate BSD executor under the current execution boundary. The one
+ordinary foundation work permits classified offline document checks under the
+current portable-check and target policy. The one
 explicitly approved M1a ARM64 fixture is now completed and removed; see
 [results](docs/milestones/M1a/RESULTS.md). That approval is exhausted and grants
 no further VM run, restart, listener or installation.
@@ -133,3 +130,21 @@ documentation, visual inspection, explicitly authorized browser tasks and small
 specified UI fixes to `temper_product`. Keep existing role assignments and all
 local execution/risk/review limits. The lead may select the recorded Sol
 implementer fallback explicitly; missing tools or authority remain blockers.
+
+## Bounded delivery and discoveries
+
+Follow the pinned [workflow](.agent-temper/docs/reference/workflow.md) and
+[verification stopping rules](.agent-temper/docs/reference/verification.md#bound-attempts-and-stop)
+with this project's selected local policies. Name the selected issues, bounded
+outcome, exclusions, lead and integration acceptance in the owning work record.
+Related issues may share one coherent delivery; new findings do not join it
+automatically. Repair current acceptance, link genuine blockers and return
+unrelated bugs or optimizations for milestone prioritization.
+
+Respect the recorded local priority authority, WIP and execution limits; otherwise
+use the workflow defaults. Recheck ownership and remaining acceptance on resumption.
+Finish an accepted batch before pulling optional work. At an attempt limit or
+repeated unexplained failure, preserve evidence and checkpoint/replan rather than
+renewing the attempt or broadening scope. Required checks and action authority
+remain binding. Preserve current branches/work and record any WIP transition;
+no historical exception, new executor, role or permission is activated here.
