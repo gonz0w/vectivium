@@ -8,7 +8,7 @@ their existing scope. The owner changes required policy through the existing pro
 
 ## Method maintenance
 
-Keep local rules outside `.agent-temper`. Check its nine upstream files against
+Keep local rules outside `.agent-temper`. Check its ten upstream files against
 the recorded Git revision and SHA256 manifest; reject unexpected files and symlinks.
 The only additional bundle files are SOURCE.md and SHA256SUMS. From that directory,
 `shasum -a 256 -c SHA256SUMS` checks listed bytes but not inventory/provenance.
