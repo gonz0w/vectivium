@@ -6,8 +6,8 @@ resources, fallback and action authority. GitHub and strict-test-first profiles
 remain inactive; bundled presence does not select a profile.
 
 Repository: https://github.com/gonz0w/agent-temper
-Revision: `5222ac45c9edaa23c188816c7727fc70780a95a8`
-Tree: `7c5b4f351046333be115cc819efe768afea681c1`
+Revision: `bc4ae7f68ee346b9970f07c7c4bff020120f0278`
+Tree: `ef53a3a141aca778ba08c432d4e1c0fcf57dad68`
 - Previous adoption: `588698ff019fbde5bfc01f426c02af66c4987b6d`, recoverable in consumer history.
 - Historical routing update: [Terra routing issue](https://github.com/gonz0w/vectivium/issues/35).
 - Rights: complete upstream [BSD-3-Clause license](LICENSE). Original consumer
@@ -15,10 +15,11 @@ Tree: `7c5b4f351046333be115cc819efe768afea681c1`
 
 ## Retained inventory and verification
 
-The nine upstream files below are byte-identical to this immutable revision:
+The ten upstream files below are byte-identical to this immutable revision:
 
 - [LICENSE](LICENSE)
 - [METHOD.md](METHOD.md)
+- [docs/reference/artifact-lifecycle.md](docs/reference/artifact-lifecycle.md)
 - [docs/reference/documentation.md](docs/reference/documentation.md)
 - [docs/reference/extensions.md](docs/reference/extensions.md)
 - [docs/reference/verification.md](docs/reference/verification.md)
@@ -27,7 +28,7 @@ The nine upstream files below are byte-identical to this immutable revision:
 - [profiles/github.md](profiles/github.md)
 - [profiles/strict-test-first.md](profiles/strict-test-first.md)
 
-The exact bundle consists of these nine files plus SOURCE.md and SHA256SUMS.
+The exact bundle consists of these ten files plus SOURCE.md and SHA256SUMS.
 SHA256SUMS covers every file except itself, with paths relative to this directory.
 Verify complete inventory, no symlinks, every digest and upstream bytes against
 the recorded Git revision. Checksums detect changes; signed consumer history and
@@ -50,4 +51,6 @@ Current modular-policy adoption: https://github.com/gonz0w/vectivium/issues/39. 
 checker are outside this immutable bundle. This adoption preserves existing local
 requirements, historical decisions and all five role files. CI is unchanged.
 
-Current guidance refresh: https://github.com/gonz0w/vectivium/issues/43
+Earlier guidance refresh: https://github.com/gonz0w/vectivium/issues/43
+
+Current artifact-retention refresh: https://github.com/gonz0w/vectivium/issues/45

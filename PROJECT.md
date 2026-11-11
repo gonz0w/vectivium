@@ -10,7 +10,7 @@ across sessions; agents resolve routine implementation details within accepted s
 ## Method and project extensions
 
 [Agent Temper](.agent-temper/METHOD.md) owns the general engineering method at
-revision `5222ac45c9edaa23c188816c7727fc70780a95a8`. The offline copy has an exact
+revision `bc4ae7f68ee346b9970f07c7c4bff020120f0278`. The offline copy has an exact
 [source record](.agent-temper/SOURCE.md), [manifest](.agent-temper/SHA256SUMS) and
 [BSD-3-Clause license](.agent-temper/LICENSE). The [Codex routing profile](.agent-temper/profiles/codex.md) is selected.
 The bundled GitHub and strict-test-first profiles are inactive: Vectivium keeps
@@ -116,3 +116,9 @@ The decision ends at that same event; retain it as expired history thereafter. I
 policy, and grants no future bypass, other WIP, retries, guest/runner startup,
 tool installation, CI workflow/infrastructure change, model change, release,
 deployment, key/trust change or control of unrelated work.
+
+## Artifact retention
+
+Follow the adopted [artifact lifecycle](.agent-temper/docs/reference/artifact-lifecycle.md) and the project's
+existing output, evidence, recovery and approval rules. Record a bounded
+retention decision in the owning issue before substantial generated output.
