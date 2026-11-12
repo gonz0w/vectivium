@@ -153,3 +153,9 @@ Before substantial generated output, follow the
 [artifact lifecycle](.agent-temper/docs/reference/artifact-lifecycle.md). Record the location, storage limit,
 owner and retention trigger in the owning issue. Preserve required evidence,
 active work and recovery assets under existing project authority.
+
+## Storage prevention
+
+Follow [local storage gates and retention](docs/engineering/storage.md) before
+substantial output. Include external run roots and concurrent demand. Preserve
+source, current work, canonical inputs and backing chains; no broad purge.
