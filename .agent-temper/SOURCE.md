@@ -6,8 +6,8 @@ resources, fallback and action authority. GitHub and strict-test-first profiles
 remain inactive; bundled presence does not select a profile.
 
 Repository: https://github.com/gonz0w/agent-temper
-Revision: `1c9e9fb7e5e1152691dbc669d5f7222a7c0c377d`
-Tree: `80bff32f08baa772cf9b9b570bf44f057c103bec`
+Revision: `35492a5376b48ce1603dc847624104b9af175ec1`
+Tree: `a967720e03ebf6815cc650b1be67e91a828de4f4`
 - Previous adoption: `588698ff019fbde5bfc01f426c02af66c4987b6d`, recoverable in consumer history.
 - Historical routing update: [Terra routing issue](https://github.com/gonz0w/vectivium/issues/35).
 - Rights: complete upstream [BSD-3-Clause license](LICENSE). Original consumer
@@ -59,3 +59,5 @@ Current template refresh: https://github.com/gonz0w/vectivium/issues/49
 The ten-file bundle is current at the immutable revision above. Local policies,
 role selection and storage guard wiring are unchanged. The lifecycle guidance
 does not automatically clean artifacts or authorize new execution.
+
+Step-specific guidance adoption: https://github.com/gonz0w/vectivium/issues/52.

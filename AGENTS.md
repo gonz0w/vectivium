@@ -1,12 +1,12 @@
 # Agent instructions
 
-Read root [policy.toml](policy.toml), every selected module and its prerequisites
-before work. PROJECT remains the policy entry point; selection grants no authority.
+Use the [project reading route](PROJECT.md#stage-specific-guidance) to find
+applicable rules before each action.
 
 Follow the [portable-check and target policy](docs/policy/verification.md#portable-checks-and-target-verification).
 Prior fixture exceptions remain expired; no native effects follow from a portable check.
 
-Read [PROJECT.md](PROJECT.md), the pinned [Agent Temper method](.agent-temper/METHOD.md)
+Read [PROJECT.md](PROJECT.md), the pinned [Agent Temper method](.agent-temper/METHOD.md#start-here)
 and the selected issue with its comments first. GitHub Issues alone own live work;
 no issue means no implementation. PROJECT records settled choices and compatible
 Suite extensions; the Codex profile selected in PROJECT.md applies. Required unresolved
