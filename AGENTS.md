@@ -1,11 +1,29 @@
 # Agent instructions
 
+Use the [project reading route](PROJECT.md#stage-specific-guidance) to find
+applicable rules before each action.
+
+Follow the [portable-check and target policy](docs/policy/verification.md#portable-checks-and-target-verification).
+Prior fixture exceptions remain expired; no native effects follow from a portable check.
+
+Read [PROJECT.md](PROJECT.md), the pinned [Agent Temper method](.agent-temper/METHOD.md#start-here)
+and the selected issue with its comments first. GitHub Issues alone own live work;
+no issue means no implementation. PROJECT records settled choices and compatible
+Suite extensions; the Codex profile selected in PROJECT.md applies. Required unresolved
+policy stops dependent work for owner Q&A; record decisions once and reuse them.
+Use the [delivery index](docs/engineering/backlog.md) for Ready/Done and WIP rules.
+Keep work finite, implement the simplest suitable change, and update human-facing
+instructions with behavior. Follow the [documentation reference](.agent-temper/docs/reference/documentation.md).
+
 Read README, docs/AUTHORITY.md, docs/ROADMAP.md, TESTING.md and the pinned
 standards adoption before changing this repository. Inspect path/symlinks, Git
 status/worktrees, applicable instructions, active tasks/processes and existing
 issues/PRs before claiming work. Preserve concurrent work; do not stop fixtures.
 This task owns only Vectivium. Other suite repositories and Codevium lifecycle
-work belong to a separate owner. Do not spawn agents without explicit authorization.
+work belong to a separate owner. Agents may delegate bounded read-only reviews of
+accepted work. Bounded implementation delegation follows the later Codex selection
+in PROJECT.md; runtime authority remains unchanged. Record reviewer
+identity, source, findings and limits. Required human/affected-owner gates remain.
 
 Use one bounded outcome per branch/PR, signed Conventional Commits and author
 DCO sign-offs when the existing identity works. Do not create keys/credentials or
@@ -37,7 +55,8 @@ branch/security rules or install CI services.
 Write detailed EDD and behavioral TDD at milestone entry, after its prerequisites
 are known. Do not prewrite every milestone design. Use documented bounded checks
 and reversible local changes. Follow TESTING.md before executing candidate code;
-ordinary foundation work authorizes offline document checks only. The one
+ordinary foundation work permits classified offline document checks under the
+current portable-check and target policy. The one
 explicitly approved M1a ARM64 fixture is now completed and removed; see
 [results](docs/milestones/M1a/RESULTS.md). That approval is exhausted and grants
 no further VM run, restart, listener or installation.
@@ -79,6 +98,9 @@ The subsequent B1 continuation authorizes finite full-fixture source corrections
 bounded offline replay and an exact unexecuted packet with independent review.
 See docs/milestones/M2a/B1/. No native run, acquisition, real credential, deployment,
 security-setting change or historical/native artifact deletion is approved.
+The later retained-artifact direction in [AUTHORITY](docs/AUTHORITY.md) controls:
+zero deletion, frozen/unexecutable historical deletion packets, and no retry of
+denied observations or lost custody. Old cleanup prose grants no disposal authority.
 
 ## Task context
 
@@ -92,3 +114,54 @@ Follow [Suite-Standards5b5a36e](https://github.com/gonz0w/suite-standards/blob/5
 Bootweave supplies generic contracts; each consumer owns its profiles/setup and
 usage documentation. Existing local security, authorization and qualification
 gates remain effective. This pointer grants no execution or new trust authority.
+
+## Codex routing
+
+Apply the selected `.agent-temper/profiles/codex.md` through PROJECT.md. When
+useful, assign bounded read-only inspection to `temper_workflow`, difficult
+read-only analysis to `temper_analyst`, and separate final review to
+`temper_reviewer`. Assign accepted bounded implementation to
+`temper_implementer` with explicit nonoverlapping file ownership and only
+authorized checks. The owner-approved selection in PROJECT.md records this
+replacement of the earlier read-only-only delegation limit.
+Supply the owning item, applicable policy, source, acceptance, inputs, boundaries
+and checks. Follow recorded fallback/resource limits; the lead verifies evidence
+and owns tracker writes and integration. No role may bypass existing execution,
+review, access or consequential-action gates.
+
+## Terra product role
+
+Under the routing policy in PROJECT.md, assign accepted bounded product
+documentation, visual inspection, explicitly authorized browser tasks and small
+specified UI fixes to `temper_product`. Keep existing role assignments and all
+local execution/risk/review limits. The lead may select the recorded Sol
+implementer fallback explicitly; missing tools or authority remain blockers.
+
+## Bounded delivery and discoveries
+
+Follow the pinned [workflow](.agent-temper/docs/reference/workflow.md) and
+[verification stopping rules](.agent-temper/docs/reference/verification.md#bound-attempts-and-stop)
+with this project's selected local policies. Name the selected issues, bounded
+outcome, exclusions, lead and integration acceptance in the owning work record.
+Related issues may share one coherent delivery; new findings do not join it
+automatically. Repair current acceptance, link genuine blockers and return
+unrelated bugs or optimizations for milestone prioritization.
+
+Respect the recorded local priority authority, WIP and execution limits; otherwise
+use the workflow defaults. Recheck ownership and remaining acceptance on resumption.
+Finish an accepted batch before pulling optional work. At an attempt limit or
+repeated unexplained failure, preserve evidence and checkpoint/replan rather than
+renewing the attempt or broadening scope. Required checks and action authority
+remain binding. Preserve current branches/work and record any WIP transition;
+no historical exception, new executor, role or permission is activated here.
+
+Before substantial generated output, follow the
+[artifact lifecycle](.agent-temper/docs/reference/artifact-lifecycle.md). Record the location, storage limit,
+owner and retention trigger in the owning issue. Preserve required evidence,
+active work and recovery assets under existing project authority.
+
+## Storage prevention
+
+Follow [local storage gates and retention](docs/engineering/storage.md) before
+substantial output. Include external run roots and concurrent demand. Preserve
+source, current work, canonical inputs and backing chains; no broad purge.

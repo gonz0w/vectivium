@@ -1,5 +1,14 @@
 # Contributing
 
+Current execution boundary: follow [PROJECT.md](PROJECT.md#current-execution-boundary).
+Run classified portable checks under the [portable-check and target policy](docs/policy/verification.md#portable-checks-and-target-verification);
+OpenBSD product/native checks retain their target and action requirements.
+
+Read [PROJECT](PROJECT.md) and the pinned [method](.agent-temper/METHOD.md).
+Select a ready owning issue and read its comments under the [existing delivery
+agreement](docs/engineering/backlog.md). No issue means no implementation. Related
+stories may share one coherent PR; map acceptance to evidence and keep unmet native/product criteria open.
+
 Cam (@gonz0w) owns product direction and acceptance. Current work is a private
 offline compiler preview, with no public release. The owner delegated coherent
 own-suite PRs, review and eligible merges without per-PR confirmation. See [authority](docs/AUTHORITY.md) before any external action.
@@ -17,6 +26,11 @@ design → test → result links. Dependencies need a demonstrated requirement, 
 version/source/license, official OpenBSD port provenance for runtime, advisory
 review and removal path. Browser assets must be local and pinned; HTMX, if chosen,
 requires a separate dependency decision consistent with that ports constraint.
+
+Prefer meaningful test-first behavior changes and reproduce defects before fixing
+them, or record a justified alternative. Prose-only changes use source/link/policy
+and independent reader review. Keep instructions clear and STE-informed without
+claiming ASD-STE100 compliance. Update affected docs and examples with behavior.
 
 Run applicable [checks](TESTING.md), inspect the complete diff, and use a signed
 Conventional Commit with a genuine author DCO trailer (`git commit -S -s`). Reuse

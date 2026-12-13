@@ -1,5 +1,17 @@
 # Testing conventions
 
+Current execution boundary: [PROJECT.md](PROJECT.md#current-execution-boundary)
+controls every command below. Classified portable documentation/source checks may
+run on a permitted development host under the
+[host and target policy](docs/policy/verification.md#portable-checks-and-target-verification).
+OS-dependent and native checks retain their target and separate effect authority.
+Historical results remain tied to their actual source and environment.
+
+[PROJECT](PROJECT.md) records the method and settled verification policy. A named
+command does not authorize its effects. Retained/native artifacts follow the latest
+zero-deletion direction in [AUTHORITY](docs/AUTHORITY.md); generic fixture cleanup
+cannot authorize their disposal or reuse a frozen historical executor.
+
 ## Foundation checks authorized now
 
 Run `make verify` with the existing Python 3 (pickup: 3.14.7). It parses JSON,
@@ -8,6 +20,11 @@ and unchanged not-run product status. `make standards-check` also reads immutabl
 Git blobs from `~/DEV/Suite-Standards` to check adopted file hashes without fetch,
 checkout changes or executing that repository's scripts. Review `git diff --check`
 and the full diff. These are document checks, not product/native/security tests.
+For method updates, also compare the complete `.agent-temper` inventory and exact
+upstream bytes, verify its SHA256 manifest and check local heading anchors. Source,
+policy and independent reader review establish document acceptance; no Go/native
+matrix or manufactured red test is required for a documentation-only change.
+
 The one explicitly approved [M1a fixture](docs/milestones/M1a/RESULTS.md)
 completed and was removed. Its narrowly scoped approval is exhausted; ordinary
 work authorizes no new install, listener, VM, key or native experiment.

@@ -275,3 +275,23 @@ independent package: one product codebase, optional Aeg integration, site-specif
 network/backend/domain/certificate input and unfinished update/recovery/health
 acceptance. No image, disk, credential, live rc/syslog/service/security operation
 or release/deployment is authorized by source development.
+
+## Agent Temper adoption and bounded review delegation — 2026-10-24
+
+The owner selected Vectivium for the next Agent Temper adoption and explicitly
+answered: “Allow bounded read-only agent reviews.” [Issue31](https://github.com/gonz0w/vectivium/issues/31)
+owns this finite documentation change. [PROJECT](../PROJECT.md) records the pinned
+core method, existing scoped Suite extensions and settled local choices.
+
+Agents may delegate bounded read-only reviews of accepted work and record their
+identity, source, findings and limits. This supersedes the generic prior prohibition
+on spawning reviewers without a separate request. It grants no implementation or
+runtime delegation and does not replace required affected-owner/human review.
+Existing own-private-repository PR/eligible-merge authority continues with required
+checks, independent review, signed source, genuine DCO and exact canonical readback.
+
+No native, acquisition, real credential, deployment, security, visibility, public
+license/release, other-repository or disposal authority follows. The latest B1
+retained-artifact direction remains controlling, including zero deletion, unknown
+writer/custody blockers and the frozen unexecutable historical deletion packet.
+Historical canonical71e remains noncompliant; consumed approvals remain exhausted.

@@ -1,5 +1,9 @@
 # Agent task context for vectivium
 
+Read [PROJECT](../../PROJECT.md), the selected issue/comments and the
+[delivery index](backlog.md) first. The issue owns the packet, status and continuation;
+this file is a durable path/command index, not a task ledger.
+
 Use the [shared compact task packet](https://github.com/gonz0w/suite-standards/blob/e9653b677a3b295d5a7c2d507f86cdc3805bd94e/docs/task-packets.md)
 from immutable Suite-Standards revision `e9653b677a3b295d5a7c2d507f86cdc3805bd94e`.
 This advisory pointer leaves existing standards manifests/pins and stronger local
