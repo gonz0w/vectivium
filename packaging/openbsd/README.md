@@ -87,16 +87,20 @@ The [OpenBSD validation plan](../../docs/design/standalone-openbsd-validation.md
 records the privilege boundary, package evidence and remaining checks. The
 operational entry continues to refuse.
 
-`Makefile` now supplies the actual unexecuted native `source-package` recipe and
-`PLIST` has exact assets/modes and no persistent configuration/state entries or
-package root hooks. It uses the standard base pkg_create format; it is our local
-development package, not an official OpenBSD product package. The default target
-refuses a qualified-release build. Native source packaging requires an unprivileged
-OpenBSD8.0 builder with already available pinned Go/module dependencies. It creates
-one fresh retained `.source-package` directory, refuses reuse and supplies no
-cleanup/install target. The exact HAProxy3.2.25 dependency is a development candidate
-only, not an adopted/qualified runtime pin. Do not run this recipe under present
-native holds or infer package authentication/signing from pkg_create completion.
+The unexecuted `source-package` recipe creates a private development package
+in the base pkg_create format. `PLIST` defines its assets and modes without
+persistent configuration, state or package root hooks. The default target refuses
+a qualified-release build.
+
+The proposed build uses an unprivileged OpenBSD 8.0 amd64 worker with read-only
+source, a separately sealed `golang.org/x/sys` module and a fresh retained
+`/build/.source-package` output directory. The proposed Go 1.27.5 toolchain
+is for the builder only and still needs approval. The builder has no signing key
+or package trust authority. After the build and its outputs are independently
+reviewed, a separate owner-controlled signer may use `pkg_sign` under its own
+approved procedure. No signed Vectivium package exists yet. See the
+[build and signing plan](../../docs/design/standalone-build-signing.md) for
+the remaining inputs and gates. No native build is authorized by this source.
 
 The adopted Bootweave appliance uses this same product code/package and the
 declarative `appliance-profile.json` requirement data. It is not a second installer

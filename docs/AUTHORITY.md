@@ -295,3 +295,15 @@ license/release, other-repository or disposal authority follows. The latest B1
 retained-artifact direction remains controlling, including zero deletion, unknown
 writer/custody blockers and the frozen unexecutable historical deletion packet.
 Historical canonical71e remains noncompliant; consumed approvals remain exhausted.
+
+## Standalone build and worker selection — 2026-12-13
+
+[Cam selected](https://github.com/gonz0w/vectivium/issues/22#issuecomment-7680380783)
+a dedicated amd64 worker with hardware virtualization for the standalone
+[qualification plan](design/standalone-build-signing.md). This replaces the
+proposed shared-Mac TCG target for this lane only. The Mac still supports
+authorized portable checks. This decision provides no machine access, approved
+executor, software acquisition, signing key, trust change, native build, guest
+or test authority. The one-time inspection of three runtime archives is
+[complete](evidence/openbsd80-amd64-packages.md). Existing custody holds,
+retention and the prohibition on reusing historical executors remain in force.

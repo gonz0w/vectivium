@@ -57,9 +57,10 @@ Never use unsigned overrides or trusted-directory exceptions to
 
 Build separately as an unprivileged user from a reviewed source tree with
 offline modules, `CGO_ENABLED=0` and the [locked x/sys checksum](../../go.sum).
-The release index lists `go-1.27.1.tgz`. Resolve the difference from the
-[1.27.0 development pin](../../TESTING.md) before freezing the builder.
-Keep Go off the service image. Freeze an independent test client, origin,
+The [build and signing plan](standalone-build-signing.md) records the
+proposed build-only compiler, signer separation and worker requirements.
+Keep the [1.27.0 development pin](../../TESTING.md) unchanged and Go off
+the service image. Freeze an independent test client, origin,
 observer, versions and hashes separately. A possible client is stable
 `curl-8.24.0.tgz` with HTTP/2 support to be demonstrated. Its complete signed
 closure is still open. Neither build nor test packages enter the runtime set.
@@ -121,10 +122,10 @@ approval can serve as one.
 
 ## Isolated native validation, all cases pending
 
-Use a newly qualified worker and retained controller. One fresh OpenBSD 8.0
-amd64 guest per separately approved packet. Use QEMU TCG for functional
-observations only. Provide isolation independently of the emulator and make
-no hardware performance claim. No NIC, forwarding, host mounts, shared folders, agents,
+Use the [dedicated amd64 worker and retained controller](standalone-build-signing.md)
+only after qualification. One fresh hardware-virtualized OpenBSD 8.0 amd64
+guest per separately approved packet. No fallback to the shared Mac or
+software emulation. No NIC, forwarding, host mounts, shared folders, agents,
 real credentials, external DNS, CA contact, suite services or host listeners.
 Use sealed read-only inputs, a private writable disk and bounded redacted
 serial evidence. Keep HTTP/3 and UDP disabled. No firewall changes.
