@@ -1,19 +1,19 @@
 # Standalone build, signing and worker qualification
 
 The target is one private `vectivium-0.0.0.tgz` for **installation only** on
-OpenBSD 8.0 amd64. The supervisor must still exit 77. The [worker choice](../AUTHORITY.md#standalone-build-and-worker-selection--2026-12-13)
-is settled. No qualified machine, private package signer or native build is
-available yet. The following procedures specify the proposed effects for
-review. They do not authorize execution.
+OpenBSD 8.0 amd64. The supervisor must still exit 77. Start with the
+[Mac functional plan](standalone-openbsd-validation.md#functional-testing-on-this-mac).
+No qualified builder, private package signer or native build is available
+yet. The procedures below do not authorize execution.
 
-## Qualify the dedicated worker first
+## Defer the dedicated worker to final qualification
 
-The owner approved the [worker design and qualification plan](standalone-worker-qualification.md)
-for a dedicated Debian 13 amd64 host with KVM and QEMU q35. The approval
-covers the recommended hardware profile and the plan. The worker remains
-unqualified, and provisioning and native testing require separate approval.
+The [revised decision](../AUTHORITY.md#standalone-functional-testing-on-the-mac--2026-12-13)
+keeps the [Debian 13 KVM/q35 design](standalone-worker-qualification.md)
+for final qualification. The checks in this section apply to that worker.
+No hardware selection or provisioning is needed for the first Mac probe.
 
-Use a dedicated amd64 machine with hardware virtualization and a supported
+For final qualification, use dedicated amd64 hardware with a supported
 machine type. One job at a time. Require an external coordinator and a fresh
 OpenBSD guest per attempt. Do not register a CI agent, use the shared Mac,
 attach a home directory or fall back to [software emulation](https://www.qemu.org/docs/master/system/security.html).
@@ -89,7 +89,10 @@ alone for provenance.
 
 ## Build without signing authority
 
-Only after separate build approval, mount the admitted source at `/src`
+Require a qualified execution boundary and separate build approval. Never
+run this recipe directly in a TCG guest on the Mac. Evidence from a Mac
+functional build cannot replace the final dedicated builds.
+Mount the admitted source at `/src`
 read-only. Provide an empty private `/build` owned by the unprivileged builder.
 No signer material, network, package fetch, repository credentials, site keys
 or persistent build cache. From `/src/packaging/openbsd` use only the fixed

@@ -317,3 +317,18 @@ and 1 TB NVMe. The decision settles the design only. It authorizes no
 purchase, machine access, provisioning, media acquisition, security change,
 guest or native test. Follow the [host handoff](design/standalone-worker-qualification.md#before-provisioning)
 before requesting any of those effects.
+
+## Standalone functional testing on the Mac — 2026-12-13
+
+[Cam revised the sequence](https://github.com/gonz0w/vectivium/issues/22#issuecomment-7680779485).
+Use [QEMU TCG on this ARM64 Mac](design/standalone-openbsd-validation.md#functional-testing-on-this-mac)
+for OpenBSD 8.0 amd64 functional observations. This supersedes the earlier
+exclusion of the Mac for that purpose. Defer the approved Debian 13 amd64
+KVM/q35 host and its provisioning to final qualification. The hardware
+design and final acceptance criteria remain unchanged.
+
+This planning decision provides no custody clearance or candidate isolation.
+It authorizes no downloads, VM, installation, key, listener, change to
+security settings, intervention in other fixtures or disposal. Retained
+evidence, separate one-use approvals and the [candidate execution boundary](../TESTING.md#later-milestone-design)
+still apply.

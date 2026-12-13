@@ -39,6 +39,13 @@ not isolation. Coordinate with the suite owner without taking over its lifecycle
 Mac portable evidence does not establish OpenBSD behavior; emulated/architecture
 coverage must be labeled accurately. No extra native/VM tests in this task.
 
+For standalone amd64, follow the [Mac functional plan](docs/design/standalone-openbsd-validation.md#functional-testing-on-this-mac)
+before [final hardware qualification](docs/design/standalone-worker-qualification.md).
+Record the host, guest, accelerator and tested inputs for each result.
+Direct TCG is limited to separately admitted trusted fixtures. Candidate
+execution still requires an independently qualified boundary. Keep
+emulated observations separate from hardware, isolation and timing claims.
+
 At each milestone entry define independent fixtures/oracles for [G01–G12](docs/ACCEPTANCE.md),
 exact commands/packages/clients, wall-clock/CPU/memory/disk/fd limits, failure
 injection points, expected errors and cleanup. Retain failed/interrupted outputs.

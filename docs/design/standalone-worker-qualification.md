@@ -1,9 +1,10 @@
-# Dedicated amd64 worker qualification
+# Dedicated amd64 worker for final qualification
 
 The [approved design](../AUTHORITY.md#standalone-build-and-worker-selection--2026-12-13)
 uses bare-metal Debian 13 amd64, Linux KVM and Debian QEMU q35 for one
-standalone OpenBSD 8.0 amd64 guest. The owner approved the recommended
-hardware and qualification plan. Each machine still needs independent
+standalone OpenBSD 8.0 amd64 guest. Defer this hardware until final
+qualification. Earlier [functional tests on the Mac](standalone-openbsd-validation.md#functional-testing-on-this-mac)
+use emulation and cannot qualify this worker. Each machine needs independent
 qualification. No provisioning or boot is authorized here.
 
 ## Which machine to use
@@ -32,7 +33,7 @@ versioned `pc-q35-*` machine and KVM alone. [QEMU's security guidance](https://w
 covers q35 with hardware acceleration. The [Debian manual](https://manpages.debian.org/trixie/qemu-system-x86/qemu-system-x86_64.1.en.html)
 describes accelerator fallback. Refuse if KVM fails. Pin the exact machine
 version, CPU model and firmware only after inventory. Exclude CI agents,
-management daemons and the shared Mac from guest execution.
+management daemons and the shared Mac from this qualification run.
 
 ## Before provisioning
 
@@ -135,7 +136,7 @@ observer within evidence. Count copies, caches and temporary allocations.
 Never credit deletion, sparse space savings or a later drop in usage.
 If inputs or measurements do not fit, stop and replan.
 
-## First proposed trial and acceptance
+## First KVM trial and acceptance
 
 Use one fresh guest with one vCPU and 1 GiB RAM. Propose the official
 OpenBSD 8.0 amd64 [cd80.iso](https://www.openbsd.org/faq/faq4.html)

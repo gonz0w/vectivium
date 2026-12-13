@@ -2,7 +2,9 @@
 
 This is a proposed qualification sequence for [installation and service](https://github.com/gonz0w/vectivium/issues/22)
 and the [standalone walkthrough](https://github.com/gonz0w/vectivium/issues/29).
-The [owner decision](https://github.com/gonz0w/vectivium/issues/22#issuecomment-7680040241)
+Start with [functional testing on this Mac](#functional-testing-on-this-mac).
+Reserve the dedicated worker for final qualification.
+The [earlier owner decision](https://github.com/gonz0w/vectivium/issues/22#issuecomment-7680040241)
 covers privilege changes in source and a single static package inspection.
 The helper still exits 77. No installed system or working proxy has been verified. Keep the [execution limits](../AUTHORITY.md) in force.
 
@@ -112,6 +114,95 @@ Verify in particular that HAProxy closes the inherited fd 3 after parsing.
 Public entry stays closed while these requirements are unresolved. An
 unobservable property stays unknown.
 
+## Functional testing on this Mac
+
+The [owner selected](../AUTHORITY.md#standalone-functional-testing-on-the-mac--2026-12-13)
+QEMU on this ARM64 Mac to emulate OpenBSD 8.0 amd64. Record results as
+**amd64 functional, QEMU TCG, ARM64 host**. Keep the exact host, guest,
+tool, input and source identities with each observation. Neither a boot
+banner nor a passing test establishes physical amd64 behavior, representative
+performance or worker isolation. [QEMU excludes TCG from its isolation
+guarantees](https://www.qemu.org/docs/master/system/security.html).
+
+### Before requesting a Mac run
+
+1. **Resolve the [shared-host hold](../milestones/M2a/B1-retained/README.md).**
+   Obtain independent evidence from the responsible owner of retirement
+   or a documented host restart covering the four groups with lost
+   identities. Reconcile current reservations, competing workloads,
+   outstanding writers, descriptors and capacity separately. A process
+   snapshot or permission alone cannot do this. Leave other fixtures alone.
+   Do not retry denied observations or treat a restart as permission to
+   reuse retained state.
+2. **Review the Mac controller.** Require the complete retained controller
+   and independent observer, exact-source review and offline replay in an
+   admitted boundary. Cover the [admission, limits, cancellation and retention
+   cases](standalone-build-signing.md#qualification-cases-and-independent-observations).
+   Keep the frozen executor disabled. Demonstrate enforceable Mac host
+   limits and independent peak measurements, including concurrent demand.
+   Linux cgroup settings and guest RAM values cannot supply that evidence.
+3. **Request separate media approval.** For the first probe, propose one
+   [12,034,048-byte cd80.iso](../evidence/standalone-worker-media-2026-12-13.md#first-guest-boot-only)
+   from the official amd64 release with its signed manifest. Specify the
+   exact source, trusted public key, verification tools, destination,
+   transfer and storage limits, expiry and retention before acquisition.
+   Verify actual bytes independently before sealing the run. No Debian
+   media, full install image, compiler or product package is needed here.
+4. **Submit one reviewed boot request to Cam.** Bind the current Mac boot,
+   source base/head/tree, one-use ID, expiry, cancellation owner, QEMU
+   executable, libraries, firmware, exact versioned q35 machine, CPU model,
+   explicit TCG, arguments, serial selection, input hashes and fresh paths.
+   Include the resource reservation, expected output and exits, deadlines,
+   failure handling and external verifier. Stop on missing evidence or
+   drift. Request approval only after independent review of this packet.
+
+### First Mac trial
+
+Use only trusted official media and a fixed reviewed console sequence.
+Launch one unprivileged foreground `qemu-system-x86_64` with TCG as the
+only accelerator. Start paused. Check the actual process, arguments,
+confinement, devices and descriptors before resuming. Attach the verified
+CD read-only, with no writable guest disk. Disable default devices and
+user configuration. Allow only the reviewed boot and console devices and
+private controller channels. Deny network access, forwarding, host
+listeners, mounts, shares, home access, agents and credentials.
+
+Apply the [resource ceilings below](#isolated-native-validation-all-cases-pending)
+to this diskless probe. Allow one attempt, one vCPU, 1 GiB guest RAM,
+1 GiB work including staging and 64 MiB evidence. Reserve the last 15
+minutes of the 60-minute window for closure. Do not
+extend the deadline for emulation. Require the expected amd64 RAMDISK
+banner and installer prompt in bounded serial evidence. Stop at the prompt.
+No install, build, service or product code. Record a missing prompt or
+unexpected device as a failure without changing the launch or retrying.
+
+Require direct-child status, stream EOF and close results, scoped writer
+and resource reconciliation and exclusive retained receipts on every exit.
+Retire signal rights before the sole consuming wait. Never signal a sampled
+PID or group. Retain partial evidence, block reuse on uncertainty and hash
+only quiescent new outputs. No deletion.
+
+### Later Mac functional tests
+
+| Stage | Evidence to collect after separate approval |
+| --- | --- |
+| Trusted platform | In a fresh guest, use verified install media, patches and official packages to check installed boot, dependency resolution, HAProxy version, service account and installed modes. No project code or scripts in direct TCG. |
+| Vectivium package | Once a candidate boundary is qualified, apply the [build and signing rules](standalone-build-signing.md#prepare-trusted-build-inputs) and repeat [packet 1](#packet-1--installation-only) under emulation. Require exit 77 and no activation. |
+| Service and traffic | Only after the separate lab entry, synthetic material and guest-only listener approvals, exercise [packet 2](#packet-2--service-and-traffic) and separately approved lifecycle cases. Record failures as observed, including timeouts. |
+
+The [pinned worker rules](https://github.com/gonz0w/suite-standards/blob/331e2c22027b3da414b7abfa9d2f4ef08925b883/docs/local-capacity.md#worker-qualification-prerequisite)
+and [candidate policy](../../TESTING.md#later-milestone-design) still apply.
+For candidate tests on this Mac, one option to assess is a separately
+qualified ARM64 guest using Apple's Hypervisor Framework (HVF), running
+the x86 emulator inside it. The outer guest would supply containment.
+This would exceed the single-guest plan and needs a new design, aggregate
+budgets, independent qualification and explicit approval. Until such a
+boundary exists, hold all candidate builds and execution. A signature,
+trusted boot or owner consent alone cannot qualify direct TCG.
+
+Repeat all required cases on the qualified dedicated host for final
+acceptance. Never promote emulation results to hardware results.
+
 ## Remaining decisions
 
 Resolve builder provenance, private package signing and lab-only entry authority.
@@ -122,7 +213,7 @@ approval can serve as one.
 
 ## Isolated native validation, all cases pending
 
-Use the [dedicated amd64 worker and retained controller](standalone-build-signing.md)
+For final qualification use the [dedicated amd64 worker and retained controller](standalone-worker-qualification.md)
 only after qualification. One fresh hardware-virtualized OpenBSD 8.0 amd64
 guest per separately approved packet. No fallback to the shared Mac or
 software emulation. No NIC, forwarding, host mounts, shared folders, agents,
