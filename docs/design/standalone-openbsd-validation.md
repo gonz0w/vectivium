@@ -126,15 +126,14 @@ guarantees](https://www.qemu.org/docs/master/system/security.html).
 
 ### Before requesting a Mac run
 
-1. **Resolve the [shared-host hold](../milestones/M2a/B1-retained/README.md).**
-   Obtain independent evidence from the responsible owner of retirement
-   or a documented host restart covering the four groups with lost
-   identities. Reconcile current reservations, competing workloads,
+1. **Check present custody.** The [November reboot evidence](../evidence/mac-custody-2026-12-13.md)
+   resolves the historical process question in the [October hold](../milestones/M2a/B1-retained/README.md).
+   Reconcile current reservations, competing workloads,
    outstanding writers, descriptors and capacity separately. A process
    snapshot or permission alone cannot do this. Leave other fixtures alone.
    Do not retry denied observations or treat a restart as permission to
    reuse retained state.
-2. **Review the Mac controller.** Require the complete retained controller
+2. **Review the [Mac controller](mac-boot-controller.md).** Require the complete retained controller
    and independent observer, exact-source review and offline replay in an
    admitted boundary. Cover the [admission, limits, cancellation and retention
    cases](standalone-build-signing.md#qualification-cases-and-independent-observations).
