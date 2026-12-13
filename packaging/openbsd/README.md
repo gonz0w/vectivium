@@ -62,9 +62,21 @@ qualified on OpenBSD8.0 before this source can be installed or enabled.
 
 ## Package and integration limits
 
-Current official8.0/amd64 package directory lists HAProxy3.2.25. Complete signed
-package/dependency/privilege compatibility and service commissioning are still
-unqualified; no earlier7.9 package receipt or version substitution qualifies them.
+The OpenBSD 8.0 amd64 release listing observed on 2026-12-13 identifies
+HAProxy 3.2.25 as a candidate. The release port defines the `_haproxy` user and
+group with ID 604. Its sample configuration uses that account and a
+`/var/haproxy` chroot. These sample settings do not establish the behavior of
+Vectivium's generated configuration.
+
+The draft supervisor source invokes HAProxy as root, and the generated
+configuration does not set a user, group or chroot. The draft `rc_check`
+also requires root, while the rc script does not set `rc_usercheck=NO`.
+These gaps require source correction and native qualification before service
+activation. Overriding `rc_stop` alone still permits the base stop path to
+skip STOP on a failed check or signal by process pattern on timeout.
+The [OpenBSD validation plan](../../docs/design/standalone-openbsd-validation.md)
+records the package evidence, proposed privilege boundary and remaining checks.
+The operational entry continues to refuse.
 
 `Makefile` now supplies the actual unexecuted native `source-package` recipe and
 `PLIST` has exact assets/modes and no persistent configuration/state entries or
