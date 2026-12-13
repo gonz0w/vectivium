@@ -102,7 +102,12 @@ Reserve space for final receipts. No reclaim credit. The observer must
 account for controller writes during closure and independently reconcile
 final allocations after publication. No check here frees a reservation.
 
-## Behavioral review and future replay
+## Behavioral review and replay
+
+The [16-case offline replay](../evidence/mac-offline-replay-2026-12-13.md)
+passed with mocked process operations and real retained files. This
+evidence covers the recorded source only. The table below also describes
+obligations for future platform integration.
 
 These are the required outcomes before testing on real media. Replay only
 in an independently admitted, resource-bounded offline environment. No

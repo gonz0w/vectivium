@@ -45,6 +45,9 @@ Record the host, guest, accelerator and tested inputs for each result.
 Direct TCG is limited to separately admitted trusted fixtures. Candidate
 execution still requires an independently qualified boundary. Keep
 emulated observations separate from hardware, isolation and timing claims.
+The [offline controller replay](docs/evidence/mac-offline-replay-2026-12-13.md)
+records 16 passing mock cases. It grants no VM operation approval and does
+not establish actual VM resource limits or final qualification.
 
 At each milestone entry define independent fixtures/oracles for [G01–G12](docs/ACCEPTANCE.md),
 exact commands/packages/clients, wall-clock/CPU/memory/disk/fd limits, failure
