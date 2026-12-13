@@ -1,10 +1,10 @@
-# Dedicated amd64 worker proposal
+# Dedicated amd64 worker qualification
 
-**Decision requested from Cam** — adopt a dedicated bare-metal Debian 13
-amd64 host with Linux KVM and Debian QEMU for the standalone OpenBSD 8.0
-amd64 lane. Approve the sizing and qualification plan below for design work
-only. The [dedicated hardware choice](../AUTHORITY.md#standalone-build-and-worker-selection--2026-12-13)
-is settled. No machine has been nominated or qualified.
+The [approved design](../AUTHORITY.md#standalone-build-and-worker-selection--2026-12-13)
+uses bare-metal Debian 13 amd64, Linux KVM and Debian QEMU q35 for one
+standalone OpenBSD 8.0 amd64 guest. The owner approved the recommended
+hardware and qualification plan. Each machine still needs independent
+qualification. No provisioning or boot is authorized here.
 
 ## Which machine to use
 
@@ -12,7 +12,7 @@ Prefer an existing, exclusively assigned workstation with documented custody.
 These are planning estimates for one guest. Native resource use remains
 unmeasured.
 
-| Component | Minimum to evaluate | Preferred configuration |
+| Component | Minimum to evaluate | Approved reference configuration |
 | --- | --- | --- |
 | CPU | 4 physical x86-64 cores, NX, Intel VT-x with EPT or AMD-V with NPT enabled in firmware | 8 physical cores on a platform receiving firmware and microcode fixes |
 | Memory | 16 GiB physical | 32 GiB, ECC if supported |
@@ -34,16 +34,46 @@ describes accelerator fallback. Refuse if KVM fails. Pin the exact machine
 version, CPU model and firmware only after inventory. Exclude CI agents,
 management daemons and the shared Mac from guest execution.
 
+## Before provisioning
+
+Start from existing records only. Send the coordinator a short inventory.
+Mark unknowns explicitly. Omit addresses, serial numbers, logins and keys.
+
+| Owner input | What to include |
+| --- | --- |
+| Host and people | Machine alias or proposed model, custodian, who can cancel work, exclusive-use history and other workloads |
+| Hardware | CPU model and core count, virtualization support if known, RAM, local disk capacity and any shared storage |
+| Preservation | Current OS or bare hardware, which disk is available, existing data or boot entries to preserve, recovery method |
+| Access | Local console operator, way to disconnect networking and proposed offline transfer of inputs and redacted results |
+
+If no machine is available, record that and stop host preparation. A
+nomination grants no access. Ask separately for a bounded read-only
+inspection if records are insufficient. If the host already runs Debian 13,
+assess it before proposing changes. Never assume a disk can be erased.
+
+The coordinator prepares the following requests for Cam as needed. Keep
+procurement separate. Resolve unknown targets, custody and preservation
+requirements before proposing writes.
+
+1. **Acquire inputs.** Identify each source and permitted mirror, exact
+   version, expected digest, trusted verification key, destination, byte
+   limit, peak space, deadline and retention. Review the [media candidates](../evidence/standalone-worker-media-2026-12-13.md).
+   Account for host installation media and offline packages separately from
+   the guest budget. Defer guest media until its own acquisition approval.
+2. **Provision one host.** Bind the machine and exact target disk privately.
+   List permitted writes, partition and boot changes, downtime, reboots,
+   package versions, firmware, accounts, privileges, confinement and
+   networking effects. Specify who performs each action and how to recover
+   without touching protected data. Require explicit approval for any
+   destructive operation. Stop on a mismatch or uncertain effect.
+3. **Check the result.** Compare actual boot, disk layout, installed
+   versions, isolation and remaining space with the approved request.
+   Preserve redacted evidence and discrepancies. Stop before launching
+   QEMU. No host operation grants a guest run.
+
 ## What the owner reviews before a guest
 
-1. **Nominate a host.** Supply an alias, custodian and cancellation owner,
-   exclusive-use history, hardware model and capabilities, storage capacity,
-   current OS if any, and proposed console and transfer method. Use existing
-   non-secret records. Keep addresses, serial numbers, logins and keys out
-   of GitHub. Request separate approval for any purchase, host access,
-   download, provisioning, security change or media preparation. Specify
-   the targets, exact effects, time, space and recovery limits first.
-2. **Establish custody and capacity (R2).** On the authorized host, have an
+1. **Establish custody and capacity (R2).** On the authorized host, have an
    independent observer reconcile the physical inventory, boot identity,
    firmware settings, active work, reservations, mounts, writers and open
    descriptors for the proposed run roots. Verify separation from the
@@ -51,7 +81,7 @@ management daemons and the shared Mac from guest execution.
    exclusive reservation and check simultaneous demand with the coordinator.
    No expired lease, empty process sample or owner consent can resolve a
    custody gap. Leave denied observations alone.
-3. **Review and replay the controller (R1).** In an admitted boundary, replay
+2. **Review and replay the controller (R1).** In an admitted boundary, replay
    the exact new assembly, admission, execution, observation and receipt
    code with trusted offline probes. Require separate source review. Cover
    every [qualification case](standalone-build-signing.md#qualification-cases-and-independent-observations),
@@ -59,7 +89,7 @@ management daemons and the shared Mac from guest execution.
    outputs, retained stream writers, interruption and incomplete receipts.
    Record which properties still require real host or guest observation.
    The frozen deletion-based controller is ineligible.
-4. **Seal one attempt (R3).** The external coordinator binds the run ID,
+3. **Seal one attempt (R3).** The external coordinator binds the run ID,
    expiry, host and boot identity, exact base/head/tree, standards and
    verifier revisions, commands, expected exits, clocks, people, paths and
    budgets. Include verified Debian package provenance and advisory review,
@@ -68,7 +98,7 @@ management daemons and the shared Mac from guest execution.
    Record generated hashes only after authorized preparation. Independently
    review the complete packet and its failure handling. Any missing value
    blocks submission.
-5. **Request one-use approval (R4).** Present the sealed packet and evidence
+4. **Request one-use approval (R4).** Present the sealed packet and evidence
    to Cam before one non-product boot. Require the exact authorized identity
    at admission. A design approval cannot authorize a run.
 

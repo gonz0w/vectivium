@@ -8,9 +8,10 @@ review. They do not authorize execution.
 
 ## Qualify the dedicated worker first
 
-The [worker qualification proposal](standalone-worker-qualification.md)
-recommends a host and describes the proposed checks for owner review. The
-worker remains unqualified. This review requests a design decision only.
+The owner approved the [worker design and qualification plan](standalone-worker-qualification.md)
+for a dedicated Debian 13 amd64 host with KVM and QEMU q35. The approval
+covers the recommended hardware profile and the plan. The worker remains
+unqualified, and provisioning and native testing require separate approval.
 
 Use a dedicated amd64 machine with hardware virtualization and a supported
 machine type. One job at a time. Require an external coordinator and a fresh

@@ -307,3 +307,13 @@ executor, software acquisition, signing key, trust change, native build, guest
 or test authority. The one-time inspection of three runtime archives is
 [complete](evidence/openbsd80-amd64-packages.md). Existing custody holds,
 retention and the prohibition on reusing historical executors remain in force.
+
+[Cam approved the worker design](https://github.com/gonz0w/vectivium/issues/22#issuecomment-7680658690)
+on 2026-12-13, including the [recommended hardware and qualification plan at
+5c4f95b](https://github.com/gonz0w/vectivium/blob/5c4f95b3db3de0357352197355562891b3931782/docs/design/standalone-worker-qualification.md).
+Use dedicated bare-metal Debian 13 amd64 with KVM and QEMU q35 for this
+standalone lane. The reference host has eight physical cores, 32 GiB RAM
+and 1 TB NVMe. The decision settles the design only. It authorizes no
+purchase, machine access, provisioning, media acquisition, security change,
+guest or native test. Follow the [host handoff](design/standalone-worker-qualification.md#before-provisioning)
+before requesting any of those effects.
