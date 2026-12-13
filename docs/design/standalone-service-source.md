@@ -24,6 +24,16 @@ is permitted. Apply and recovery remain explicitly stopped-service operations.
 Boot with a pending staged change beside current refuses rather than applying it.
 Starting status means child ownership, never traffic readiness.
 
+Automatic `boot` admits a completed initial commissioning or a clean stopped
+current generation. An initial selection that was only staged has not completed
+commissioning and refuses. Failed, interrupted or uncertain history also refuses.
+The separate deferred first-boot path admits a fresh idle state only when the
+recorded preparation and input binding match. Automatic boot uses the inventory
+it admitted for startup. Explicit stage, start, apply and recovery keep their
+separate admission rules. A refusal preserves history for diagnosis and does not
+authorize retry after an uncertain effect, history removal or fallback to another
+generation.
+
 ## Root control
 
 Use only `/var/run/vectivium/standalone/control.sock`: protected0700 parents,

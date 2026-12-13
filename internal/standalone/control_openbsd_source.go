@@ -316,17 +316,13 @@ func runServiceSource(parent context.Context, action Action, verb, expected stri
 	if e != nil {
 		return ErrUnavailable
 	}
+	var bootRecord record
 	if boot {
-		r, e := s.load()
+		bootRecord, e = loadBoot(s, selection)
 		if e != nil {
 			return ErrUnavailable
 		}
-		if r.phase == idle {
-			if selection == nil {
-				return ErrUnavailable
-			}
-			setup = true
-		}
+		setup = bootRecord.phase == idle
 	}
 	if setup && s.initialCertificateWindow(origin) != nil {
 		return ErrUnavailable
@@ -357,8 +353,15 @@ func runServiceSource(parent context.Context, action Action, verb, expected stri
 	s.updateControlFinish, s.updateControlJoined = finishControl, joined
 	if setup {
 		_ = audit.emit(auditCommissioning)
+	}
+	switch {
+	case boot && setup:
+		e = commissionThenStartLoaded(ctx, s, bootRecord)
+	case boot:
+		e = operateLoaded(ctx, Start, s, bootRecord)
+	case setup:
 		e = commissionThenStart(ctx, s)
-	} else {
+	default:
 		e = operate(ctx, action, s)
 	}
 	if e == errScheduledUpdate {

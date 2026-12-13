@@ -18,8 +18,15 @@ func commissionThenStart(ctx context.Context, b commissioningBackend) error {
 		return ErrUnavailable
 	}
 	r, e := b.load()
+	if e != nil {
+		return ErrUnavailable
+	}
+	return commissionThenStartLoaded(ctx, b, r)
+}
+
+func commissionThenStartLoaded(ctx context.Context, b commissioningBackend, r record) error {
 	// Four setup writes plus four startup writes, before any enable action.
-	if e != nil || !validRecord(r) || !certain(r) || r.current != "" || r.previous != "" || r.seq > maxJournal-8 {
+	if !validRecord(r) || !certain(r) || r.current != "" || r.previous != "" || r.seq > maxJournal-8 {
 		return ErrUnavailable
 	}
 	if commissionLoaded(ctx, b, r) != nil {

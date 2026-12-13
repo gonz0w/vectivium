@@ -1,11 +1,11 @@
 # OpenBSD package/service source
 
-Install the built preview CLI at `/usr/local/sbin/vectivium` root:wheel0555,
-the separately built tagged `cmd/vectivium-supervisor` at
-`/usr/local/libexec/vectivium-supervisor` root:wheel0500, and `vectivium.rc` at
-`/etc/rc.d/vectivium` root:wheel0555. This is a prospective package layout,
-not a qualified release, dependency pin or permission to install it.
-The supervisor entry currently exits77 for every recognized operation.
+The prospective package places the preview CLI at `/usr/local/sbin/vectivium`
+(root:wheel, 0555), the separately built tagged `cmd/vectivium-supervisor` at
+`/usr/local/libexec/vectivium-supervisor` (root:wheel, 0500), and `vectivium.rc`
+at `/etc/rc.d/vectivium` (root:wheel, 0555). This layout has no qualified
+release or dependency pin. The supervisor entry exits 77 for every recognized
+operation. Installation and service execution remain unapproved.
 
 The native install source creates missing protected configuration/state roots,
 never repairs an existing root and initializes only a fresh state namespace.
@@ -14,24 +14,53 @@ or removal. A partially initialized namespace requires explicit diagnosis; it
 is never deleted or automatically reconstructed. A valid existing namespace is
 checked with the ordinary stopped inventory operation, not reinstalled.
 
-Package installation does not enable the service. Complete per-instance private
-configuration/certificate commissioning and a validated initial selection first;
-then the source `commission` operation enables only `vectivium` using base rcctl
-and verifies that setting separately, then starts under the same original owner.
-Interrupted intent blocks subsequent work. Source `/etc/rc.d/vectivium setup`
-backgrounds that original helper, which loads its own inventory once;
-it waits for authenticated ownership status, never a guessed PID or traffic-ready
-claim. Fresh initialization and per-instance input import precede setup. Existing
-state can be inspected, never repaired/reinitialized after an unknown effect.
-No package post-install root hook, automatic key creation, shared/default secret,
-arbitrary user command, account creation or automatic crash recovery is supplied.
+## Standalone setup with a supplied certificate
 
-The script overrides start/check/stop and disables reload. Start polls ownership;
-STOP must return only after terminal-history/endpoint/lock proof. Default
+Package installation does not enable the service. The proposed setup requires
+initialized state and per-instance files in `/etc/vectivium/standalone/input`.
+The directory must be root:wheel 0700. Each file must be a regular root:wheel
+0600 file with one link.
+
+| File | Required input |
+| --- | --- |
+| `model.json` | Version 1 model with explicit `inspection: "none"` on every route and the exact absolute paths below. |
+| `public.pem` | Frontend certificate chain and matching private key for the configured hostnames. |
+| `root_<pool>.pem` | Trusted CA certificates for the named backend pool. |
+
+For the [preview example](../../examples/model.json), the standalone model needs
+`/etc/vectivium/standalone/input/public.pem` as `listener.certificate` and
+`/etc/vectivium/standalone/input/root_origin.pem` as the origin pool's
+`tls.ca_file`. The preview paths as written fail standalone admission.
+
+The proposed `/etc/rc.d/vectivium setup` action backgrounds the helper. Its
+`commission` operation validates and stages the input, enables only `vectivium`
+using base rcctl, verifies that setting separately, and starts under the same
+owner. The script waits for authenticated ownership status. This does not
+establish traffic readiness. An interrupted enable blocks subsequent work.
+No package post-install root hook, automatic key creation, shared/default secret,
+arbitrary user command or account creation is supplied.
+
+## Startup and recovery
+
+The script overrides start/check/stop and disables reload. Automatic `boot`
+admits a completed initial commissioning or a clean stopped current generation.
+It refuses a merely staged initial selection, a pending staged change beside a
+current generation, failed or uncertain history, and incomplete commissioning.
+The separate deferred first-boot path admits a fresh idle state only with its
+matching recorded preparation and bound input. Explicit source operations retain
+their own admission rules. If automatic boot refuses, preserve the state and
+diagnose the history and input before any separately authorized recovery. Do not
+clear the history, retry uncertain effects, or select another generation as a
+fallback.
+
+Start polls ownership. STOP requires a terminal journal record, an absent
+control endpoint and acquisition of the writer lock. Default
 process-pattern kill/check is never an acceptable fallback. A stale socket or
 interrupted intent remains an explicit error. There is no automatic fallback to
 another generation. Service startup and exact stock rc.subr behavior must be
 qualified on OpenBSD8.0 before this source can be installed or enabled.
+
+## Package and integration limits
 
 Current official8.0/amd64 package directory lists HAProxy3.2.25. Complete signed
 package/dependency/privilege compatibility and service commissioning are still
@@ -63,7 +92,7 @@ mapping belongs in Bootweave. Supplied valid material is staged/commissioned whi
 stopped. With missing public.pem and an explicit HTTP-01 policy, preparation records
 bound first-boot intent/ready and enables future setup without CA contact or keys.
 The product rc start calls `boot`, which acquires/validates the initial certificate
-before serving or starts the existing commissioned selection. Changed/partial
+before serving or starts an admitted existing selection. Changed/partial
 preparation refuses. The12-poll rc wait can report not-ready while acquisition is
 still owned; STATUS/HEALTH never promise traffic readiness for pending issuance.
 Interactive setup still uses commission. Every operational entry remains refused;
