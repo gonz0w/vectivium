@@ -8,6 +8,10 @@ review. They do not authorize execution.
 
 ## Qualify the dedicated worker first
 
+The [worker qualification proposal](standalone-worker-qualification.md)
+recommends a host and describes the proposed checks for owner review. The
+worker remains unqualified. This review requests a design decision only.
+
 Use a dedicated amd64 machine with hardware virtualization and a supported
 machine type. One job at a time. Require an external coordinator and a fresh
 OpenBSD guest per attempt. Do not register a CI agent, use the shared Mac,
