@@ -86,7 +86,18 @@ func (s *StandaloneSource) Render(id string) ([]byte, error) {
 	for i := range m.Pools {
 		m.Pools[i].TLS.CAFile = base + "root_" + m.Pools[i].Name + ".pem"
 	}
-	out := append([]byte("global\n    nbthread 1\n    ssl-load-extra-files none\n\n"), render(m)...)
+	// Only the privileged standalone engine uses the release package identity.
+	// Do not inherit a sample config or accept these settings from the model.
+	const global = `global
+    nbthread 1
+    ssl-load-extra-files none
+    zero-warning
+    user _haproxy
+    group _haproxy
+    chroot /var/haproxy
+
+`
+	out := append([]byte(global), render(m)...)
 	if len(out) > 1048576 {
 		return nil, errors.New("standalone rendered limit")
 	}

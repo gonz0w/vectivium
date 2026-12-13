@@ -53,30 +53,39 @@ diagnose the history and input before any separately authorized recovery. Do not
 clear the history, retry uncertain effects, or select another generation as a
 fallback.
 
+The approved service design uses root-only start, stop and restart actions.
 Start polls ownership. STOP requires a terminal journal record, an absent
-control endpoint and acquisition of the writer lock. Default
-process-pattern kill/check is never an acceptable fallback. A stale socket or
-interrupted intent remains an explicit error. There is no automatic fallback to
-another generation. Service startup and exact stock rc.subr behavior must be
-qualified on OpenBSD8.0 before this source can be installed or enabled.
+control endpoint and acquisition of the writer lock. Restart may start a new
+owner only after STOP succeeds. A failed or uncertain stop must not trigger a
+process-pattern signal or a replacement start. A stale socket or interrupted
+intent remains an explicit error. There is no automatic fallback to another
+generation. The service actions and their interaction with OpenBSD 8.0 rcctl
+require native qualification before installation or enablement.
+
+The privilege change alters the generated configuration. A retained generation
+created with the older rendering fails the current exact-content check. Preserve
+its files and history for diagnosis. There is no automatic migration or overwrite.
 
 ## Package and integration limits
 
-The OpenBSD 8.0 amd64 release listing observed on 2026-12-13 identifies
-HAProxy 3.2.25 as a candidate. The release port defines the `_haproxy` user and
-group with ID 604. Its sample configuration uses that account and a
-`/var/haproxy` chroot. These sample settings do not establish the behavior of
-Vectivium's generated configuration.
+The OpenBSD 8.0 amd64 release candidates are HAProxy 3.2.25, PCRE2 10.48
+and bzip2 1.0.8p0. Their archive signatures and payload hashes were checked
+against the package key published online. Independent trust in that key and
+installed package behavior remain qualification requirements.
 
-The draft supervisor source invokes HAProxy as root, and the generated
-configuration does not set a user, group or chroot. The draft `rc_check`
-also requires root, while the rc script does not set `rc_usercheck=NO`.
-These gaps require source correction and native qualification before service
-activation. Overriding `rc_stop` alone still permits the base stop path to
-skip STOP on a failed check or signal by process pattern on timeout.
+The approved privilege design starts the fixed HAProxy child under the root
+supervisor and requires its generated configuration to use `user _haproxy`,
+`group _haproxy`, `chroot /var/haproxy` and `zero-warning`. The release
+package defines `_haproxy` with UID and GID 604. Before validation and startup,
+the helper checks local account files and libc identity resolution and requires
+an empty root:wheel 0755 jail. The rc script refuses setup, start and restart
+if the stock HAProxy service is enabled. Conflicts require operator diagnosis.
+A successful configuration check cannot establish the live privilege drop or
+closure of inherited file descriptors. Both require native observations.
+
 The [OpenBSD validation plan](../../docs/design/standalone-openbsd-validation.md)
-records the package evidence, proposed privilege boundary and remaining checks.
-The operational entry continues to refuse.
+records the privilege boundary, package evidence and remaining checks. The
+operational entry continues to refuse.
 
 `Makefile` now supplies the actual unexecuted native `source-package` recipe and
 `PLIST` has exact assets/modes and no persistent configuration/state entries or

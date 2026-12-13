@@ -55,3 +55,46 @@ func acceptControl(fd, flags int) (int, error) {
 	}
 	return int(n), nil
 }
+
+// CGO-disabled os/user reads text files alone. Compare the actual libc name
+// lookups too. OpenBSD 8.0 pwd.h 1.26 and grp.h 1.13 on amd64 and arm64.
+// Ignore all C string pointers. Only the numeric fields are consumed.
+type enginePasswd struct {
+	name, password            uintptr
+	uid, gid                  uint32
+	change                    int64
+	class, gecos, home, shell uintptr
+	expire                    int64
+}
+
+type engineGroup struct {
+	name, password uintptr
+	gid            uint32
+	members        uintptr
+}
+
+var passwdTrampoline, groupTrampoline uintptr
+
+//go:cgo_import_dynamic standalone_getpwnam_r getpwnam_r "libc.so"
+//go:cgo_import_dynamic standalone_getgrnam_r getgrnam_r "libc.so"
+
+func lookupEngine() engineIdentity {
+	name := []byte(engineUser + "\x00")
+	var user enginePasswd
+	var group engineGroup
+	var buf [16384]byte
+	for _, lookup := range []struct {
+		fn  uintptr
+		row unsafe.Pointer
+	}{{passwdTrampoline, unsafe.Pointer(&user)}, {groupTrampoline, unsafe.Pointer(&group)}} {
+		var result uintptr
+		rc, _, _ := callLibc6(lookup.fn, uintptr(unsafe.Pointer(&name[0])), uintptr(lookup.row),
+			uintptr(unsafe.Pointer(&buf[0])), uintptr(len(buf)), uintptr(unsafe.Pointer(&result)), 0)
+		runtime.KeepAlive(name)
+		runtime.KeepAlive(&buf)
+		if rc != 0 || result != uintptr(lookup.row) {
+			return engineIdentity{}
+		}
+	}
+	return engineIdentity{user.uid, user.gid, group.gid}
+}

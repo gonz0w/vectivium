@@ -2,9 +2,9 @@
 
 This is a proposed qualification sequence for [installation and service](https://github.com/gonz0w/vectivium/issues/22)
 and the [standalone walkthrough](https://github.com/gonz0w/vectivium/issues/29).
-The source examined was `e26315945ece3dae920baf3cc1d5d82618278e7c`.
-The helper exits 77. No executable package, installed system or working proxy
-has been verified. Keep the [execution limits](../AUTHORITY.md) in force.
+The [owner decision](https://github.com/gonz0w/vectivium/issues/22#issuecomment-7680040241)
+covers privilege changes in source and a single static package inspection.
+The helper still exits 77. No installed system or working proxy has been verified. Keep the [execution limits](../AUTHORITY.md) in force.
 
 ## Package evidence observed on 2026-12-13
 
@@ -25,7 +25,7 @@ The [release package index](https://cdn.openbsd.org/pub/OpenBSD/8.0/packages/amd
 and [stable update index](https://cdn.openbsd.org/pub/OpenBSD/8.0/packages-stable/amd64/SHA256)
 give this candidate runtime set. None of these three had a stable replacement.
 Each archive URL uses the release index directory and the exact filename below.
-The SHA256 values are base64 as published. No archive bytes were fetched.
+The SHA256 values are base64 as published. All three downloaded archives matched.
 
 | Archive | SHA256 | Release port and expected non-base dependency |
 | --- | --- | --- |
@@ -36,11 +36,10 @@ The SHA256 values are base64 as published. No archive bytes were fetched.
 For comparison, the SHA256 digests of the two index files in hex were
 `d82dde1f701d1fddfd1fd57e497f78cca6b1f3cb2cfadcd863ce46a359dbebea`
 (release) and `419042790a6c5dec9e384f4e374c379c34ba0ad41b6e4e316b58a024d7eba036`
-(stable). Index matches alone cannot authenticate packages. Before adoption,
-check the actual signing chain against trusted `openbsd-80-pkg.pub`, signed
-contents, file digests, architecture, dependencies, install actions and library
-requirements. Compare the binary's imports against installed libraries, including
-base libssl/libcrypto and both PCRE2 libraries. Preserve license and advisory
+(stable). The [archive receipt](../evidence/openbsd80-amd64-packages.md)
+records signature, payload, dependency and executable metadata checks. Require
+independent trust in the package key, actual package-manager verification and
+comparison with installed libraries before adoption. Preserve license and advisory
 review for each input, including [upstream fixes after 3.2.25](https://www.haproxy.org/bugs/bugs-3.2.25.html).
 Stop on any mismatch, unresolved exposure or unexpected dependency.
 
@@ -65,7 +64,7 @@ observer, versions and hashes separately. A possible client is stable
 `curl-8.24.0.tgz` with HTTP/2 support to be demonstrated. Its complete signed
 closure is still open. Neither build nor test packages enter the runtime set.
 
-## Service privilege contract proposed for review
+## Approved service privilege contract
 
 The [release packing list](https://cvsweb.openbsd.org/checkout/ports/net/haproxy/pkg/PLIST?rev=1.11)
 defines `_haproxy` (UID/GID 604, home `/var/haproxy`, shell `/sbin/nologin`).
@@ -81,46 +80,44 @@ disabled. Refuse an existing conflicting owner, account, jail or listener.
 | HAProxy during startup | Only the fixed [validator or foreground child](../../internal/standalone/process_openbsd_source.go) may load protected material as root. Validate the immutable config with `-c -f /dev/fd/3`. Start that same generation with `-db -f /dev/fd/3`. Allow only the selected frontend bind. No daemonization, external commands, raw directives or extra admin socket. |
 | Serving HAProxy | Require fixed global `user _haproxy`, `group _haproxy` and `chroot /var/haproxy` before handling requests. Require a root-owned, non-writable-by-worker, empty jail. Independently witness the jail, real/effective/saved IDs, no extra groups, no privileged worker and no retained config, key-file, control or writer descriptors. The TLS key necessarily remains in process memory. |
 
-Two corrections block service testing. First, the [renderer](../../internal/plan/standalone_source.go)
-omits all three [HAProxy global directives](https://docs.haproxy.org/3.2/configuration.html).
-Add failing source cases for omitted or altered directives, account and jail
-conflicts, and reject validation warnings. A successful config check cannot
-prove a live privilege drop. Specify how the native observer establishes each
-property before requesting a service run. Mark anything unobservable unknown.
+The [renderer](../../internal/plan/standalone_source.go) sets the three
+[global directives](https://docs.haproxy.org/3.2/configuration.html) and
+`zero-warning`. Before each validation and serving launch, [engine admission](../../internal/standalone/engine_openbsd_source.go)
+checks local root:wheel 0644 passwd and group files (1 MiB each at most),
+rejects conflicting IDs, extra membership and nonlocal entries, and compares
+the named libc UID, primary GID and group GID. The fixed 8.0 ABI uses
+[pwd.h](https://cvsweb.openbsd.org/checkout/src/include/pwd.h?rev=1.26) and
+[grp.h](https://cvsweb.openbsd.org/checkout/src/include/grp.h?rev=1.13).
+Require an empty root:wheel 0755 jail on local FFS. These checks never repair
+a conflict or gate STOP on the current engine installation. Earlier generation
+IDs bind input and material, so incompatible rendered bytes cause refusal
+without overwriting a saved generation.
 
-Second, the [rc script](../../packaging/openbsd/vectivium.rc) needs
-`rc_usercheck=NO` for its privileged check per [rc.subr(8)](https://man.openbsd.org/OpenBSD-8.0/rc.subr.8).
-In [8.0 rc.subr 1.168](https://cvsweb.openbsd.org/checkout/src/etc/rc.d/rc.subr?rev=1.168),
-stock stop can exit successfully on a failed check and send pattern-based
-TERM/KILL on timeout despite a custom stop function. Restart chains stop and
-start. Dispatch stop and restart explicitly through authenticated control.
-Test unreachable, retiring, late and stale endpoints. None may trigger a
-pattern signal, false success or new start. Require terminal history, endpoint
-absence and writer-lock acquisition within the existing eight-second STOP
-window. Keep reload refused and preserve all [commissioning bounds](standalone-commission-source.md).
+The [rc script](../../packaging/openbsd/vectivium.rc) sets `rc_usercheck=NO`
+for privileged checks per [rc.subr(8)](https://man.openbsd.org/OpenBSD-8.0/rc.subr.8).
+In [8.0 rc.subr 1.168](https://cvsweb.openbsd.org/checkout/src/etc/rc.d/rc.subr?rev=1.168)
+stock stop can exit successfully on a failed check or signal by pattern on
+timeout. Only check uses `rc_cmd`. Setup, start and restart reject stock HAProxy
+in the base-parsed service list. STOP goes directly to the authenticated client
+without checking STATUS first. Restart requires successful STOP before a fresh
+script start. Keep the [existing deadlines](standalone-service-source.md).
+No ownership reply establishes traffic readiness.
 
-## Decisions and order of work
+Before a service request, specify the exact native witnesses for the libc ABI,
+agreement of the account database with the local home and shell, stock service
+absence, installed modes, jail, listener exclusivity and each child's IDs and
+open descriptors. The rc list alone cannot exclude a manually started process.
+Verify in particular that HAProxy closes the inherited fd 3 after parsing.
+Public entry stays closed while these requirements are unresolved. An
+unobservable property stays unknown.
 
-1. **Source decision.** Accept or amend the privilege contract above for
-   source corrections and independent review. Keep public refusal, disabled
-   stock HAProxy and supplied per-instance certificates. No activation follows.
-2. **Separate acquisition decision.** Permit one static inspection of only
-   the three release archives in the table. From the repository root, first
-   verify ownership and [storage capacity](../engineering/storage.md).
-   Require a fresh exclusive 0700 `.tools/pr27-openbsd80-amd64` and retained
-   0600 files, no symlink traversal or reuse. Allow one HTTPS GET per named
-   archive from `cdn.openbsd.org`, no redirects or retries, 16 MiB combined
-   download, 128 MiB combined decompressed stream, ten minutes total.
-   Hash before bounded streaming inspection of signature blocks, packing lists,
-   file hashes and ELF metadata. Never unpack to disk, follow archive links,
-   run package code, install, change trust or delete anything.
-   Retain partial results and stop on any error or limit. Report the trust
-   checks actually possible with existing tools. Missing proof stays open.
-3. **Later decisions.** Resolve builder provenance, private package signing
-   and lab-only entry authority. Approve exact media, patches, tools and
-   synthetic material separately before acquisition or creation. Review each
-   native packet below before requesting its own one-use human approval.
-   No existing fixture, historical packet or prior approval can serve as one.
+## Remaining decisions
+
+Resolve builder provenance, private package signing and lab-only entry authority.
+Approve exact media, patches, tools and synthetic material separately before
+acquisition or creation. Review each native packet below before requesting its
+own one-use human approval. No existing fixture, historical packet or prior
+approval can serve as one.
 
 ## Isolated native validation, all cases pending
 

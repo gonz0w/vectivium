@@ -182,6 +182,11 @@ func (s *nativeStore) runOwned(ctx context.Context, c *candidate, kind ownedKind
 		if e != nil {
 			return true, e
 		}
+		if !s.admitEngine() {
+			// A changed privilege boundary is not a process crash. Never
+			// spend a recovery attempt starting under the same conflict.
+			return !s.uncertain, errPolicyWithdrawal
+		}
 		extras = []*os.File{config.file}
 		flags = []string{"/usr/local/sbin/haproxy", "-db", "-f", "/dev/fd/3"}
 		if kind == ownedValidate {

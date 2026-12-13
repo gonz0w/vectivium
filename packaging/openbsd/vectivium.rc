@@ -4,9 +4,17 @@ daemon="/usr/local/libexec/vectivium-supervisor"
 # shellcheck source=/dev/null
 . /etc/rc.d/rc.subr
 
-# Used by stock rc_cmd; no reload fallback is permitted.
+# rcctl sources service defaults with FUNCS_ONLY. Never dispatch in that mode.
+if [[ -n ${FUNCS_ONLY} ]]; then
+	# An inherited variable must not turn a direct STOP into false success.
+	[[ "${0##*/}" == rcctl ]] || exit 1
+	return 0
+fi
+
 # shellcheck disable=SC2034
 rc_reload=NO
+# shellcheck disable=SC2034
+rc_usercheck=NO
 rc_stop() {
 	# Completion checks the durable terminal history, endpoint absence and
 	# writer lock. Never use rc.subr's default process-pattern stop.
@@ -14,12 +22,14 @@ rc_stop() {
 }
 rc_check() {
 	# Status is ownership, not traffic readiness. Exact running-state output.
-	[[ "$("${daemon}" status 2>/dev/null)" == 'VWCTL1 owned-running' ]]
+	typeset reply
+	reply=$("${daemon}" status 2>/dev/null) || return 1
+	[[ "$reply" == 'VWCTL1 owned-running' ]]
 }
 rc_start() {
 	# The same owner either provisions the explicitly selected first boot or
 	# starts its existing immutable selection. No installer/runtime dependency.
-	"${daemon}" boot >/dev/null 2>&1 &
+	"${daemon}" boot </dev/null >/dev/null 2>&1 &
 	vectivium_wait_owned
 }
 vectivium_wait_owned() {
@@ -33,12 +43,48 @@ vectivium_wait_owned() {
 	done
 	return 1
 }
+# rc.subr has consumed -d/-f/-q and loaded the effective pkg_scripts list.
+# Never send lifecycle actions through its process-pattern timeout handlers.
+[[ $# == 1 && "$(/usr/bin/id -u)" == 0 ]] || exit 1
+case "$1" in
+setup|start|restart)
+	set -f
+	enabled=NO
+	for service in ${pkg_scripts:-}; do
+		[[ "$service" == haproxy ]] && exit 1
+		[[ "$service" == vectivium ]] && enabled=YES
+	done
+	[[ "$1" == setup || "$enabled" == YES || "${_RC_FORCE}" == -f ]] || exit 1
+	;;
+esac
 case "$1" in
 setup)
 	# Fixed initial setup only; never retry initialization or clear ambiguity.
-	[[ "$(/usr/bin/id -u)" == 0 ]] || exit 1
-	"${daemon}" commission >/dev/null 2>&1 &
+	"${daemon}" commission </dev/null >/dev/null 2>&1 &
 	vectivium_wait_owned
+	exit $?
 	;;
-*) rc_cmd "$1" ;;
+start)
+	[[ "${daemon_flags:-}" != NO ]] || exit 1
+	rc_check && exit 0
+	rc_start
+	exit $?
+	;;
+stop)
+	rc_stop
+	exit $?
+	;;
+restart)
+	rc_stop || exit 1
+	# Re-read enablement as a start, with only the options parsed by rc.subr.
+	set -- start
+	[[ "${_RC_QUIET}" == -q ]] && set -- -q "$@"
+	[[ "${_RC_FORCE}" == -f ]] && set -- -f "$@"
+	[[ "${_RC_DEBUG}" == -d ]] && set -- -d "$@"
+	exec /etc/rc.d/vectivium "$@"
+	;;
+check) ;;
+*) exit 1 ;;
 esac
+# rcctl recognizes a regular service by a line beginning with rc_cmd.
+rc_cmd check

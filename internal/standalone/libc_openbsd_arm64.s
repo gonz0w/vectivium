@@ -14,3 +14,11 @@ TEXT audit_trampoline<>(SB),NOSPLIT,$0-0
 	JMP standalone_sendsyslog(SB)
 GLOBL ·auditTrampoline(SB), RODATA, $8
 DATA ·auditTrampoline(SB)/8, $audit_trampoline<>(SB)
+TEXT passwd_trampoline<>(SB),NOSPLIT,$0-0
+	JMP standalone_getpwnam_r(SB)
+GLOBL ·passwdTrampoline(SB), RODATA, $8
+DATA ·passwdTrampoline(SB)/8, $passwd_trampoline<>(SB)
+TEXT group_trampoline<>(SB),NOSPLIT,$0-0
+	JMP standalone_getgrnam_r(SB)
+GLOBL ·groupTrampoline(SB), RODATA, $8
+DATA ·groupTrampoline(SB)/8, $group_trampoline<>(SB)
