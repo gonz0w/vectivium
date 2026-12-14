@@ -332,3 +332,10 @@ It authorizes no downloads, VM, installation, key, listener, change to
 security settings, intervention in other fixtures or disposal. Retained
 evidence, separate one-use approvals and the [candidate execution boundary](../TESTING.md#later-milestone-design)
 still apply.
+
+For the [Mac boot trial](design/standalone-openbsd-validation.md#before-requesting-a-mac-run),
+[Cam chose a dedicated quiet window](https://github.com/gonz0w/vectivium/issues/22#issuecomment-7682973411)
+on 2026-12-13. There is no shared coordinator for heavy work. The owner
+will identify the window and cancellation owner. Check for competing work
+independently throughout. This does not schedule a run, release an existing
+claim or authorize intervention in another workload.

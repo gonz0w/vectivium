@@ -102,6 +102,56 @@ Reserve space for final receipts. No reclaim credit. The observer must
 account for controller writes during closure and independently reconcile
 final allocations after publication. No check here frees a reservation.
 
+## Dedicated window and paused launch
+
+The [recipe](../../tools/mac_probe/launch.py) is a proposal for review.
+It has no default host, observer, process creation or dispatch entry point.
+The coordinator must first consume a globally unique grant, pin the private
+parent by device and inode, and bind the named cancellation owner and
+[quiet window](standalone-openbsd-validation.md#before-requesting-a-mac-run)
+to the packet. The window must cover preparation through closure. Convert
+the approved times to the same continuous clock as the boot plan.
+
+Before creating records and again after admission writes, require a fresh
+independent observation. Repeat it after inspecting the paused child and
+through shutdown. Require four reserved CPU slots, 8 GiB reserved memory,
+verified inputs and controls, zero competing work and zero unexpected
+writers. Unknowns fail closed. Each authenticated observation commits to
+the window, parent, recipe, measurements, phase, child and next sequence
+number. Preserve the ordered proof digests externally. The terminal receipt
+commits to their count and a rolling SHA256 digest starting with 32 zero
+bytes and appending each binary proof to the previous digest before hashing.
+Refuse gaps, duplicates, decreasing sample times or more than 32,768
+observations. The 4 MiB observer budget still applies if it fills first.
+
+The proposed argument list pins the locally measured QEMU 11.1.1 executable
+and the [published CD metadata](../evidence/standalone-worker-media-2026-12-13.md#first-guest-boot-only).
+The observer must compare actual bytes, arguments, loaded dependencies,
+firmware, environment, device inventory, channels, controls and writers
+against the sealed packet. A true controls field is the authenticated
+verifier's conclusion. It cannot be supplied by the job. Require a private
+connected descriptor 3 for control, separate from serial and diagnostics.
+Follow the [invocation reference](https://www.qemu.org/docs/master/system/invocation.html)
+and [QMP protocol](https://www.qemu.org/docs/master/interop/qmp-spec.html).
+Negotiate capabilities and correlate bounded replies by ID on that channel.
+The [QMP queries](https://www.qemu.org/docs/master/interop/qemu-qmp-ref.html)
+are `query-status`, `query-cpus-fast`, `query-memory-size-summary` and
+`query-block`. These check a subset of the paused state. They cannot
+establish host confinement or exclude other devices on their own.
+
+Still unqualified are the actual executable and library closure, firmware,
+machine and device compatibility, serial selection, channel transport,
+independent collector, host enforcement, atomic claim and guarded child
+handoff. No production path may rely on asynchronous Python exceptions for
+cleanup. The guardian must latch cancellation through the final close.
+
+| Injected condition | Required result |
+| --- | --- |
+| Wrong parent, window, executable or CD, short capacity, unresolved writer or competing reservation | No spawn, even if the first observation passed. |
+| Wrong paused state, CPU, memory, block device or read-only flag, cancellation during inspection | No resume. Close the original child once. |
+| Replayed sequence or digest, backward measurement time or late contention | Stop work. Retain evidence and withhold success. |
+| Matching observations and ordered prompt | One fixed paused start, one resume, one quit and a verifiable observation history. |
+
 ## Behavioral review and replay
 
 The [16-case offline replay](../evidence/mac-offline-replay-2026-12-13.md)

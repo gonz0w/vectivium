@@ -126,6 +126,17 @@ guarantees](https://www.qemu.org/docs/master/system/security.html).
 
 ### Before requesting a Mac run
 
+Cam selected a [dedicated quiet window](https://github.com/gonz0w/vectivium/issues/22#issuecomment-7682973411)
+for this future run. Cam identifies its start and end with a time zone and
+names a cancellation owner. Coordinate existing work with its owners and
+prevent new competing work during the window. An independent observer checks
+current workload and capacity evidence before and throughout the attempt.
+Do not stop another fixture. No window is scheduled or reserved yet.
+
+The window covers one attempt within the existing 60-minute limit,
+including the 15-minute closure reserve. Media acquisition and the boot
+still require separate approvals.
+
 1. **Check present custody.** The [November reboot evidence](../evidence/mac-custody-2026-12-13.md)
    resolves the historical process question in the [October hold](../milestones/M2a/B1-retained/README.md).
    Reconcile current reservations, competing workloads,

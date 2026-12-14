@@ -37,6 +37,7 @@ class Evidence:
     proof: str
     limits: dict
     peaks: dict
+    sequence: int
 
 
 def digest(value):

@@ -1,5 +1,6 @@
 """One retained boot. Trusted platform launch/observer adapters are intentionally absent."""
 from dataclasses import dataclass
+import hashlib
 import os
 import signal
 
@@ -83,6 +84,9 @@ class Trial:
         self.work = plan.expiry - 900
         self.peaks = {}
         self.proofs = {}
+        self.seen = set()
+        self.history = bytes(32)
+        self.measured = plan.start
         self.eof = set()
         self.prompt = False
 
@@ -99,8 +103,21 @@ class Trial:
 
     def observe(self, phase, pid=None):
         sample = self.io.observe(phase, pid)
-        self.peaks = check(sample, self.plan, phase, pid, self.now(), self.peaks)
+        peaks = check(sample, self.plan, phase, pid, self.now(), self.peaks)
+        if (type(sample.sequence) is not int or sample.sequence != len(self.seen) + 1
+                or sample.at < self.measured or sample.proof in self.seen
+                or len(self.seen) >= 32768):
+            raise Held('observation history')
+        self.measured = sample.at
+        self.peaks = peaks
+        self.seen.add(sample.proof)
+        self.history = hashlib.sha256(self.history + bytes.fromhex(sample.proof)).digest()
         self.proofs[phase] = sample.proof
+
+    def fresh(self):
+        self.ready()
+        if self.last - self.measured > 5:
+            raise Held('observation expired before action')
 
     def drain(self):
         # One bounded, fair read per channel. None means idle, empty bytes mean EOF.
@@ -121,6 +138,7 @@ class Trial:
         self.ready()
         if child.done():
             raise Held('exit before resume')
+        self.fresh()
         self.io.resume()
         tail = b''
         banner = False
@@ -192,7 +210,8 @@ class Trial:
         result = dict(packet=self.plan.packet, pid=child.pid, prompt=self.prompt,
                       lost=child.lost, signals_retired=not child.may_signal,
                       exit=status, eof=sorted(self.eof), peaks=self.peaks,
-                      proofs=self.proofs, errors=errors)
+                      proofs=self.proofs, observations=len(self.seen),
+                      history=self.history.hex(), errors=errors)
         self.records.put('terminal', result)
         if errors:
             raise Held(', '.join(errors))
@@ -211,6 +230,8 @@ def drive(plan, grant, parent_fd, io):
         records.put('admission', dict(run=plan.run_id, packet=plan.packet, boot=plan.boot,
                                       fence=plan.fence, expiry=plan.expiry, proofs=trial.proofs))
         trial.ready()
+        trial.observe('launch')
+        trial.fresh()
         child = io.start_paused(plan)
         errors = []
         try:
