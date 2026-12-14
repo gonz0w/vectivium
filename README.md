@@ -5,6 +5,12 @@ reverse proxy and TLS termination appliance, provisionally using HAProxy.
 Management is planned in Go with a narrow privileged helper and a BSD Classic
 console. Independent installation must remain possible without other suite products.
 
+Standalone operation is a product acceptance requirement. Ordinary proxy/TLS and
+backend-pool operation must not require Aegvium, Arxwall, another suite service or
+suite-managed installation. Integrations are explicit optional features with
+documented configuration and versioned boundaries. Once inspection is required
+for a route, its failure must refuse that route rather than bypass inspection.
+
 **Status: offline Go model compiler preview. No running proxy, console,
 installer or beta is implemented or qualified. The planned beta is not pledged.** No upstream HAProxy
 `pledge(2)` calls have been verified by this work. Source research is not runtime
@@ -74,3 +80,9 @@ lexically checked but their files are never read. The example paths are illustra
 not a final certificate-store decision. There are no stage/apply/recover commands,
 helper or service effects. Native syntax, certificate validity and actual delivery
 must be qualified before use. Do not feed this preview to a live service.
+
+The separate tagged [paired frontend source](docs/design/paired-frontend-source.md)
+is specifically for Aegvium-required routes; it does not replace the standalone
+compiler. Its helper entry remains refused. Standalone installation, startup,
+apply/recovery and native delivery are still missing; those core deliverables
+must progress independently of the optional Aegvium integration.
