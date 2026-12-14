@@ -19,8 +19,8 @@ is never passed. Numeric budgets are set before each milestone's experiments.
 | G06 | RP-05, RP-06 / M2 | Issuance/renew/import/rotation/restart/backup restore, key/chain mismatch and expiry failures, in-memory/disk divergence; crash/fault at every durable/service boundary, recover last usable generation without account/key loss | Not run |
 | G07 | RP-07 / M2 | Helper rejects unauthorized callers, unknown verbs, arbitrary paths/commands, symlink/race/size abuse and replay; bounded operations and secret-free audit; verify privilege ownership | Not run |
 | G08 | RP-08 / M3 | Keyboard/no-JS route/cert/pool/recovery tasks, visible focus, light/dark, reduced motion, labels/errors and assistive-tech checks with browser/version evidence | Not run |
-| G09 | RP-01, RP-06, RP-08 / M3 | Standalone install/upgrade/remove/restore; bounded CPU/memory/fds/sockets/disk/workers; normal/fail/timeout/interrupt cleanup removes only owned resources; preserves unrelated fixtures and persistent certificates by policy | Not run |
-| G10 | RP-09 / M3 | WAF-required path receives every request or fails closed on unavailable/unhealthy WAF; no direct-origin fallback; spoofed forwarded headers rejected, DNS/SNI associations and PF ownership contracts enforced | Not run |
+| G09 | RP-01, RP-06, RP-08, RP-09 / M3 | Standalone install/upgrade/remove/restore and ordinary proxy/TLS/pool workflow with no other suite product, account or pairing descriptor; bounded CPU/memory/fds/sockets/disk/workers; normal/fail/timeout/interrupt cleanup removes only owned resources; preserves unrelated fixtures and persistent certificates by policy | Not run |
+| G10 | RP-09 / M3 | Optional attachments are explicitly selected with documented/versioned configuration and ownership/trust/failure boundaries; unconfigured/absent counterparts do not block standalone core; enabled unsupported/incompatible attachments refuse; WAF-required paths receive every request or fail closed on unavailable/unhealthy WAF, with no direct-origin fallback; spoofed forwarded headers rejected, DNS/SNI associations and PF ownership contracts enforced | Not run |
 | G11 | RP-10 / M4 entry | Exact source/dependency/license/advisory inventory, operations/recovery docs, security review and signed/DCO identities; no unapproved dependencies/publication; explicit not-pledged wording | Not run |
 | G12 | RP-10 / M4 | Source-bound homelab soak and recovery within preset budgets, G01–G11 reviewed, failures retained, owner acceptance; beta states not pledged | Not run |
 
@@ -36,3 +36,20 @@ qualified opt-in with a reviewed feature design and actual evidence.
 No source-bound runtime receipt exists. Documentation consistency is a separate
 foundation check and cannot change any row to passed. Independent review has not
 occurred. A second pass by the implementation author is recorded as self-review.
+
+G09/G10 explicitly include owner-confirmed product independence and extensibility.
+Future native cases must show the core workflow with all suite counterparts
+absent, supported external TLS/backend configuration, and no suite registration
+or installer prerequisite. Separately enable an attachment and exercise missing,
+incompatible, failed and retired counterparts: refuse the affected required
+feature without bypass. An unrelated standalone path must not acquire the
+counterpart dependency. Do not infer mixed-mode service support from separate
+renderers, or replace these observations with a source import/equality check.
+Current standalone preview and tagged pairing tests provide source evidence only.
+
+G10 remains a required boundary gate for standalone core: absence of optional
+counterparts must not block ordinary routes, and an unsupported inspection request
+must refuse. Positive counterpart-specific qualification is additionally required
+before that optional feature can be supported or enabled. An unfinished attachment
+stays unavailable; another product's qualification is not a prerequisite for the
+independent core. This changes no gate status and grants no runtime activation.
