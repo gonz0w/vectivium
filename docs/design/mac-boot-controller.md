@@ -95,6 +95,11 @@ space setting alone cannot prove the aggregate resident-memory peak. Do
 not apply a shared user process limit to other jobs. Require independent
 enforcement evidence on the actual Mac before admission.
 
+The [Mac host qualification evidence](../evidence/mac-host-qualification-2026-12-15.md)
+leaves the memory ceiling and continuous descriptor peak unqualified.
+Keep admission closed until the existing enforcement and observation
+requirements are independently satisfied.
+
 Charge all copies, retained files and allocations. Allow 1 GiB input/work,
 64 MiB evidence including 8 MiB serial, 4 MiB observer and 1 MiB diagnostics.
 Use [storage preflight](../engineering/storage.md) on every actual volume.
