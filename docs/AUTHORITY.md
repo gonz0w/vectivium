@@ -339,3 +339,11 @@ on 2026-12-13. There is no shared coordinator for heavy work. The owner
 will identify the window and cancellation owner. Check for competing work
 independently throughout. This does not schedule a run, release an existing
 claim or authorize intervention in another workload.
+
+On 2026-12-15 Cam authorized the [outer ARM64 Linux design](design/mac-arm64-linux.md)
+and directed that work stay local until the GitHub visibility discrepancy
+is resolved. This authorizes design only. It leaves the [direct Mac
+hold](evidence/mac-host-qualification-2026-12-15.md), dedicated quiet
+window and final hardware requirements in place. No publication, visibility
+change, acquisition, payload assembly, VM start or candidate execution is
+authorized by this decision.

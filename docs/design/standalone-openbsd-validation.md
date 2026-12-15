@@ -124,6 +124,14 @@ banner nor a passing test establishes physical amd64 behavior, representative
 performance or worker isolation. [QEMU excludes TCG from its isolation
 guarantees](https://www.qemu.org/docs/master/system/security.html).
 
+Cam requested an [outer ARM64 Linux VM design](mac-arm64-linux.md) for this
+Mac. Its first proposed trial boots only offline Debian 13 arm64 with QEMU
+and Apple's Hypervisor Framework (HVF). A later, separately approved trial
+would boot a fresh outer Linux VM and one diskless OpenBSD 8.0 amd64 guest
+inside it. The Mac host controls remain unqualified. Hold direct TCG and
+all candidate builds and execution until their required boundaries are
+qualified. Keep the dedicated amd64 worker for final qualification.
+
 ### Before requesting a Mac run
 
 Cam selected a [dedicated quiet window](https://github.com/gonz0w/vectivium/issues/22#issuecomment-7682973411)
@@ -144,33 +152,36 @@ still require separate approvals.
    snapshot or permission alone cannot do this. Leave other fixtures alone.
    Do not retry denied observations or treat a restart as permission to
    reuse retained state.
-2. **Review the [Mac controller](mac-boot-controller.md).** Require the complete retained controller
+2. **Qualify the Mac boundary.** Require a complete retained controller
    and independent observer, exact-source review and offline replay in an
-   admitted boundary. Cover the [admission, limits, cancellation and retention
-   cases](standalone-build-signing.md#qualification-cases-and-independent-observations).
-   Keep the frozen executor disabled. Demonstrate enforceable Mac host
-   limits and independent peak measurements, including concurrent demand.
-   Linux cgroup settings and guest RAM values cannot supply that evidence.
-3. **Request separate media approval.** For the first probe, propose one
-   [12,034,048-byte cd80.iso](../evidence/standalone-worker-media-2026-12-13.md#first-guest-boot-only)
-   from the official amd64 release with its signed manifest. Specify the
-   exact source, trusted public key, verification tools, destination,
-   transfer and storage limits, expiry and retention before acquisition.
-   Verify actual bytes independently before sealing the run. No Debian
-   media, full install image, compiler or product package is needed here.
+   admitted boundary. Demonstrate enforceable Mac host limits and independent
+   peak measurements, including concurrent demand. Linux cgroup settings
+   and guest RAM values cannot supply that evidence. Keep the frozen executor
+   disabled.
+3. **Prepare the outer trial.** Follow the [ARM64 Linux design](mac-arm64-linux.md)
+   to identify exact trusted inputs, controls, resource limits, expected
+   output, failure handling and retained evidence. Request media acquisition
+   separately before obtaining any inputs.
 4. **Submit one reviewed boot request to Cam.** Bind the current Mac boot,
-   source base/head/tree, one-use ID, expiry, cancellation owner, QEMU
-   executable, libraries, firmware, exact versioned q35 machine, CPU model,
-   explicit TCG, arguments, serial selection, input hashes and fresh paths.
-   Include the resource reservation, expected output and exits, deadlines,
-   failure handling and external verifier. Stop on missing evidence or
-   drift. Request approval only after independent review of this packet.
+   source base/head/tree, one-use ID, expiry, cancellation owner, executable
+   and dependencies, machine, CPU, arguments, input hashes and fresh paths.
+   Include the reservation, deadlines and independent verifier. Stop on
+   missing evidence or drift. Request approval after independent review.
 
 ### First Mac trial
 
-Use only trusted official media and a fixed reviewed console sequence.
-Launch one unprivileged foreground `qemu-system-x86_64` with TCG as the
-only accelerator. Start paused. Check the actual process, arguments,
+The original direct-TCG proposal below remains held. Its
+[Mac resource checks](../evidence/mac-host-qualification-2026-12-15.md)
+did not qualify the host boundary. The proposed first trial now boots only
+the [outer Linux VM](mac-arm64-linux.md), without an x86 emulator, OpenBSD
+media or product code. No VM start or media acquisition is authorized.
+
+### Held direct-TCG reference
+
+The [original controller](mac-boot-controller.md) assumes trusted official
+media and a fixed reviewed console sequence. It proposes one unprivileged
+foreground `qemu-system-x86_64` with TCG as the only accelerator.
+Start paused. Check the actual process, arguments,
 confinement, devices and descriptors before resuming. Attach the verified
 CD read-only, with no writable guest disk. Disable default devices and
 user configuration. Allow only the reviewed boot and console devices and
@@ -202,13 +213,10 @@ only quiescent new outputs. No deletion.
 
 The [pinned worker rules](https://github.com/gonz0w/suite-standards/blob/331e2c22027b3da414b7abfa9d2f4ef08925b883/docs/local-capacity.md#worker-qualification-prerequisite)
 and [candidate policy](../../TESTING.md#later-milestone-design) still apply.
-For candidate tests on this Mac, one option to assess is a separately
-qualified ARM64 guest using Apple's Hypervisor Framework (HVF), running
-the x86 emulator inside it. The outer guest would supply containment.
-This would exceed the single-guest plan and needs a new design, aggregate
-budgets, independent qualification and explicit approval. Until such a
-boundary exists, hold all candidate builds and execution. A signature,
-trusted boot or owner consent alone cannot qualify direct TCG.
+The [outer Linux design](mac-arm64-linux.md) requires aggregate budgets and
+independent qualification at both layers. Until that boundary is qualified,
+hold candidate builds and execution. A signature, trusted boot or owner
+consent alone cannot qualify direct TCG.
 
 Repeat all required cases on the qualified dedicated host for final
 acceptance. Never promote emulation results to hardware results.

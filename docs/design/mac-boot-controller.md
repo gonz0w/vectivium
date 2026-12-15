@@ -1,9 +1,9 @@
 # Diskless Mac boot controller review
 
-Scope is the [first Mac trial](standalone-openbsd-validation.md#first-mac-trial)
-only. This is source for review. There is no dispatch command or production
-adapter. Do not run a guest, invoke frozen helpers or infer authority from
-these interfaces.
+This controller covers only the [held direct-TCG proposal](standalone-openbsd-validation.md#held-direct-tcg-reference).
+The [outer Linux trial](mac-arm64-linux.md) needs its own reviewed launch
+and observation path. There is no dispatch command or production adapter.
+Do not run a guest, invoke frozen helpers or infer authority from these interfaces.
 
 ## Design and evidence boundary
 
