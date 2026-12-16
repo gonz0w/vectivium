@@ -41,12 +41,20 @@ machine and accelerator before allowing guest work. Refuse any fallback.
    on the outer process including guest backing and host overhead. Test a
    scaled bound on a trusted non-VM child. Require independent lifetime
    evidence through exit. Repeat the short descriptor burst that defeated
-   polling. A kernel high-water counter or a complete event record must
-   recover the actual peak, including inherited descriptors. Reject gaps,
-   dropped events and counters that reset. Demonstrate denial of helper
-   processes, unintended writes and network access. No suitable Mac memory
-   limiter or descriptor recorder has been qualified. If either is
-   unavailable, stop here and return the host choice to Cam.
+   polling. Require the actual peak including inherited descriptors.
+   Use a kernel high-water counter or complete event record. Reject gaps,
+   dropped events and counters that reset. A matching independently
+   observed descriptor count and proven lifetime ceiling may also establish
+   the exact peak for that same uninterrupted process. Preserve evidence
+   for both bounds. Do not add descriptors to QEMU to manufacture a peak.
+   The [non-VM check](../evidence/mac-limits-2026-12-16.md) established this
+   result for its own child only. Polling missed a later unsignaled burst.
+   Demonstrate denial of helper processes, unintended writes and network
+   access. The child received `KERN_NO_ACCESS` for its physical-memory
+   limit request. A virtual-growth limit did not prevent resident growth
+   from previously mapped pages. No suitable Mac memory limiter or complete
+   descriptor recorder has been qualified. Keep Mac admission closed and
+   return the host choice to Cam.
 2. **Qualify custody.** Independently review and rehearse the exact
    guardian, observer, channels and final verifier. Bind the host boot,
    reviewed source base, head and tree, private parent identity, packet
