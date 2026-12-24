@@ -75,7 +75,8 @@
       "requirements": [
         "RP-01",
         "RP-06",
-        "RP-08"
+        "RP-08",
+        "RP-09"
       ],
       "status": "not-run",
       "evidence": []
