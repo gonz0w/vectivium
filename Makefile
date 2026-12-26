@@ -3,10 +3,10 @@ STANDARDS_DIR ?= $(HOME)/DEV/Suite-Standards
 
 .PHONY: verify standards-check
 verify: storage-git-check
-	$(PYTHON) tools/verify.py
+	$(PYTHON) -B tools/temper/run_retained.py verify -- $(PYTHON) tools/verify.py
 
 standards-check:
-	$(PYTHON) tools/verify.py --standards-dir "$(STANDARDS_DIR)"
+	$(PYTHON) -B tools/temper/run_retained.py standards-check -- $(PYTHON) tools/verify.py --standards-dir "$(STANDARDS_DIR)"
 
 .PHONY: storage-preflight storage-image-preflight storage-git-check
 storage-preflight:
