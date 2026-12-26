@@ -39,3 +39,35 @@ the signed commit, not permission to reconfigure security. PR merges must
 recheck current source/base/tree, review and all applicable gates, preserve exact
 canonical author/signoff and signature, and inspect the canonical readback. No
 automatic merge is enabled. No publication is part of contribution permission.
+
+## Verification efficiency
+
+Apply the [Suite verification profile](https://github.com/gonz0w/suite-standards/blob/90660522fc0bb07fb9ede04d999cae2527830541/docs/verification-efficiency.md)
+to development here. Agent Temper owns workflow and evidence retention.
+Time one already permitted `make verify` from the root when investigating cost.
+Record revision, host, elapsed time, cache state and outcome in the PR.
+
+Use the host Python interpreter selected by `PYTHON` for source checks.
+`docs/source-pins.json` binds reviewed source references and `go.mod` sets
+the Go language requirement. Neither authenticates the host toolchain.
+Keep standalone operation independent. Before reusing connections compare
+handshake counts and verify separation across TLS identity and destination
+changes.
+
+Use the stock host tools under local policy. This profile enables no new cross-checkout reuse.
+Archive pins alone lack independent proof of the installed files. Reject
+a changed executable or supporting file even with an unchanged marker.
+Before reuse require a protected, independently verified tree or rebuild
+privately from verified inputs. Keep writable state private. Defer shared
+storage until ownership, byte limits, expiry and cleanup are defined.
+For Go scans require the exact official snapshot retrieved or revalidated
+within 24 hours and meeting stricter local event cutoffs. A local read
+never extends freshness. Leave the gate unmet if freshness is unknown.
+
+Use `make storage-git-check` for storage feedback and preserve `make verify`,
+`make standards-check` and `git diff --check` for documentation.
+Adopt no additional selector. Unknown scope, policy or dependency changes
+require the full applicable gates. A hold leaves the gate outstanding.
+Check available host capacity before heavy work and wait if uncertain.
+Keep the current implementation unless a like-for-like comparison shows
+a useful gain with unchanged behavior and a tested fallback.
