@@ -232,6 +232,50 @@ accepted. Bootweave budgets and engine/WAF/H3/suite contracts are outside this c
 
 The owner approved the [prospective B1 disposition and retention plan](milestones/M2a/B1-retained/README.md). Canonical09a0 is accepted prospectively; canonical71e permanently remains DCO-noncompliant. This is no retroactive attestation or future signature/DCO exemption. Prepare truthful retained-artifact observations with zero deletion; unknown owned processes/writers, lost custody and missing resource proof remain blockers. Routine isolated source preparation continues, but no native attempt, key generation, denied observer retry, security-setting change or shared-host clearance is approved. The historical deletion-based executor/packet remains frozen and unexecutable under this direction.
 
+## Independent standalone MVP source — 2026-10-22
+
+The owner approved the [standalone foreground supervisor design](design/standalone-supervisor-source.md),
+conditional on a tracked path to a finished product without routine manual steps.
+The [required completion backlog](STANDALONE-BACKLOG.md), issues22–26, records
+automated installation/service integration, certificate provisioning/renewal,
+safe updates, bounded recovery where provably safe, and standalone/non-suite
+acceptance. Those are completion requirements, not permission for future live
+effects or unapproved trust changes.
+
+This finite source scope is a separately root-invoked foreground actor, protected
+immutable configuration and distinct standalone authority, one original foreground
+HAProxy service child, validated candidates with stopped-service apply, and
+explicit previous-generation recovery with no automatic fallback after uncertainty.
+Reuse the existing typed model, renderer and ownership discipline; Aegvium and
+other suite products remain optional. Focused pure/intercepted checks, source
+cross-builds, independent review and the normal own-repository draft workflow are
+authorized. The public operational entry remains refused. No live installation,
+root execution, actual validator/service process, ports, credentials, deployment,
+security-setting change, new native campaign, cleanup or bypass of prior holds is
+authorized. Earlier unknown custody and historical failures remain unresolved.
+
+## Standalone package/service source — 2026-10-23
+
+The owner approved [OpenBSD package/service and local control source](design/standalone-service-source.md):
+automatic startup after completed commissioning, fixed protected installation and
+state, a root-only local stop/status endpoint and the existing original foreground
+HAProxy owner. No automatic crash-restart loop, default process-pattern stop,
+setuid, new account, TCP management or seamless reload is added. This is source
+design/implementation authority with focused pure/intercepted tests, scoped vet,
+cross-build and independent review. Actual package installation, rc enablement,
+root execution, control socket, credentials, native/service operation, deployment,
+security changes and historical disposal remain unapproved. Public entry refuses.
+
+The subsequent continuation includes fixed initial commissioning/enable/readback
+and same-owner startup, native source-package recipe, root-only HEALTH on the
+existing endpoint and bounded base sendsyslog events. It preserves the4s original
+preparation/retirement clocks, source-only public refusal and native gates. The
+owner also adopted Vectivium as a fourth Bootweave appliance alongside its
+independent package: one product codebase, optional Aeg integration, site-specific
+network/backend/domain/certificate input and unfinished update/recovery/health
+acceptance. No image, disk, credential, live rc/syslog/service/security operation
+or release/deployment is authorized by source development.
+
 ## Agent Temper adoption and bounded review delegation — 2026-10-24
 
 The owner selected Vectivium for the next Agent Temper adoption and explicitly
@@ -251,3 +295,47 @@ license/release, other-repository or disposal authority follows. The latest B1
 retained-artifact direction remains controlling, including zero deletion, unknown
 writer/custody blockers and the frozen unexecutable historical deletion packet.
 Historical canonical71e remains noncompliant; consumed approvals remain exhausted.
+
+## Standalone build and worker selection — 2026-12-13
+
+[Cam selected](https://github.com/gonz0w/vectivium/issues/22#issuecomment-7680380783)
+a dedicated amd64 worker with hardware virtualization for the standalone
+[qualification plan](design/standalone-build-signing.md). This replaces the
+proposed shared-Mac TCG target for this lane only. The Mac still supports
+authorized portable checks. This decision provides no machine access, approved
+executor, software acquisition, signing key, trust change, native build, guest
+or test authority. The one-time inspection of three runtime archives is
+[complete](evidence/openbsd80-amd64-packages.md). Existing custody holds,
+retention and the prohibition on reusing historical executors remain in force.
+
+[Cam approved the worker design](https://github.com/gonz0w/vectivium/issues/22#issuecomment-7680658690)
+on 2026-12-13, including the [recommended hardware and qualification plan at
+5c4f95b](https://github.com/gonz0w/vectivium/blob/5c4f95b3db3de0357352197355562891b3931782/docs/design/standalone-worker-qualification.md).
+Use dedicated bare-metal Debian 13 amd64 with KVM and QEMU q35 for this
+standalone lane. The reference host has eight physical cores, 32 GiB RAM
+and 1 TB NVMe. The decision settles the design only. It authorizes no
+purchase, machine access, provisioning, media acquisition, security change,
+guest or native test. Follow the [host handoff](design/standalone-worker-qualification.md#before-provisioning)
+before requesting any of those effects.
+
+## Standalone functional testing on the Mac — 2026-12-13
+
+[Cam revised the sequence](https://github.com/gonz0w/vectivium/issues/22#issuecomment-7680779485).
+Use [QEMU TCG on this ARM64 Mac](design/standalone-openbsd-validation.md#functional-testing-on-this-mac)
+for OpenBSD 8.0 amd64 functional observations. This supersedes the earlier
+exclusion of the Mac for that purpose. Defer the approved Debian 13 amd64
+KVM/q35 host and its provisioning to final qualification. The hardware
+design and final acceptance criteria remain unchanged.
+
+This planning decision provides no custody clearance or candidate isolation.
+It authorizes no downloads, VM, installation, key, listener, change to
+security settings, intervention in other fixtures or disposal. Retained
+evidence, separate one-use approvals and the [candidate execution boundary](../TESTING.md#later-milestone-design)
+still apply.
+
+For the [Mac boot trial](design/standalone-openbsd-validation.md#before-requesting-a-mac-run),
+[Cam chose a dedicated quiet window](https://github.com/gonz0w/vectivium/issues/22#issuecomment-7682973411)
+on 2026-12-13. There is no shared coordinator for heavy work. The owner
+will identify the window and cancellation owner. Check for competing work
+independently throughout. This does not schedule a run, release an existing
+claim or authorize intervention in another workload.
