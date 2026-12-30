@@ -320,6 +320,9 @@ before requesting any of those effects.
 
 ## Standalone functional testing on the Mac — 2026-12-13
 
+The [dedicated worker decision](#standalone-functional-planning-on-the-dedicated-worker)
+supersedes the Mac-first sequence below.
+
 [Cam revised the sequence](https://github.com/gonz0w/vectivium/issues/22#issuecomment-7680779485).
 Use [QEMU TCG on this ARM64 Mac](design/standalone-openbsd-validation.md#functional-testing-on-this-mac)
 for OpenBSD 8.0 amd64 functional observations. This supersedes the earlier
@@ -347,3 +350,18 @@ hold](evidence/mac-host-qualification-2026-12-15.md), dedicated quiet
 window and final hardware requirements in place. No publication, visibility
 change, acquisition, payload assembly, VM start or candidate execution is
 authorized by this decision.
+
+## Standalone functional planning on the dedicated worker
+
+Cam moved functional planning for [installation](https://github.com/gonz0w/vectivium/issues/22)
+and [first use](https://github.com/gonz0w/vectivium/issues/29) to the
+[approved Debian 13 amd64 KVM/q35 design](design/standalone-worker-qualification.md).
+This ends the deferral of that worker until final qualification. The
+[Mac memory and descriptor checks](evidence/mac-limits-2026-12-16.md)
+left both Mac proposals on hold. Neither is a prerequisite or fallback.
+
+Keep all work local, including review and decision records. The GitHub
+visibility discrepancy remains unresolved. This planning decision grants
+no publication, tracker update, visibility change, machine access, purchase,
+provisioning, acquisition, guest start or candidate execution. Existing
+custody, retention, independent review and final qualification gates remain.

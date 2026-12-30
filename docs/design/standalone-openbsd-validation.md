@@ -2,8 +2,12 @@
 
 This is a proposed qualification sequence for [installation and service](https://github.com/gonz0w/vectivium/issues/22)
 and the [standalone walkthrough](https://github.com/gonz0w/vectivium/issues/29).
-Start with [functional testing on this Mac](#functional-testing-on-this-mac).
-Reserve the dedicated worker for final qualification.
+Start with the [dedicated worker plan](standalone-worker-qualification.md).
+The [current decision](../AUTHORITY.md#standalone-functional-planning-on-the-dedicated-worker)
+selects it for functional planning and final qualification. A separately
+approved non-product boot precedes later functional cases and final qualification.
+That proposed KVM trial binds one private raw disk and stops at the installer
+prompt. Preserve the disk and evidence under the worker plan.
 The [earlier owner decision](https://github.com/gonz0w/vectivium/issues/22#issuecomment-7680040241)
 covers privilege changes in source and a single static package inspection.
 The helper still exits 77. No installed system or working proxy has been verified. Keep the [execution limits](../AUTHORITY.md) in force.
@@ -116,8 +120,12 @@ unobservable property stays unknown.
 
 ## Functional testing on this Mac
 
-The [owner selected](../AUTHORITY.md#standalone-functional-testing-on-the-mac--2026-12-13)
-QEMU on this ARM64 Mac to emulate OpenBSD 8.0 amd64. Record results as
+This section preserves the earlier Mac proposal and its holds. The
+[current worker decision](../AUTHORITY.md#standalone-functional-planning-on-the-dedicated-worker)
+moves functional planning to the dedicated amd64 worker. The
+[earlier decision](../AUTHORITY.md#standalone-functional-testing-on-the-mac--2026-12-13)
+selected QEMU on this ARM64 Mac to emulate OpenBSD 8.0 amd64. Record any
+historical results as
 **amd64 functional, QEMU TCG, ARM64 host**. Keep the exact host, guest,
 tool, input and source identities with each observation. Neither a boot
 banner nor a passing test establishes physical amd64 behavior, representative
@@ -130,7 +138,7 @@ and Apple's Hypervisor Framework (HVF). A later, separately approved trial
 would boot a fresh outer Linux VM and one diskless OpenBSD 8.0 amd64 guest
 inside it. The Mac host controls remain unqualified. Hold direct TCG and
 all candidate builds and execution until their required boundaries are
-qualified. Keep the dedicated amd64 worker for final qualification.
+qualified. This proposal remains held.
 
 ### Before requesting a Mac run
 
@@ -172,7 +180,7 @@ still require separate approvals.
 
 The original direct-TCG proposal below remains held. Its
 [Mac resource checks](../evidence/mac-host-qualification-2026-12-15.md)
-did not qualify the host boundary. The proposed first trial now boots only
+did not qualify the host boundary. The first Mac proposal in this sequence would boot only
 the [outer Linux VM](mac-arm64-linux.md), without an x86 emulator, OpenBSD
 media or product code. No VM start or media acquisition is authorized.
 
@@ -218,8 +226,8 @@ independent qualification at both layers. Until that boundary is qualified,
 hold candidate builds and execution. A signature, trusted boot or owner
 consent alone cannot qualify direct TCG.
 
-Repeat all required cases on the qualified dedicated host for final
-acceptance. Never promote emulation results to hardware results.
+The selected dedicated worker path requires its own qualified boundary and
+separate approvals. Never promote emulation results to hardware results.
 
 ## Remaining decisions
 
@@ -231,8 +239,9 @@ approval can serve as one.
 
 ## Isolated native validation, all cases pending
 
-For final qualification use the [dedicated amd64 worker and retained controller](standalone-worker-qualification.md)
-only after qualification. One fresh hardware-virtualized OpenBSD 8.0 amd64
+Complete [worker qualification](standalone-worker-qualification.md#first-kvm-trial-and-acceptance)
+before functional tests or final product qualification. The first KVM boot
+satisfies neither product packet below. Use one fresh OpenBSD 8.0 amd64 KVM
 guest per separately approved packet. No fallback to the shared Mac or
 software emulation. No NIC, forwarding, host mounts, shared folders, agents,
 real credentials, external DNS, CA contact, suite services or host listeners.

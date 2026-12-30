@@ -2,18 +2,20 @@
 
 The target is one private `vectivium-0.0.0.tgz` for **installation only** on
 OpenBSD 8.0 amd64. The supervisor must still exit 77. Start with the
-[Mac functional plan](standalone-openbsd-validation.md#functional-testing-on-this-mac).
+[dedicated worker plan](standalone-worker-qualification.md).
 No qualified builder, private package signer or native build is available
 yet. The procedures below do not authorize execution.
 
-## Defer the dedicated worker to final qualification
+## Dedicated worker for functional and final qualification
 
-The [revised decision](../AUTHORITY.md#standalone-functional-testing-on-the-mac--2026-12-13)
-keeps the [Debian 13 KVM/q35 design](standalone-worker-qualification.md)
-for final qualification. The checks in this section apply to that worker.
-No hardware selection or provisioning is needed for the first Mac probe.
+The [current decision](../AUTHORITY.md#standalone-functional-planning-on-the-dedicated-worker)
+selects the [Debian 13 KVM/q35 design](standalone-worker-qualification.md)
+for functional planning and final qualification. Identify a machine and its
+custodian before host preparation. Request separate approval for
+the first non-product boot. Later functional cases and final qualification
+need their own prerequisites and approvals.
 
-For final qualification, use dedicated amd64 hardware with a supported
+For this work, use dedicated amd64 hardware with a supported
 machine type. One job at a time. Require an external coordinator and a fresh
 OpenBSD guest per attempt. Do not register a CI agent, use the shared Mac,
 attach a home directory or fall back to [software emulation](https://www.qemu.org/docs/master/system/security.html).
@@ -21,7 +23,7 @@ A single-purpose offline worker needs no GitHub account. The coordinator
 retrieves and verifies the exact reviewed tree. The guest receives sealed
 inputs on read-only media and never fetches source.
 
-**Before requesting a qualification run**, identify the machine, owner, host
+**Before requesting a guest run**, identify the machine, owner, host
 OS, hypervisor and accelerator, firmware, loader dependencies, immutable media,
 controller, observer and enforced host limits. Bind hashes, reviewed launch
 arguments, evidence locations, capacity reservation and cancellation owner.
@@ -90,8 +92,8 @@ alone for provenance.
 ## Build without signing authority
 
 Require a qualified execution boundary and separate build approval. Never
-run this recipe directly in a TCG guest on the Mac. Evidence from a Mac
-functional build cannot replace the final dedicated builds.
+run this recipe directly in a TCG guest on the Mac. The required dedicated
+build and final qualification evidence remains separate from a first boot.
 Mount the admitted source at `/src`
 read-only. Provide an empty private `/build` owned by the unprivileged builder.
 No signer material, network, package fetch, repository credentials, site keys

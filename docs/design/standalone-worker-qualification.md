@@ -1,11 +1,18 @@
-# Dedicated amd64 worker for final qualification
+# Dedicated amd64 worker for standalone validation
 
-The [approved design](../AUTHORITY.md#standalone-build-and-worker-selection--2026-12-13)
-uses bare-metal Debian 13 amd64, Linux KVM and Debian QEMU q35 for one
-standalone OpenBSD 8.0 amd64 guest. Defer this hardware until final
-qualification. Earlier [functional tests on the Mac](standalone-openbsd-validation.md#functional-testing-on-this-mac)
-use emulation and cannot qualify this worker. Each machine needs independent
-qualification. No provisioning or boot is authorized here.
+Use the [same worker design for functional tests and final qualification](../AUTHORITY.md#standalone-functional-planning-on-the-dedicated-worker).
+Plan for one OpenBSD 8.0 amd64 guest on bare-metal Debian 13 amd64 with
+Linux KVM and QEMU q35. No machine has been nominated. Start with the
+[owner inventory](#before-provisioning) from existing records only.
+
+1. Qualify the worker. The first KVM trial stops at the installer prompt.
+   Complete the remaining isolation, resource and failure cases separately.
+2. After worker acceptance, request the [build and signing steps](standalone-build-signing.md)
+   and then the [installation and service tests](standalone-openbsd-validation.md#isolated-native-validation-all-cases-pending)
+   under their own approvals.
+3. For final qualification, account for every required case against the
+   exact source, packages and worker profile. A functional pass alone
+   cannot establish release readiness.
 
 ## Which machine to use
 

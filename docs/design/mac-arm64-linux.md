@@ -1,6 +1,9 @@
 # ARM64 Linux trial on the Mac
 
-**Design only. Keep VM starts on hold.** The first proposed attempt boots
+**On hold.** Functional planning moved to the [dedicated amd64 worker](standalone-worker-qualification.md).
+This proposal remains for reference only.
+
+The first proposed attempt boots
 one offline Debian 13 arm64 guest and shuts it down. Its purpose is to
 test the Linux controls with a small trusted workload. It contains no x86
 emulator, OpenBSD media, installer or Vectivium payload.
