@@ -69,8 +69,11 @@ func (s *nativeStore) appendIncident(kind phase) error {
 
 func (s *nativeStore) checkRearm(c *candidate) error {
 	if s.process != nil || s.control != nil || s.renewal != nil || s.handoff != nil || s.acme != nil ||
-		c.id != s.latest.current || validateMaterial(c) != nil || s.checkCertificatePolicy(c) != nil ||
+		c.id != s.latest.current ||
 		s.stoppedEndpointAbsent() != nil {
+		return ErrUnavailable
+	}
+	if _, err := s.inspectMaterial(c); err != nil {
 		return ErrUnavailable
 	}
 	_, pending, err := s.pendingSchedule()

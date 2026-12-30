@@ -3,11 +3,7 @@
 package standalone
 
 import (
-	"bytes"
 	"context"
-	"crypto/tls"
-	"crypto/x509"
-	"encoding/pem"
 	"os"
 	"os/exec"
 	"os/signal"
@@ -21,6 +17,7 @@ import (
 // paired state or a supplied process/PID. It is private and never called by tests.
 type nativeChild struct {
 	store                      *nativeStore
+	material                   *materialWindow
 	cmd                        *exec.Cmd
 	queue                      *held
 	reaped, sealed, term, kill bool
@@ -36,16 +33,20 @@ func (s *nativeStore) validate(ctx context.Context, c *candidate) (bool, error) 
 	if ctx == nil || ctx.Err() != nil || !s.live() {
 		return true, ErrUnavailable
 	}
-	if validateMaterial(c) != nil || s.checkCertificatePolicy(c) != nil {
+	w, err := s.inspectMaterial(c)
+	if err != nil {
 		return true, ErrUnavailable
 	}
+	s.material = w
 	known, e := s.runChild(ctx, c, true)
 	return known, e
 }
 func (s *nativeStore) serve(ctx context.Context, c *candidate) (bool, error) {
-	if validateMaterial(c) != nil || s.checkCertificatePolicy(c) != nil {
-		return true, ErrUnavailable
+	w, err := s.inspectMaterial(c)
+	if err != nil {
+		return !s.uncertain, errPolicyWithdrawal
 	}
+	s.material = w
 	if s.prepareScheduledUpdate(ctx) != nil {
 		return !s.uncertain, errPolicyWithdrawal // no child/recovery for a bad pin
 	}
@@ -66,70 +67,14 @@ func (s *nativeStore) serve(ctx context.Context, c *candidate) (bool, error) {
 	return known, e
 }
 
-func validateMaterial(c *candidate) error {
-	if c == nil {
-		return ErrUnavailable
+// Only admission of an actual engine child replaces the active window.
+// Checking a saved renewal must not change the current service's lifetime.
+func (s *nativeStore) inspectMaterial(c *candidate) (materialWindow, error) {
+	var w materialWindow
+	if s.checkCertificatePolicy(c) != nil || w.validate(c, s.certificateRoots, time.Now()) != nil {
+		return materialWindow{}, ErrUnavailable
 	}
-	now := time.Now()
-	raw := c.files["public.pem"]
-	if !materialShape(raw, true) {
-		return ErrUnavailable
-	}
-	cert, e := tls.X509KeyPair(raw, raw)
-	if e != nil || len(cert.Certificate) < 1 || len(cert.Certificate) > 8 {
-		return ErrUnavailable
-	}
-	var prior *x509.Certificate
-	for i, der := range cert.Certificate {
-		parsed, e := x509.ParseCertificate(der)
-		if e != nil || now.Before(parsed.NotBefore) || !now.Before(parsed.NotAfter) {
-			return ErrUnavailable
-		}
-		if i == 0 {
-			serverUsage := len(parsed.ExtKeyUsage) == 0
-			for _, usage := range parsed.ExtKeyUsage {
-				serverUsage = serverUsage || usage == x509.ExtKeyUsageServerAuth || usage == x509.ExtKeyUsageAny
-			}
-			if parsed.IsCA || len(parsed.UnknownExtKeyUsage) != 0 || !serverUsage {
-				return ErrUnavailable
-			}
-			for _, name := range c.names {
-				if parsed.VerifyHostname(name) != nil {
-					return ErrUnavailable
-				}
-			}
-		}
-		if prior != nil && prior.CheckSignatureFrom(parsed) != nil {
-			return ErrUnavailable
-		}
-		prior = parsed
-	}
-	for name, raw := range c.files {
-		if len(name) < 5 || name[:5] != "root_" {
-			continue
-		}
-		if !materialShape(raw, false) {
-			return ErrUnavailable
-		}
-		count := 0
-		for len(bytes.TrimSpace(raw)) != 0 {
-			raw = bytes.TrimSpace(raw)
-			block, rest := pem.Decode(raw)
-			if block == nil || block.Type != "CERTIFICATE" || len(block.Headers) != 0 || !bytes.HasPrefix(raw, []byte("-----BEGIN CERTIFICATE-----")) || bytes.Count(raw[:len(raw)-len(rest)], []byte("-----BEGIN ")) != 1 {
-				return ErrUnavailable
-			}
-			ca, e := x509.ParseCertificate(block.Bytes)
-			count++
-			if e != nil || count > 8 || !ca.IsCA || ca.KeyUsage&x509.KeyUsageCertSign == 0 || now.Before(ca.NotBefore) || !now.Before(ca.NotAfter) {
-				return ErrUnavailable
-			}
-			raw = rest
-		}
-		if count == 0 {
-			return ErrUnavailable
-		}
-	}
-	return nil
+	return w, nil
 }
 
 func (s *nativeStore) runChild(ctx context.Context, c *candidate, validation bool) (bool, error) {
@@ -226,6 +171,9 @@ func (s *nativeStore) runOwned(ctx context.Context, c *candidate, kind ownedKind
 		return false, ErrUnavailable
 	}
 	o := &nativeChild{store: s, queue: q, reaped: true, preparation: validation}
+	if kind == ownedServe || kind == ownedValidate {
+		o.material = &s.material
+	}
 	s.process = o
 	childPath := "PATH=/usr/bin:/bin:/usr/local/bin"
 	if kind == ownedEnable || kind == ownedEnabled || kind == ownedReleaseVerify || kind == ownedPackageUpdate {
@@ -271,7 +219,6 @@ func (s *nativeStore) runOwned(ctx context.Context, c *candidate, kind ownedKind
 			o.uncertain = true
 			o.beginStop(time.Now(), commandEnd)
 		}
-		s.renewalCheck = time.Time{}
 		if !o.uncertain {
 			s.control.set("owned-running")
 		}
@@ -281,8 +228,7 @@ func (s *nativeStore) runOwned(ctx context.Context, c *candidate, kind ownedKind
 	}
 	for {
 		if !validation {
-			s.scheduleOwnedUpdate(ctx, o)
-			s.scheduleOwnedRenewal(c, o)
+			s.scheduleOwnedMaintenance(ctx, o)
 			s.prepareOwnedRenewal(ctx, c, o)
 		}
 		now := time.Now()
@@ -376,36 +322,24 @@ func (s *nativeStore) runOwned(ctx context.Context, c *candidate, kind ownedKind
 // Runs in the original service loop; there is no timer goroutine, second root
 // writer or credential exposure. Time/policy come from the admitted current
 // snapshot. Missing optional policy preserves manually provisioned operation.
-func (s *nativeStore) scheduleOwnedRenewal(c *candidate, o *nativeChild) {
+func (s *nativeStore) scheduleOwnedMaintenance(ctx context.Context, o *nativeChild) {
+	if !o.origin.IsZero() || o.sealed {
+		return
+	}
 	now := time.Now()
-	if s.certificatePolicy == nil || s.control == nil || !o.origin.IsZero() || o.sealed || now.Before(s.renewalCheck) {
-		return
-	}
-	s.renewalCheck = now.Add(time.Hour) // failed preparation cannot busy-loop
-	pair, e := tls.X509KeyPair(c.files["public.pem"], c.files["public.pem"])
-	if e != nil || len(pair.Certificate) == 0 {
+	due, err := s.material.renew(now, s.certificatePolicy != nil && s.control != nil)
+	if err != nil {
 		o.policyStop = true
 		o.beginStop(now, time.Time{})
 		return
 	}
-	leaf, e := x509.ParseCertificate(pair.Certificate[0])
-	if e != nil {
-		o.policyStop = true
-		o.beginStop(now, time.Time{})
-		return
-	}
-	s.activeExpiry = leaf.NotAfter
-	due, next, e := renewalSchedule(leaf, now)
-	if e != nil {
-		o.policyStop = true
-		o.beginStop(now, time.Time{}) // expired current material cannot run forever
-		return
-	}
-	s.renewalCheck = next
-	if due {
+	// Keep a due one-shot update ahead of automatic renewal.
+	s.scheduleOwnedUpdate(ctx, o)
+	if due && o.origin.IsZero() && !o.exitObserved {
 		s.control.scheduledRenewal(now)
 	}
 }
+
 func (o *nativeChild) beginStop(now, limit time.Time) {
 	if o.sealed {
 		return
@@ -451,6 +385,10 @@ func (o *nativeChild) start(ctx context.Context, commandEnd time.Time, expires i
 			return false, ErrUnavailable
 		}
 		defer c.finishBirth()
+	}
+	if o.material != nil && !o.material.current(time.Now()) {
+		o.policyStop = true
+		return false, ErrUnavailable
 	}
 	if !birthCurrent(ctx, commandEnd, expires) || !o.store.live() {
 		return false, ErrUnavailable

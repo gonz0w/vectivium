@@ -53,8 +53,7 @@ type nativeStore struct {
 	certificatePolicy                                 *certificatePolicy
 	certificateChecked                                bool
 	certificatePolicyBytes, certificateRoots          []byte
-	renewalCheck                                      time.Time
-	activeExpiry                                      time.Time
+	material                                          materialWindow
 	acme                                              *nativeACME
 	initialACME                                       bool
 	acmeOrigin                                        time.Time

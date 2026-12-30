@@ -16,6 +16,8 @@ type renewalMemory struct {
 	*memoryBackend
 	replacementCandidate, prepared      *candidate
 	prepareErr, badRead, prepareOnServe bool
+	readAction                          func()
+	checkAction                         func(*candidate)
 }
 
 func renewalFixture(t *testing.T) *renewalMemory {
@@ -56,7 +58,16 @@ func (m *renewalMemory) read(id string) (*candidate, error) {
 	if m.badRead && id == m.replacementCandidate.id {
 		return m.next, nil
 	}
+	if m.readAction != nil && id == m.replacementCandidate.id {
+		m.readAction()
+	}
 	return c, e
+}
+func (m *renewalMemory) checkRenewal(c *candidate) error {
+	if m.checkAction != nil {
+		m.checkAction(c)
+	}
+	return m.hit("check-renewal")
 }
 func (m *renewalMemory) serve(ctx context.Context, c *candidate) (bool, error) {
 	if m.prepareOnServe && c.id == m.next.id {
@@ -96,7 +107,7 @@ func TestRenewalPreparationIsDurableBeforeRetirementAndSelection(t *testing.T) {
 		t.Fatal(e)
 	}
 	calls := strings.Join(m.calls, ",")
-	if strings.Contains(calls, "serve:") || strings.Contains(calls, "append:") || strings.Contains(calls, "validate:") || !strings.Contains(calls, "save,create:"+prepared.id+",read:"+prepared.id) {
+	if strings.Contains(calls, "serve:") || strings.Contains(calls, "append:") || strings.Contains(calls, "validate:") || !strings.HasSuffix(calls, "save,create:"+prepared.id+",read:"+prepared.id+",check-renewal") {
 		t.Fatal("not durable-only preparation", calls)
 	}
 	for _, fault := range []string{"replacement", "save", "readback"} {
@@ -111,6 +122,41 @@ func TestRenewalPreparationIsDurableBeforeRetirementAndSelection(t *testing.T) {
 		}
 		if strings.Contains(strings.Join(x.calls, ","), "serve:") {
 			t.Fatal("preparation stopped/started child", fault)
+		}
+	}
+}
+
+func TestRenewalRechecksHeldMaterialBeforeReturningPreparedCandidate(t *testing.T) {
+	for _, fault := range []string{"", "check-renewal", "cancel-before-check", "cancel-during-check"} {
+		m := renewalFixture(t)
+		before := m.r
+		ctx, cancel := context.WithCancel(context.Background())
+		checked := false
+		m.checkAction = func(c *candidate) {
+			checked = true
+			if c != m.items[m.replacementCandidate.id] || !sameCandidate(c, m.replacementCandidate) {
+				t.Fatal("final check did not receive the held replacement")
+			}
+			if fault == "cancel-during-check" {
+				cancel()
+			}
+		}
+		if fault == "cancel-before-check" {
+			m.readAction = cancel
+		} else {
+			m.fail = fault
+		}
+		got, err := prepareRenewal(ctx, m, m.next)
+		cancel()
+		if (err == nil) != (fault == "") || (got != nil) != (fault == "") || checked != (fault != "cancel-before-check") || m.quarantined || m.r != before || len(m.items) != 2 {
+			t.Fatal("final validation changed selection or lost refusal", fault, err, m.calls)
+		}
+		want := "replacement,reserve-generation,save,create:" + m.replacementCandidate.id + ",read:" + m.replacementCandidate.id
+		if fault != "cancel-before-check" {
+			want += ",check-renewal"
+		}
+		if strings.Join(m.calls, ",") != want {
+			t.Fatal("final validation must follow durable readback without service effects", fault, m.calls)
 		}
 	}
 }

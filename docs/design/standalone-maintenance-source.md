@@ -16,7 +16,11 @@ restores that allowance for the same generation.
 
 Certificate renewal checks cancellation again after reserving generation
 storage. If cancellation is observed, preparation refuses before saving the
-replacement. Existing STOP, retirement and uncertainty rules still apply.
+replacement. After durable save and readback, it checks the held candidate
+against the current protected certificate policy and trust before retiring the
+running child. A known refusal alone leaves that child running while its
+admitted material remains valid. Existing STOP, retirement and uncertainty
+rules still apply.
 
 Both stopped updates and updates that hand off to a new owner require four
 free journal records for the next service start before release work begins.
@@ -97,8 +101,9 @@ unknown wait, failed terminal journal and failed claim cannot cause replacement.
 Run affected tagged standalone tests/vet and compile OpenBSD source for supported
 architectures without executing it. No credential generation or listening tests.
 
-Certificate issuer/account/domain/key/challenge configuration, automated external
-delivery and actual validation/renewal/expiry behavior remain #23 source work.
+At this earlier checkpoint, certificate issuer/account/domain/key/challenge
+configuration, automated external delivery and validation/renewal/expiry
+behavior remained #23 source work. Later source continuations are described below.
 Signed complete release selection, monotonic floor/freshness, package transaction
 and preservation remain #24 source work. Their adopted direction is not completion.
 Recovery native failure/power-loss/storage/restore/traffic acceptance remains #25.
@@ -135,11 +140,10 @@ The earlier optional ACME configuration renderer used an explicit issuer and
 fixed account/key/output paths. The producer continuation below replaces its
 shared output/challenge paths with fresh retained private attempt paths.
 Rendering executes no client. Challenge-only httpd/account ownership, enrollment,
-delivery completion and real expiry/renewal remain source/qualification work.
-The earlier stopped-only checkpoint refused private `renew`; the continuation
-below now admits one explicit external-delivery request through the actual owner.
-ACME acquisition and scheduled renewal remain unavailable. A durable candidate
-must precede STOP; a Go buffer or file arrival cannot substitute. Clean acquisition
+delivery completion and real expiry/renewal remained qualification work. The
+earlier stopped-only checkpoint refused private `renew`; later continuations below
+add external-delivery admission, ACME acquisition and scheduled renewal source.
+A durable candidate must precede STOP; a Go buffer or file arrival cannot substitute. Clean acquisition
 rejection leaves the running service alone, while unknown durable writes retain
 ownership uncertainty and require bounded retirement.
 
@@ -262,16 +266,25 @@ Policy and frontend roots are frozen by actual helper startup admission and
 re-read at every material admission. Added/removed/changed policy, roots or known
 revocations refuse in the existing helper; they are never silently hot reloaded
 or ignored during replacement. Fresh explicit service admission is required to
-use changed trust. A same-helper replacement must keep the same route identities. The original
-HAProxy loop checks admitted certificate lifetime, using the base client's final
-third (lifetimes>10days) or final half threshold. One next-check timestamp limits
-scheduled checks to hourly while due, with an earlier expiry check. Explicit and
+use changed trust. A same-helper replacement must keep the same route identities.
+The original HAProxy loop checks the validity window of every presented frontend
+certificate and every admitted frontend and backend trust certificate. It checks
+this window even when automatic renewal is disabled. On observing an invalid
+window, including expiry or a backward clock change before its start, it begins
+bounded retirement. The check is made in the owner loop and does not guarantee
+instantaneous withdrawal at the boundary.
+
+The frontend leaf alone sets the automatic renewal threshold, using the base
+client's final third for lifetimes over 10 days or final half otherwise. One
+next-check timestamp limits scheduled checks to hourly while due, with an earlier
+validity-window check. The renewal preparation deadline is capped by the current
+window. Trust certificates are not automatically replaced. Explicit and
 scheduled requests share control admission, the unchanged120s preparation end,
 one pending operation and at most16 requests per helper. Durable generation,
 journal and ACME-attempt inventories provide additional persistent bounds. An
-accepted STOP cannot be cleared by scheduling; expired current material triggers
-bounded retirement. Repeated successful renewal uses the same outer control,
-audit, original context and writer owner; no cron/second root writer is added.
+accepted STOP cannot be cleared by scheduling. Repeated successful renewal uses
+the same outer control, audit, original context and writer owner; no cron/second
+root writer is added.
 
 The optional HTTP-01 source uses base httpd/acme-client. It obtains the actual
 numeric address from the validated frontend model and binds only fixed port80;

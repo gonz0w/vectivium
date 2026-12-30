@@ -142,15 +142,21 @@ func TestRenewalScheduleUsesActualLifetimeAndStopsAtExpiry(t *testing.T) {
 			remaining = lifetime / 2
 		}
 		threshold := leaf.NotAfter.Add(-remaining)
-		due, next, e := renewalSchedule(leaf, threshold.Add(-time.Minute))
+		var w materialWindow
+		if !w.include(leaf, start) {
+			t.Fatal("leaf lifetime refused")
+		}
+		due, e := w.renew(threshold.Add(-time.Minute), true)
+		next := w.nextCheck
 		if e != nil || due || !next.Equal(threshold) {
 			t.Fatal("lost threshold", e, next)
 		}
-		due, next, e = renewalSchedule(leaf, threshold)
+		due, e = w.renew(threshold, true)
+		next = w.nextCheck
 		if e != nil || !due || next.After(threshold.Add(time.Hour)) {
 			t.Fatal("busy retry or missed due", e)
 		}
-		if _, _, e := renewalSchedule(leaf, leaf.NotAfter); e == nil {
+		if _, e := w.renew(leaf.NotAfter, true); e == nil {
 			t.Fatal("expired lifetime admitted")
 		}
 	}

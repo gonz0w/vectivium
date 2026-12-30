@@ -688,6 +688,14 @@ func (s *nativeStore) externalCertificate() ([]byte, error) {
 	return s.readFile(s.maintenance.certificates, "public.pem", 81920)
 }
 
+func (s *nativeStore) checkRenewal(c *candidate) error {
+	if !s.live() || s.certificatePolicy == nil {
+		return ErrUnavailable
+	}
+	_, err := s.inspectMaterial(c)
+	return err
+}
+
 // Called only from the original service-child loop, never the control goroutine.
 // The continuously owned writer saves and reads back before stop is admitted.
 func (s *nativeStore) prepareOwnedRenewal(ctx context.Context, current *candidate, o *nativeChild) {
@@ -698,10 +706,7 @@ func (s *nativeStore) prepareOwnedRenewal(ctx context.Context, current *candidat
 	if !requested {
 		return
 	}
-	if !s.activeExpiry.IsZero() && s.activeExpiry.Before(end) {
-		end = s.activeExpiry
-	}
-	s.end = end
+	s.end = s.material.limit(end)
 	if ctx.Err() != nil || !s.live() || !renewalCapacity(s.latest) || s.latest.current != current.id {
 		s.control.renewalResult("refused")
 		return

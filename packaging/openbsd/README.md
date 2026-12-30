@@ -32,6 +32,17 @@ For the [preview example](../../examples/model.json), the standalone model needs
 `/etc/vectivium/standalone/input/root_origin.pem` as the origin pool's
 `tls.ca_file`. The preview paths as written fail standalone admission.
 
+The source checks the validity window of the complete presented frontend chain
+and the admitted frontend and backend trust certificates, including when
+automatic renewal is disabled. If the owner observes that this window is no
+longer valid, it begins bounded retirement. This loop does not guarantee an
+instantaneous stop at expiry. The frontend leaf sets the automatic renewal
+threshold when an explicit certificate policy enables renewal. Trust certificate
+rotation remains an operator responsibility. A saved renewal candidate is checked
+again against protected policy and trust before the running child is retired.
+See the [maintenance design](../../docs/design/standalone-maintenance-source.md#owner-scheduling-and-stock-http-01-producer-continuation-23)
+for the source behavior and its qualification limits.
+
 The proposed `/etc/rc.d/vectivium setup` action backgrounds the helper. Its
 `commission` operation validates and stages the input, enables only `vectivium`
 using base rcctl, verifies that setting separately, and starts under the same

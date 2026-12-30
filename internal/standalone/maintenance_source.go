@@ -71,27 +71,14 @@ var domainName = regexp.MustCompile(`^[a-z0-9]([a-z0-9.-]*[a-z0-9])?$`)
 
 func digest(raw []byte) string { v := sha256.Sum256(raw); return hex.EncodeToString(v[:]) }
 
-// Called only after cryptographic startup admission. This computes scheduling,
-// never certificate validity or authority. Keep the base client's renewal
-// threshold and inspect again at most an hour later (or at expiry if earlier).
-func renewalSchedule(leaf *x509.Certificate, now time.Time) (due bool, next time.Time, err error) {
-	if leaf == nil || !leaf.NotAfter.After(leaf.NotBefore) || now.Before(leaf.NotBefore) || !now.Before(leaf.NotAfter) {
-		return false, time.Time{}, ErrUnavailable
-	}
+// Apply the stock renewal threshold to the leaf lifetime only.
+func renewalThreshold(leaf *x509.Certificate) time.Time {
 	lifetime := leaf.NotAfter.Sub(leaf.NotBefore)
 	remaining := lifetime / 3
 	if lifetime <= 10*24*time.Hour {
 		remaining = lifetime / 2
 	}
-	threshold := leaf.NotAfter.Add(-remaining)
-	next = now.Add(time.Hour)
-	if threshold.After(now) && threshold.Before(next) {
-		next = threshold
-	}
-	if leaf.NotAfter.Before(next) {
-		next = leaf.NotAfter
-	}
-	return !now.Before(threshold), next, nil
+	return leaf.NotAfter.Add(-remaining)
 }
 
 // The three small closed schemas reject duplicate/case-aliased keys and nulls;
@@ -227,7 +214,7 @@ func certificateReplacement(c *candidate, p *certificatePolicy, public, roots []
 		return nil, ErrUnavailable
 	}
 	leaf, e := x509.ParseCertificate(pair.Certificate[0])
-	if e != nil || leaf.IsCA {
+	if e != nil || leaf.IsCA || now.Before(leaf.NotBefore) || !now.Before(leaf.NotAfter) {
 		return nil, ErrUnavailable
 	}
 	for _, revoked := range p.RevokedSHA256 {
@@ -465,6 +452,7 @@ type renewalPreparation interface {
 	reserveReplacement(*candidate) error
 	save(*candidate) error
 	read(string) (*candidate, error)
+	checkRenewal(*candidate) error
 	quarantine()
 }
 
@@ -489,7 +477,9 @@ func prepareRenewal(ctx context.Context, b renewalPreparation, current *candidat
 		b.quarantine()
 		return nil, ErrUnavailable
 	}
-	if ctx.Err() != nil {
+	// Storage work can outlast admitted material or trust. Check the exact
+	// durable replacement again before the owner may retire its current child.
+	if ctx.Err() != nil || b.checkRenewal(held) != nil || ctx.Err() != nil {
 		return nil, ErrUnavailable
 	}
 	return held, nil
