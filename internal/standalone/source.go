@@ -47,6 +47,7 @@ func RunUpdatedSource(context.Context, string) error { return ErrUnavailable }
 const (
 	maxGenerations = 16
 	maxJournal     = 4096
+	startRecords   = 4 // validating, staged, starting, terminal
 	maxSnapshot    = 3 * 1024 * 1024
 	recordSize     = 209
 )
@@ -303,6 +304,11 @@ func operate(ctx context.Context, action Action, b backend) error {
 }
 
 func operateLoaded(ctx context.Context, action Action, b backend, r record) error {
+	return operateLoadedAttempt(ctx, action, b, r, true)
+}
+
+// A replacement may spend no further recovery claim, even when it fails.
+func operateLoadedAttempt(ctx context.Context, action Action, b backend, r record, allowRecovery bool) error {
 	if ctx == nil || ctx.Err() != nil || action < Install || action > Recover || !validRecord(r) || !certain(r) {
 		return ErrUnavailable
 	}
@@ -313,9 +319,9 @@ func operateLoaded(ctx context.Context, action Action, b backend, r record) erro
 		}
 		return ErrUnavailable
 	}
-	if r.seq >= maxJournal-3 {
+	if r.seq > maxJournal-startRecords {
 		return ErrUnavailable
-	} // reserve validating/outcome/start/terminal capacity below
+	}
 	persist := func(next record) bool {
 		next.seq = r.seq + 1
 		if ctx.Err() != nil || !transition(r, next) || b.append(next) != nil {
@@ -434,9 +440,9 @@ func operateLoaded(ctx context.Context, action Action, b backend, r record) erro
 		// The durable failed outcome precedes the once-only recovery claim.
 		// Re-entering reads and validates the SAME current immutable generation.
 		// A replacement failure shares the spent claim, never a new incident.
-		if action != Recover && ctx.Err() == nil {
+		if allowRecovery && action != Recover && ctx.Err() == nil && v.seq <= maxJournal-startRecords {
 			if recovery, ok := b.(recoveryBackend); ok && recovery.claimRecovery(ctx, c.id) == nil {
-				return operateLoaded(ctx, Start, b, v)
+				return operateLoadedAttempt(ctx, Start, b, v, false)
 			}
 		}
 		return ErrUnavailable

@@ -7,6 +7,28 @@ This permits source implementation, not actual keys, issuer enrollment, listener
 package/service/security changes or native execution. Product standalone/optional
 Aeg boundaries and unconditional public operational refusal are unchanged.
 
+## Recovery and maintenance admission
+
+For automatic same-generation recovery, the coordinator requires room for
+four journal records after the failed child's terminal record before requesting
+an incident claim. A failed replacement cannot request a second claim. The
+control status changes to `starting` only after the claim is durable and the
+admission checks still pass. The one-claim-per-generation rule remains in
+effect and no explicit rearm is implemented.
+
+Certificate renewal checks cancellation again after reserving generation
+storage. If cancellation is observed, preparation refuses before saving the
+replacement. Existing STOP, retirement and uncertainty rules still apply.
+
+Both stopped updates and updates that hand off to a new owner require four
+free journal records for the next service start before release work begins.
+The handoff path still drains the old control endpoint when update admission
+refuses. A scheduled update from a running service requires five free records
+before retirement, including the original child's terminal record.
+
+These source controls do not establish native behavior or close the remaining
+certificate, update and recovery acceptance gates.
+
 ## Cohesive first slice: one same-generation replacement
 
 The existing actual supervisor coordinator now records a failed original service
@@ -42,8 +64,9 @@ bytes; allocation/FD/resource qualification remains required, with no ceiling
 raised. One protected directory is held and one marker file is opened/closed for
 the claim. One validator and one replacement service child run sequentially after
 the original child is terminal; no parallel old/new service is introduced.
-Control status leaves owned-running as soon as terminal ownership is established;
-it says starting during claim/revalidation, and preserves concurrent STOP/retiring.
+After a known failure, status stays `failed` while the owner claims recovery.
+It changes to `starting` for revalidation after durable admission. A concurrent
+STOP keeps the service in `retiring`.
 Only an actual new service birth restores owned-running. An unsolicited clean
 service exit is a failure too, whereas an accepted stop is never an incident.
 

@@ -65,11 +65,33 @@ func TestReplacementFailureAndHelperRestartNeverRearm(t *testing.T) {
 	if operate(context.Background(), Start, m) == nil || m.serves != 2 {
 		t.Fatal("unbounded retries")
 	}
+	if strings.Count(strings.Join(m.calls, ","), "claim:") != 1 {
+		t.Fatal("failed replacement requested another incident claim", m.calls)
+	}
 	// Simulate a new helper reading the same durable incident storage, not an
 	// invented clean incident. Explicit start may run; its failure cannot rearm.
 	m.calls = nil
 	if operate(context.Background(), Start, m) == nil || m.serves != 3 {
 		t.Fatal("incident allowance renewed")
+	}
+}
+
+func TestRecoveryReservesFourJournalRecordsBeforeClaim(t *testing.T) {
+	for remaining := uint64(0); remaining <= 4; remaining++ {
+		m := recoveryFixture(t, 1)
+		// The first service attempt consumes validation, staged, starting and
+		// terminal records. A replacement needs four more after that terminal.
+		m.r.seq = maxJournal - 4 - remaining
+		m.calls = nil
+		err := operate(context.Background(), Start, m)
+		claims := strings.Count(strings.Join(m.calls, ","), "claim:")
+		if remaining < 4 {
+			if err == nil || m.serves != 1 || claims != 0 || len(m.spent) != 0 || m.r.seq != maxJournal-remaining {
+				t.Fatal("insufficient journal room spent recovery", remaining, err, m.r, m.calls)
+			}
+		} else if err != nil || m.serves != 2 || claims != 1 || len(m.spent) != 1 || m.r.seq != maxJournal || m.r.phase != stopped {
+			t.Fatal("exact journal room refused recovery", err, m.r, m.calls)
+		}
 	}
 }
 func TestRecoveryRefusesUncertainCancelledAndUndurableFailure(t *testing.T) {
@@ -101,7 +123,13 @@ func TestRecoveryStatusNeverReportsDeadChildRunningOrErasesStop(t *testing.T) {
 	if reply, _ := c.reply("VWCTL1 STATUS\n", 0, 0); reply != "VWCTL1 failed\n" {
 		t.Fatal(reply)
 	}
-	if !c.recoveryPending() {
+	if !c.recoveryReady(ctx) {
+		t.Fatal("known terminal should permit a durable claim")
+	}
+	if reply, _ := c.reply("VWCTL1 STATUS\n", 0, 0); reply != "VWCTL1 failed\n" {
+		t.Fatal("read-only recovery check changed status", reply)
+	}
+	if !c.recoveryPending(ctx) {
 		t.Fatal("known terminal should enter pending startup")
 	}
 	if reply, _ := c.reply("VWCTL1 STATUS\n", 0, 0); reply != "VWCTL1 starting\n" {
@@ -111,11 +139,35 @@ func TestRecoveryStatusNeverReportsDeadChildRunningOrErasesStop(t *testing.T) {
 		t.Fatal(e)
 	}
 	c.childTerminal(true)
-	if ctx.Err() == nil || c.recoveryPending() {
+	if ctx.Err() == nil || c.recoveryReady(ctx) || c.recoveryPending(ctx) {
 		t.Fatal("accepted stop was erased")
 	}
 	if reply, _ := c.reply("VWCTL1 STATUS\n", 0, 0); reply != "VWCTL1 retiring\n" {
 		t.Fatal(reply)
+	}
+}
+
+func TestRecoveryControlRefusesCancellationAndUnavailableState(t *testing.T) {
+	for _, kind := range []string{"nil", "cancelled", "explicit-stop", "stopping", "starting", "stopped", "uncertain"} {
+		ctx, cancel := context.WithCancel(context.Background())
+		c := &controlState{phase: "failed", cancel: cancel}
+		switch kind {
+		case "nil":
+			ctx = nil
+		case "cancelled":
+			cancel()
+		case "explicit-stop":
+			c.explicitStop = true
+		case "stopping":
+			c.stopping = true
+		default:
+			c.phase = kind
+		}
+		before := c.phase
+		if c.recoveryReady(ctx) || c.recoveryPending(ctx) || c.phase != before {
+			t.Fatal("refused recovery changed control state", kind, c.phase)
+		}
+		cancel()
 	}
 }
 

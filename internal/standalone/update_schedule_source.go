@@ -25,7 +25,7 @@ func settledScheduledPin(raw, key, intent, retainedPin []byte) bool {
 
 func scheduledUpdateCapacity(r record) bool {
 	// Original terminal, then new owner validation/staged/start/terminal.
-	return validRecord(r) && r.phase == starting && r.staged == "" && r.seq <= maxJournal-5
+	return validRecord(r) && r.phase == starting && r.staged == "" && r.seq <= maxJournal-1-startRecords
 }
 
 func (u *scheduledUpdate) take(now time.Time) bool {

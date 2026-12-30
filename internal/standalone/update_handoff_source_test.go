@@ -106,3 +106,18 @@ func TestHandoffPreparationCannotRenewOriginalWindowOrSpendRetirement(t *testing
 		t.Fatal("late prepared handoff admitted")
 	}
 }
+
+func TestUpdateResumeReservesFreshOwnerJournalBeforePackageWork(t *testing.T) {
+	for _, free := range []uint64{0, 3, 4} {
+		m := &updateResumeMemory{updateMemory: &updateMemory{memoryBackend: memory(t)}}
+		m.r = record{seq: maxJournal - free, phase: stopped, current: m.next.id}
+		err := updateResumeLoaded(context.Background(), m, m.r)
+		if free == 4 {
+			if err != nil || !strings.HasSuffix(strings.Join(m.calls, ","), "drain-old-control,new-authenticated-owner") {
+				t.Fatal("exact fit should admit handoff", err, m.calls)
+			}
+		} else if err == nil || m.quarantined || strings.Join(m.calls, ",") != "drain-old-control" {
+			t.Fatal("insufficient journal must only drain control", free, m.calls)
+		}
+	}
+}

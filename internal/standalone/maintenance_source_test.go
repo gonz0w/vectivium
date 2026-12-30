@@ -185,3 +185,17 @@ func TestCertificateStageUsesExistingJournalAndNoServiceBirth(t *testing.T) {
 		}
 	}
 }
+
+func TestStoppedUpdateLeavesRoomForLaterStart(t *testing.T) {
+	for _, free := range []uint64{3, 4} {
+		m := &updateMemory{memoryBackend: memory(t)}
+		m.r = record{seq: maxJournal - free, phase: stopped, current: m.next.id}
+		err := updateStopped(context.Background(), m)
+		if free == 3 && (err == nil || m.quarantined || strings.Join(m.calls, ",") != "load") {
+			t.Fatal("updated a generation that cannot restart", m.calls)
+		}
+		if free == 4 && (err != nil || m.calls[len(m.calls)-1] != "update-complete") {
+			t.Fatal("exact-fit stopped update refused", err, m.calls)
+		}
+	}
+}

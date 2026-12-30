@@ -300,3 +300,24 @@ func TestFinalBirthUsesCapturedCommandEndAndExpiryAfterAdmission(t *testing.T) {
 		t.Fatal("expired command admitted after control wait")
 	}
 }
+
+type cancelOnReservation struct {
+	*renewalMemory
+	cancel context.CancelFunc
+}
+
+func (m *cancelOnReservation) reserveReplacement(c *candidate) error {
+	err := m.renewalMemory.reserveReplacement(c)
+	m.cancel()
+	return err
+}
+
+func TestRenewalCancellationDuringReservationPreventsSave(t *testing.T) {
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	m := &cancelOnReservation{renewalFixture(t), cancel}
+	if got, err := prepareRenewal(ctx, m, m.next); err == nil || got != nil ||
+		m.quarantined || len(m.items) != 1 || strings.Join(m.calls, ",") != "replacement,reserve-generation" {
+		t.Fatal("canceled reservation must leave the current generation alone", m.calls)
+	}
+}

@@ -78,10 +78,22 @@ func (c *controlState) childTerminal(failed bool) {
 	}
 }
 
-func (c *controlState) recoveryPending() bool {
+// Caller holds the control lock.
+func (c *controlState) recoveryAllowedLocked(ctx context.Context) bool {
+	return ctx != nil && ctx.Err() == nil && !c.stopping && !c.explicitStop && c.phase == "failed"
+}
+
+// Check eligibility without announcing a startup before the claim is durable.
+func (c *controlState) recoveryReady(ctx context.Context) bool {
 	c.Lock()
 	defer c.Unlock()
-	if c.stopping || c.phase != "failed" {
+	return c.recoveryAllowedLocked(ctx)
+}
+
+func (c *controlState) recoveryPending(ctx context.Context) bool {
+	c.Lock()
+	defer c.Unlock()
+	if !c.recoveryAllowedLocked(ctx) {
 		return false
 	}
 	c.phase = "starting"

@@ -394,6 +394,11 @@ func updateStoppedLoaded(ctx context.Context, b updateBackend, r record) error {
 	if ctx == nil || ctx.Err() != nil || !validRecord(r) || r.phase != stopped || r.staged != "" || !identifier(r.current) {
 		return ErrUnavailable
 	}
+	// Even a stopped-only install must leave room for the next owner to
+	// record validation, staging, startup and a terminal outcome.
+	if r.seq > maxJournal-startRecords {
+		return ErrUnavailable
+	}
 	release, e := b.release(ctx)
 	if e != nil || release == nil || ctx.Err() != nil {
 		return ErrUnavailable
@@ -471,7 +476,8 @@ func prepareRenewal(ctx context.Context, b renewalPreparation, current *candidat
 	if e != nil || c == nil || c.id == current.id || ctx.Err() != nil {
 		return nil, ErrUnavailable
 	}
-	if b.reserveReplacement(c) != nil {
+	// Reservation may scan every retained generation. Recheck STOP before saving.
+	if b.reserveReplacement(c) != nil || ctx.Err() != nil {
 		return nil, ErrUnavailable
 	}
 	if b.save(c) != nil {
