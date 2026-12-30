@@ -440,8 +440,9 @@ func operateLoadedAttempt(ctx context.Context, action Action, b backend, r recor
 		// The durable failed outcome precedes the once-only recovery claim.
 		// Re-entering reads and validates the SAME current immutable generation.
 		// A replacement failure shares the spent claim, never a new incident.
-		if allowRecovery && action != Recover && ctx.Err() == nil && v.seq <= maxJournal-startRecords {
+		if allowRecovery && action != Recover && ctx.Err() == nil && v.seq <= maxJournal-claimRecords {
 			if recovery, ok := b.(recoveryBackend); ok && recovery.claimRecovery(ctx, c.id) == nil {
+				v.seq++ // claimRecovery appended one event, preserving the failed outcome.
 				return operateLoadedAttempt(ctx, Start, b, v, false)
 			}
 		}

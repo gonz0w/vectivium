@@ -62,6 +62,31 @@ intent remains an explicit error. There is no automatic fallback to another
 generation. The service actions and their interaction with OpenBSD 8.0 rcctl
 require native qualification before installation or enablement.
 
+### Recovery allowance
+
+**Source only.** These root-only supervisor commands still exit 77.
+The offline `vectivium` CLI remains limited to checking and rendering.
+The [recovery design](../../docs/design/standalone-maintenance-source.md#explicit-recovery-rearming)
+describes the following behavior for future native qualification.
+
+1. With the service stopped, inspect `vectivium-supervisor recovery status`.
+   Check the generation, terminal outcome, available or exhausted allowance,
+   free journal slots and `rearm-eligible` result. The helper checks eligibility
+   again on each request.
+2. Inspect `vectivium-supervisor recovery history` and resolve the cause of
+   failure. Each line identifies the sequence, generation and event. Sequence
+   zero denotes a legacy claim with no recorded journal position.
+3. Only for an exhausted, eligible generation, use
+   `vectivium-supervisor recovery rearm`. A successful append restores one
+   automatic replacement attempt and leaves the service stopped. Verify the
+   new history entry and allowance. Start the service separately.
+
+If the result is uncertain, preserve the journal and investigate before
+taking action. Never repeat a request blindly, clear a marker or bypass a
+stale endpoint. A failed generation still requires explicit startup.
+
+### Engine privileges
+
 The privilege change alters the generated configuration. A retained generation
 created with the older rendering fails the current exact-content check. Preserve
 its files and history for diagnosis. There is no automatic migration or overwrite.

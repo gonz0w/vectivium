@@ -41,7 +41,7 @@ type nativeStore struct {
 	files                                             []*held
 	root, state, lock, journal, generations, inputDir *held
 	incidents                                         *held
-	recoveryAttempted                                 bool
+	recovery                                          incidentLog
 	latest                                            record
 	uncertain                                         bool
 	process                                           *nativeChild
@@ -429,26 +429,6 @@ func (s *nativeStore) load() (record, error) {
 	if fmt.Sprint(stateNames) != "[generations incidents journal writer.lock]" {
 		return record{}, ErrUnavailable
 	}
-	names, e := s.names(s.journal, maxJournal+1)
-	if e != nil && e != io.EOF || len(names) < 1 || len(names) > maxJournal {
-		return record{}, ErrUnavailable
-	}
-	sort.Strings(names)
-	var prior record
-	for i, name := range names {
-		if name != fmt.Sprintf("%016x", i+1) {
-			return record{}, ErrUnavailable
-		}
-		raw, e := s.readFile(s.journal, name, recordSize)
-		if e != nil {
-			return record{}, e
-		}
-		r, e := decode(raw)
-		if e != nil || r.seq != uint64(i+1) || i == 0 && r.phase != idle || i > 0 && !transition(prior, r) {
-			return record{}, ErrUnavailable
-		}
-		prior = r
-	}
 	gen, e := s.names(s.generations, maxGenerations+1)
 	if e != nil && e != io.EOF || len(gen) > maxGenerations {
 		return record{}, ErrUnavailable
@@ -465,24 +445,47 @@ func (s *nativeStore) load() (record, error) {
 	for _, id := range gen {
 		present[id] = true
 	}
-	for _, id := range []string{prior.current, prior.previous, prior.staged} {
-		if id != "" && !present[id] {
-			return record{}, ErrUnavailable
-		}
-	}
+	var history incidentLog
 	incidents, e := s.names(s.incidents, maxGenerations+1)
 	if e != nil && e != io.EOF || len(incidents) > maxGenerations {
 		return record{}, ErrUnavailable
 	}
+	sort.Strings(incidents)
 	for _, id := range incidents {
 		if !identifier(id) || !present[id] {
 			return record{}, ErrUnavailable
 		}
 		raw, e := s.readFile(s.incidents, id, 70)
-		if e != nil || string(raw) != "VWR1\n"+id+"\n" {
+		if e != nil || history.legacy(id, raw) != nil {
 			return record{}, ErrUnavailable
 		}
 	}
+	names, e := s.names(s.journal, maxJournal+1)
+	if e != nil && e != io.EOF || len(names) < 1 || len(names) > maxJournal {
+		return record{}, ErrUnavailable
+	}
+	sort.Strings(names)
+	var prior record
+	for i, name := range names {
+		if name != fmt.Sprintf("%016x", i+1) {
+			return record{}, ErrUnavailable
+		}
+		raw, e := s.readFile(s.journal, name, recordSize)
+		if e != nil {
+			return record{}, e
+		}
+		r, e := history.replay(prior, raw)
+		if e != nil || r.seq != uint64(i+1) || (r.current != "" && !present[r.current]) {
+			return record{}, ErrUnavailable
+		}
+		prior = r
+	}
+	for _, id := range []string{prior.current, prior.previous, prior.staged} {
+		if id != "" && !present[id] {
+			return record{}, ErrUnavailable
+		}
+	}
+	s.recovery = history
 	s.latest = prior
 	return prior, nil
 }

@@ -34,6 +34,10 @@ func dispatchNativeServiceSource(ctx context.Context, verb string) (string, erro
 			action = Recover
 		}
 		return "", runServiceSource(owned, action, verb, "")
+	case "recovery-status", "recovery-history", "recovery-rearm":
+		owned, stop := signal.NotifyContext(ctx, syscall.SIGTERM, syscall.SIGINT)
+		defer stop()
+		return stoppedRecovery(owned, verb)
 	case "status":
 		return queryControlSource(ctx, "status")
 	case "health":

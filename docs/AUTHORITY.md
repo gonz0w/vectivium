@@ -365,3 +365,14 @@ visibility discrepancy remains unresolved. This planning decision grants
 no publication, tracker update, visibility change, machine access, purchase,
 provisioning, acquisition, guest start or candidate execution. Existing
 custody, retention, independent review and final qualification gates remain.
+
+## Explicit recovery rearming while stopped
+
+Cam approved [#25](https://github.com/gonz0w/vectivium/issues/25) source
+work for a root operator to inspect persistent incident history and explicitly
+restore one same-generation automatic recovery attempt while the service is
+stopped. This supersedes the lifetime one-claim limit for that generation
+only through the [validated rearm transaction](design/standalone-maintenance-source.md).
+Rearming never starts the service, clears uncertain ownership or rolls back
+policy or credentials. Preserve all earlier claims. Keep the work local and
+signed. The operational entry stays closed pending native qualification.

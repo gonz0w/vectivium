@@ -21,35 +21,51 @@ func (s *nativeStore) prepareScheduledUpdate(ctx context.Context) error {
 	if s.updatedExpected != "" { // this exact pin was just installed/authenticated
 		return nil
 	}
-	if s.openMaintenance() != nil {
+	raw, pin, err := s.pendingSchedule()
+	if err != nil || pin == nil {
+		return err
+	}
+	m := s.maintenance
+	selected, e := s.release(ctx)
+	if e != nil || !bytes.Equal(raw, m.policy) || !s.releaseCurrent(selected) {
 		return ErrUnavailable
+	}
+	s.scheduled = &scheduledUpdate{after: time.Unix(pin.InstallAfter, 0)}
+	return nil
+}
+
+// Inspect policy and completed history without launching any tool. A rearm
+// refuses a pending selection. Only startup may authenticate it for execution.
+func (s *nativeStore) pendingSchedule() ([]byte, *updatePin, error) {
+	if s.openMaintenance() != nil {
+		return nil, nil, ErrUnavailable
 	}
 	m := s.maintenance
 	var st unix.Stat_t
 	if e := unix.Fstatat(m.config.fd(), "update.json", &st, unix.AT_SYMLINK_NOFOLLOW); e == unix.ENOENT {
-		return nil // no optional update policy: independent manual operation
+		return nil, nil, nil // no optional update policy: independent manual operation
 	} else if e != nil {
-		return ErrUnavailable
+		return nil, nil, ErrUnavailable
 	}
 	raw, e := s.readFile(m.config, "update.json", 65536)
 	if e != nil {
-		return e
+		return nil, nil, e
 	}
 	pin, e := parseUpdatePin(raw)
 	if e != nil {
-		return e
+		return nil, nil, e
 	}
 	if pin.InstallAfter == 0 {
-		return nil
+		return nil, nil, nil
 	}
 	previous, e := s.maintenanceHistory(m.history, false)
 	if e != nil {
-		return e
+		return nil, nil, e
 	}
 	if previous != 0 {
 		d, e := s.open(m.history, fmt.Sprintf("%020d", previous), true, 0700)
 		if e != nil {
-			return e
+			return nil, nil, e
 		}
 		intent, e := s.readFile(d, "intent", 65)
 		retainedPin, pe := s.readFile(d, "pin.sha256", 65)
@@ -58,22 +74,17 @@ func (s *nativeStore) prepareScheduledUpdate(ctx context.Context) error {
 			s.quarantine()
 		}
 		if e != nil || pe != nil || closed != nil {
-			return ErrUnavailable
+			return nil, nil, ErrUnavailable
 		}
 		if string(intent) == pin.ManifestSHA256+"\n" {
 			key, e := s.readFile(m.config, "release.pub", 8192)
 			if e != nil || !settledScheduledPin(raw, key, intent, retainedPin) {
-				return ErrUnavailable
+				return nil, nil, ErrUnavailable
 			}
-			return nil // exact completed policy/key, never a replay grant
+			return nil, nil, nil // exact completed policy/key, never a replay grant
 		}
 	}
-	selected, e := s.release(ctx)
-	if e != nil || !bytes.Equal(raw, m.policy) || !s.releaseCurrent(selected) {
-		return ErrUnavailable
-	}
-	s.scheduled = &scheduledUpdate{after: time.Unix(pin.InstallAfter, 0)}
-	return nil
+	return raw, pin, nil
 }
 
 // Called only by the continuously owned original service-child loop. The fixed

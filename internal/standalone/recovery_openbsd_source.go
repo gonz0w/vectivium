@@ -4,20 +4,16 @@ package standalone
 
 import (
 	"context"
+	"fmt"
 	"time"
-
-	"golang.org/x/sys/unix"
 )
 
-// Persist one spent incident for this generation before any replacement
-// validation/birth. Retain forever with the generation; reboot, helper death,
-// a replacement failure and elapsed time never remove or renew this marker.
-// This first version is deliberately stricter than automatic healthy rearming:
-// one claim per generation. Explicit rearm/restore migration is not implemented.
+// A claim consumes one journal slot before replacement validation or birth.
+// A different generation has its own allowance even under the same owner.
 func (s *nativeStore) claimRecovery(ctx context.Context, id string) error {
-	if ctx == nil || ctx.Err() != nil || !s.live() || s.recoveryAttempted ||
+	if ctx == nil || ctx.Err() != nil || !s.live() ||
 		!identifier(id) || s.latest.phase != failed || s.latest.current != id ||
-		s.latest.seq > maxJournal-startRecords || s.process == nil || !s.process.reaped ||
+		s.latest.seq > maxJournal-claimRecords || s.recoverySpent(id) || s.process == nil || !s.process.reaped ||
 		!s.process.sealed || s.process.uncertain || s.process.preparation ||
 		s.process.queue == nil || s.process.queue.fd() >= 0 {
 		return ErrUnavailable
@@ -25,24 +21,11 @@ func (s *nativeStore) claimRecovery(ctx context.Context, id string) error {
 	if s.control != nil && !s.control.recoveryReady(ctx) {
 		return ErrUnavailable
 	}
-	lock, e := s.stat(s.lock)
-	if e != nil || !protection(lock, false, 0600) || !s.name(s.state, s.lock, "writer.lock", lock) {
-		return ErrUnavailable
-	}
-	directory, e := s.stat(s.incidents)
-	if e != nil || !protection(directory, true, 0700) || !s.name(s.state, s.incidents, "incidents", directory) {
-		return ErrUnavailable
-	}
-	var existing unix.Stat_t
-	if unix.Fstatat(s.incidents.fd(), id, &existing, unix.AT_SYMLINK_NOFOLLOW) != unix.ENOENT {
-		return ErrUnavailable
-	}
 	// A distinct recovery admission uses the unchanged four-second startup cap.
 	// Origin is before the durable claim; it is not renewed after validation.
 	// The previous child's wait, queue and signal authority are already consumed.
 	end := time.Now().Add(4 * time.Second)
-	s.recoveryAttempted = true
-	if _, e = s.writeNew(s.incidents, id, []byte("VWR1\n"+id+"\n")); e != nil {
+	if s.appendIncident(recoveryClaimed) != nil {
 		s.quarantine()
 		return ErrUnavailable
 	}
@@ -54,4 +37,78 @@ func (s *nativeStore) claimRecovery(ctx context.Context, id string) error {
 	}
 	s.end = end
 	return nil
+}
+
+func (s *nativeStore) recoverySpent(id string) bool { return s.recovery.spent[id] }
+
+func (s *nativeStore) appendIncident(kind phase) error {
+	raw, err := s.recovery.event(s.latest, kind)
+	if err != nil || !s.live() {
+		return ErrUnavailable
+	}
+	lock, e := s.stat(s.lock)
+	if e != nil || !protection(lock, false, 0600) || lock.Size != 0 || !s.name(s.state, s.lock, "writer.lock", lock) {
+		return ErrUnavailable
+	}
+	for _, dir := range []*held{s.incidents, s.journal} {
+		st, e := s.stat(dir)
+		if e != nil || !protection(st, true, 0700) || !s.name(s.state, dir, dir.file.Name(), st) {
+			return ErrUnavailable
+		}
+	}
+	if _, err = s.writeNew(s.journal, fmt.Sprintf("%016x", s.latest.seq+1), raw); err != nil {
+		return ErrUnavailable
+	}
+	next, err := s.recovery.replay(s.latest, raw)
+	if err != nil || !s.live() {
+		return ErrUnavailable
+	}
+	s.latest = next
+	return nil
+}
+
+func (s *nativeStore) checkRearm(c *candidate) error {
+	if s.process != nil || s.control != nil || s.renewal != nil || s.handoff != nil || s.acme != nil ||
+		c.id != s.latest.current || validateMaterial(c) != nil || s.checkCertificatePolicy(c) != nil ||
+		s.stoppedEndpointAbsent() != nil {
+		return ErrUnavailable
+	}
+	_, pending, err := s.pendingSchedule()
+	if err != nil || pending != nil {
+		return ErrUnavailable
+	}
+	return nil
+}
+
+// The nonblocking writer lock, settled maintenance inventory, terminal journal
+// and absent endpoint are all required. No client-supplied process identity.
+func stoppedRecovery(ctx context.Context, verb string) (out string, err error) {
+	s, err := openNativeStore(ctx, false)
+	if err != nil {
+		return "", ErrUnavailable
+	}
+	defer func() {
+		if s.close() != nil {
+			out, err = "", ErrUnavailable
+		}
+	}()
+	r, err := s.load()
+	if err != nil || !recoveryTerminal(r) || s.stoppedEndpointAbsent() != nil {
+		return "", ErrUnavailable
+	}
+	switch verb {
+	case "recovery-status":
+		eligible := canRearm(ctx, s, r)
+		if !s.live() {
+			return "", ErrUnavailable
+		}
+		return s.recovery.status(r) + fmt.Sprintf("rearm-eligible %t\n", eligible), nil
+	case "recovery-history":
+		return s.recovery.history(), nil
+	case "recovery-rearm":
+		if rearmRecovery(ctx, s, r) == nil {
+			return "rearmed, service remains stopped\n", nil
+		}
+	}
+	return "", ErrUnavailable
 }

@@ -9,12 +9,10 @@ Aeg boundaries and unconditional public operational refusal are unchanged.
 
 ## Recovery and maintenance admission
 
-For automatic same-generation recovery, the coordinator requires room for
-four journal records after the failed child's terminal record before requesting
-an incident claim. A failed replacement cannot request a second claim. The
-control status changes to `starting` only after the claim is durable and the
-admission checks still pass. The one-claim-per-generation rule remains in
-effect and no explicit rearm is implemented.
+Each generation starts with one automatic replacement attempt. A durable
+claim spends it before validation or birth. A failed replacement cannot
+claim again. Only an [explicit stopped rearm](#explicit-recovery-rearming)
+restores that allowance for the same generation.
 
 Certificate renewal checks cancellation again after reserving generation
 storage. If cancellation is observed, preparation refuses before saving the
@@ -29,52 +27,66 @@ before retirement, including the original child's terminal record.
 These source controls do not establish native behavior or close the remaining
 certificate, update and recovery acceptance gates.
 
-## Cohesive first slice: one same-generation replacement
+## Explicit recovery rearming
 
-The existing actual supervisor coordinator now records a failed original service
-outcome before asking its private native store to spend one recovery claim. The
-store requires the original service child (not a validation child) to have a
-known consuming wait, revoked signals and a closed original queue, with the same
-protected writer lock/material owner and no cancellation/uncertainty. There is no
-caller PID, path receipt or external recovery provider.
+The [owner decision](../AUTHORITY.md#explicit-recovery-rearming-while-stopped)
+allows a root operator to start a new incident for the current generation.
+See the [operator interface](../../packaging/openbsd/README.md#recovery-allowance).
+A clean stop and a known failed terminal outcome both qualify for inspection.
+The helper must acquire the exclusive writer lock, verify the protected
+inventory and settled maintenance history, and observe an absent control
+endpoint. Refuse a staged change, unresolved process or incomplete operation.
 
-The claim is an exclusive immutable file under protected root:wheel0700
-`/var/db/vectivium/standalone/incidents`, named for the current generation. It is
-written/read back/fsynced with its parent and closed before replacement validation
-or birth. Failure/unknown storage retains uncertainty and stops. The marker and
-generation are never automatically removed. This initial implementation is
-deliberately stricter than automatic healthy rearming: one attempt per generation,
-including replacement-child failures; elapsed time, helper restart and reboot
-cannot rearm it. Explicit rearm is not yet implemented. A separately approved new
-generation has a separate claim. State restore/clone requires current trustworthy
-lineage; opaque rollback of trusted storage is not magically detectable.
+For rearming, require a spent allowance. Read the exact immutable snapshot,
+rebuild its configuration and check certificate material and policy. Refuse
+pending scheduled updates. Check the lock and directory identities again
+before appending. No validator or service starts. The next separate start
+still requires ordinary validation. A failed terminal outcome remains
+failed for automatic boot. Time, reboot, helper replacement and switching
+back to a previously spent generation cannot rearm it.
 
-Replacement re-reads and validates the same current immutable snapshot and uses
-the existing original-child path. No prior policy or certificate is selected.
-The old child's terminal ownership must be complete first; a distinct recovery
-admission then uses the unchanged four-second startup cap, with its origin before
-the durable claim and no renewal after validation. Old retirement/stop windows
-and the original cancellation context are not extended. No third automatic birth
-is possible. Journal capacity is reserved before claiming.
+### Journal and compatibility
 
-The finite store addition is at most16 markers of70 bytes:1,120 bytes of file
-data plus directory/inode/allocation overhead. Full file-data accounting is the
-existing48MiB generation allowance plus856,064 journal bytes plus1,120 incident
-bytes; allocation/FD/resource qualification remains required, with no ceiling
-raised. One protected directory is held and one marker file is opened/closed for
-the claim. One validator and one replacement service child run sequentially after
-the original child is terminal; no parallel old/new service is introduced.
-After a known failure, status stays `failed` while the owner claims recovery.
-It changes to `starting` for revalidation after durable admission. A concurrent
-STOP keeps the service in `retiring`.
-Only an actual new service birth restores owned-running. An unsolicited clean
-service exit is a failure too, whereas an accepted stop is never an incident.
+Replay the retained `VWR1` files in the protected `incidents` directory
+as an initial set of spent allowances. Preserve each file unchanged. Replay
+the contiguous lifecycle journal in order. New `VWCLAIM1` and `VWREARM1`
+events occupy one 209-byte slot each. They advance the sequence while
+preserving the preceding terminal phase, current generation and previous
+generation. The unused staged field stores the hexadecimal SHA256 digest
+of the first 145 bytes. Reject malformed records, gaps, a repeated claim,
+a second unused rearm or a claim against the failure just rearmed.
 
-The native store now requires the incidents directory in the exact protected
-inventory. Fresh installation creates it. The former unqualified three-entry
-source-state layout refuses; no implicit migration, ownership repair or erasure
-of retained history occurs. Journal record bytes remain unchanged. Actual native
-storage, reboot, restore and process behavior remain unqualified.
+Older readers refuse these new events. Do not downgrade or remove records
+to regain compatibility. The digest checks corruption. Trust still depends
+on protected storage and intact history. Rolling back an entire store to an
+older consistent copy cannot be detected from that copy alone.
+
+| Operation | Minimum free journal slots |
+| --- | --- |
+| Recovery after a recorded failure | 5 for the claim and four replacement records |
+| Explicit rearm | 10 for the rearm, four later start records, one claim and four replacement records |
+
+The 4,096-record journal stays within 856,064 bytes. At most 16 legacy
+markers add 1,120 bytes to the existing 48 MiB generation allowance and
+journal budget. Directory, allocation and descriptor peaks still need
+native qualification. Capacity checks do not reserve space against future
+unrelated operations.
+
+### Recovery after failure
+
+Require a known consuming wait, revoked signals, closed original queue,
+continuous writer ownership and no cancellation or uncertainty. Status
+stays `failed` while the owner writes the claim. Create the next record
+exclusively, verify its bytes, sync the file and directory and close it.
+On uncertainty, retain the evidence and refuse further effects. A complete
+claim remains spent even if the helper exits before replacement. An
+interrupted rearm requires inspection before any further action.
+
+Only after durable admission may status change to `starting`. Revalidate
+the same generation under the four-second startup limit measured from
+before the claim. Preserve STOP and the original retirement limits.
+Only actual replacement birth restores `owned-running`. No previous
+policy, certificate or generation is substituted.
 
 ## Proportional TDD and remaining work
 
