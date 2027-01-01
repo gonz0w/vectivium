@@ -25,6 +25,25 @@ must enforce the chosen path. Other valid WAF topologies need an integration ADR
 and G10 evidence. DNS supplies names externally. PF changes belong to Arxwall or
 an independently managed perimeter, never implicit proxy apply side effects.
 
+Standalone core operation is a required acceptance path: operator-configured
+public TLS and ordinary backend pools work without another suite product or a
+pairing descriptor. Optional attachments have minimal explicit, documented and
+versioned interfaces; selecting a counterpart is a feature-level dependency, not
+a product-wide prerequisite. An unavailable required inspector must refuse the
+affected inspection path; it must not fall back to an ordinary pool. G09/G10
+require separate standalone, unconfigured-attachment and enabled-failure evidence.
+
+Implemented source is narrower than that architecture. The default CLI renders
+only explicit `inspection=none` routes directly to configured backend pools.
+The separate paired PR consumes AGPAIR2/P3 for its optional inspection path; it
+is not a prerequisite or mixed-mode service. The independently based
+[standalone source MVP](design/standalone-supervisor-source.md) now implements
+protected generation/journal ownership, validation, foreground child lifetime,
+stopped apply and explicit recovery. Its operational entry refuses before effects.
+Native delivery and turnkey installation/service integration remain unqualified
+or unfinished. [Required completion work](STANDALONE-BACKLOG.md) automates routine
+MVP steps; uncertain ownership still refuses. No universal-adapter framework is selected.
+
 HTTP/3 is optional and disabled by default: no baseline UDP bind, h3 Alt-Svc
 advertisement or early data. It is not a beta prerequisite. A separate O01 feature
 design must qualify the exact package and required inspection/recovery path before

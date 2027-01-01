@@ -2,3 +2,4 @@ __pycache__/
 *.pyc
 .DS_Store
 .local/
+/.tools/pr27-openbsd80-amd64/

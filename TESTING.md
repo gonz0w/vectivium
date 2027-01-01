@@ -39,6 +39,19 @@ not isolation. Coordinate with the suite owner without taking over its lifecycle
 Mac portable evidence does not establish OpenBSD behavior; emulated/architecture
 coverage must be labeled accurately. No extra native/VM tests in this task.
 
+For standalone OpenBSD 8.0 amd64, start with the [dedicated Debian 13
+worker inventory](docs/design/standalone-worker-qualification.md#before-provisioning).
+The [first KVM trial](docs/design/standalone-worker-qualification.md#first-kvm-trial-and-acceptance)
+stops at the installer prompt. Complete worker qualification before requesting
+[product tests](docs/design/standalone-openbsd-validation.md#isolated-native-validation-all-cases-pending).
+Record the exact host, guest, accelerator and inputs for each result.
+Keep functional observations separate from final acceptance.
+
+Both Mac VM proposals remain [on hold](docs/evidence/mac-limits-2026-12-16.md).
+The [offline controller replay](docs/evidence/mac-offline-replay-2026-12-13.md)
+records 16 passing mock cases for the Mac. It cannot qualify KVM or authorize
+a guest start.
+
 At each milestone entry define independent fixtures/oracles for [G01–G12](docs/ACCEPTANCE.md),
 exact commands/packages/clients, wall-clock/CPU/memory/disk/fd limits, failure
 injection points, expected errors and cleanup. Retain failed/interrupted outputs.

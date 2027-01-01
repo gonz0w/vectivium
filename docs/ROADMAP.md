@@ -26,6 +26,21 @@ exit depends on O01. A missing/experimental QUIC feature is not a baseline block
 or reason to add a second engine. HAProxy remains selected unless evidence shows
 a material required-baseline feasibility or secure-simplicity problem.
 
+Standalone core operation, optional explicitly configured attachments and minimal
+documented/versioned extension boundaries are acceptance requirements, not M3
+polish. M2's standalone install/start/apply/recovery critical path must progress
+without waiting for an Aegvium or other suite attachment to qualify. M3 adds
+integration evidence without converting another product into a core prerequisite.
+Counterpart-specific qualification gates support/enabling of that optional
+feature; until then the feature refuses. The standalone G09/G10 boundary and
+all other applicable core safety/native requirements remain mandatory.
+The offline no-inspection renderer and
+[standalone foreground source MVP](design/standalone-supervisor-source.md) are
+independent of paired source. Their native acceptance gates remain open. The
+[required standalone completion backlog](STANDALONE-BACKLOG.md) covers automated
+installation/service integration, certificates, safe updates/recovery and non-suite
+qualification; manual foreground/stopped-apply steps are not the finished product.
+
 The current finite [D1 preparation](milestones/M2a/D1/README.md) is source-only
 setup discovery for M2a. It stops before installed boot and carries no product
 acceptance. Do not expand or dispatch the full fixture before reviewing actual

@@ -1,0 +1,4 @@
+Vectivium is an independent hostname-routing proxy and load balancer with
+explicit frontend and backend TLS policy. Aegvium integration is optional.
+This source development package contains closed operational entrypoints.
+It is not a qualified release or permission to install or activate a service.
