@@ -42,3 +42,13 @@ Its [proposed companion pairing bytes](design/pairing-bytes-proposal.md) and
 the descriptor, profile/rules capability binding and104-byte preflight for joint
 Aegvium review. They remain unadopted fixture data, with no parser, TLS, package,
 engine, generation-history or serving-readiness evidence.
+
+## Suite service reuse
+
+At milestone entry, check existing Suite services and planned capabilities before
+building a parallel implementation. Prefer qualified reuse. Record any gap, local
+fallback and recovery test in the owning issue. Preserve standalone operation and
+all native gates.
+
+- [#29](https://github.com/gonz0w/vectivium/issues/29) Qualify standalone routing first. For Aervium ELBv2 (gonz0w/aervium-core#130), evaluate existing listeners and target health before adding proxy logic. Prefer Aegvium for required inspection. Reject bypass on inspector failure and verify origin isolation.
+- [#23](https://github.com/gonz0w/vectivium/issues/23) Prefer an admitted issuer for private links. Retain endpoint key custody, local import, ACME and standalone recovery. Test rotation at the relying peer and preserve verification during issuer loss.
